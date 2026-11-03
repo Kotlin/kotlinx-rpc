@@ -17,14 +17,15 @@ import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.rpc.RpcServer
+import kotlinx.rpc.RpcService
+import kotlinx.rpc.RpcService
 import kotlinx.rpc.descriptor.RpcCallable
 import kotlinx.rpc.descriptor.flowInvokator
-import kotlinx.rpc.descriptor.serviceDescriptorOf
 import kotlinx.rpc.descriptor.unaryInvokator
-import kotlinx.rpc.grpc.annotations.Grpc
+import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.descriptor.GrpcMethodDescriptor
 import kotlinx.rpc.grpc.descriptor.GrpcMethodType
-import kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor
+import kotlinx.rpc.grpc.descriptor.grpcDescriptor
 import kotlinx.rpc.grpc.descriptor.methodType
 import kotlinx.rpc.grpc.marshaller.ThrowingGrpcMarshallerResolver
 import kotlinx.rpc.grpc.marshaller.plus
@@ -154,7 +155,7 @@ private class ServiceRegistrationServer(
 
     private val messageMarshallerResolver = config.messageMarshallerResolver + ThrowingGrpcMarshallerResolver
 
-    override fun <@Grpc Service : Any> registerService(
+    override fun <Service : RpcService<GrpcProtocol, Service>> registerService(
         serviceKClass: KClass<Service>,
         serviceFactory: () -> Service
     ) {
@@ -164,17 +165,15 @@ private class ServiceRegistrationServer(
         serverBuilder.addService(definition)
     }
 
-    override fun <@Grpc Service : Any> deregisterService(serviceKClass: KClass<Service>) {
+    override fun <Service : RpcService<GrpcProtocol, Service>> deregisterService(serviceKClass: KClass<Service>) {
         // A no-op at the moment. Will be removed with KXRPC-735
     }
 
-    private fun <@Grpc Service : Any> getDefinition(
+    private fun <Service : RpcService<GrpcProtocol, Service>> getDefinition(
         service: Service,
         serviceKClass: KClass<Service>,
     ): GrpcServerServiceDefinition {
-        @Suppress("UNCHECKED_CAST")
-        val descriptor = serviceDescriptorOf(serviceKClass) as? GrpcServiceDescriptor<Service>
-            ?: error("Service $serviceKClass is not a gRPC service")
+        val descriptor = serviceKClass.grpcDescriptor
 
         val delegate = descriptor.delegate(
             messageMarshallerResolver,
@@ -195,7 +194,7 @@ private class ServiceRegistrationServer(
     }
 }
 
-private fun <@Grpc Service : Any> RpcCallable<Service>.toDefinitionOn(
+private fun <Service : RpcService<GrpcProtocol, Service>> RpcCallable<Service>.toDefinitionOn(
     callHandlerScope: CoroutineScope,
     descriptor: GrpcMethodDescriptor<RequestType, ResponseType>,
     service: Service,

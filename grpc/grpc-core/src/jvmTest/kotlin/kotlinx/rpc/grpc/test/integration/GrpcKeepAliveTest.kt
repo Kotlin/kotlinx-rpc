@@ -11,10 +11,9 @@ import kotlinx.rpc.grpc.client.GrpcClient
 import kotlinx.rpc.grpc.client.internal.ManagedChannel
 import kotlinx.rpc.grpc.server.GrpcServer
 import kotlinx.rpc.grpc.test.EchoRequest
+import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.test.EchoService
 import kotlinx.rpc.grpc.test.EchoServiceImpl
-import kotlinx.rpc.registerService
-import kotlinx.rpc.withService
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
@@ -25,7 +24,7 @@ import kotlin.time.Duration.Companion.nanoseconds
 import kotlin.time.Duration.Companion.seconds
 
 class GrpcKeepAliveTest : GrpcTestBase() {
-    override fun RpcServer.registerServices() {
+    override fun RpcServer<GrpcProtocol>.registerServices() {
         registerService<EchoService> { EchoServiceImpl() }
     }
 
@@ -111,7 +110,7 @@ class GrpcKeepAliveTest : GrpcTestBase() {
                 }
             },
         ) {
-            val response = it.withService<EchoService>().unaryEcho(EchoRequest { message = "Hello" })
+            val response = it.service<EchoService>().unaryEcho(EchoRequest { message = "Hello" })
             assertEquals("Hello", response.message)
         }
     }
@@ -163,7 +162,7 @@ fun GrpcTestBase.testKeepAlive(
             }
         }
     ) {
-        it.withService<EchoService>().unaryEcho(EchoRequest { message = "Hello" })
+        it.service<EchoService>().unaryEcho(EchoRequest { message = "Hello" })
         val nettyClientTransport = it.getField<ManagedChannel>("channel")
             .getField<HashSet<Any>>("channel", "delegate", "subchannels")
             .first()

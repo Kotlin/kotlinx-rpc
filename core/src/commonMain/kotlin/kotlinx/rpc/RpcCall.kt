@@ -19,7 +19,7 @@ import kotlinx.rpc.descriptor.RpcServiceDescriptor
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(description = "Revisit before 1.0")
 public class RpcCall(
-    public val descriptor: RpcServiceDescriptor<*>,
+    public val descriptor: RpcServiceDescriptor<*, *>,
     public val callableName: String,
     @IntentionallyMutableCollection(reason = ExemptionReason.TODO, description = "review before 1.0")
     public val arguments: Array<Any?>,

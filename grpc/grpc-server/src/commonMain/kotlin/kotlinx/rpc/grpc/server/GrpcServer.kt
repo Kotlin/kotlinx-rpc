@@ -8,6 +8,7 @@ import kotlinx.coroutines.awaitCancellation
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import kotlinx.rpc.RpcServer
+import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.annotations.GrpcDsl
 import kotlinx.rpc.grpc.server.internal.serveGrpcServer
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
@@ -153,7 +154,7 @@ public interface RunningGrpcServer {
 @GrpcDsl
 public class GrpcServerBuilder {
     internal var configuration: GrpcServerConfiguration = GrpcServerConfiguration()
-    internal var serviceBuilder: RpcServer.() -> Unit = { }
+    internal var serviceBuilder: RpcServer<GrpcProtocol>.() -> Unit = { }
 
     /**
      * Configures the [GrpcServerConfiguration] of the server.
@@ -175,7 +176,7 @@ public class GrpcServerBuilder {
      * }
      * ```
      */
-    public fun services(block: RpcServer.() -> Unit) {
+    public fun services(block: RpcServer<GrpcProtocol>.() -> Unit) {
         serviceBuilder = block
     }
 }

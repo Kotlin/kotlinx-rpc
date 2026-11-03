@@ -6,7 +6,6 @@ package kotlinx.rpc.codegen.checkers
 
 import kotlinx.rpc.codegen.FirRpcPredicates
 import kotlinx.rpc.codegen.checkers.diagnostics.FirRpcDiagnostics
-import kotlinx.rpc.codegen.common.RpcClassId
 import kotlinx.rpc.codegen.rpcAnnotation
 import kotlinx.rpc.codegen.rpcAnnotationSource
 import org.jetbrains.kotlin.descriptors.ClassKind
@@ -23,7 +22,7 @@ import org.jetbrains.kotlin.fir.types.resolvedType
 class FirRpcAnnotationChecker : FirRegularClassChecker(MppCheckerKind.Common) {
     context(context: CheckerContext, reporter: DiagnosticReporter)
     override fun check(declaration: FirRegularClass) {
-        val rpcMetaAnnotated = context.session.predicateBasedProvider.matches(FirRpcPredicates.rpc, declaration)
+        val rpcMetaAnnotated = context.session.predicateBasedProvider.matches(FirRpcPredicates.rpcMeta, declaration)
 
         val isMetaAnnotated = declaration.classKind != ClassKind.ANNOTATION_CLASS
 
@@ -31,14 +30,12 @@ class FirRpcAnnotationChecker : FirRegularClassChecker(MppCheckerKind.Common) {
             reporter.reportOn(
                 source = declaration.symbol.rpcAnnotationSource(
                     session = context.session,
-                    predicate = FirRpcPredicates.rpc,
-                    classId = RpcClassId.rpcAnnotation,
+                    predicate = FirRpcPredicates.rpcMeta,
                 ),
                 factory = FirRpcDiagnostics.WRONG_RPC_ANNOTATION_TARGET,
                 a = declaration.symbol.rpcAnnotation(
                     session = context.session,
-                    predicate = FirRpcPredicates.rpc,
-                    classId = RpcClassId.rpcAnnotation,
+                    predicate = FirRpcPredicates.rpcMeta,
                 )?.resolvedType
                     ?: error("Unexpected unresolved annotation type for declaration: ${declaration.symbol.classId.asSingleFqName()}"),
             )

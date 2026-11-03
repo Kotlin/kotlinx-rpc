@@ -30,6 +30,16 @@ internal object FirRpcServiceStubCompanionObject : GeneratedDeclarationKey() {
 internal class FirGeneratedProtoMessageCompanionObjectKey(
     val message: FirClassSymbol<*>
 ) : GeneratedDeclarationKey() {
+internal object FirRpcServiceDescriptorPropertyKey : GeneratedDeclarationKey() {
+    override fun toString(): String {
+        return "FirRpcServiceDescriptorPropertyKey"
+    }
+}
+
+internal val FirBasedSymbol<*>.isGeneratedRpcServiceDescriptorProperty: Boolean get() =
+    (origin as? FirDeclarationOrigin.Plugin)?.key == FirRpcServiceDescriptorPropertyKey
+
+internal object FirGeneratedProtoMessageCompanionObject : GeneratedDeclarationKey() {
     override fun toString(): String {
         return "FirGeneratedProtoMessageCompanionObjectKey.${message.classId}"
     }
