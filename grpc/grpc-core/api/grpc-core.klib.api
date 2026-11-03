@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <org.jetbrains.kotlinx:kotlinx-rpc-grpc-core>
+// Library unique name: <org.jetbrains.kotlinx:grpc-core>
 open annotation class kotlinx.rpc.grpc.annotations/Grpc : kotlin/Annotation { // kotlinx.rpc.grpc.annotations/Grpc|null[0]
     constructor <init>(kotlin/String = ..., kotlin/String = ...) // kotlinx.rpc.grpc.annotations/Grpc.<init>|<init>(kotlin.String;kotlin.String){}[0]
 
@@ -26,10 +26,6 @@ open annotation class kotlinx.rpc.grpc.annotations/Grpc : kotlin/Annotation { //
         final val sampledToLocalTracing // kotlinx.rpc.grpc.annotations/Grpc.Method.sampledToLocalTracing|{}sampledToLocalTracing[0]
             final fun <get-sampledToLocalTracing>(): kotlin/Boolean // kotlinx.rpc.grpc.annotations/Grpc.Method.sampledToLocalTracing.<get-sampledToLocalTracing>|<get-sampledToLocalTracing>(){}[0]
     }
-}
-
-open annotation class kotlinx.rpc.grpc.annotations/GrpcDsl : kotlin/Annotation { // kotlinx.rpc.grpc.annotations/GrpcDsl|null[0]
-    constructor <init>() // kotlinx.rpc.grpc.annotations/GrpcDsl.<init>|<init>(){}[0]
 }
 
 final enum class kotlinx.rpc.grpc.descriptor/GrpcMethodType : kotlin/Enum<kotlinx.rpc.grpc.descriptor/GrpcMethodType> { // kotlinx.rpc.grpc.descriptor/GrpcMethodType|null[0]
@@ -76,6 +72,11 @@ final enum class kotlinx.rpc.grpc/GrpcStatusCode : kotlin/Enum<kotlinx.rpc.grpc/
     final fun values(): kotlin/Array<kotlinx.rpc.grpc/GrpcStatusCode> // kotlinx.rpc.grpc/GrpcStatusCode.values|values#static(){}[0]
 }
 
+abstract interface <#A: kotlinx.rpc.grpc/GrpcService<#A>> kotlinx.rpc.grpc/GrpcService : kotlinx.rpc/RpcService<kotlinx.rpc.grpc/GrpcProtocol, #A> { // kotlinx.rpc.grpc/GrpcService|null[0]
+    abstract val descriptor // kotlinx.rpc.grpc/GrpcService.descriptor|{}descriptor[0]
+        abstract fun <get-descriptor>(): kotlinx.rpc.grpc.descriptor/GrpcServiceDescriptor<#A> // kotlinx.rpc.grpc/GrpcService.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+}
+
 abstract interface kotlinx.rpc.grpc/GrpcCompression { // kotlinx.rpc.grpc/GrpcCompression|null[0]
     abstract val name // kotlinx.rpc.grpc/GrpcCompression.name|{}name[0]
         abstract fun <get-name>(): kotlin/String // kotlinx.rpc.grpc/GrpcCompression.name.<get-name>|<get-name>(){}[0]
@@ -90,6 +91,8 @@ abstract interface kotlinx.rpc.grpc/GrpcCompression { // kotlinx.rpc.grpc/GrpcCo
             final fun <get-name>(): kotlin/String // kotlinx.rpc.grpc/GrpcCompression.None.name.<get-name>|<get-name>(){}[0]
     }
 }
+
+abstract interface kotlinx.rpc.grpc/GrpcProtocol : kotlinx.rpc/RpcProtocol // kotlinx.rpc.grpc/GrpcProtocol|null[0]
 
 final class <#A: kotlin/Any?, #B: kotlin/Any?> kotlinx.rpc.grpc.descriptor/GrpcMethodDescriptor { // kotlinx.rpc.grpc.descriptor/GrpcMethodDescriptor|null[0]
     final val methodType // kotlinx.rpc.grpc.descriptor/GrpcMethodDescriptor.methodType|{}methodType[0]
@@ -120,8 +123,8 @@ final class <#A: kotlin/Any?> kotlinx.rpc.grpc/GrpcMetadataKey { // kotlinx.rpc.
         final fun <get-name>(): kotlin/String // kotlinx.rpc.grpc/GrpcMetadataKey.name.<get-name>|<get-name>(){}[0]
 }
 
-final class kotlinx.rpc.grpc/GrpcIllegalArgumentException : kotlin/IllegalArgumentException { // kotlinx.rpc.grpc/GrpcIllegalArgumentException|null[0]
-    constructor <init>(kotlin/String) // kotlinx.rpc.grpc/GrpcIllegalArgumentException.<init>|<init>(kotlin.String){}[0]
+final class kotlinx.rpc.grpc/GrpcConfig { // kotlinx.rpc.grpc/GrpcConfig|null[0]
+    constructor <init>() // kotlinx.rpc.grpc/GrpcConfig.<init>|<init>(){}[0]
 }
 
 final class kotlinx.rpc.grpc/GrpcMetadata { // kotlinx.rpc.grpc/GrpcMetadata|null[0]
