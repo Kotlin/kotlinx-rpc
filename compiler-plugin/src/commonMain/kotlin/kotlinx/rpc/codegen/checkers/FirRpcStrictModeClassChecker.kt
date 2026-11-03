@@ -9,6 +9,8 @@ import kotlinx.rpc.codegen.allDeclarations
 import kotlinx.rpc.codegen.checkers.diagnostics.FirRpcStrictModeDiagnostics
 import kotlinx.rpc.codegen.checkers.util.functionParametersRecursionCheck
 import kotlinx.rpc.codegen.common.RpcClassId
+import kotlinx.rpc.codegen.isGeneratedRpcServiceDescriptorProperty
+import kotlinx.rpc.codegen.vsApi
 import org.jetbrains.kotlin.KtSourceElement
 import org.jetbrains.kotlin.descriptors.isAnnotationClass
 import org.jetbrains.kotlin.diagnostics.DiagnosticReporter
@@ -27,7 +29,7 @@ import org.jetbrains.kotlin.fir.symbols.impl.FirPropertySymbol
 class FirRpcStrictModeClassChecker : FirRegularClassChecker(MppCheckerKind.Common) {
     context(context: CheckerContext, reporter: DiagnosticReporter)
     override fun check(declaration: FirRegularClass) {
-        if (!context.session.predicateBasedProvider.matches(FirRpcPredicates.rpc, declaration)
+        if (!context.session.predicateBasedProvider.matches(FirRpcPredicates.rpcMeta, declaration)
             // skip checks for annotation classes
             || declaration.classKind.isAnnotationClass
         ) {
@@ -37,7 +39,9 @@ class FirRpcStrictModeClassChecker : FirRegularClassChecker(MppCheckerKind.Commo
         declaration.allDeclarations(context.session).forEach { declaration ->
             when (declaration) {
                 is FirPropertySymbol -> {
-                    reporter.reportOn(declaration.source, FirRpcStrictModeDiagnostics.FIELD_IN_RPC_SERVICE)
+                    if (!declaration.isGeneratedRpcServiceDescriptorProperty) {
+                        reporter.reportOn(declaration.source, FirRpcStrictModeDiagnostics.FIELD_IN_RPC_SERVICE)
+                    }
                 }
 
                 is FirNamedFunctionSymbol -> {

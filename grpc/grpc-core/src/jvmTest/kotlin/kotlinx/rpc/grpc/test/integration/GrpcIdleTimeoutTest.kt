@@ -6,13 +6,12 @@ package kotlinx.rpc.grpc.test.integration
 
 import kotlinx.coroutines.runBlocking
 import kotlinx.rpc.RpcServer
+import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.client.GrpcClient
 import kotlinx.rpc.grpc.client.internal.ManagedChannel
 import kotlinx.rpc.grpc.test.EchoRequest
 import kotlinx.rpc.grpc.test.EchoService
 import kotlinx.rpc.grpc.test.EchoServiceImpl
-import kotlinx.rpc.registerService
-import kotlinx.rpc.withService
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -22,7 +21,7 @@ import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
 class GrpcIdleTimeoutTest : GrpcTestBase() {
-    override fun RpcServer.registerServices() {
+    override fun RpcServer<GrpcProtocol>.registerServices() {
         registerService<EchoService> { EchoServiceImpl() }
     }
 
@@ -66,7 +65,7 @@ internal fun GrpcTestBase.testIdleTimeout(timeout: Duration?) {
             idleTimeout = timeout
         }
     }) {
-        it.withService<EchoService>().unaryEcho(EchoRequest { message = "Hello" })
+        it.service<EchoService>().unaryEcho(EchoRequest { message = "Hello" })
 
         val idleTimeout = it.getField<ManagedChannel>("channel")
             .getField<Long>("channel", "delegate", "idleTimeoutMillis")
