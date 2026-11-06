@@ -4,11 +4,14 @@
 
 package kotlinx.rpc.descriptor
 
+import kotlinx.coroutines.InternalForInheritanceCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyExhaustive
 import kotlinx.library.watchdog.IntentionallyMutableCollection
 import kotlinx.library.watchdog.IntentionallyOpen
+import kotlinx.rpc.KrpcProtocol
+import kotlinx.rpc.KrpcService
 import kotlinx.rpc.RpcClient
 import kotlinx.rpc.RpcProtocol
 import kotlinx.rpc.RpcService
@@ -48,8 +51,15 @@ public fun <Service : RpcService<*, Service>> serviceDescriptorOf(kClass: KClass
     )
 }
 
+/**
+ * For smart people only
+ */
+@RequiresOptIn
+public annotation class DelicateRpcApi
+
 @IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
 @ExperimentalRpcApi
+@SubclassOptInRequired(DelicateRpcApi::class)
 public interface RpcServiceDescriptor<Protocol : RpcProtocol, Service : RpcService<Protocol, Service>> {
     public val simpleName: String
 
