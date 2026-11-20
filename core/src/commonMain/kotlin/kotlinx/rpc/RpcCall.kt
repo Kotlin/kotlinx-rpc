@@ -18,10 +18,11 @@ import kotlinx.rpc.descriptor.RpcServiceDescriptor
  * @property serviceId The id of the service that made the call.
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(description = "Revisit before 1.0")
-public class RpcCall(
-    public val descriptor: RpcServiceDescriptor<*, *>,
+public class RpcCall<Protocol : RpcProtocol, Service : RpcService<Protocol, Service>>(
+    public val descriptor: RpcServiceDescriptor<Protocol, Service>,
     public val callableName: String,
     @IntentionallyMutableCollection(reason = ExemptionReason.TODO, description = "review before 1.0")
     public val arguments: Array<Any?>,
     public val serviceId: Long,
 )
+

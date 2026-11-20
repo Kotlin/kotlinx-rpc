@@ -23,6 +23,7 @@ import kotlinx.rpc.descriptor.RpcCallable
 import kotlinx.rpc.descriptor.flowInvokator
 import kotlinx.rpc.descriptor.unaryInvokator
 import kotlinx.rpc.grpc.GrpcProtocol
+import kotlinx.rpc.grpc.GrpcService
 import kotlinx.rpc.grpc.descriptor.GrpcMethodDescriptor
 import kotlinx.rpc.grpc.descriptor.GrpcMethodType
 import kotlinx.rpc.grpc.descriptor.grpcDescriptor
@@ -155,7 +156,7 @@ private class ServiceRegistrationServer(
 
     private val messageMarshallerResolver = config.messageMarshallerResolver + ThrowingGrpcMarshallerResolver
 
-    override fun <Service : RpcService<GrpcProtocol, Service>> registerService(
+    override fun <Service : GrpcService<Service>> registerService(
         serviceKClass: KClass<Service>,
         serviceFactory: () -> Service
     ) {
@@ -165,11 +166,11 @@ private class ServiceRegistrationServer(
         serverBuilder.addService(definition)
     }
 
-    override fun <Service : RpcService<GrpcProtocol, Service>> deregisterService(serviceKClass: KClass<Service>) {
+    override fun <Service : GrpcService<Service>> deregisterService(serviceKClass: KClass<Service>) {
         // A no-op at the moment. Will be removed with KXRPC-735
     }
 
-    private fun <Service : RpcService<GrpcProtocol, Service>> getDefinition(
+    private fun <Service : GrpcService<Service>> getDefinition(
         service: Service,
         serviceKClass: KClass<Service>,
     ): GrpcServerServiceDefinition {
@@ -194,7 +195,7 @@ private class ServiceRegistrationServer(
     }
 }
 
-private fun <Service : RpcService<GrpcProtocol, Service>> RpcCallable<Service>.toDefinitionOn(
+private fun <Service : GrpcService<Service>> RpcCallable<GrpcProtocol, Service>.toDefinitionOn(
     callHandlerScope: CoroutineScope,
     descriptor: GrpcMethodDescriptor<RequestType, ResponseType>,
     service: Service,
