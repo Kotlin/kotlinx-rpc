@@ -10,8 +10,12 @@ import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import kotlinx.rpc.RpcCall
 import kotlinx.rpc.RpcClient
+import kotlinx.rpc.RpcServiceStubFactory
+import kotlinx.rpc.RpcFlowResponseCaller
+import kotlinx.rpc.RpcUnaryResponseCaller
 import kotlinx.rpc.grpc.GrpcMetadata
 import kotlinx.rpc.grpc.GrpcProtocol
+import kotlinx.rpc.grpc.GrpcService
 import kotlinx.rpc.grpc.client.internal.GrpcClientBackend
 import kotlinx.rpc.grpc.client.internal.ManagedChannel
 import kotlinx.rpc.grpc.client.internal.ManagedChannelBuilder
@@ -43,7 +47,7 @@ private typealias RequestClient = Any
  * GrpcClient manages gRPC communication by providing implementation for making asynchronous RPC calls.
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.TODO, description = "review before 1.0")
-public class GrpcClient internal constructor(
+public abstract class GrpcClient internal constructor(
     internal val channel: ManagedChannel,
     messageMarshallerResolver: GrpcMarshallerResolver = GrpcEmptyMarshallerResolver,
     internal val interceptors: List<GrpcClientInterceptor>,
@@ -51,8 +55,8 @@ public class GrpcClient internal constructor(
     internal val callCredentials: GrpcCallCredentials,
     internal val marshallerConfig: GrpcMarshallerConfig?,
 ) : RpcClient<GrpcProtocol>() {
-    private val delegates = RpcInternalConcurrentHashMap<String, GrpcServiceDelegate>()
-    private val messageMarshallerResolver = messageMarshallerResolver + ThrowingGrpcMarshallerResolver
+    internal val delegates = RpcInternalConcurrentHashMap<String, GrpcServiceDelegate>()
+    internal val messageMarshallerResolver = messageMarshallerResolver + ThrowingGrpcMarshallerResolver
 
     internal val backend: GrpcClientBackend = GrpcClientBackend(channel, callCredentials)
 
@@ -69,8 +73,25 @@ public class GrpcClient internal constructor(
     public suspend fun awaitTermination(duration: Duration = Duration.INFINITE) {
         channel.awaitTermination(duration)
     }
+}
 
-    override suspend fun <T> call(call: RpcCall): T = withGrpcCall(call) { methodDescriptor, request ->
+internal class GrpcClientImpl internal constructor(
+    channel: ManagedChannel,
+    messageMarshallerResolver: GrpcMarshallerResolver,
+    interceptors: List<GrpcClientInterceptor>,
+    callCredentials: GrpcCallCredentials,
+    marshallerConfig: GrpcMarshallerConfig?,
+) : GrpcClient(
+    channel = channel,
+    messageMarshallerResolver = messageMarshallerResolver,
+    interceptors = interceptors,
+    callCredentials = callCredentials,
+    marshallerConfig = marshallerConfig,
+), RpcFlowResponseCaller<GrpcProtocol>, RpcUnaryResponseCaller<GrpcProtocol> {
+
+    override suspend fun <Service : GrpcService<Service>, T> callWithUnaryResponse(
+        call: RpcCall<GrpcProtocol, Service>,
+    ): T = withGrpcCall(call) { methodDescriptor, request ->
         val callOptions = GrpcCallOptions()
         val trailers = GrpcMetadata()
 
@@ -93,7 +114,9 @@ public class GrpcClient internal constructor(
         }
     }
 
-    override fun <T> callStreaming(call: RpcCall): Flow<T> = withGrpcCall(call) { methodDescriptor, request ->
+    override fun <Service : GrpcService<Service>, T> callWithFlowResponse(
+        call: RpcCall<GrpcProtocol, Service>,
+    ): Flow<T> = withGrpcCall(call) { methodDescriptor, request ->
         val callOptions = GrpcCallOptions()
         val headers = GrpcMetadata()
 
@@ -116,7 +139,16 @@ public class GrpcClient internal constructor(
         }
     }
 
-    private inline fun <T, R> withGrpcCall(call: RpcCall, body: (GrpcMethodDescriptor<RequestClient, T>, Any) -> R): R {
+    override fun <T : GrpcService<T>> createStub(
+        factory: RpcServiceStubFactory<GrpcProtocol, T>,
+        serviceId: Long,
+    ): T = when (factory) {
+        is RpcServiceStubFactory.UnaryResponse -> factory.create(serviceId, this)
+        is RpcServiceStubFactory.FlowResponse -> factory.create(serviceId, this)
+        is RpcServiceStubFactory.EitherResponse -> factory.create(serviceId, this)
+    }
+
+    private inline fun <T, R> withGrpcCall(call: RpcCall<*, *>, body: (GrpcMethodDescriptor<RequestClient, T>, Any) -> R): R {
         require(call.arguments.size <= 1) {
             "Call parameter size must be 0 or 1, but ${call.arguments.size}"
         }
@@ -169,7 +201,7 @@ private fun GrpcClient(
     config: GrpcClientConfiguration,
 ): GrpcClient {
     val channel = builder.buildChannel(config)
-    return GrpcClient(
+    return GrpcClientImpl(
         channel = channel,
         messageMarshallerResolver = config.messageMarshallerResolver,
         interceptors = config.interceptors,
