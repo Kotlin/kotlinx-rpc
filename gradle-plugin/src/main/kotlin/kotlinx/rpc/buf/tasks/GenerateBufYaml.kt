@@ -18,10 +18,8 @@ import org.gradle.api.provider.Property
 import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.Input
-import org.gradle.api.tasks.InputFiles
+import org.gradle.api.tasks.Internal
 import org.gradle.api.tasks.OutputFile
-import org.gradle.api.tasks.PathSensitive
-import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import org.gradle.api.tasks.TaskProvider
 import org.gradle.kotlin.dsl.register
@@ -60,13 +58,24 @@ public abstract class GenerateBufYaml @Inject internal constructor(
     // during task execution, after the process-proto tasks have run, so that neither this task
     // nor the configuration cache reads the state of build/protoBuild during configuration.
     // Do not replace with a direct `File.exists()` call in the @TaskAction.
-    @get:InputFiles
-    @get:PathSensitive(PathSensitivity.RELATIVE)
+    @get:Internal
     internal abstract val protoSourceFiles: ConfigurableFileCollection
 
-    @get:InputFiles
-    @get:PathSensitive(PathSensitivity.RELATIVE)
+    @get:Internal
     internal abstract val importSourceFiles: ConfigurableFileCollection
+
+    // The generated YAML depends only on whether each tree is empty, not on the file contents,
+    // so the trees are declared @Internal above and their presence is exposed as boolean inputs,
+    // evaluated after the process-proto tasks have run. Fingerprinting the contents would
+    // needlessly re-run this task (breaking the UP_TO_DATE guarantees the cache tests assert)
+    // whenever an existing proto file is edited in place.
+    @get:Input
+    internal val hasProtoSources: Boolean
+        get() = !protoSourceFiles.isEmpty
+
+    @get:Input
+    internal val hasImportSources: Boolean
+        get() = !importSourceFiles.isEmpty
 
     @get:Input
     internal abstract val deps: ListProperty<String>

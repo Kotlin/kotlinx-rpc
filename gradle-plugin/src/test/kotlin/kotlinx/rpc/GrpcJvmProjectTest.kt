@@ -590,8 +590,8 @@ inputs:
 
         assertEquals(TaskOutcome.FROM_CACHE, thirdRunMain.protoTaskOutcome(protobufGenerateCommonMain))
         assertEquals(TaskOutcome.SUCCESS, thirdRunMain.protoTaskOutcome(bufLockCommonMain))
-        assertEquals(TaskOutcome.SUCCESS, thirdRunMain.protoTaskOutcome(generateBufYamlCommonMain))
-        assertEquals(TaskOutcome.SUCCESS, thirdRunMain.protoTaskOutcome(generateBufGenYamlCommonMain))
+        assertEquals(TaskOutcome.FROM_CACHE, thirdRunMain.protoTaskOutcome(generateBufYamlCommonMain))
+        assertEquals(TaskOutcome.FROM_CACHE, thirdRunMain.protoTaskOutcome(generateBufGenYamlCommonMain))
         assertEquals(TaskOutcome.SUCCESS, thirdRunMain.protoTaskOutcome(processCommonMainProtoFiles))
 
         mainProtoFileSources

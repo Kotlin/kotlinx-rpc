@@ -357,8 +357,8 @@ class GrpcAndroidProjectTest : GrpcBaseTest() {
         thirdRunDebug.assertOutcomes(
             sourceSet = SSetsAndroid.Default.debug,
             generate = TaskOutcome.FROM_CACHE,
-            bufYaml = TaskOutcome.SUCCESS,
-            bufGenYaml = TaskOutcome.SUCCESS,
+            bufYaml = TaskOutcome.FROM_CACHE,
+            bufGenYaml = TaskOutcome.FROM_CACHE,
             protoFiles = TaskOutcome.SUCCESS,
             protoFilesImports = TaskOutcome.NO_SOURCE,
             bufLock = TaskOutcome.SUCCESS,
