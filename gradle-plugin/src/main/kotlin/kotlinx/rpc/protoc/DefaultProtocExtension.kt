@@ -27,7 +27,6 @@ import kotlinx.rpc.protoc.android.kotlinProxyFromAndroidOriginSourceSetName
 import kotlinx.rpc.util.AndroidComponents
 import kotlinx.rpc.util.KotlinPluginId
 import kotlinx.rpc.util.androidCommonExtension
-import kotlinx.rpc.util.ensureDirectoryExists
 import kotlinx.rpc.util.hasAndroidKmpLibrary
 import kotlinx.rpc.util.hasLegacyAndroid
 import kotlinx.rpc.util.kotlinPluginId
@@ -199,13 +198,8 @@ internal open class DefaultProtocExtension @Inject constructor(
         val capitalName = baseName.replaceFirstChar { it.uppercase() }
 
         val buildSourceSetsDir = project.protoBuildDirSourceSets.resolve(baseName)
-            .ensureDirectoryExists()
-
         val buildSourceSetsProtoDir = buildSourceSetsDir.resolve(PROTO_FILES_DIR)
-            .ensureDirectoryExists()
-
         val buildSourceSetsImportDir = buildSourceSetsDir.resolve(PROTO_FILES_IMPORT_DIR)
-            .ensureDirectoryExists()
 
         protoSourceSet.setupDefaultImports(project.protoSourceSets)
 
@@ -285,11 +279,19 @@ internal open class DefaultProtocExtension @Inject constructor(
         val bsrDependencies = buf.deps.modules
             .zip(protoSourceSet.bsrDeps.modules) { a, b -> a + b }
 
+        val preparedProtoFiles = project.fileTree(buildSourceSetsProtoDir) {
+            include("**/*.proto")
+        }
+
+        val preparedImportProtoFiles = project.fileTree(buildSourceSetsImportDir) {
+            include("**/*.proto")
+        }
+
         val generateBufYamlTask = project.registerGenerateBufYamlTask(
             name = capitalName,
             buildSourceSetsDir = buildSourceSetsDir,
-            buildSourceSetsProtoDir = buildSourceSetsProtoDir,
-            buildSourceSetsImportDir = buildSourceSetsImportDir,
+            protoSourceFiles = preparedProtoFiles,
+            importSourceFiles = preparedImportProtoFiles,
             withImport = withImport,
             depModules = bsrDependencies,
             properties = properties,
@@ -323,10 +325,6 @@ internal open class DefaultProtocExtension @Inject constructor(
         protoSourceSet.bsrDeps.lockFile.convention(
             buf.deps.lockFile.orElse("buf/${protoSourceSet.name}/buf.lock")
         )
-
-        val preparedProtoFiles = project.fileTree(buildSourceSetsProtoDir) {
-            include("**/*.proto")
-        }
 
         val bufLockTask = project.registerBufLockTask(
             name = capitalName,

@@ -6,16 +6,22 @@ package kotlinx.rpc.buf.tasks
 
 import kotlinx.rpc.buf.BUF_YAML
 import kotlinx.rpc.protoc.DefaultProtoTask
+import kotlinx.rpc.protoc.PROTO_FILES_DIR
+import kotlinx.rpc.protoc.PROTO_FILES_IMPORT_DIR
 import kotlinx.rpc.protoc.ProtoTask
-import kotlinx.rpc.util.ensureRegularFileExists
 import org.gradle.api.Project
+import org.gradle.api.file.ConfigurableFileCollection
+import org.gradle.api.file.FileCollection
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.Property
 import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.InputFiles
 import org.gradle.api.tasks.OutputFile
+import org.gradle.api.tasks.PathSensitive
+import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import org.gradle.api.tasks.TaskProvider
 import org.gradle.kotlin.dsl.register
@@ -27,12 +33,11 @@ import javax.inject.Inject
  */
 // Maintainer notes:
 // - Cache keys are kept unique per source set via the `sourceSetName` @Input. Without it,
-//   source sets with coincidentally identical dir names and existence flags would share a
+//   source sets with coincidentally identical dir names and file sets would share a
 //   cache entry and produce cross-source-set FROM_CACHE hits that are hard to reason about.
-// - Any filesystem state read inside the @TaskAction MUST be declared as an @Input (or wired
-//   via a Provider bound to an @Input Property). Undeclared filesystem reads break cache
-//   correctness silently — Gradle will cache-hit on stale output when the undeclared input
-//   changes.
+// - Any filesystem state read inside the @TaskAction MUST be declared as a task input.
+//   Undeclared filesystem reads break cache correctness silently — Gradle will cache-hit
+//   on stale output when the undeclared input changes.
 @CacheableTask
 public abstract class GenerateBufYaml @Inject internal constructor(
     properties: ProtoTask.Properties,
@@ -51,14 +56,17 @@ public abstract class GenerateBufYaml @Inject internal constructor(
     @get:Input
     internal abstract val withImport: Property<Boolean>
 
-    // Backed by a Provider in the caller so directory existence is resolved during task
-    // fingerprinting (after upstream process-proto tasks have run) and participates in the
-    // cache key. Do not replace with a direct `File.exists()` call in the @TaskAction.
-    @get:Input
-    internal abstract val protoSourceDirExists: Property<Boolean>
+    // The copies of the proto sources under build/protoBuild. The file collections are resolved
+    // during task execution, after the process-proto tasks have run, so that neither this task
+    // nor the configuration cache reads the state of build/protoBuild during configuration.
+    // Do not replace with a direct `File.exists()` call in the @TaskAction.
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    internal abstract val protoSourceFiles: ConfigurableFileCollection
 
-    @get:Input
-    internal abstract val importSourceDirExists: Property<Boolean>
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    internal abstract val importSourceFiles: ConfigurableFileCollection
 
     @get:Input
     internal abstract val deps: ListProperty<String>
@@ -72,8 +80,6 @@ public abstract class GenerateBufYaml @Inject internal constructor(
     @TaskAction
     internal fun generate() {
         val file = bufFile.get().asFile
-        // Parent dir may be missing when the configuration cache hits and `ensureRegularFileExists`
-        // in the caller is skipped; creating it defensively lets `bufferedWriter()` succeed.
         file.parentFile.mkdirs()
 
         file.bufferedWriter().use { writer ->
@@ -87,11 +93,11 @@ public abstract class GenerateBufYaml @Inject internal constructor(
 
             writer.appendLine("modules:")
 
-            if (protoSourceDirExists.get()) {
+            if (!protoSourceFiles.isEmpty) {
                 writer.appendLine("  - path: ${protoSourceDir.get()}")
             }
 
-            if (withImport.get() && importSourceDirExists.get()) {
+            if (withImport.get() && !importSourceFiles.isEmpty) {
                 writer.appendLine("  - path: ${importSourceDir.get()}")
             }
 
@@ -113,8 +119,8 @@ public abstract class GenerateBufYaml @Inject internal constructor(
 internal fun Project.registerGenerateBufYamlTask(
     name: String,
     buildSourceSetsDir: File,
-    buildSourceSetsProtoDir: File,
-    buildSourceSetsImportDir: File,
+    protoSourceFiles: FileCollection,
+    importSourceFiles: FileCollection,
     withImport: Provider<Boolean>,
     depModules: Provider<List<String>>,
     properties: ProtoTask.Properties,
@@ -124,20 +130,16 @@ internal fun Project.registerGenerateBufYamlTask(
 
     task.configure {
         sourceSetName.convention(name)
-        protoSourceDir.convention(buildSourceSetsProtoDir.name)
-        importSourceDir.convention(buildSourceSetsImportDir.name)
+        protoSourceDir.convention(PROTO_FILES_DIR)
+        importSourceDir.convention(PROTO_FILES_IMPORT_DIR)
         this.withImport.convention(withImport)
 
-        protoSourceDirExists.convention(provider { buildSourceSetsProtoDir.exists() })
-        importSourceDirExists.convention(provider { buildSourceSetsImportDir.exists() })
+        this.protoSourceFiles.from(protoSourceFiles)
+        this.importSourceFiles.from(importSourceFiles)
 
         deps.convention(depModules)
 
-        val bufYamlFile = buildSourceSetsDir
-            .resolve(BUF_YAML)
-            .ensureRegularFileExists()
-
-        bufFile.convention(project.layout.file(project.provider { bufYamlFile }))
+        bufFile.convention(project.layout.file(project.provider { buildSourceSetsDir.resolve(BUF_YAML) }))
 
         configure()
     }

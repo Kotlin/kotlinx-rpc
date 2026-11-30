@@ -73,6 +73,7 @@ internal fun BufExecTask.execBuf(args: Iterable<Any>) {
     val processArgs = listOf(executable.absolutePath) + args + baseArgs
 
     val workingDirValue = workingDir.get()
+    workingDirValue.mkdirs()
 
     logger.debug("Running buf from {}: `buf {}`", workingDirValue, processArgs.joinToString(" "))
 

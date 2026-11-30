@@ -10,7 +10,6 @@ import kotlinx.rpc.protoc.PROTO_FILES_DIR
 import kotlinx.rpc.protoc.ProtoTask
 import kotlinx.rpc.protoc.ProtocPlugin
 import kotlinx.rpc.protoc.isBundled
-import kotlinx.rpc.util.ensureRegularFileExists
 import org.gradle.api.Project
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.ListProperty
@@ -81,8 +80,6 @@ public abstract class GenerateBufGenYaml @Inject internal constructor(
     @TaskAction
     internal fun generate() {
         val file = bufGenFile.get().asFile
-        // Parent dir may be missing when the configuration cache hits and `ensureRegularFileExists`
-        // in the caller is skipped; creating it defensively lets `bufferedWriter()` succeed.
         file.parentFile.mkdirs()
 
         val ignoreFiles by lazy {
@@ -218,11 +215,7 @@ internal fun Project.registerGenerateBufGenYamlTask(
 
         plugins.convention(pluginsProvider)
 
-        val bufGenYamlFile = buildSourceSetsDir
-            .resolve(BUF_GEN_YAML)
-            .ensureRegularFileExists()
-
-        bufGenFile.convention(project.layout.file(project.provider { bufGenYamlFile }))
+        bufGenFile.convention(project.layout.file(project.provider { buildSourceSetsDir.resolve(BUF_GEN_YAML) }))
 
         configure()
     }

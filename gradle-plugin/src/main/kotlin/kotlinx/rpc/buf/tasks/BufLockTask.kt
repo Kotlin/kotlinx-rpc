@@ -63,7 +63,9 @@ public abstract class BufLockTask @Inject internal constructor(
     override fun exec() {
         val persistentLock = persistentLockFile.orNull?.asFile ?: return
         if (persistentLock.exists()) {
-            persistentLock.copyTo(bufLockFile.get().asFile, overwrite = true)
+            val bufLock = bufLockFile.get().asFile
+            bufLock.parentFile.mkdirs()
+            persistentLock.copyTo(bufLock, overwrite = true)
         } else {
             super.exec()
 
