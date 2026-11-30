@@ -219,6 +219,7 @@ class GrpcKmpProjectTest : GrpcBaseTest() {
                 Path(RPC_INTERNAL, "Some.kt"),
             ),
             mainGenerateOutcome = TaskOutcome.FROM_CACHE,
+            mainBufYamlOutcome = TaskOutcome.FROM_CACHE,
         )
 
         aggregateRun.assertOutcome(TaskOutcome.SKIPPED, protobufGenerate(SSetsKmp.Default.jvmMain))

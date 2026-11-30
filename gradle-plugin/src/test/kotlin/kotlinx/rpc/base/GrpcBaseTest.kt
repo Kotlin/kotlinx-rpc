@@ -283,6 +283,7 @@ abstract class GrpcBaseTest : BaseTest() {
             importGeneratedFiles: List<Path>,
             generateOutcome: TaskOutcome = TaskOutcome.SUCCESS,
             mainGenerateOutcome: TaskOutcome? = null,
+            mainBufYamlOutcome: TaskOutcome = TaskOutcome.SUCCESS,
         ) {
             assertOutcome(generateOutcome, protobufGenerateCommonTest)
             val processProtoOutcome = if (protoFiles.isEmpty()) {
@@ -313,8 +314,8 @@ abstract class GrpcBaseTest : BaseTest() {
                 TaskOutcome.SUCCESS
             }
             assertOutcome(mainProcessOutcome, processCommonMainProtoFiles)
-            assertOutcome(TaskOutcome.SUCCESS, generateBufYamlCommonMain)
-            assertOutcome(TaskOutcome.SUCCESS, generateBufGenYamlCommonMain)
+            assertOutcome(mainBufYamlOutcome, generateBufYamlCommonMain)
+            assertOutcome(mainBufYamlOutcome, generateBufGenYamlCommonMain)
 
             assertSourceCodeGenerated(testSourceSet, *generatedFiles.toTypedArray())
             assertSourceCodeNotGenerated(mainSourceSet, *generatedFiles.toTypedArray())

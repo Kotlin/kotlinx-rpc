@@ -290,6 +290,7 @@ class GrpcJvmProjectTest : GrpcBaseTest() {
                 Path(RPC_INTERNAL, "Some.kt"),
             ),
             mainGenerateOutcome = TaskOutcome.FROM_CACHE,
+            mainBufYamlOutcome = TaskOutcome.FROM_CACHE,
         )
 
         dryRunCompilation(SSetsJvm.test)
@@ -332,6 +333,7 @@ class GrpcJvmProjectTest : GrpcBaseTest() {
                 Path(RPC_INTERNAL, "Some.kt"),
             ),
             mainGenerateOutcome = TaskOutcome.FROM_CACHE,
+            mainBufYamlOutcome = TaskOutcome.FROM_CACHE,
         )
     }
 
