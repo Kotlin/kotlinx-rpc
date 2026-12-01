@@ -75,11 +75,11 @@ FILE fqName:test.proto2_required_fields fileName:/proto2RequiredFields.kt
               ARG <this>: GET_VAR '<this>: test.proto2_required_fields.RequiredMessageInternal declared in test.proto2_required_fields.RequiredMessageInternal.<set-text>' type=test.proto2_required_fields.RequiredMessageInternal origin=IMPLICIT_ARGUMENT
             ARG index: CONST Int type=kotlin.Int value=1
             ARG value: CONST Boolean type=kotlin.Boolean value=true
-    CLASS OBJECT name:DESCRIPTOR modality:FINAL visibility:public superTypes:[kotlinx.rpc.protobuf.internal.ProtoDescriptor<test.proto2_required_fields.RequiredMessage>]
+    CLASS OBJECT name:DESCRIPTOR modality:FINAL visibility:public superTypes:[kotlinx.protobuf.internal.ProtoDescriptor<test.proto2_required_fields.RequiredMessage>]
       thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto2_required_fields.RequiredMessageInternal.DESCRIPTOR
       PROPERTY name:fullName visibility:public modality:OPEN [val]
         overridden:
-          public abstract fullName: kotlin.String declared in kotlinx.rpc.protobuf.internal.ProtoDescriptor
+          public abstract fullName: kotlin.String declared in kotlinx.protobuf.internal.ProtoDescriptor
         FIELD PROPERTY_BACKING_FIELD name:fullName type:kotlin.String visibility:private [final]
           EXPRESSION_BODY
             CONST String type=kotlin.String value="test.proto2_required_fields.RequiredMessage"
@@ -87,7 +87,7 @@ FILE fqName:test.proto2_required_fields fileName:/proto2RequiredFields.kt
           VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto2_required_fields.RequiredMessageInternal.DESCRIPTOR
           correspondingProperty: PROPERTY name:fullName visibility:public modality:OPEN [val]
           overridden:
-            public abstract fun <get-fullName> (): kotlin.String declared in kotlinx.rpc.protobuf.internal.ProtoDescriptor
+            public abstract fun <get-fullName> (): kotlin.String declared in kotlinx.protobuf.internal.ProtoDescriptor
           BLOCK_BODY
             RETURN type=kotlin.Nothing from='public open fun <get-fullName> (): kotlin.String declared in test.proto2_required_fields.RequiredMessageInternal.DESCRIPTOR'
               GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:fullName type:kotlin.String visibility:private [final]' type=kotlin.String origin=null
@@ -95,20 +95,20 @@ FILE fqName:test.proto2_required_fields fileName:/proto2RequiredFields.kt
       CONSTRUCTOR visibility:private returnType:test.proto2_required_fields.RequiredMessageInternal.DESCRIPTOR [primary]
         BLOCK_BODY
           DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
-          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:DESCRIPTOR modality:FINAL visibility:public superTypes:[kotlinx.rpc.protobuf.internal.ProtoDescriptor<test.proto2_required_fields.RequiredMessage>]' type=kotlin.Unit
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:DESCRIPTOR modality:FINAL visibility:public superTypes:[kotlinx.protobuf.internal.ProtoDescriptor<test.proto2_required_fields.RequiredMessage>]' type=kotlin.Unit
       FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
         VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
         VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
         overridden:
-          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlinx.rpc.protobuf.internal.ProtoDescriptor
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlinx.protobuf.internal.ProtoDescriptor
       FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
         VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
         overridden:
-          public open fun hashCode (): kotlin.Int declared in kotlinx.rpc.protobuf.internal.ProtoDescriptor
+          public open fun hashCode (): kotlin.Int declared in kotlinx.protobuf.internal.ProtoDescriptor
       FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
         VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
         overridden:
-          public open fun toString (): kotlin.String declared in kotlinx.rpc.protobuf.internal.ProtoDescriptor
+          public open fun toString (): kotlin.String declared in kotlinx.protobuf.internal.ProtoDescriptor
     CLASS OBJECT name:MARSHALLER modality:FINAL visibility:public superTypes:[kotlinx.rpc.grpc.marshaller.GrpcMarshaller<test.proto2_required_fields.RequiredMessage>]
       thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto2_required_fields.RequiredMessageInternal.MARSHALLER
       CONSTRUCTOR visibility:private returnType:test.proto2_required_fields.RequiredMessageInternal.MARSHALLER [primary]
@@ -175,8 +175,8 @@ FILE fqName:test.proto2_required_fields fileName:/proto2RequiredFields.kt
                 ARG index: CONST Int type=kotlin.Int value=0
             then: BLOCK type=kotlin.Unit origin=null
               THROW type=kotlin.Nothing
-                CALL 'public final fun missingRequiredField (messageName: kotlin.String, fieldName: kotlin.String): kotlinx.rpc.protobuf.ProtobufException declared in kotlinx.rpc.protobuf.ProtobufException.Companion' type=kotlinx.rpc.protobuf.ProtobufException origin=null
-                  ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=kotlinx.rpc.protobuf.ProtobufException.Companion
+                CALL 'public final fun missingRequiredField (messageName: kotlin.String, fieldName: kotlin.String): kotlinx.protobuf.ProtobufException declared in kotlinx.protobuf.ProtobufException.Companion' type=kotlinx.protobuf.ProtobufException origin=null
+                  ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=kotlinx.protobuf.ProtobufException.Companion
                   ARG messageName: CONST String type=kotlin.String value="RequiredMessage"
                   ARG fieldName: CONST String type=kotlin.String value="number"
         WHEN type=kotlin.Unit origin=IF
@@ -188,8 +188,8 @@ FILE fqName:test.proto2_required_fields fileName:/proto2RequiredFields.kt
                 ARG index: CONST Int type=kotlin.Int value=1
             then: BLOCK type=kotlin.Unit origin=null
               THROW type=kotlin.Nothing
-                CALL 'public final fun missingRequiredField (messageName: kotlin.String, fieldName: kotlin.String): kotlinx.rpc.protobuf.ProtobufException declared in kotlinx.rpc.protobuf.ProtobufException.Companion' type=kotlinx.rpc.protobuf.ProtobufException origin=null
-                  ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=kotlinx.rpc.protobuf.ProtobufException.Companion
+                CALL 'public final fun missingRequiredField (messageName: kotlin.String, fieldName: kotlin.String): kotlinx.protobuf.ProtobufException declared in kotlinx.protobuf.ProtobufException.Companion' type=kotlinx.protobuf.ProtobufException origin=null
+                  ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=kotlinx.protobuf.ProtobufException.Companion
                   ARG messageName: CONST String type=kotlin.String value="RequiredMessage"
                   ARG fieldName: CONST String type=kotlin.String value="text"
   CLASS INTERFACE name:RequiredMessage modality:ABSTRACT visibility:public superTypes:[kotlin.Any]
@@ -463,28 +463,28 @@ FILE fqName:test.proto2_required_fields fileName:/proto2RequiredFields.kt
             CALL 'public final fun invoke (body: @[ExtensionFunctionType] kotlin.Function1<test.proto2_required_fields.RequiredMessage.Builder, kotlin.Unit>): test.proto2_required_fields.RequiredMessage declared in test.proto2_required_fields.RequiredMessage.Companion' type=test.proto2_required_fields.RequiredMessage origin=null
               ARG <this>: GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoMessageCompanionObjectKey] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=test.proto2_required_fields.RequiredMessage.Companion
               ARG body: GET_VAR 'body: @[ExtensionFunctionType] kotlin.Function1<test.proto2_required_fields.RequiredMessage.Builder, kotlin.Unit> declared in test.proto2_required_fields.expectMissingRequiredField' type=@[ExtensionFunctionType] kotlin.Function1<test.proto2_required_fields.RequiredMessage.Builder, kotlin.Unit> origin=null
-          CATCH parameter=val exception: kotlinx.rpc.protobuf.ProtobufException declared in test.proto2_required_fields.expectMissingRequiredField
-            VAR CATCH_PARAMETER name:exception type:kotlinx.rpc.protobuf.ProtobufException [val]
+          CATCH parameter=val exception: kotlinx.protobuf.ProtobufException declared in test.proto2_required_fields.expectMissingRequiredField
+            VAR CATCH_PARAMETER name:exception type:kotlinx.protobuf.ProtobufException [val]
             BLOCK type=kotlin.Nothing origin=null
               VAR name:expectedMessage type:kotlin.String? [val]
-                CALL 'public open fun <get-message> (): kotlin.String? declared in kotlinx.rpc.protobuf.ProtobufException' type=kotlin.String? origin=GET_PROPERTY
-                  ARG <this>: CALL 'public final fun missingRequiredField (messageName: kotlin.String, fieldName: kotlin.String): kotlinx.rpc.protobuf.ProtobufException declared in kotlinx.rpc.protobuf.ProtobufException.Companion' type=kotlinx.rpc.protobuf.ProtobufException origin=null
-                    ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=kotlinx.rpc.protobuf.ProtobufException.Companion
+                CALL 'public open fun <get-message> (): kotlin.String? declared in kotlinx.protobuf.ProtobufException' type=kotlin.String? origin=GET_PROPERTY
+                  ARG <this>: CALL 'public final fun missingRequiredField (messageName: kotlin.String, fieldName: kotlin.String): kotlinx.protobuf.ProtobufException declared in kotlinx.protobuf.ProtobufException.Companion' type=kotlinx.protobuf.ProtobufException origin=null
+                    ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=kotlinx.protobuf.ProtobufException.Companion
                     ARG messageName: CONST String type=kotlin.String value="RequiredMessage"
                     ARG fieldName: GET_VAR 'fieldName: kotlin.String declared in test.proto2_required_fields.expectMissingRequiredField' type=kotlin.String origin=null
               RETURN type=kotlin.Nothing from='private final fun expectMissingRequiredField (fieldName: kotlin.String, body: @[ExtensionFunctionType] kotlin.Function1<test.proto2_required_fields.RequiredMessage.Builder, kotlin.Unit>): kotlin.String? declared in test.proto2_required_fields'
                 WHEN type=kotlin.String? origin=IF
                   BRANCH
                     if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
-                      ARG arg0: CALL 'public open fun <get-message> (): kotlin.String? declared in kotlinx.rpc.protobuf.ProtobufException' type=kotlin.String? origin=GET_PROPERTY
-                        ARG <this>: GET_VAR 'val exception: kotlinx.rpc.protobuf.ProtobufException declared in test.proto2_required_fields.expectMissingRequiredField' type=kotlinx.rpc.protobuf.ProtobufException origin=null
+                      ARG arg0: CALL 'public open fun <get-message> (): kotlin.String? declared in kotlinx.protobuf.ProtobufException' type=kotlin.String? origin=GET_PROPERTY
+                        ARG <this>: GET_VAR 'val exception: kotlinx.protobuf.ProtobufException declared in test.proto2_required_fields.expectMissingRequiredField' type=kotlinx.protobuf.ProtobufException origin=null
                       ARG arg1: GET_VAR 'val expectedMessage: kotlin.String? declared in test.proto2_required_fields.expectMissingRequiredField' type=kotlin.String? origin=null
                     then: CONST Null type=kotlin.Nothing? value=null
                   BRANCH
                     if: CONST Boolean type=kotlin.Boolean value=true
                     then: STRING_CONCATENATION type=kotlin.String
                       CONST String type=kotlin.String value="Fail: Unexpected exception: "
-                      GET_VAR 'val exception: kotlinx.rpc.protobuf.ProtobufException declared in test.proto2_required_fields.expectMissingRequiredField' type=kotlinx.rpc.protobuf.ProtobufException origin=null
+                      GET_VAR 'val exception: kotlinx.protobuf.ProtobufException declared in test.proto2_required_fields.expectMissingRequiredField' type=kotlinx.protobuf.ProtobufException origin=null
       RETURN type=kotlin.Nothing from='private final fun expectMissingRequiredField (fieldName: kotlin.String, body: @[ExtensionFunctionType] kotlin.Function1<test.proto2_required_fields.RequiredMessage.Builder, kotlin.Unit>): kotlin.String? declared in test.proto2_required_fields'
         STRING_CONCATENATION type=kotlin.String
           CONST String type=kotlin.String value="Fail: Expected an exception for missing required field '"

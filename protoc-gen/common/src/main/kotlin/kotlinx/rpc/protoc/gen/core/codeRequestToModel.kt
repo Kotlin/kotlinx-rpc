@@ -601,7 +601,7 @@ private fun Descriptors.FileDescriptor.kotlinPackage(): String {
     }
 
     if (requestedPackage == "com.google.protobuf") {
-        return "com.google.protobuf.kotlin"
+        return FqName.Wkt.PACKAGE_NAME
     }
 
     return requestedPackage

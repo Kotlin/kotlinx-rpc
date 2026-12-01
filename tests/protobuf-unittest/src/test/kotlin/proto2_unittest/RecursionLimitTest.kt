@@ -5,11 +5,11 @@
 package proto2_unittest
 
 import kotlinx.io.Buffer
-import kotlinx.rpc.protobuf.ProtoConfig
-import kotlinx.rpc.protobuf.internal.InternalMessage
-import kotlinx.rpc.protobuf.ProtobufDecodingException
-import kotlinx.rpc.protobuf.internal.WireDecoder
-import kotlinx.rpc.protobuf.internal.decodeWire
+import kotlinx.protobuf.ProtoConfig
+import kotlinx.protobuf.internal.InternalMessage
+import kotlinx.protobuf.ProtobufDecodingException
+import kotlinx.protobuf.internal.WireDecoder
+import kotlinx.protobuf.internal.decodeWire
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith

@@ -1,0 +1,34 @@
+/*
+ * Copyright 2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ */
+
+package kotlinx.protobuf.test
+
+import kotlinx.protobuf.internal.UInt32
+import kotlinx.protobuf.internal.UInt64
+import kotlinx.protobuf.internal.Utf8
+import kotlinx.protobuf.internal.Varint
+
+internal fun bytes(vararg values: Int): ByteArray = ByteArray(values.size) { values[it].toByte() }
+
+internal fun varintBytes(value: UInt32): ByteArray {
+    val result = ByteArray(Varint.MAX_SIZE_32)
+    var size = 0
+    Varint.encode(value) { result[size++] = it }
+    return result.copyOf(size)
+}
+
+internal fun varintBytes(value: UInt64): ByteArray {
+    val result = ByteArray(Varint.MAX_SIZE_64)
+    var size = 0
+    Varint.encode(value) { result[size++] = it }
+    return result.copyOf(size)
+}
+
+internal fun utf8Bytes(value: String): ByteArray {
+    // A UTF-16 char gives at most 3 bytes in UTF-8.
+    val result = ByteArray(value.length * 3)
+    var size = 0
+    Utf8.encode(value) { result[size++] = it }
+    return result.copyOf(size)
+}

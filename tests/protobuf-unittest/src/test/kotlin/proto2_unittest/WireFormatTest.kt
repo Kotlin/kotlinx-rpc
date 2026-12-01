@@ -16,8 +16,8 @@ import kotlinx.rpc.grpc.marshaller.encodeToBuffer
 import kotlinx.rpc.grpc.marshaller.decodeFromSource
 import kotlinx.io.Buffer
 import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
-import kotlinx.rpc.protobuf.ProtoConfig
-import kotlinx.rpc.protobuf.ProtoExtensionRegistry
+import kotlinx.protobuf.ProtoConfig
+import kotlinx.protobuf.ProtoExtensionRegistry
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

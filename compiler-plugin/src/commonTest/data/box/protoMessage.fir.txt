@@ -2,7 +2,7 @@ FILE: module_main_protoMessage.kt
     @FILE:R|kotlin/OptIn|(markerClass = vararg(<getClass>(Q|kotlinx/rpc/internal/utils/InternalRpcApi|), <getClass>(Q|kotlinx/rpc/internal/utils/ExperimentalRpcApi|)) [evaluated = vararg(<getClass>(Q|kotlinx/rpc/internal/utils/InternalRpcApi|), <getClass>(Q|kotlinx/rpc/internal/utils/ExperimentalRpcApi|))])
     package test.my_message
 
-    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage : R|kotlin/Any| {
+    @R|kotlinx/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage : R|kotlin/Any| {
         public abstract val field: R|kotlin/Int|
             public get(): R|kotlin/Int|
 
@@ -59,7 +59,7 @@ FILE: module_main_protoMessage.kt
             public get(): R|kotlin/Boolean|
 
     }
-    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoOneOfs|(names = <collectionLiteralCall>(String(payload)) [evaluated = <collectionLiteralCall>(String(payload))]) public final class MyMessageInternal : R|test/my_message/MyMessage.Builder| {
+    @R|kotlinx/protobuf/internal/GeneratedProtoOneOfs|(names = <collectionLiteralCall>(String(payload)) [evaluated = <collectionLiteralCall>(String(payload))]) public final class MyMessageInternal : R|test/my_message/MyMessage.Builder| {
         public constructor(): R|test/my_message/MyMessageInternal| {
             super<R|kotlin/Any|>()
         }
@@ -108,7 +108,7 @@ FILE: module_main_protoMessage.kt
 
         }
 
-        public final object DESCRIPTOR : R|kotlinx/rpc/protobuf/internal/ProtoDescriptor<test/my_message/MyMessage>| {
+        public final object DESCRIPTOR : R|kotlinx/protobuf/internal/ProtoDescriptor<test/my_message/MyMessage>| {
             private constructor(): R|test/my_message/MyMessageInternal.DESCRIPTOR| {
                 super<R|kotlin/Any|>()
             }

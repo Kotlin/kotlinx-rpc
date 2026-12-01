@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-package kotlinx.rpc.protobuf.test;
+package kotlinx.protobuf.test;
 
 message AllPrimitives {
   double double = 1;

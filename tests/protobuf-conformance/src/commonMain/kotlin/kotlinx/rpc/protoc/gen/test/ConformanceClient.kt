@@ -26,10 +26,10 @@ import kotlinx.io.Buffer
 import kotlinx.io.bytestring.ByteString
 import kotlinx.io.readByteArray
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
-import kotlinx.rpc.protobuf.ProtoConfig
-import kotlinx.rpc.protobuf.ProtoExtensionRegistry
-import kotlinx.rpc.protobuf.internal.InternalMessage
-import kotlinx.rpc.protobuf.ProtobufException
+import kotlinx.protobuf.ProtoConfig
+import kotlinx.protobuf.ProtoExtensionRegistry
+import kotlinx.protobuf.internal.InternalMessage
+import kotlinx.protobuf.ProtobufException
 
 // Adapted from
 // https://github.com/protocolbuffers/protobuf/blob/main/conformance/ConformanceJava.java

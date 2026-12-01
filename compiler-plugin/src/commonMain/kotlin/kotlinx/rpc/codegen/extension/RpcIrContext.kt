@@ -4,6 +4,7 @@
 
 package kotlinx.rpc.codegen.extension
 
+import kotlinx.rpc.codegen.common.ProtoClassId
 import kotlinx.rpc.codegen.findClassCompat
 import kotlinx.rpc.codegen.findFunctionsCompat
 import org.jetbrains.kotlin.backend.common.extensions.IrPluginContext
@@ -68,7 +69,7 @@ internal class RpcIrContext(
     }
 
     val withProtoDescriptor by lazy {
-        referenceRpcIrClassSymbol("WithProtoDescriptor", "protobuf.internal")
+        referenceIrBuiltinClassSymbol(ProtoClassId.INTERNAL_PACKAGE, "WithProtoDescriptor")
     }
 
     val withServiceDescriptor by lazy {
@@ -148,7 +149,7 @@ internal class RpcIrContext(
     }
 
     val protobufMessagesInheritance by lazy {
-        referenceRpcIrClassSymbol("ProtobufMessagesInheritance", "protobuf.internal")
+        referenceIrBuiltinClassSymbol(ProtoClassId.INTERNAL_PACKAGE, "ProtobufMessagesInheritance")
     }
 
     val rpcType by lazy {

@@ -4,7 +4,7 @@
 
 package kotlinx.rpc.grpc.client
 
-import com.google.protobuf.kotlin.Empty
+import com.google.protobuf.kotlinx.Empty
 import kotlinx.coroutines.flow.Flow
 import kotlinx.io.bytestring.ByteString
 import kotlinx.rpc.grpc.GrpcStatusCode

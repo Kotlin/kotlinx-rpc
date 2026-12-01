@@ -8,14 +8,14 @@
 
 package test.proto2_required_fields
 
+import kotlinx.protobuf.ProtobufException
+import kotlinx.protobuf.internal.GeneratedProtoMessage
+import kotlinx.protobuf.internal.ProtoDescriptor
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
 import kotlinx.rpc.internal.utils.InternalRpcApi
-import kotlinx.rpc.protobuf.ProtobufException
-import kotlinx.rpc.protobuf.internal.GeneratedProtoMessage
-import kotlinx.rpc.protobuf.internal.ProtoDescriptor
 
 @GeneratedProtoMessage
 interface RequiredMessage {

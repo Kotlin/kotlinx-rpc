@@ -26,10 +26,11 @@ class ModuleVersionBadgeTransformer(private val context: DokkaContext) : PageTra
 
     private companion object {
         val GRPC_DEV_PACKAGES = setOf(
+            "com.google.protobuf.kotlinx",
             "kotlinx.rpc.grpc",
             "kotlinx.rpc.grpc.annotations",
             "kotlinx.rpc.grpc.descriptor",
-            "kotlinx.rpc.protobuf",
+            "kotlinx.protobuf",
             "kotlinx.rpc.buf",
             "kotlinx.rpc.buf.tasks",
             "kotlinx.rpc.protoc",

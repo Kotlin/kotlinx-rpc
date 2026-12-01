@@ -59,6 +59,12 @@ The Linux targets `linuxX64` and `linuxArm64` are removed from the `kotlinx-rpc-
 Replace `bufGenerate<SourceSet>` with `protobufGenerate<SourceSet>` in Gradle build scripts.
 In imports and type references, replace `BufGenerateTask` with `ProtobufGenerateTask`.
 
+### Protobuf packages
+
+Replace `kotlinx.rpc.protobuf` with `kotlinx.protobuf` in Kotlin and Java imports.
+Replace `com.google.protobuf.kotlin` with `com.google.protobuf.kotlinx` for well-known types.
+Regenerate your Protobuf and gRPC sources with the updated protoc plugins.
+
 ### Protobuf runtime
 
 The protobuf runtime is pure Kotlin on all platforms:

@@ -3,73 +3,73 @@
 
 package com.google.protobuf_test_messages.editions.proto3
 
-import com.google.protobuf.kotlin.AnyInternal
-import com.google.protobuf.kotlin.BoolValue
-import com.google.protobuf.kotlin.BoolValueInternal
-import com.google.protobuf.kotlin.BytesValue
-import com.google.protobuf.kotlin.BytesValueInternal
-import com.google.protobuf.kotlin.DoubleValue
-import com.google.protobuf.kotlin.DoubleValueInternal
-import com.google.protobuf.kotlin.Duration
-import com.google.protobuf.kotlin.DurationInternal
-import com.google.protobuf.kotlin.Empty
-import com.google.protobuf.kotlin.EmptyInternal
-import com.google.protobuf.kotlin.FieldMask
-import com.google.protobuf.kotlin.FieldMaskInternal
-import com.google.protobuf.kotlin.FloatValue
-import com.google.protobuf.kotlin.FloatValueInternal
-import com.google.protobuf.kotlin.Int32Value
-import com.google.protobuf.kotlin.Int32ValueInternal
-import com.google.protobuf.kotlin.Int64Value
-import com.google.protobuf.kotlin.Int64ValueInternal
-import com.google.protobuf.kotlin.ListValue
-import com.google.protobuf.kotlin.ListValueInternal
-import com.google.protobuf.kotlin.NullValue
-import com.google.protobuf.kotlin.StringValue
-import com.google.protobuf.kotlin.StringValueInternal
-import com.google.protobuf.kotlin.Struct
-import com.google.protobuf.kotlin.StructInternal
-import com.google.protobuf.kotlin.Timestamp
-import com.google.protobuf.kotlin.TimestampInternal
-import com.google.protobuf.kotlin.UInt32Value
-import com.google.protobuf.kotlin.UInt32ValueInternal
-import com.google.protobuf.kotlin.UInt64Value
-import com.google.protobuf.kotlin.UInt64ValueInternal
-import com.google.protobuf.kotlin.Value
-import com.google.protobuf.kotlin.ValueInternal
-import com.google.protobuf.kotlin.asInternal
-import com.google.protobuf.kotlin.copy
-import com.google.protobuf.kotlin.decodeWith
-import com.google.protobuf.kotlin.encodeWith
-import com.google.protobuf.kotlin.fromNumber
+import com.google.protobuf.kotlinx.AnyInternal
+import com.google.protobuf.kotlinx.BoolValue
+import com.google.protobuf.kotlinx.BoolValueInternal
+import com.google.protobuf.kotlinx.BytesValue
+import com.google.protobuf.kotlinx.BytesValueInternal
+import com.google.protobuf.kotlinx.DoubleValue
+import com.google.protobuf.kotlinx.DoubleValueInternal
+import com.google.protobuf.kotlinx.Duration
+import com.google.protobuf.kotlinx.DurationInternal
+import com.google.protobuf.kotlinx.Empty
+import com.google.protobuf.kotlinx.EmptyInternal
+import com.google.protobuf.kotlinx.FieldMask
+import com.google.protobuf.kotlinx.FieldMaskInternal
+import com.google.protobuf.kotlinx.FloatValue
+import com.google.protobuf.kotlinx.FloatValueInternal
+import com.google.protobuf.kotlinx.Int32Value
+import com.google.protobuf.kotlinx.Int32ValueInternal
+import com.google.protobuf.kotlinx.Int64Value
+import com.google.protobuf.kotlinx.Int64ValueInternal
+import com.google.protobuf.kotlinx.ListValue
+import com.google.protobuf.kotlinx.ListValueInternal
+import com.google.protobuf.kotlinx.NullValue
+import com.google.protobuf.kotlinx.StringValue
+import com.google.protobuf.kotlinx.StringValueInternal
+import com.google.protobuf.kotlinx.Struct
+import com.google.protobuf.kotlinx.StructInternal
+import com.google.protobuf.kotlinx.Timestamp
+import com.google.protobuf.kotlinx.TimestampInternal
+import com.google.protobuf.kotlinx.UInt32Value
+import com.google.protobuf.kotlinx.UInt32ValueInternal
+import com.google.protobuf.kotlinx.UInt64Value
+import com.google.protobuf.kotlinx.UInt64ValueInternal
+import com.google.protobuf.kotlinx.Value
+import com.google.protobuf.kotlinx.ValueInternal
+import com.google.protobuf.kotlinx.asInternal
+import com.google.protobuf.kotlinx.copy
+import com.google.protobuf.kotlinx.decodeWith
+import com.google.protobuf.kotlinx.encodeWith
+import com.google.protobuf.kotlinx.fromNumber
 import kotlin.reflect.cast
 import kotlinx.io.Buffer
 import kotlinx.io.bytestring.ByteString
 import kotlinx.io.bytestring.isNotEmpty
+import kotlinx.protobuf.ProtoConfig
+import kotlinx.protobuf.ProtobufDecodingException
+import kotlinx.protobuf.internal.BooleanArrayList
+import kotlinx.protobuf.internal.DoubleArrayList
+import kotlinx.protobuf.internal.FloatArrayList
+import kotlinx.protobuf.internal.GeneratedProtoOneOfs
+import kotlinx.protobuf.internal.IntArrayList
+import kotlinx.protobuf.internal.InternalMessage
+import kotlinx.protobuf.internal.InternalPresenceObject
+import kotlinx.protobuf.internal.LongArrayList
+import kotlinx.protobuf.internal.MsgFieldDelegate
+import kotlinx.protobuf.internal.ProtoDescriptor
+import kotlinx.protobuf.internal.ProtoGrpcMarshaller
+import kotlinx.protobuf.internal.UIntArrayList
+import kotlinx.protobuf.internal.ULongArrayList
+import kotlinx.protobuf.internal.WireDecoder
+import kotlinx.protobuf.internal.WireEncoder
+import kotlinx.protobuf.internal.WireSize
+import kotlinx.protobuf.internal.WireTag
+import kotlinx.protobuf.internal.WireType
+import kotlinx.protobuf.internal.mapToIntArrayList
+import kotlinx.protobuf.internal.protoToString
 import kotlinx.rpc.internal.utils.ExperimentalRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
-import kotlinx.rpc.protobuf.ProtoConfig
-import kotlinx.rpc.protobuf.ProtobufDecodingException
-import kotlinx.rpc.protobuf.internal.BooleanArrayList
-import kotlinx.rpc.protobuf.internal.DoubleArrayList
-import kotlinx.rpc.protobuf.internal.FloatArrayList
-import kotlinx.rpc.protobuf.internal.GeneratedProtoOneOfs
-import kotlinx.rpc.protobuf.internal.IntArrayList
-import kotlinx.rpc.protobuf.internal.InternalMessage
-import kotlinx.rpc.protobuf.internal.InternalPresenceObject
-import kotlinx.rpc.protobuf.internal.LongArrayList
-import kotlinx.rpc.protobuf.internal.MsgFieldDelegate
-import kotlinx.rpc.protobuf.internal.ProtoDescriptor
-import kotlinx.rpc.protobuf.internal.ProtoGrpcMarshaller
-import kotlinx.rpc.protobuf.internal.UIntArrayList
-import kotlinx.rpc.protobuf.internal.ULongArrayList
-import kotlinx.rpc.protobuf.internal.WireDecoder
-import kotlinx.rpc.protobuf.internal.WireEncoder
-import kotlinx.rpc.protobuf.internal.WireSize
-import kotlinx.rpc.protobuf.internal.WireTag
-import kotlinx.rpc.protobuf.internal.WireType
-import kotlinx.rpc.protobuf.internal.mapToIntArrayList
-import kotlinx.rpc.protobuf.internal.protoToString
 
 @InternalRpcApi
 @GeneratedProtoOneOfs(names = ["oneofField"])
@@ -639,8 +639,8 @@ class TestAllTypesProto3Internal: TestAllTypesProto3.Builder, InternalMessage(fi
         __optionalStructDelegate.clearField(this)
     }
 
-    internal val __optionalAnyDelegate: MsgFieldDelegate<com.google.protobuf.kotlin.Any> = MsgFieldDelegate(PresenceIndices.optionalAny) { AnyInternal.DEFAULT }
-    override var optionalAny: com.google.protobuf.kotlin.Any by __optionalAnyDelegate
+    internal val __optionalAnyDelegate: MsgFieldDelegate<com.google.protobuf.kotlinx.Any> = MsgFieldDelegate(PresenceIndices.optionalAny) { AnyInternal.DEFAULT }
+    override var optionalAny: com.google.protobuf.kotlinx.Any by __optionalAnyDelegate
     override fun clearOptionalAny() {
         __optionalAnyDelegate.clearField(this)
     }
@@ -667,8 +667,8 @@ class TestAllTypesProto3Internal: TestAllTypesProto3.Builder, InternalMessage(fi
     override var repeatedFieldmask: List<FieldMask> by __repeatedFieldmaskDelegate
     internal val __repeatedStructDelegate: MsgFieldDelegate<List<Struct>> = MsgFieldDelegate { emptyList() }
     override var repeatedStruct: List<Struct> by __repeatedStructDelegate
-    internal val __repeatedAnyDelegate: MsgFieldDelegate<List<com.google.protobuf.kotlin.Any>> = MsgFieldDelegate { emptyList() }
-    override var repeatedAny: List<com.google.protobuf.kotlin.Any> by __repeatedAnyDelegate
+    internal val __repeatedAnyDelegate: MsgFieldDelegate<List<com.google.protobuf.kotlinx.Any>> = MsgFieldDelegate { emptyList() }
+    override var repeatedAny: List<com.google.protobuf.kotlinx.Any> by __repeatedAnyDelegate
     internal val __repeatedValueDelegate: MsgFieldDelegate<List<Value>> = MsgFieldDelegate { emptyList() }
     override var repeatedValue: List<Value> by __repeatedValueDelegate
     internal val __repeatedListValueDelegate: MsgFieldDelegate<List<ListValue>> = MsgFieldDelegate { emptyList() }

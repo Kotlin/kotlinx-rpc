@@ -3,27 +3,27 @@
 
 package com.google.protobuf_test_messages.proto3
 
-import com.google.protobuf.kotlin.BoolValue
-import com.google.protobuf.kotlin.BytesValue
-import com.google.protobuf.kotlin.DoubleValue
-import com.google.protobuf.kotlin.Duration
-import com.google.protobuf.kotlin.Empty
-import com.google.protobuf.kotlin.FieldMask
-import com.google.protobuf.kotlin.FloatValue
-import com.google.protobuf.kotlin.Int32Value
-import com.google.protobuf.kotlin.Int64Value
-import com.google.protobuf.kotlin.ListValue
-import com.google.protobuf.kotlin.NullValue
-import com.google.protobuf.kotlin.StringValue
-import com.google.protobuf.kotlin.Struct
-import com.google.protobuf.kotlin.Timestamp
-import com.google.protobuf.kotlin.UInt32Value
-import com.google.protobuf.kotlin.UInt64Value
-import com.google.protobuf.kotlin.Value
+import com.google.protobuf.kotlinx.BoolValue
+import com.google.protobuf.kotlinx.BytesValue
+import com.google.protobuf.kotlinx.DoubleValue
+import com.google.protobuf.kotlinx.Duration
+import com.google.protobuf.kotlinx.Empty
+import com.google.protobuf.kotlinx.FieldMask
+import com.google.protobuf.kotlinx.FloatValue
+import com.google.protobuf.kotlinx.Int32Value
+import com.google.protobuf.kotlinx.Int64Value
+import com.google.protobuf.kotlinx.ListValue
+import com.google.protobuf.kotlinx.NullValue
+import com.google.protobuf.kotlinx.StringValue
+import com.google.protobuf.kotlinx.Struct
+import com.google.protobuf.kotlinx.Timestamp
+import com.google.protobuf.kotlinx.UInt32Value
+import com.google.protobuf.kotlinx.UInt64Value
+import com.google.protobuf.kotlinx.Value
 import kotlinx.io.bytestring.ByteString
+import kotlinx.protobuf.internal.GeneratedProtoEnum
+import kotlinx.protobuf.internal.GeneratedProtoMessage
 import kotlinx.rpc.internal.utils.InternalRpcApi
-import kotlinx.rpc.protobuf.internal.GeneratedProtoEnum
-import kotlinx.rpc.protobuf.internal.GeneratedProtoMessage
 
 /**
  * This proto includes every type of field in both singular and repeated
@@ -183,7 +183,7 @@ interface TestAllTypesProto3 {
     val optionalTimestamp: Timestamp
     val optionalFieldMask: FieldMask
     val optionalStruct: Struct
-    val optionalAny: com.google.protobuf.kotlin.Any
+    val optionalAny: com.google.protobuf.kotlinx.Any
     val optionalValue: Value
     val optionalNullValue: NullValue
     val optionalEmpty: Empty
@@ -191,7 +191,7 @@ interface TestAllTypesProto3 {
     val repeatedTimestamp: List<Timestamp>
     val repeatedFieldmask: List<FieldMask>
     val repeatedStruct: List<Struct>
-    val repeatedAny: List<com.google.protobuf.kotlin.Any>
+    val repeatedAny: List<com.google.protobuf.kotlinx.Any>
     val repeatedValue: List<Value>
     val repeatedListValue: List<ListValue>
     val repeatedEmpty: List<Empty>

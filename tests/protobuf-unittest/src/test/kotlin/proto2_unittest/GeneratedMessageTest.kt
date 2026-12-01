@@ -24,7 +24,7 @@ import com.google.protobuf.test.ImportEnum
 import com.google.protobuf.test.ImportMessage
 import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import proto2_unittest.TestAllTypes.NestedEnum
-import kotlinx.rpc.protobuf.ProtoConfig
+import kotlinx.protobuf.ProtoConfig
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

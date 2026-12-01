@@ -2,7 +2,7 @@ FILE: proto2RequiredFields.kt
     @FILE:R|kotlin/OptIn|(markerClass = vararg(<getClass>(Q|kotlinx/rpc/internal/utils/InternalRpcApi|), <getClass>(Q|kotlinx/rpc/internal/utils/ExperimentalRpcApi|)))
     package test.proto2_required_fields
 
-    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public abstract interface RequiredMessage : R|kotlin/Any| {
+    @R|kotlinx/protobuf/internal/GeneratedProtoMessage|() public abstract interface RequiredMessage : R|kotlin/Any| {
         public abstract val number: R|kotlin/Int|
             public get(): R|kotlin/Int|
 
@@ -53,19 +53,19 @@ FILE: proto2RequiredFields.kt
         @R|kotlinx/rpc/internal/utils/InternalRpcApi|() public final fun checkRequiredFields(): R|kotlin/Unit| {
             when () {
                 this@R|test/proto2_required_fields/RequiredMessageInternal|.R|test/proto2_required_fields/RequiredMessageInternal.presenceMask|.R|kotlin/BooleanArray.get|(Int(0)).R|kotlin/Boolean.not|() ->  {
-                    throw Q|kotlinx/rpc/protobuf/ProtobufException|.R|kotlinx/rpc/protobuf/ProtobufException.Companion.missingRequiredField|(String(RequiredMessage), String(number))
+                    throw Q|kotlinx/protobuf/ProtobufException|.R|kotlinx/protobuf/ProtobufException.Companion.missingRequiredField|(String(RequiredMessage), String(number))
                 }
             }
 
             when () {
                 this@R|test/proto2_required_fields/RequiredMessageInternal|.R|test/proto2_required_fields/RequiredMessageInternal.presenceMask|.R|kotlin/BooleanArray.get|(Int(1)).R|kotlin/Boolean.not|() ->  {
-                    throw Q|kotlinx/rpc/protobuf/ProtobufException|.R|kotlinx/rpc/protobuf/ProtobufException.Companion.missingRequiredField|(String(RequiredMessage), String(text))
+                    throw Q|kotlinx/protobuf/ProtobufException|.R|kotlinx/protobuf/ProtobufException.Companion.missingRequiredField|(String(RequiredMessage), String(text))
                 }
             }
 
         }
 
-        public final object DESCRIPTOR : R|kotlinx/rpc/protobuf/internal/ProtoDescriptor<test/proto2_required_fields/RequiredMessage>| {
+        public final object DESCRIPTOR : R|kotlinx/protobuf/internal/ProtoDescriptor<test/proto2_required_fields/RequiredMessage>| {
             private constructor(): R|test/proto2_required_fields/RequiredMessageInternal.DESCRIPTOR| {
                 super<R|kotlin/Any|>()
             }
@@ -95,8 +95,8 @@ FILE: proto2RequiredFields.kt
         try {
             Q|test/proto2_required_fields/RequiredMessage|.R|test/proto2_required_fields/RequiredMessage.Companion.invoke|(R|<local>/body|)
         }
-        catch (exception: R|kotlinx/rpc/protobuf/ProtobufException|) {
-            lval expectedMessage: R|kotlin/String?| = Q|kotlinx/rpc/protobuf/ProtobufException|.R|kotlinx/rpc/protobuf/ProtobufException.Companion.missingRequiredField|(String(RequiredMessage), R|<local>/fieldName|).R|kotlin/Throwable.message|
+        catch (exception: R|kotlinx/protobuf/ProtobufException|) {
+            lval expectedMessage: R|kotlin/String?| = Q|kotlinx/protobuf/ProtobufException|.R|kotlinx/protobuf/ProtobufException.Companion.missingRequiredField|(String(RequiredMessage), R|<local>/fieldName|).R|kotlin/Throwable.message|
             ^expectMissingRequiredField when () {
                 ==(R|<local>/exception|.R|kotlin/Throwable.message|, R|<local>/expectedMessage|) ->  {
                     Null(null)

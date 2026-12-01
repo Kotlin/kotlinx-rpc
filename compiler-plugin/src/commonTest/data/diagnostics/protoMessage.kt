@@ -7,8 +7,8 @@
 // MODULE: main
 @file:OptIn(InternalRpcApi::class, ExperimentalRpcApi::class)
 
-import kotlinx.rpc.protobuf.internal.GeneratedProtoMessage
-import kotlinx.rpc.protobuf.internal.ProtoDescriptor
+import kotlinx.protobuf.internal.GeneratedProtoMessage
+import kotlinx.protobuf.internal.ProtoDescriptor
 import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlinx.rpc.internal.utils.ExperimentalRpcApi
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller

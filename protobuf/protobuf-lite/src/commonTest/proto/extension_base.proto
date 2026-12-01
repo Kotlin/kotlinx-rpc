@@ -1,5 +1,5 @@
 syntax = "proto2";
-package kotlinx.rpc.protobuf.test;
+package kotlinx.protobuf.test;
 
 message ExtensionBase {
   optional int32 baseField = 1;

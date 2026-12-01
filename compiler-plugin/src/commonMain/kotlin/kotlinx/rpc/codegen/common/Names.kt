@@ -32,9 +32,12 @@ object RpcNames {
 }
 
 object ProtoClassId {
-    val protoMessageAnnotation = ClassId(FqName("kotlinx.rpc.protobuf.internal"), Name.identifier("GeneratedProtoMessage"))
-    val protoOneOfsAnnotation = ClassId(FqName("kotlinx.rpc.protobuf.internal"), Name.identifier("GeneratedProtoOneOfs"))
-    val protoDescriptor = ClassId(FqName("kotlinx.rpc.protobuf.internal"), Name.identifier("ProtoDescriptor"))
+    internal const val INTERNAL_PACKAGE = "kotlinx.protobuf.internal"
+    private val packageName = FqName(INTERNAL_PACKAGE)
+
+    val protoMessageAnnotation = ClassId(packageName, Name.identifier("GeneratedProtoMessage"))
+    val protoOneOfsAnnotation = ClassId(packageName, Name.identifier("GeneratedProtoOneOfs"))
+    val protoDescriptor = ClassId(packageName, Name.identifier("ProtoDescriptor"))
     val ClassId.builderClassId: ClassId get() = createNestedClassId(ProtoNames.MESSAGE_BUILDER_NAME)
 }
 

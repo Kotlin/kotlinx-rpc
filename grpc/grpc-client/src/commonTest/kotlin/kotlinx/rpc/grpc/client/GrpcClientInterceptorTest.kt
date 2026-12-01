@@ -4,7 +4,7 @@
 
 package kotlinx.rpc.grpc.client
 
-import com.google.protobuf.kotlin.Empty
+import com.google.protobuf.kotlinx.Empty
 import io.grpc.testing.integration.Payload
 import io.grpc.testing.integration.PayloadType
 import io.grpc.testing.integration.ResponseParameters

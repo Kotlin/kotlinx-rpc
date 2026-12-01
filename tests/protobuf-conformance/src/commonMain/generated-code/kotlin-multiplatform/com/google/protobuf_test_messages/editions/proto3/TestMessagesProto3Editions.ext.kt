@@ -3,26 +3,26 @@
 
 package com.google.protobuf_test_messages.editions.proto3
 
-import com.google.protobuf.kotlin.BoolValue
-import com.google.protobuf.kotlin.BytesValue
-import com.google.protobuf.kotlin.DoubleValue
-import com.google.protobuf.kotlin.Duration
-import com.google.protobuf.kotlin.Empty
-import com.google.protobuf.kotlin.FieldMask
-import com.google.protobuf.kotlin.FloatValue
-import com.google.protobuf.kotlin.Int32Value
-import com.google.protobuf.kotlin.Int64Value
-import com.google.protobuf.kotlin.NullValue
-import com.google.protobuf.kotlin.StringValue
-import com.google.protobuf.kotlin.Struct
-import com.google.protobuf.kotlin.Timestamp
-import com.google.protobuf.kotlin.UInt32Value
-import com.google.protobuf.kotlin.UInt64Value
-import com.google.protobuf.kotlin.Value
+import com.google.protobuf.kotlinx.BoolValue
+import com.google.protobuf.kotlinx.BytesValue
+import com.google.protobuf.kotlinx.DoubleValue
+import com.google.protobuf.kotlinx.Duration
+import com.google.protobuf.kotlinx.Empty
+import com.google.protobuf.kotlinx.FieldMask
+import com.google.protobuf.kotlinx.FloatValue
+import com.google.protobuf.kotlinx.Int32Value
+import com.google.protobuf.kotlinx.Int64Value
+import com.google.protobuf.kotlinx.NullValue
+import com.google.protobuf.kotlinx.StringValue
+import com.google.protobuf.kotlinx.Struct
+import com.google.protobuf.kotlinx.Timestamp
+import com.google.protobuf.kotlinx.UInt32Value
+import com.google.protobuf.kotlinx.UInt64Value
+import com.google.protobuf.kotlinx.Value
 import kotlinx.io.bytestring.ByteString
+import kotlinx.protobuf.internal.GeneratedProtoDeclaration
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
-import kotlinx.rpc.protobuf.internal.GeneratedProtoDeclaration
 
 /**
  * Copies the original message, including unknown fields.
@@ -174,7 +174,7 @@ val TestAllTypesProto3.optionalStructOrNull: Struct? get() = if (this.presence.h
 /**
  * Returns the value of the `optionalAny` field if present, otherwise null.
  */
-val TestAllTypesProto3.optionalAnyOrNull: com.google.protobuf.kotlin.Any? get() = if (this.presence.hasOptionalAny) this.optionalAny else null
+val TestAllTypesProto3.optionalAnyOrNull: com.google.protobuf.kotlinx.Any? get() = if (this.presence.hasOptionalAny) this.optionalAny else null
 
 /**
  * Returns the value of the `optionalValue` field if present, otherwise null.

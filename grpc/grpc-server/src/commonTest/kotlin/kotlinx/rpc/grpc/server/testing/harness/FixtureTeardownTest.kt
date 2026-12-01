@@ -4,7 +4,7 @@
 
 package kotlinx.rpc.grpc.server.testing.harness
 
-import com.google.protobuf.kotlin.Empty
+import com.google.protobuf.kotlinx.Empty
 import io.grpc.testing.integration.SimpleRequest
 import io.grpc.testing.integration.SimpleResponse
 import kotlinx.coroutines.CoroutineStart

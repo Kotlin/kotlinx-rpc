@@ -16,7 +16,7 @@ import com.google.protobuf.test.ImportEnum
 import com.google.protobuf.test.ImportMessage
 import com.google.protobuf.test.PublicImportMessage
 import kotlinx.io.bytestring.ByteString
-import kotlinx.rpc.protobuf.ProtoExtensionRegistry
+import kotlinx.protobuf.ProtoExtensionRegistry
 import proto2_unittest.TestAllTypes.NestedEnum
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

@@ -421,7 +421,7 @@ class CodeGeneratorTest {
 
     @Test
     fun testProtoCommentTypeResolution() = codeGeneratorTest(generateComments = true) { table ->
-        val timestamp = fqDec("com.google.protobuf.kotlin", "Timestamp")
+        val timestamp = fqDec("com.google.protobuf.kotlinx", "Timestamp")
         table.register(timestamp)
 
         val resolver = ProtoTypeResolver(
@@ -448,7 +448,7 @@ class CodeGeneratorTest {
             """.trimIndent(),
             generated.trim(),
         )
-        assertEquals(setOf("com.google.protobuf.kotlin.Timestamp"), imports)
+        assertEquals(setOf("com.google.protobuf.kotlinx.Timestamp"), imports)
     }
 
     @Test
