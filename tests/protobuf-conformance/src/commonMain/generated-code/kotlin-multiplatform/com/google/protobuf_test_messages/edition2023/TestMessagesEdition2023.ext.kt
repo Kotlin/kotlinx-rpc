@@ -4,11 +4,11 @@
 package com.google.protobuf_test_messages.edition2023
 
 import kotlinx.io.bytestring.ByteString
+import kotlinx.protobuf.ProtoExtensionDescriptor
+import kotlinx.protobuf.internal.GeneratedProtoDeclaration
+import kotlinx.protobuf.internal.InternalPresenceObject
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
-import kotlinx.rpc.protobuf.ProtoExtensionDescriptor
-import kotlinx.rpc.protobuf.internal.GeneratedProtoDeclaration
-import kotlinx.rpc.protobuf.internal.InternalPresenceObject
 
 /**
  * Copies the original message, including unknown fields.

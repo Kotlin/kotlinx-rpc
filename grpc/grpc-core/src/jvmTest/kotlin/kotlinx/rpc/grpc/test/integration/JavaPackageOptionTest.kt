@@ -4,8 +4,8 @@
 
 package kotlinx.rpc.grpc.test.integration
 
-import com.google.protobuf.kotlin.Empty
-import com.google.protobuf.kotlin.EmptyInternal
+import com.google.protobuf.kotlinx.Empty
+import com.google.protobuf.kotlinx.EmptyInternal
 import kotlinx.rpc.RpcServer
 import kotlinx.rpc.grpc.descriptor.GrpcMethodType
 import kotlinx.rpc.grpc.descriptor.methodDescriptor

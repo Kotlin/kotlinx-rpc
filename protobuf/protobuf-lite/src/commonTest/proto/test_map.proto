@@ -1,9 +1,9 @@
-package kotlinx.rpc.protobuf.test;
+package kotlinx.protobuf.test;
 
 import "presence_check.proto";
 
 message TestMap {
   map<string, int64> primitives = 1;
-  map<int32, kotlinx.rpc.protobuf.test.PresenceCheck> messages = 2;
+  map<int32, kotlinx.protobuf.test.PresenceCheck> messages = 2;
   map<int32, int32> map_int32_int32 = 3;
 }

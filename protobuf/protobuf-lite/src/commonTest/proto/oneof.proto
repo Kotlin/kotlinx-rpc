@@ -7,7 +7,7 @@ message OneOfMsg {
     int32 sint = 2;
     fixed64 fixed = 3;
     test.submsg.Other other = 4;
-    kotlinx.rpc.protobuf.test.MyEnum enum = 5;
+    kotlinx.protobuf.test.MyEnum enum = 5;
     bytes bytes = 6;
   }
 }
@@ -15,7 +15,7 @@ message OneOfMsg {
 message OneOfWithRequired {
   oneof field {
     int32 sint = 1;
-    kotlinx.rpc.protobuf.test.PresenceCheck msg = 2;
+    kotlinx.protobuf.test.PresenceCheck msg = 2;
   }
 }
 
@@ -29,7 +29,7 @@ message OneOfNumeric32 {
     sint32 s32 = 5;
     fixed32 fx32 = 6;
     sfixed32 sfx32 = 7;
-    kotlinx.rpc.protobuf.test.MyEnum enum = 8;
+    kotlinx.protobuf.test.MyEnum enum = 8;
   }
 }
 

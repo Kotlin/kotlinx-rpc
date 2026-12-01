@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-package kotlinx.rpc.protobuf.benchmark;
+package kotlinx.protobuf.benchmark;
 
 message Scalars {
   int32 smallInt = 1;

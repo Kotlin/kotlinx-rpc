@@ -6,7 +6,7 @@ import "repeated.proto";
 import "test_map.proto";
 import "default.proto";
 
-package kotlinx.rpc.protobuf.test;
+package kotlinx.protobuf.test;
 
 // Message with all types of fields that might become unknown
 message UnknownFieldsAll {

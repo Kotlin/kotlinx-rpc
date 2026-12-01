@@ -17,7 +17,7 @@ import kotlinx.rpc.grpc.test.UnknownFieldsSubset
 import kotlinx.rpc.grpc.test.asInternal
 import kotlinx.rpc.grpc.test.presence
 import kotlinx.rpc.grpc.test.testOneof
-import kotlinx.rpc.protobuf.ProtoConfig
+import kotlinx.protobuf.ProtoConfig
 import kotlinx.rpc.registerService
 import kotlinx.rpc.withService
 import kotlin.test.Test

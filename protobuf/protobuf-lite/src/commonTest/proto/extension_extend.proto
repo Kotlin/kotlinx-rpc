@@ -1,5 +1,5 @@
 syntax = "proto2";
-package kotlinx.rpc.protobuf.test;
+package kotlinx.protobuf.test;
 
 import "extension_base.proto";
 import "enum.proto";

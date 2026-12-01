@@ -6,22 +6,22 @@ package com.google.protobuf.conformance
 import kotlin.reflect.cast
 import kotlinx.io.Buffer
 import kotlinx.io.bytestring.ByteString
+import kotlinx.protobuf.ProtoConfig
+import kotlinx.protobuf.ProtobufDecodingException
+import kotlinx.protobuf.internal.GeneratedProtoOneOfs
+import kotlinx.protobuf.internal.InternalMessage
+import kotlinx.protobuf.internal.InternalPresenceObject
+import kotlinx.protobuf.internal.MsgFieldDelegate
+import kotlinx.protobuf.internal.ProtoDescriptor
+import kotlinx.protobuf.internal.ProtoGrpcMarshaller
+import kotlinx.protobuf.internal.WireDecoder
+import kotlinx.protobuf.internal.WireEncoder
+import kotlinx.protobuf.internal.WireSize
+import kotlinx.protobuf.internal.WireTag
+import kotlinx.protobuf.internal.WireType
+import kotlinx.protobuf.internal.protoToString
 import kotlinx.rpc.internal.utils.ExperimentalRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
-import kotlinx.rpc.protobuf.ProtoConfig
-import kotlinx.rpc.protobuf.ProtobufDecodingException
-import kotlinx.rpc.protobuf.internal.GeneratedProtoOneOfs
-import kotlinx.rpc.protobuf.internal.InternalMessage
-import kotlinx.rpc.protobuf.internal.InternalPresenceObject
-import kotlinx.rpc.protobuf.internal.MsgFieldDelegate
-import kotlinx.rpc.protobuf.internal.ProtoDescriptor
-import kotlinx.rpc.protobuf.internal.ProtoGrpcMarshaller
-import kotlinx.rpc.protobuf.internal.WireDecoder
-import kotlinx.rpc.protobuf.internal.WireEncoder
-import kotlinx.rpc.protobuf.internal.WireSize
-import kotlinx.rpc.protobuf.internal.WireTag
-import kotlinx.rpc.protobuf.internal.WireType
-import kotlinx.rpc.protobuf.internal.protoToString
 
 @InternalRpcApi
 class TestStatusInternal: TestStatus.Builder, InternalMessage(fieldsWithPresence = 0) {

@@ -48,7 +48,7 @@ rpc {
 apiWatchdog {
     ignore(
         check = WatchdogChecks.OPEN_API_WITHOUT_SUBCLASS_OPT_IN,
-        whenAnnotatedWith = "kotlinx.rpc.protobuf.internal.GeneratedProtoMessage",
+        whenAnnotatedWith = "kotlinx.protobuf.internal.GeneratedProtoMessage",
         recursive = true,
     )
 
@@ -60,7 +60,7 @@ apiWatchdog {
             WatchdogChecks.STATEFUL_CLASS_WITHOUT_HASH_CODE,
             WatchdogChecks.DATA_CLASS_PUBLIC_API,
         ),
-        whenAnnotatedWith = "kotlinx.rpc.protobuf.internal.GeneratedProtoEnum",
+        whenAnnotatedWith = "kotlinx.protobuf.internal.GeneratedProtoEnum",
         recursive = true,
     )
 
@@ -69,7 +69,7 @@ apiWatchdog {
             WatchdogChecks.EXHAUSTIVE_PUBLIC_API,
             WatchdogChecks.INLINE_FUNCTION_WITH_LOGIC,
         ),
-        whenAnnotatedWith = "kotlinx.rpc.protobuf.internal.GeneratedProtoDeclaration",
+        whenAnnotatedWith = "kotlinx.protobuf.internal.GeneratedProtoDeclaration",
     )
 
     nullableBooleanPublicApi = WatchdogSeverity.NONE

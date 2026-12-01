@@ -4,9 +4,9 @@
 package com.google.protobuf.conformance
 
 import kotlinx.io.bytestring.ByteString
+import kotlinx.protobuf.internal.GeneratedProtoDeclaration
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
-import kotlinx.rpc.protobuf.internal.GeneratedProtoDeclaration
 
 /**
  * Copies the original message, including unknown fields.

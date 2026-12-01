@@ -105,11 +105,11 @@ FILE fqName:test.my_message fileName:/module_main_protoMessage.kt
           SET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:code type:kotlin.Int visibility:private' type=kotlin.Unit origin=null
             receiver: GET_VAR '<this>: test.my_message.MyMessageInternal declared in test.my_message.MyMessageInternal.<set-code>' type=test.my_message.MyMessageInternal origin=null
             value: GET_VAR '<set-?>: kotlin.Int declared in test.my_message.MyMessageInternal.<set-code>' type=kotlin.Int origin=null
-    CLASS OBJECT name:DESCRIPTOR modality:FINAL visibility:public superTypes:[kotlinx.rpc.protobuf.internal.ProtoDescriptor<test.my_message.MyMessage>]
+    CLASS OBJECT name:DESCRIPTOR modality:FINAL visibility:public superTypes:[kotlinx.protobuf.internal.ProtoDescriptor<test.my_message.MyMessage>]
       thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.my_message.MyMessageInternal.DESCRIPTOR
       PROPERTY name:fullName visibility:public modality:OPEN [val]
         overridden:
-          public abstract fullName: kotlin.String declared in kotlinx.rpc.protobuf.internal.ProtoDescriptor
+          public abstract fullName: kotlin.String declared in kotlinx.protobuf.internal.ProtoDescriptor
         FIELD PROPERTY_BACKING_FIELD name:fullName type:kotlin.String visibility:private [final]
           EXPRESSION_BODY
             CONST String type=kotlin.String value="fullName"
@@ -117,7 +117,7 @@ FILE fqName:test.my_message fileName:/module_main_protoMessage.kt
           VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.my_message.MyMessageInternal.DESCRIPTOR
           correspondingProperty: PROPERTY name:fullName visibility:public modality:OPEN [val]
           overridden:
-            public abstract fun <get-fullName> (): kotlin.String declared in kotlinx.rpc.protobuf.internal.ProtoDescriptor
+            public abstract fun <get-fullName> (): kotlin.String declared in kotlinx.protobuf.internal.ProtoDescriptor
           BLOCK_BODY
             RETURN type=kotlin.Nothing from='public open fun <get-fullName> (): kotlin.String declared in test.my_message.MyMessageInternal.DESCRIPTOR'
               GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:fullName type:kotlin.String visibility:private [final]' type=kotlin.String origin=null
@@ -125,20 +125,20 @@ FILE fqName:test.my_message fileName:/module_main_protoMessage.kt
       CONSTRUCTOR visibility:private returnType:test.my_message.MyMessageInternal.DESCRIPTOR [primary]
         BLOCK_BODY
           DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
-          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:DESCRIPTOR modality:FINAL visibility:public superTypes:[kotlinx.rpc.protobuf.internal.ProtoDescriptor<test.my_message.MyMessage>]' type=kotlin.Unit
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:DESCRIPTOR modality:FINAL visibility:public superTypes:[kotlinx.protobuf.internal.ProtoDescriptor<test.my_message.MyMessage>]' type=kotlin.Unit
       FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
         VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
         VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
         overridden:
-          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlinx.rpc.protobuf.internal.ProtoDescriptor
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlinx.protobuf.internal.ProtoDescriptor
       FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
         VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
         overridden:
-          public open fun hashCode (): kotlin.Int declared in kotlinx.rpc.protobuf.internal.ProtoDescriptor
+          public open fun hashCode (): kotlin.Int declared in kotlinx.protobuf.internal.ProtoDescriptor
       FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
         VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
         overridden:
-          public open fun toString (): kotlin.String declared in kotlinx.rpc.protobuf.internal.ProtoDescriptor
+          public open fun toString (): kotlin.String declared in kotlinx.protobuf.internal.ProtoDescriptor
     CLASS OBJECT name:MARSHALLER modality:FINAL visibility:public superTypes:[kotlinx.rpc.grpc.marshaller.GrpcMarshaller<test.my_message.MyMessage>]
       thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.my_message.MyMessageInternal.MARSHALLER
       CONSTRUCTOR visibility:private returnType:test.my_message.MyMessageInternal.MARSHALLER [primary]
@@ -266,9 +266,9 @@ FILE fqName:test.my_message fileName:/module_main_protoMessage.kt
   CLASS INTERFACE name:MyMessage modality:ABSTRACT visibility:public superTypes:[kotlin.Any]
     annotations:
       GeneratedProtoMessage
-      WithProtoDescriptor(descriptor = CLASS_REFERENCE 'CLASS OBJECT name:DESCRIPTOR modality:FINAL visibility:public superTypes:[kotlinx.rpc.protobuf.internal.ProtoDescriptor<test.my_message.MyMessage>]' type=kotlin.reflect.KClass<test.my_message.MyMessageInternal.DESCRIPTOR>)
+      WithProtoDescriptor(descriptor = CLASS_REFERENCE 'CLASS OBJECT name:DESCRIPTOR modality:FINAL visibility:public superTypes:[kotlinx.protobuf.internal.ProtoDescriptor<test.my_message.MyMessage>]' type=kotlin.reflect.KClass<test.my_message.MyMessageInternal.DESCRIPTOR>)
       WithGrpcMarshaller(marshaller = CLASS_REFERENCE 'CLASS OBJECT name:MARSHALLER modality:FINAL visibility:public superTypes:[kotlinx.rpc.grpc.marshaller.GrpcMarshaller<test.my_message.MyMessage>]' type=kotlin.reflect.KClass<test.my_message.MyMessageInternal.MARSHALLER>)
-      SubclassOptInRequired(markerClass = [CLASS_REFERENCE 'CLASS IR_EXTERNAL_DECLARATION_STUB ANNOTATION_CLASS name:ProtobufMessagesInheritance modality:OPEN visibility:public superTypes:[kotlin.Annotation]' type=kotlin.reflect.KClass<kotlinx.rpc.protobuf.internal.ProtobufMessagesInheritance>] type=kotlin.Array<kotlin.reflect.KClass<kotlin.Annotation>> varargElementType=kotlin.reflect.KClass<kotlin.Annotation>)
+      SubclassOptInRequired(markerClass = [CLASS_REFERENCE 'CLASS IR_EXTERNAL_DECLARATION_STUB ANNOTATION_CLASS name:ProtobufMessagesInheritance modality:OPEN visibility:public superTypes:[kotlin.Annotation]' type=kotlin.reflect.KClass<kotlinx.protobuf.internal.ProtobufMessagesInheritance>] type=kotlin.Array<kotlin.reflect.KClass<kotlin.Annotation>> varargElementType=kotlin.reflect.KClass<kotlin.Annotation>)
     thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.my_message.MyMessage
     CLASS GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoMessageBuilderKey] INTERFACE name:Builder modality:ABSTRACT visibility:public superTypes:[test.my_message.MyMessage]
       thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.my_message.MyMessage.Builder

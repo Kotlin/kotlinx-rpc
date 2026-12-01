@@ -12,9 +12,9 @@
 
 package test.my_message
 
-import kotlinx.rpc.protobuf.internal.GeneratedProtoMessage
-import kotlinx.rpc.protobuf.internal.GeneratedProtoOneOfs
-import kotlinx.rpc.protobuf.internal.ProtoDescriptor
+import kotlinx.protobuf.internal.GeneratedProtoMessage
+import kotlinx.protobuf.internal.GeneratedProtoOneOfs
+import kotlinx.protobuf.internal.ProtoDescriptor
 import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlinx.rpc.internal.utils.ExperimentalRpcApi
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
