@@ -4,6 +4,9 @@
 
 package kotlinx.rpc.grpc
 
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyExhaustive
 import kotlinx.rpc.RpcProtocol
 
-public interface GrpcProtocol : RpcProtocol
+@IntentionallyExhaustive(reason = ExemptionReason.API_DESIGN) // TODO: This right?
+public sealed interface GrpcProtocol : RpcProtocol

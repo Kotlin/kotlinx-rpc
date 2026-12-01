@@ -14,10 +14,8 @@ open annotation class kotlinx.rpc.annotations/CheckedTypeAnnotation : kotlin/Ann
 }
 
 open annotation class kotlinx.rpc.annotations/RpcMeta : kotlin/Annotation { // kotlinx.rpc.annotations/RpcMeta|null[0]
-    constructor <init>(kotlin.reflect/KClass<out kotlinx.rpc/RpcProtocol>, kotlin.reflect/KClass<out kotlinx.rpc.descriptor/RpcServiceDescriptor<*, *>>) // kotlinx.rpc.annotations/RpcMeta.<init>|<init>(kotlin.reflect.KClass<out|kotlinx.rpc.RpcProtocol>;kotlin.reflect.KClass<out|kotlinx.rpc.descriptor.RpcServiceDescriptor<*,*>>){}[0]
+    constructor <init>(kotlin.reflect/KClass<out kotlinx.rpc/RpcProtocol>) // kotlinx.rpc.annotations/RpcMeta.<init>|<init>(kotlin.reflect.KClass<out|kotlinx.rpc.RpcProtocol>){}[0]
 
-    final val descriptorClass // kotlinx.rpc.annotations/RpcMeta.descriptorClass|{}descriptorClass[0]
-        final fun <get-descriptorClass>(): kotlin.reflect/KClass<out kotlinx.rpc.descriptor/RpcServiceDescriptor<*, *>> // kotlinx.rpc.annotations/RpcMeta.descriptorClass.<get-descriptorClass>|<get-descriptorClass>(){}[0]
     final val protocolClass // kotlinx.rpc.annotations/RpcMeta.protocolClass|{}protocolClass[0]
         final fun <get-protocolClass>(): kotlin.reflect/KClass<out kotlinx.rpc/RpcProtocol> // kotlinx.rpc.annotations/RpcMeta.protocolClass.<get-protocolClass>|<get-protocolClass>(){}[0]
 }

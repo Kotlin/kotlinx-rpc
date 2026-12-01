@@ -6,8 +6,10 @@ package kotlinx.rpc
 
 import kotlinx.rpc.descriptor.RpcServiceDescriptor
 import kotlinx.rpc.descriptor.serviceDescriptorOf
+import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlin.reflect.KClass
 
+@SubclassOptInRequired(InternalRpcApi::class) // TODO: This the right one?
 public interface RpcService<Protocol : RpcProtocol, Self : RpcService<Protocol, Self>> {
     public val descriptor: RpcServiceDescriptor<Protocol, Self>
     public val factory: RpcServiceStubFactory<Protocol, Self>

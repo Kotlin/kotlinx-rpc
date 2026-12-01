@@ -10,8 +10,6 @@ open annotation class kotlinx.rpc.krpc.annotations/Krpc : kotlin/Annotation { //
     constructor <init>() // kotlinx.rpc.krpc.annotations/Krpc.<init>|<init>(){}[0]
 }
 
-abstract interface kotlinx.rpc.krpc/KrpcProtocol : kotlinx.rpc/RpcProtocol // kotlinx.rpc.krpc/KrpcProtocol|null[0]
-
 abstract interface kotlinx.rpc.krpc/KrpcTransport : kotlinx.coroutines/CoroutineScope { // kotlinx.rpc.krpc/KrpcTransport|null[0]
     abstract suspend fun receive(): kotlinx.rpc.krpc/KrpcTransportMessage // kotlinx.rpc.krpc/KrpcTransport.receive|receive(){}[0]
     abstract suspend fun send(kotlinx.rpc.krpc/KrpcTransportMessage) // kotlinx.rpc.krpc/KrpcTransport.send|send(kotlinx.rpc.krpc.KrpcTransportMessage){}[0]
@@ -48,6 +46,8 @@ sealed interface kotlinx.rpc.krpc/KrpcConfig { // kotlinx.rpc.krpc/KrpcConfig|nu
             final fun <get-serialFormatInitializer>(): kotlinx.rpc.krpc.serialization/KrpcSerialFormatBuilder<*, *> // kotlinx.rpc.krpc/KrpcConfig.Server.serialFormatInitializer.<get-serialFormatInitializer>|<get-serialFormatInitializer>(){}[0]
     }
 }
+
+sealed interface kotlinx.rpc.krpc/KrpcProtocol : kotlinx.rpc/RpcProtocol // kotlinx.rpc.krpc/KrpcProtocol|null[0]
 
 sealed interface kotlinx.rpc.krpc/KrpcTransportMessage { // kotlinx.rpc.krpc/KrpcTransportMessage|null[0]
     final class BinaryMessage : kotlinx.rpc.krpc/KrpcTransportMessage { // kotlinx.rpc.krpc/KrpcTransportMessage.BinaryMessage|null[0]

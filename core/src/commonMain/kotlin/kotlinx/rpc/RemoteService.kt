@@ -6,7 +6,6 @@ package kotlinx.rpc
 
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyOpen
-import kotlinx.rpc.annotations.Rpc
 
 /**
  * Marker interface for an RPC service.
