@@ -59,7 +59,7 @@ public fun GrpcClient(
 ): GrpcClient {
     val config = GrpcClientChannelBuilderConfiguration().apply(configure)
 
-    return GrpcClient(
+    return GrpcClientImpl(
         channel = builder.applyConfig(config, explicitOnly = true).build().toKotlin(),
         messageMarshallerResolver = config.messageMarshallerResolver,
         interceptors = config.interceptors,

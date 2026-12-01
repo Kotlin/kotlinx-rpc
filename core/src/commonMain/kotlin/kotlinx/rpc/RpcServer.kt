@@ -7,7 +7,6 @@ package kotlinx.rpc
 
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyOpen
-import kotlinx.rpc.annotations.Rpc
 import kotlin.reflect.KClass
 
 /**

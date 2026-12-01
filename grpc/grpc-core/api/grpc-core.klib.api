@@ -87,7 +87,7 @@ abstract interface kotlinx.rpc.grpc/GrpcCompression { // kotlinx.rpc.grpc/GrpcCo
     }
 }
 
-abstract interface kotlinx.rpc.grpc/GrpcProtocol : kotlinx.rpc/RpcProtocol // kotlinx.rpc.grpc/GrpcProtocol|null[0]
+sealed interface kotlinx.rpc.grpc/GrpcProtocol : kotlinx.rpc/RpcProtocol // kotlinx.rpc.grpc/GrpcProtocol|null[0]
 
 final class <#A: kotlin/Any?, #B: kotlin/Any?> kotlinx.rpc.grpc.descriptor/GrpcMethodDescriptor { // kotlinx.rpc.grpc.descriptor/GrpcMethodDescriptor|null[0]
     final val methodType // kotlinx.rpc.grpc.descriptor/GrpcMethodDescriptor.methodType|{}methodType[0]

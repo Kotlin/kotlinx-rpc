@@ -4,4 +4,8 @@
 
 package kotlinx.rpc
 
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyOpen
+
+@IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
 public interface RpcProtocol

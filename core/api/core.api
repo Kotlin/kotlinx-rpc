@@ -63,7 +63,6 @@ public abstract interface annotation class kotlinx/rpc/annotations/CheckedTypeAn
 }
 
 public abstract interface annotation class kotlinx/rpc/annotations/RpcMeta : java/lang/annotation/Annotation {
-	public abstract fun descriptorClass ()Ljava/lang/Class;
 	public abstract fun protocolClass ()Ljava/lang/Class;
 }
 

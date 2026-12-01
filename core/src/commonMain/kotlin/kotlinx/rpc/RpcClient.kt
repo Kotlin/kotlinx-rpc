@@ -11,10 +11,13 @@ import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlin.concurrent.atomics.incrementAndFetch
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyOpen
+import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import kotlinx.rpc.internal.rpcInternalKClass
 import kotlin.reflect.KClass
 import kotlin.reflect.KType
 
+@IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
+@IntentionallyWithoutEqualsHashCodeOrToString(description = "Revisit before 1.0")
 public abstract class RpcClient<Protocol : RpcProtocol> {
     @OptIn(ExperimentalAtomicApi::class)
     private val serviceIdCounter: AtomicLong = AtomicLong(0)
@@ -38,10 +41,12 @@ public abstract class RpcClient<Protocol : RpcProtocol> {
     ): T
 }
 
+@IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
 public interface RpcUnaryResponseCaller<Protocol : RpcProtocol> {
     public suspend fun <Service : RpcService<Protocol, Service>, T> callWithUnaryResponse(call: RpcCall<Protocol, Service>): T
 }
 
+@IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
 public interface RpcFlowResponseCaller<Protocol : RpcProtocol> {
     public fun <Service : RpcService<Protocol, Service>, T> callWithFlowResponse(call: RpcCall<Protocol, Service>): Flow<T>
 }
