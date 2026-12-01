@@ -4,7 +4,6 @@
 
 package kotlinx.rpc.codegen.extension
 
-import kotlinx.rpc.codegen.VersionSpecificApiImpl.asConstValueVS
 import kotlinx.rpc.codegen.common.RpcClassId
 import org.jetbrains.kotlin.cli.common.messages.MessageCollector
 import org.jetbrains.kotlin.descriptors.DescriptorVisibilities
@@ -27,7 +26,6 @@ import org.jetbrains.kotlin.ir.builders.irTrue
 import org.jetbrains.kotlin.ir.builders.irWhen
 import org.jetbrains.kotlin.ir.declarations.IrClass
 import org.jetbrains.kotlin.ir.declarations.IrDeclarationOrigin
-import org.jetbrains.kotlin.ir.declarations.IrFile
 import org.jetbrains.kotlin.ir.declarations.IrValueParameter
 import org.jetbrains.kotlin.ir.declarations.IrVariable
 import org.jetbrains.kotlin.ir.expressions.IrCall
@@ -39,7 +37,6 @@ import org.jetbrains.kotlin.ir.expressions.impl.IrGetEnumValueImpl
 import org.jetbrains.kotlin.ir.expressions.impl.IrGetObjectValueImpl
 import org.jetbrains.kotlin.ir.expressions.impl.IrGetValueImpl
 import org.jetbrains.kotlin.ir.symbols.IrClassSymbol
-import org.jetbrains.kotlin.ir.types.IrSimpleType
 import org.jetbrains.kotlin.ir.types.IrType
 import org.jetbrains.kotlin.ir.types.classFqName
 import org.jetbrains.kotlin.ir.types.classOrFail
@@ -50,6 +47,7 @@ import org.jetbrains.kotlin.ir.types.makeNullable
 import org.jetbrains.kotlin.ir.types.starProjectedType
 import org.jetbrains.kotlin.ir.types.typeWith
 import org.jetbrains.kotlin.ir.util.constructors
+import org.jetbrains.kotlin.ir.util.copyTo
 import org.jetbrains.kotlin.ir.util.dumpKotlinLike
 import org.jetbrains.kotlin.ir.util.file
 import org.jetbrains.kotlin.ir.util.getAnnotation
@@ -76,11 +74,12 @@ internal class GrpcStubGenerator(
         ?: error("Expected @Grpc annotation on ${declaration.fqName}")
 
     // if the protoPackage is not set by the annotation, we use the service kotlin package name
-    private val protoPackage: String = vsApi { grpcAnnotation.valueArgumentAtVS(0)?.assertConstString() }?.trim()
+    val protoPackage = grpcAnnotation.arguments.getOrNull(0)?.assertConstString()
         ?: declaration.service.packageFqName?.asString().orEmpty()
 
     // if the protoServiceName is set in the @Grpc annotation, we use it instead of the service's class name
-    private val simpleName: String = vsApi { grpcAnnotation.valueArgumentAtVS(1)?.assertConstString() }?.takeIf { it.isNotBlank() }
+    val simpleName = grpcAnnotation.arguments.getOrNull(1)?.assertConstString()
+        ?.takeIf { it.isNotBlank() }
         ?: declaration.simpleName
 
     // the name of the service based on the proto file (or @Grpc annotation)
@@ -115,10 +114,9 @@ internal class GrpcStubGenerator(
         }.apply delegate@{
             overriddenSymbols = listOf(ctx.functions.grpcServiceDescriptorDelegate.symbol)
 
-            vsApi {
-                dispatchReceiverParameterVS = stubCompanionObjectThisReceiver
-                    .copyToVS(this@delegate, origin = IrDeclarationOrigin.DEFINED)
-            }
+            addDispatchReceiver(
+                stubCompanionObjectThisReceiver.copyTo(this@delegate, origin = IrDeclarationOrigin.DEFINED)
+            )
 
             val resolver = addValueParameter {
                 name = Name.identifier("resolver")
@@ -232,13 +230,11 @@ internal class GrpcStubGenerator(
         val methodDescriptorType = ctx.grpcPlatformMethodDescriptor(declaration.stubClass.file)
             .typeWith(requestType, responseType)
 
-        return vsApi {
-            irCall(
-                type = methodDescriptorType,
-                callee = ctx.functions.methodDescriptor,
-                typeArgumentsCount = 2,
-            )
-        }.apply {
+        return irCall(
+            type = methodDescriptorType,
+            callee = ctx.functions.methodDescriptor,
+            typeArgumentsCount = 2,
+        ).apply {
             arguments {
                 types {
                     +requestType
@@ -249,9 +245,10 @@ internal class GrpcStubGenerator(
                     .getAnnotation(RpcClassId.grpcMethodAnnotation.asSingleFqName())
 
                 // the name from @Grpc.Method if set, otherwise the function name
-                val grpcName = vsApi {
-                    grpcMethodAnnotation?.getValueArgumentVS(Name.identifier("name"))
-                }?.asConstValueVS(String::class)?.takeIf { it.isNotBlank() } ?: method.name
+                val grpcName = grpcMethodAnnotation?.valueArgumentByName(Name.identifier("name"))
+                    ?.asConstValue(String::class)
+                    ?.takeIf { it.isNotBlank() }
+                    ?: method.name
 
                 values {
                     // fullMethodName
@@ -291,23 +288,20 @@ internal class GrpcStubGenerator(
                     // schemaDescriptor
                     +nullConst(ctx.anyNullable)
 
-                    val idempotent = vsApi {
-                        grpcMethodAnnotation?.getValueArgumentVS(Name.identifier("idempotent"))
-                    }?.asConstValueVS(Boolean::class) ?: false
+                    val idempotent = grpcMethodAnnotation?.valueArgumentByName(Name.identifier("idempotent"))
+                        ?.asConstValue(Boolean::class) ?: false
 
                     // idempotent
                     +booleanConst(idempotent)
 
-                    val safe = vsApi {
-                        grpcMethodAnnotation?.getValueArgumentVS(Name.identifier("safe"))
-                    }?.asConstValueVS(Boolean::class) ?: false
+                    val safe = grpcMethodAnnotation?.valueArgumentByName(Name.identifier("safe"))
+                        ?.asConstValue(Boolean::class) ?: false
 
                     // safe
                     +booleanConst(safe)
 
-                    val sampledToLocalTracing = vsApi {
-                        grpcMethodAnnotation?.getValueArgumentVS(Name.identifier("sampledToLocalTracing"))
-                    }?.asConstValueVS(Boolean::class) ?: true
+                    val sampledToLocalTracing = grpcMethodAnnotation?.valueArgumentByName(Name.identifier("sampledToLocalTracing"))
+                        ?.asConstValue(Boolean::class) ?: true
 
                     // sampledToLocalTracing
                     +booleanConst(sampledToLocalTracing)
@@ -384,13 +378,11 @@ internal class GrpcStubGenerator(
             )
         } else {
             val marshallerType = ctx.grpcMarshaller.typeWith(messageType)
-            val marshallerCall = vsApi {
-                irCall(
-                    type = marshallerType.makeNullable(),
-                    callee = ctx.functions.grpcMarshallerResolverResolveOrNull.symbol,
-                    typeArgumentsCount = 0,
-                )
-            }.apply {
+            val marshallerCall = irCall(
+                type = marshallerType.makeNullable(),
+                callee = ctx.functions.grpcMarshallerResolverResolveOrNull.symbol,
+                typeArgumentsCount = 0,
+            ).apply {
                 arguments {
                     dispatchReceiver = IrGetValueImpl(
                         startOffset = UNDEFINED_OFFSET,
@@ -422,7 +414,7 @@ internal class GrpcStubGenerator(
         val withMarshallerAnnotation = getAnnotation(ctx.withGrpcMarshallerAnnotation.owner.kotlinFqName)
 
         if (withMarshallerAnnotation != null) {
-            val classReference = vsApi { withMarshallerAnnotation.argumentsVS }.single() as? IrClassReference
+            val classReference = withMarshallerAnnotation.arguments.single() as? IrClassReference
                 ?: error("Expected IrClassReference for ${ctx.withGrpcMarshallerAnnotation.owner.kotlinFqName} parameter")
 
             return classReference.classType.classOrFail
@@ -501,9 +493,8 @@ internal class GrpcStubGenerator(
         }
     }
 
-    private fun IrExpression.assertConstString(): String = vsApi { asConstValueVS(String::class) }
+    private fun IrExpression.assertConstString() = asConstValue(String::class)
         ?: error("Expected IrConst of kind String, got ${dumpKotlinLike()}")
-
 
     private fun IrClass.overrideSimpleName() {
         properties.first {
