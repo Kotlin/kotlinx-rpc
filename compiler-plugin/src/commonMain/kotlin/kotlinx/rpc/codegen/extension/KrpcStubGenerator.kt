@@ -73,10 +73,10 @@ internal class KrpcStubGenerator(
         val mapType = ctx.irBuiltIns.mapClass.typeWith(keyType, valueType)
 
         val serializerReferences = declaration.methods
-            .flatMap { method -> method.arguments.map { it.type } + method.unwrappedReturnType() }
+            .flatMap { method -> method.arguments.map { it.type } + method.function.returnType.unwrapFlow() }
             .flatMap { type -> type.annotations.filter { it.type.isSerializableAnnotation() }.map { it to type } }
             .map { (annotation, type) ->
-                vsApi { annotation.argumentsVS }.singleOrNull() as? IrClassReference
+                annotation.arguments.singleOrNull() as? IrClassReference
                     ?: error("Expected single not null value parameter of KSerializer::class for @Serializable annotation on type '${type.dumpKotlinLike()}'")
             }
             // TODO: one instance per serializer class is shared by all methods of the service,
@@ -93,7 +93,7 @@ internal class KrpcStubGenerator(
             addBackingFieldUtil {
                 visibility = DescriptorVisibilities.PRIVATE
                 type = mapType
-                vsApi { isFinalVS = true }
+                isFinal = true
             }.apply {
                 initializer = factory.createExpressionBody(
                     irMapOf(
@@ -128,10 +128,10 @@ internal class KrpcStubGenerator(
             val constructor = classSymbol.owner.primaryConstructor
                 ?: error("Expected primary constructor for a serializer '${dumpKotlinLike()}'")
 
-            if (vsApi { constructor.parametersVS.isNotEmpty() }) {
+            if (constructor.parameters.isNotEmpty()) {
                 error(
                     "Primary constructor for a serializer '${dumpKotlinLike()}' can't have parameters: " +
-                        vsApi { constructor.parametersVS }.joinToString { it.dumpKotlinLike() }
+                        constructor.parameters.joinToString { it.dumpKotlinLike() }
                 )
             }
 

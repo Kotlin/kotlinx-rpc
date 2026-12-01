@@ -4,7 +4,6 @@
 
 package kotlinx.rpc.codegen.extension
 
-import kotlinx.rpc.codegen.VersionSpecificApi
 import kotlinx.rpc.codegen.common.RpcClassId
 import kotlinx.rpc.codegen.common.RpcNames
 import org.jetbrains.kotlin.backend.jvm.functionByName
@@ -41,7 +40,6 @@ import org.jetbrains.kotlin.ir.declarations.IrValueParameter
 import org.jetbrains.kotlin.ir.expressions.IrCall
 import org.jetbrains.kotlin.ir.expressions.IrClassReference
 import org.jetbrains.kotlin.ir.expressions.IrExpression
-import org.jetbrains.kotlin.ir.expressions.IrMemberAccessExpression
 import org.jetbrains.kotlin.ir.expressions.IrStatementOrigin
 import org.jetbrains.kotlin.ir.expressions.IrTypeOperator
 import org.jetbrains.kotlin.ir.expressions.impl.IrCallImpl
@@ -77,9 +75,6 @@ import org.jetbrains.kotlin.ir.util.getSimpleFunction
 import org.jetbrains.kotlin.ir.util.parentAsClass
 import org.jetbrains.kotlin.ir.util.properties
 import org.jetbrains.kotlin.ir.util.isNullable
-import org.jetbrains.kotlin.ir.util.isObject
-import org.jetbrains.kotlin.ir.util.kotlinFqName
-import org.jetbrains.kotlin.ir.util.primaryConstructor
 import org.jetbrains.kotlin.ir.util.substitute
 import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.name.SpecialNames
@@ -122,7 +117,7 @@ internal open class RpcStubGenerator(
             val rpcMeta = annotationClass.getAnnotation(RpcClassId.rpcMetaAnnotation.asSingleFqName())
                 ?: error("No RPC meta annotation found ${annotationClass.symbol}")
 
-            val protocolClass = vsApi { rpcMeta.getValueArgumentVS(RpcNames.RPC_META_PROTOCOL_CLASS) } as? IrClassReference
+            val protocolClass = rpcMeta.valueArgumentByName(RpcNames.RPC_META_PROTOCOL_CLASS) as? IrClassReference
                 ?: error("Protocol argument not found in RPC meta annotation ${annotationClass.symbol}")
 
             protocolClass.classType
@@ -236,10 +231,7 @@ internal open class RpcStubGenerator(
                 }.apply {
                     overriddenSymbols += interfaceGetter.symbol
 
-                    vsApi {
-                        dispatchReceiverParameterVS = stubClassThisReceiver
-                            .copyToVS(this@apply, origin = IrDeclarationOrigin.DEFINED)
-                    }
+                    addDispatchReceiver(stubClassThisReceiver.copyTo(this@apply, origin = IrDeclarationOrigin.DEFINED))
                 }
             }
         }
@@ -326,8 +318,9 @@ internal open class RpcStubGenerator(
                 val classThisReceiver = this@addConstructorProperty.thisReceiver
                     ?: error("Expected thisReceiver for ${this@addConstructorProperty.name.asString()}")
 
-                val receiver = vsApi { classThisReceiver.copyToVS(this@apply, origin = IrDeclarationOrigin.DEFINED) }
-                vsApi { dispatchReceiverParameterVS = receiver }
+                val receiver = classThisReceiver.copyTo(this@apply, origin = IrDeclarationOrigin.DEFINED).also {
+                    addDispatchReceiver(it)
+                }
 
                 body = irBuilder(ctx.pluginContext, symbol).irBlockBody {
                     +irReturn(irGetField(irGet(receiver), field))
@@ -630,10 +623,7 @@ internal open class RpcStubGenerator(
         }.apply {
             overriddenSymbols = listOf(overriddenCreate.symbol)
 
-            vsApi {
-                dispatchReceiverParameterVS = stubCompanionObjectThisReceiver
-                    .copyToVS(this@apply, origin = IrDeclarationOrigin.DEFINED)
-            }
+            addDispatchReceiver(stubCompanionObjectThisReceiver.copyTo(this@apply, origin = IrDeclarationOrigin.DEFINED))
 
             copyTypeParametersFrom(overriddenCreate)
 
@@ -646,7 +636,7 @@ internal open class RpcStubGenerator(
                 tp.superTypes = tp.superTypes.map { it.substitute(substitution) }
             }
 
-            val (serviceId, caller) = vsApi { overriddenCreate.valueParametersVS() }.map { param ->
+            val (serviceId, caller) = overriddenCreate.regularParameters().map { param ->
                 addValueParameter {
                     name = param.name
                     type = param.type.substitute(substitution)

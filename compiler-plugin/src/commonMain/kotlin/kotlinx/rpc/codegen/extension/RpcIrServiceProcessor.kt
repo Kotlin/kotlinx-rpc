@@ -28,13 +28,12 @@ private typealias StubGeneratorFactory = (ServiceDeclaration, RpcIrContext, Mess
 internal class RpcIrServiceProcessor(
     private val logger: MessageCollector,
 ) : IrTransformer<RpcIrContext>() {
-    override fun visitClass(declaration: IrClass, data: RpcIrContext) {
-        if (!declaration.isInterface) {
-            return
+    override fun visitClass(declaration: IrClass, data: RpcIrContext): IrStatement {
+        if (declaration.isInterface) {
+            declaration.stubGeneratorFactory()?.let { processService(declaration, data, it) }
         }
 
-        val stubGenerator = declaration.stubGeneratorFactory() ?: return
-        processService(declaration, data, stubGenerator)
+        return super.visitClass(declaration, data)
     }
 
     private fun IrClass.stubGeneratorFactory(): StubGeneratorFactory? {
@@ -44,8 +43,6 @@ internal class RpcIrServiceProcessor(
             isRpcService() -> ::RpcStubGenerator
             else -> null
         }
-
-        return super.visitClass(declaration, data)
     }
 
     private fun IrClass.isRpcService(): Boolean {
@@ -55,7 +52,7 @@ internal class RpcIrServiceProcessor(
     }
 
     private fun processService(service: IrClass, context: RpcIrContext, stubGenerator: StubGeneratorFactory) {
-        val declaration = RpcDeclarationScanner.scanServiceDeclaration(service, context, logger)
+        val declaration = RpcDeclarationScanner.scanServiceDeclaration(service, logger)
         service.implementCompanionGetters(declaration, context)
         stubGenerator(declaration, context, logger).generate()
     }
@@ -95,12 +92,14 @@ internal class RpcIrServiceProcessor(
             getter.modality = Modality.OPEN
 
             getter.body = irBuilder(ctx.pluginContext, getter.symbol).irBlockBody {
-                +irReturn(IrGetObjectValueImpl(
-                    startOffset = UNDEFINED_OFFSET,
-                    endOffset = UNDEFINED_OFFSET,
-                    type = companion.symbol.defaultType,
-                    symbol = companion.symbol,
-                ))
+                +irReturn(
+                    IrGetObjectValueImpl(
+                        startOffset = UNDEFINED_OFFSET,
+                        endOffset = UNDEFINED_OFFSET,
+                        type = companion.symbol.defaultType,
+                        symbol = companion.symbol,
+                    )
+                )
             }
         }
     }

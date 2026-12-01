@@ -30,6 +30,20 @@ internal object FirRpcServiceStubCompanionObject : GeneratedDeclarationKey() {
 internal class FirGeneratedProtoMessageCompanionObjectKey(
     val message: FirClassSymbol<*>
 ) : GeneratedDeclarationKey() {
+    override fun toString(): String {
+        return "FirGeneratedProtoMessageCompanionObjectKey.${message.classId}"
+    }
+}
+
+internal val FirBasedSymbol<*>.generatedProtoMessageCompanionObjectKey: FirGeneratedProtoMessageCompanionObjectKey?
+    get() = (origin as? FirDeclarationOrigin.Plugin)?.key as? FirGeneratedProtoMessageCompanionObjectKey
+
+internal object FirGeneratedProtoMessageCompanionObjectFunctionKey : GeneratedDeclarationKey() {
+    override fun toString(): String {
+        return "FirGeneratedProtoMessageCompanionObjectFunctionKey"
+    }
+}
+
 internal object FirRpcServiceDescriptorPropertyKey : GeneratedDeclarationKey() {
     override fun toString(): String {
         return "FirRpcServiceDescriptorPropertyKey"
@@ -47,21 +61,6 @@ internal val FirBasedSymbol<*>.isGeneratedRpcServiceDescriptorProperty: Boolean 
 
 internal val FirBasedSymbol<*>.isGeneratedRpcServiceFactoryProperty: Boolean get() =
     (origin as? FirDeclarationOrigin.Plugin)?.key == FirRpcServiceFactoryPropertyKey
-
-internal object FirGeneratedProtoMessageCompanionObject : GeneratedDeclarationKey() {
-    override fun toString(): String {
-        return "FirGeneratedProtoMessageCompanionObjectKey.${message.classId}"
-    }
-}
-
-internal val FirBasedSymbol<*>.generatedProtoMessageCompanionObjectKey: FirGeneratedProtoMessageCompanionObjectKey?
-    get() = (origin as? FirDeclarationOrigin.Plugin)?.key as? FirGeneratedProtoMessageCompanionObjectKey
-
-internal object FirGeneratedProtoMessageCompanionObjectFunctionKey : GeneratedDeclarationKey() {
-    override fun toString(): String {
-        return "FirGeneratedProtoMessageCompanionObjectFunctionKey"
-    }
-}
 
 internal class FirGeneratedProtoMessageBuilderKey(
     val message: FirClassSymbol<*>,

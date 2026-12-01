@@ -25,7 +25,7 @@ import org.jetbrains.kotlin.ir.util.kotlinFqName
  * but all user-friendly errors are expected to be thrown by frontend plugins
  */
 internal object RpcDeclarationScanner {
-    fun scanServiceDeclaration(service: IrClass, ctx: RpcIrContext, logger: MessageCollector): ServiceDeclaration {
+    fun scanServiceDeclaration(service: IrClass, logger: MessageCollector): ServiceDeclaration {
         var stubClass: IrClass? = null
 
         val simpleName = service.kotlinFqName.shortName().asString()
@@ -41,8 +41,7 @@ internal object RpcDeclarationScanner {
                         function = declaration,
                         arguments = declaration.regularParameters().memoryOptimizedMap { param ->
                             ServiceDeclaration.Method.Argument(param, param.type, param.hasDefaultValue())
-                        },
-                        ctx = ctx
+                        }
                     )
                 }
 
