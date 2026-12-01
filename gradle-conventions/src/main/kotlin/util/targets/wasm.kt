@@ -7,6 +7,7 @@ package util.targets
 import org.gradle.kotlin.dsl.invoke
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.plugin.KotlinTarget
+import org.jetbrains.kotlin.gradle.targets.js.dsl.KotlinWasmWasiTargetDsl
 import util.kmp
 import util.other.libs
 import util.setPublicArtifactId
@@ -52,7 +53,14 @@ fun KmpConfig.configureWasm() {
 
         if (wasmWasi) {
             wasmWasi {
-                nodejs()
+                if (kotlinVersion >= KotlinVersion(2, 5, 20)) {
+                    // The 2.5.20 Kotlin Gradle plugin deprecates nodejs().
+                    // Kotlin Gradle plugin <2.4.20 don't have wasmtime(), so we use reflection to avoid
+                    // compilation issues for those versions.
+                    KotlinWasmWasiTargetDsl::class.java.getMethod("wasmtime").invoke(this)
+                } else {
+                    nodejs()
+                }
 
                 binaries.library()
             }.configurePublication()
