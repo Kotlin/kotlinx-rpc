@@ -13,9 +13,9 @@ import kotlinx.rpc.codegen.checkers.util.functionParametersRecursionCheck
 import kotlinx.rpc.codegen.common.RpcClassId
 import kotlinx.rpc.codegen.getBooleanArgumentCompat
 import kotlinx.rpc.codegen.getStringArgumentCompat
+import kotlinx.rpc.codegen.reportOnValueArgumentsCompat
 import org.jetbrains.kotlin.descriptors.ClassKind
 import org.jetbrains.kotlin.diagnostics.DiagnosticReporter
-import org.jetbrains.kotlin.diagnostics.SourceElementPositioningStrategies
 import org.jetbrains.kotlin.diagnostics.reportOn
 import org.jetbrains.kotlin.fir.analysis.checkers.MppCheckerKind
 import org.jetbrains.kotlin.fir.analysis.checkers.context.CheckerContext
@@ -119,10 +119,9 @@ class FirGrpcServiceDeclarationChecker : FirRegularClassChecker(MppCheckerKind.C
                 // safe = false, idempotent = true is allowed
                 // safe = true, idempotent = false is not allowed
                 if (safe && !idempotent) {
-                    reporter.reportOn(
+                    reporter.reportOnValueArgumentsCompat(
                         source = grpcMethodAnnotation.source,
                         factory = FirGrpcDiagnostics.WRONG_SAFE_IDEMPOTENT_COMBINATION,
-                        positioningStrategy = SourceElementPositioningStrategies.VALUE_ARGUMENTS_LIST,
                     )
                 }
             }
