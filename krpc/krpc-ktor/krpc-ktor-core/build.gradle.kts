@@ -21,6 +21,17 @@ kotlin {
             }
         }
 
+        commonTest {
+            dependencies {
+                implementation(projects.krpc.krpcClient)
+                implementation(projects.krpc.krpcServer)
+                implementation(projects.krpc.krpcSerialization.krpcSerializationJson)
+
+                implementation(libs.kotlin.test)
+                implementation(libs.coroutines.test)
+            }
+        }
+
         jvmTest {
             dependencies {
                 implementation(projects.krpc.krpcSerialization.krpcSerializationJson)
