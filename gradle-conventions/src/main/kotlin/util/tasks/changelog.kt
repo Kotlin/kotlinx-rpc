@@ -19,8 +19,8 @@ import kotlin.io.path.exists
 import kotlin.io.path.readLines
 import kotlin.io.path.writeLines
 
-private val ROOT_CHANGELOG_PATH = File("CHANGELOG.md")
-private val DOCS_CHANGELOG_PATH = File("docs/pages/kotlinx-rpc/topics/changelog.md")
+private const val ROOT_CHANGELOG_PATH = "CHANGELOG.md"
+private const val DOCS_CHANGELOG_PATH = "docs/pages/kotlinx-rpc/topics/changelog.md"
 
 private val PULL_REGEX = "https://github.com/Kotlin/kotlinx-rpc/pull/(\\d+)".toRegex()
 private val COMPARE_REGEX = "https://github.com/Kotlin/kotlinx-rpc/compare/([+.\\w_-]+)".toRegex()
@@ -125,7 +125,7 @@ abstract class UpdateDocsChangelog : DefaultTask() {
 
 fun Project.registerChangelogTask() {
     tasks.register<UpdateDocsChangelog>("updateDocsChangelog") {
-        input.set(ROOT_CHANGELOG_PATH)
-        output.set(DOCS_CHANGELOG_PATH)
+        input.set(project.file(ROOT_CHANGELOG_PATH))
+        output.set(project.file(DOCS_CHANGELOG_PATH))
     }
 }

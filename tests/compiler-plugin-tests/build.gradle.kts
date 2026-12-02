@@ -4,6 +4,9 @@
 
 import org.jetbrains.kotlin.gradle.dsl.*
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+import util.csm.ProcessCsmTemplate
+import util.kotlinVersionParsed
+import java.nio.file.Path
 
 plugins {
     java
@@ -18,26 +21,58 @@ sourceSets {
     }
 }
 
+val stagedCompilerVersion = providers.gradleProperty("kotlin.test.compiler").orNull
+val testCompilerVersion = stagedCompilerVersion ?: libs.versions.kotlin.compiler.get()
+val globalRootDir: String by extra
+
+val processTestCsmTemplates = tasks.register<ProcessCsmTemplate>(
+    "processTestCsmTemplates",
+    testCompilerVersion,
+    emptyMap<String, String>(),
+    providers.provider { layout.projectDirectory.dir("src/test/templates").asFile.toPath() },
+    layout.buildDirectory.dir("generated-sources/test-csm").map { it.asFile.toPath() },
+)
+
 kotlin {
     explicitApi = ExplicitApiMode.Disabled
+    sourceSets.test {
+        kotlin.srcDir(processTestCsmTemplates.map { it.sourcesDir })
+    }
 }
 
 val testDataClasspath: Configuration by configurations.creating
 
-val globalRootDir: String by extra
-
 val testArtifacts: Configuration by configurations.creating
+
+if (stagedCompilerVersion != null) {
+    repositories {
+        maven {
+            url = uri(Path.of(globalRootDir, "build", "repo"))
+            content {
+                includeModuleByRegex("org\\.jetbrains\\.kotlinx", "kotlinx-rpc-compiler-plugin-(cli|common|k2|backend)")
+            }
+        }
+    }
+}
 
 dependencies {
     implementation(projects.core)
     implementation(projects.grpc.grpcCore)
 
-    testArtifacts(libs.kotlin.stdlib)
-    testArtifacts(libs.kotlin.stdlib.jdk8)
-    testArtifacts(libs.kotlin.reflect)
-    testArtifacts(libs.kotlin.test)
-    testArtifacts(libs.kotlin.script.runtime)
-    testArtifacts(libs.kotlin.annotations.jvm)
+    listOf<Provider<MinimalExternalModuleDependency>>(
+        libs.kotlin.stdlib.asProvider(),
+        libs.kotlin.stdlib.jdk8,
+        libs.kotlin.reflect,
+        libs.kotlin.test.asProvider(),
+        libs.kotlin.script.runtime,
+        libs.kotlin.annotations.jvm,
+    ).forEach { artifact ->
+        if (stagedCompilerVersion == null) {
+            testArtifacts(artifact)
+        } else {
+            testArtifacts("${artifact.get().module}:$testCompilerVersion")
+        }
+    }
 
     // uncomment when serialization is needed for testing again
 //    whenForIde {
@@ -50,14 +85,23 @@ dependencies {
 //
 //    testDataClasspath(libs.serialization.core)
 
-    testImplementation(libs.compiler.plugin.common)
-    testImplementation(libs.compiler.plugin.backend)
-    testImplementation(libs.compiler.plugin.k2)
-    testImplementation(libs.compiler.plugin.cli)
+    listOf(
+        libs.compiler.plugin.common,
+        libs.compiler.plugin.backend,
+        libs.compiler.plugin.k2,
+        libs.compiler.plugin.cli,
+    ).forEach { plugin ->
+        if (stagedCompilerVersion == null) {
+            testImplementation(plugin)
+        } else {
+            val module = plugin.get().module
+            testImplementation("${module.group}:kotlinx-rpc-${module.name}:$testCompilerVersion-${libs.versions.kotlinx.rpc.get()}")
+        }
+    }
 
-    testImplementation(libs.kotlin.reflect)
-    testImplementation(libs.kotlin.compiler)
-    testImplementation(libs.kotlin.compiler.test.framework)
+    testImplementation("${libs.kotlin.reflect.get().module}:$testCompilerVersion")
+    testImplementation("${libs.kotlin.compiler.asProvider().get().module}:$testCompilerVersion")
+    testImplementation("${libs.kotlin.compiler.test.framework.get().module}:$testCompilerVersion")
 
     testImplementation(libs.junit4)
 
@@ -77,16 +121,41 @@ dependencies {
     testDataClasspath(libs.coroutines.core)
 }
 
+val testWorkspace = layout.buildDirectory.dir("test-workspaces/$testCompilerVersion")
+val prepareCompilerTestData by tasks.registering(Sync::class) {
+    into(testWorkspace)
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    into("src/testData") {
+        val compilerVersion = testCompilerVersion.kotlinVersionParsed()
+        if (!compilerVersion.isAtLeast(2, 4)) {
+            from("src/testDataVersions/2.3")
+        }
+        from("src/testData")
+        if (!compilerVersion.isAtLeast(2, 4, 20)) {
+            rename("(.*)\\.ir\\.txt", "$1.fir.ir.txt")
+        }
+    }
+}
+
 val updateTestData = (project.findProperty("kotlin.test.update.test.data") as? String) ?: "false"
 
 tasks.test {
-    dependsOn(tasks.getByName("jar"))
+    val testJar = tasks.jar
+    dependsOn(testJar)
     dependsOn(project(":core").tasks.getByName("jvmJar"))
     dependsOn(project(":utils").tasks.getByName("jvmJar"))
     dependsOn(project(":krpc:krpc-core").tasks.getByName("jvmJar"))
     dependsOn(project(":protobuf:protobuf-lite").tasks.getByName("jvmJar"))
     dependsOn(project(":tests:compiler-plugin-tests:compiler-plugin-protos").tasks.getByName("jvmJar"))
-    dependsOn("generateTests")
+    if (stagedCompilerVersion == null) {
+        dependsOn("generateTests")
+    } else {
+        dependsOn(prepareCompilerTestData)
+        workingDir(testWorkspace)
+        inputs.dir(prepareCompilerTestData.map { it.destinationDir })
+            .ignoreEmptyDirectories()
+            .withPathSensitivity(PathSensitivity.RELATIVE)
+    }
 
     inputs.dir("src/testData")
         .ignoreEmptyDirectories()
@@ -99,6 +168,7 @@ tasks.test {
     systemProperty("idea.home.path", rootDir)
 
     systemPropertyLogged("kotlinx.rpc.globalRootDir", globalRootDir)
+    systemPropertyLogged("kotlinx.rpc.test.jar", testJar.get().archiveFile.get().asFile)
     systemPropertyLogged("kotlin.test.update.test.data", updateTestData)
 
     setJarPathAsProperty("org.jetbrains.kotlin.test.kotlin-stdlib", "kotlin-stdlib")
@@ -129,7 +199,7 @@ val generateTests = tasks.register<JavaExec>("generateTests") {
 val isCI = System.getenv("TEAMCITY_VERSION") != null || System.getenv("GITHUB_ACTIONS") != null
 
 tasks.named<KotlinCompile>("compileTestKotlin").configure {
-    if (!isCI) {
+    if (!isCI && stagedCompilerVersion == null) {
         finalizedBy(generateTests)
     }
 }

@@ -85,4 +85,13 @@
         </code-block>
         These dependencies are managed automatically, and should not be used explicitly.
     </chapter>
+    <chapter title="gRPC development release" id="grpc-dev-versions">
+        <p>%grpc-dev-version% supports these Kotlin versions:</p>
+        <list>
+            <li>2.3.0, 2.3.10, 2.3.20, 2.3.21</li>
+            <li>2.4.0, 2.4.10, 2.4.20, 2.4.21</li>
+            <li>2.5.0</li>
+        </list>
+        <p>The Gradle plugin selects compiler plugin artifacts that match your Kotlin version.</p>
+    </chapter>
 </topic>

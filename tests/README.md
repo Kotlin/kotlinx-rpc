@@ -6,7 +6,7 @@ None of these modules are published -- they exist solely for verification. All J
 
 ### Updating compiler plugin test expectations
 
-Set the Gradle property to auto-update `.fir.txt` / `.fir.ir.txt` golden files:
+Set the Gradle property to auto-update `.fir.txt` and `.ir.txt` golden files:
 ```bash
 ./gradlew :tests:compiler-plugin-tests:test -Pkotlin.test.update.test.data=true
 ```
@@ -30,7 +30,7 @@ Tests use Kotlin's compiler test framework (`kotlin-compiler-test-framework`). T
 
 ### Test data format
 
-- **Box tests** (`src/testData/box/*.kt`): Compile-and-run tests. Must define a `fun box(): String` returning `"OK"` on success. Golden files: `*.fir.txt`, `*.fir.ir.txt`
+- **Box tests** (`src/testData/box/*.kt`): Compile-and-run tests. Must define a `fun box(): String` returning `"OK"` on success. Golden files: `*.fir.txt`, `*.ir.txt`
 - **Diagnostic tests** (`src/testData/diagnostics/*.kt`): FIR frontend diagnostics. Expected errors/warnings inline as `<!DIAGNOSTIC_NAME!>code<!>`. Golden file: `*.fir.txt`
 - Pipeline directive: `// RUN_PIPELINE_TILL: BACKEND` (box) or `// RUN_PIPELINE_TILL: FRONTEND` (diagnostics)
 
@@ -39,7 +39,7 @@ Tests use Kotlin's compiler test framework (`kotlin-compiler-test-framework`). T
 1. Add a `.kt` file in `src/testData/box/` or `src/testData/diagnostics/`
 2. Run `./gradlew :tests:compiler-plugin-tests:generateTests` to regenerate the test suite
 3. Run with `-Pkotlin.test.update.test.data=true` to generate initial golden files
-4. Verify the generated `.fir.txt` / `.fir.ir.txt` are correct
+4. Verify the generated `.fir.txt` and `.ir.txt` are correct
 
 ## Generated code — Do not edit manually
 

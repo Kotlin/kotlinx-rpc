@@ -12,10 +12,10 @@ Use `running_gradle_tests` skill for tests:
 - All compiler plugin tests: `:tests:compiler-plugin-tests:test`
 - Single box test (codegen): `:tests:compiler-plugin-tests:test --tests "*BoxTestGenerated.testSimple"`
 - Single diagnostic test: `:tests:compiler-plugin-tests:test --tests "*DiagnosticTestGenerated.testRpcService"`
-- Update expected `.fir.txt` / `.fir.ir.txt` outputs after changing codegen: `:tests:compiler-plugin-tests:test -Dkotlin.test.update.test.data=true`
+- Update expected `.fir.txt` and `.ir.txt` outputs after changing codegen: `:tests:compiler-plugin-tests:test -Pkotlin.test.update.test.data=true`
 
 Test data lives in `tests/compiler-plugin-tests/src/testData/`:
-- `box/*.kt` -- Black-box codegen tests. Must define `fun box(): String` returning `"OK"`. Paired with `.fir.txt` and `.fir.ir.txt` expected outputs.
+- `box/*.kt` -- Black-box codegen tests. Must define `fun box(): String` returning `"OK"`. Paired with `.fir.txt` and `.ir.txt` expected outputs.
 - `diagnostics/*.kt` -- FIR diagnostic tests. Use `<!DIAGNOSTIC_NAME!>code<!>` markers for expected errors. Paired with `.fir.txt` expected output.
 
 Directives: `// RUN_PIPELINE_TILL: BACKEND` (full pipeline) or `// RUN_PIPELINE_TILL: FRONTEND` (FIR only).
@@ -37,7 +37,16 @@ Protocol-specific codegen and diagnostics details live alongside each protocol m
 
 ## Version Compatibility
 
-See `verify-compiler-plugin-compatibility` skill.
+See the `verify-compiler-plugin-compatibility` skill.
+
+The gRPC release uses one set of four compiler plugin artifacts per Kotlin version.
+Build and stage a set with `publishAllPublicationsToBuildRepoRepository` in the
+`compiler-plugin` build. Set `-Pkotlin.compiler=<version>` to select the compiler.
+
+Run `:tests:compiler-plugin-tests:test -Pkotlin.test.compiler=<version>` from
+the root build to test a staged set with the matching Kotlin test framework.
+The build reads the artifacts from `build/repo` and puts version-specific test
+data in `tests/compiler-plugin-tests/build/test-workspaces/<version>`.
 
 ## Compiler internals investigation tip
 
