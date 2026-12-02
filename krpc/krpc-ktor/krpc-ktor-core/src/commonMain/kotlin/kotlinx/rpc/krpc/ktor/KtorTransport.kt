@@ -14,6 +14,18 @@ import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlinx.rpc.krpc.KrpcTransport
 import kotlinx.rpc.krpc.KrpcTransportMessage
 
+/**
+ * Whether [KtorTransport] should explicitly cancel the underlying [WebSocketSession] when a close
+ * frame or channel failure is observed.
+ *
+ * Enabled on JS and WasmJS, where Ktor's `JsWebSocketSession` closes `incoming` and cancels
+ * `outgoing` on remote close/error without cancelling the session's coroutine job.
+ * Disabled on JVM and Native, where Ktor's `DefaultWebSocketSession` finishes its own close
+ * handshake (which may still be waiting to flush a close reply on a backpressured writer) before
+ * cancelling the session job itself.
+ */
+internal expect val shouldCancelSessionOnCloseOrFailure: Boolean
+
 @InternalRpcApi
 public class KtorTransport(
     private val webSocketSession: WebSocketSession,
@@ -36,12 +48,14 @@ public class KtorTransport(
                 }
             }
         } catch (e: CancellationException) {
-            if (currentCoroutineContext().isActive) {
+            if (shouldCancelSessionOnCloseOrFailure && currentCoroutineContext().isActive) {
                 webSocketSession.cancel(e)
             }
             throw e
         } catch (e: Exception) {
-            webSocketSession.cancel("WebSocket send failed", e)
+            if (shouldCancelSessionOnCloseOrFailure) {
+                webSocketSession.cancel("WebSocket send failed", e)
+            }
             throw e
         }
     }
@@ -55,12 +69,14 @@ public class KtorTransport(
         val message = try {
             webSocketSession.incoming.receive()
         } catch (e: CancellationException) {
-            if (currentCoroutineContext().isActive) {
+            if (shouldCancelSessionOnCloseOrFailure && currentCoroutineContext().isActive) {
                 webSocketSession.cancel(e)
             }
             throw e
         } catch (e: Exception) {
-            webSocketSession.cancel("WebSocket receive failed", e)
+            if (shouldCancelSessionOnCloseOrFailure) {
+                webSocketSession.cancel("WebSocket receive failed", e)
+            }
             throw e
         }
 
@@ -76,7 +92,9 @@ public class KtorTransport(
             is Frame.Close -> {
                 val reason = message.readReason()
                 val cause = CancellationException("WebSocket closed: $reason")
-                webSocketSession.cancel(cause)
+                if (shouldCancelSessionOnCloseOrFailure) {
+                    webSocketSession.cancel(cause)
+                }
                 throw cause
             }
 

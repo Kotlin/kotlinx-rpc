@@ -4,6 +4,7 @@
 
 package kotlinx.rpc.krpc.ktor
 
+import io.ktor.utils.io.InternalAPI
 import io.ktor.websocket.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.channels.Channel
@@ -55,10 +56,10 @@ private class TestKtorServer(
     transport: KtorTransport,
 ) : KrpcServer(config, transport)
 
-private class JsLikeWebSocketSession(
+internal class FakeWebSocketSession(
     parentContext: CoroutineContext,
-    private val incomingChannel: Channel<Frame> = Channel(Channel.UNLIMITED),
-    private val outgoingChannel: Channel<Frame> = Channel(Channel.UNLIMITED),
+    val incomingChannel: Channel<Frame> = Channel(Channel.UNLIMITED),
+    val outgoingChannel: Channel<Frame> = Channel(Channel.UNLIMITED),
 ) : WebSocketSession {
     override val coroutineContext: CoroutineContext = parentContext + Job(parentContext[Job])
 
@@ -106,15 +107,15 @@ private class JsLikeWebSocketSession(
     }
 }
 
-private fun createPairedSessions(parentContext: CoroutineContext): Pair<JsLikeWebSocketSession, JsLikeWebSocketSession> {
+private fun createPairedSessions(parentContext: CoroutineContext): Pair<FakeWebSocketSession, FakeWebSocketSession> {
     val clientToServer = Channel<Frame>(Channel.UNLIMITED)
     val serverToClient = Channel<Frame>(Channel.UNLIMITED)
-    val clientSession = JsLikeWebSocketSession(
+    val clientSession = FakeWebSocketSession(
         parentContext = parentContext,
         incomingChannel = serverToClient,
         outgoingChannel = clientToServer,
     )
-    val serverSession = JsLikeWebSocketSession(
+    val serverSession = FakeWebSocketSession(
         parentContext = parentContext,
         incomingChannel = clientToServer,
         outgoingChannel = serverToClient,
@@ -123,6 +124,86 @@ private fun createPairedSessions(parentContext: CoroutineContext): Pair<JsLikeWe
 }
 
 class KtorTransportCloseTest {
+    @Test
+    fun testTextAndBinaryFramesDeliveredWithoutCancellingSession() = runTest {
+        val incoming = Channel<Frame>(Channel.UNLIMITED)
+        val outgoing = Channel<Frame>(Channel.UNLIMITED)
+        val session = FakeWebSocketSession(coroutineContext, incoming, outgoing)
+        val transport = KtorTransport(session)
+
+        incoming.send(Frame.Text("hello"))
+        incoming.send(Frame.Binary(true, byteArrayOf(1, 2, 3)))
+
+        val textMessage = assertIs<KrpcTransportMessage.StringMessage>(transport.receive())
+        assertEquals("hello", textMessage.value)
+
+        val binaryMessage = assertIs<KrpcTransportMessage.BinaryMessage>(transport.receive())
+        assertContentEquals(byteArrayOf(1, 2, 3), binaryMessage.value)
+
+        transport.send(KrpcTransportMessage.StringMessage("reply"))
+        transport.send(KrpcTransportMessage.BinaryMessage(byteArrayOf(4, 5)))
+
+        assertEquals("reply", assertIs<Frame.Text>(outgoing.receive()).readText())
+        assertContentEquals(byteArrayOf(4, 5), assertIs<Frame.Binary>(outgoing.receive()).readBytes())
+
+        assertTrue(session.coroutineContext.job.isActive)
+        session.cancel()
+    }
+
+    @Test
+    fun testUnsupportedFrameThrowsIllegalStateWithoutCancellingSession() = runTest {
+        val incoming = Channel<Frame>(Channel.UNLIMITED)
+        val session = FakeWebSocketSession(coroutineContext, incomingChannel = incoming)
+        val transport = KtorTransport(session)
+
+        incoming.send(Frame.Ping(byteArrayOf()))
+
+        assertFailsWith<IllegalStateException> {
+            transport.receive()
+        }
+        assertTrue(session.coroutineContext.job.isActive)
+        session.cancel()
+    }
+
+    @Test
+    fun testCallerCancellationDuringReceiveDoesNotCancelSession() = runTest {
+        val session = FakeWebSocketSession(coroutineContext)
+        val transport = KtorTransport(session)
+        val entered = CompletableDeferred<Unit>()
+
+        val reader = launch {
+            entered.complete(Unit)
+            transport.receive()
+        }
+        entered.await()
+        reader.cancelAndJoin()
+
+        assertTrue(session.coroutineContext.job.isActive)
+        session.cancel()
+    }
+
+    @Test
+    fun testCallerCancellationDuringSendDoesNotCancelSession() = runTest {
+        val session = FakeWebSocketSession(
+            parentContext = coroutineContext,
+            outgoingChannel = Channel(Channel.RENDEZVOUS),
+        )
+        val transport = KtorTransport(session)
+        val entered = CompletableDeferred<Unit>()
+
+        val sender = launch {
+            entered.complete(Unit)
+            transport.send(KrpcTransportMessage.StringMessage("blocked"))
+        }
+        entered.await()
+        sender.cancelAndJoin()
+
+        assertTrue(session.coroutineContext.job.isActive)
+        session.cancel()
+    }
+}
+
+abstract class JsWasmKtorTransportCloseTestBase {
     private val clientConfig = rpcClientConfig {
         serialization {
             json()
@@ -240,7 +321,7 @@ class KtorTransportCloseTest {
 
     @Test
     fun testClosedIncomingWithoutCloseFrameCancelsTransport() = runTest {
-        val session = JsLikeWebSocketSession(coroutineContext)
+        val session = FakeWebSocketSession(coroutineContext)
         val transport = KtorTransport(session)
 
         session.simulateIncomingCloseWithoutFrame()
@@ -253,7 +334,7 @@ class KtorTransportCloseTest {
 
     @Test
     fun testCancelledIncomingCancelsTransport() = runTest {
-        val session = JsLikeWebSocketSession(coroutineContext)
+        val session = FakeWebSocketSession(coroutineContext)
         val transport = KtorTransport(session)
 
         session.simulateIncomingCancel()
@@ -267,7 +348,7 @@ class KtorTransportCloseTest {
 
     @Test
     fun testCancelledOutgoingCancelsTransport() = runTest {
-        val session = JsLikeWebSocketSession(coroutineContext)
+        val session = FakeWebSocketSession(coroutineContext)
         val transport = KtorTransport(session)
 
         session.simulateOutgoingCancel()
@@ -278,82 +359,82 @@ class KtorTransportCloseTest {
         currentCoroutineContext().ensureActive()
         assertTrue(session.coroutineContext.job.isCancelled)
     }
+}
 
+abstract class DefaultWebSocketHandshakeTestBase {
+    @OptIn(InternalAPI::class)
     @Test
-    fun testTextAndBinaryFramesDeliveredWithoutCancellingSession() = runTest {
-        val incoming = Channel<Frame>(Channel.UNLIMITED)
-        val outgoing = Channel<Frame>(Channel.UNLIMITED)
-        val session = JsLikeWebSocketSession(coroutineContext, incoming, outgoing)
-        val transport = KtorTransport(session)
-
-        incoming.send(Frame.Text("hello"))
-        incoming.send(Frame.Binary(true, byteArrayOf(1, 2, 3)))
-
-        val textMessage = assertIs<KrpcTransportMessage.StringMessage>(transport.receive())
-        assertEquals("hello", textMessage.value)
-
-        val binaryMessage = assertIs<KrpcTransportMessage.BinaryMessage>(transport.receive())
-        assertContentEquals(byteArrayOf(1, 2, 3), binaryMessage.value)
-
-        transport.send(KrpcTransportMessage.StringMessage("reply"))
-        transport.send(KrpcTransportMessage.BinaryMessage(byteArrayOf(4, 5)))
-
-        assertEquals("reply", assertIs<Frame.Text>(outgoing.receive()).readText())
-        assertContentEquals(byteArrayOf(4, 5), assertIs<Frame.Binary>(outgoing.receive()).readBytes())
-
-        assertTrue(session.coroutineContext.job.isActive)
-        session.cancel()
-    }
-
-    @Test
-    fun testUnsupportedFrameThrowsIllegalStateWithoutCancellingSession() = runTest {
-        val incoming = Channel<Frame>(Channel.UNLIMITED)
-        val session = JsLikeWebSocketSession(coroutineContext, incomingChannel = incoming)
-        val transport = KtorTransport(session)
-
-        incoming.send(Frame.Ping(byteArrayOf()))
-
-        assertFailsWith<IllegalStateException> {
-            transport.receive()
-        }
-        assertTrue(session.coroutineContext.job.isActive)
-        session.cancel()
-    }
-
-    @Test
-    fun testCallerCancellationDuringReceiveDoesNotCancelSession() = runTest {
-        val session = JsLikeWebSocketSession(coroutineContext)
-        val transport = KtorTransport(session)
-        val entered = CompletableDeferred<Unit>()
-
-        val reader = launch {
-            entered.complete(Unit)
-            transport.receive()
-        }
-        entered.await()
-        reader.cancelAndJoin()
-
-        assertTrue(session.coroutineContext.job.isActive)
-        session.cancel()
-    }
-
-    @Test
-    fun testCallerCancellationDuringSendDoesNotCancelSession() = runTest {
-        val session = JsLikeWebSocketSession(
+    fun testBackpressuredOutgoingCompletesGoingAwayCloseHandshake() = runTest {
+        val rawSession = FakeWebSocketSession(
             parentContext = coroutineContext,
+            incomingChannel = Channel(Channel.UNLIMITED),
             outgoingChannel = Channel(Channel.RENDEZVOUS),
         )
-        val transport = KtorTransport(session)
-        val entered = CompletableDeferred<Unit>()
+        val defaultSession = DefaultWebSocketSession(rawSession)
+        defaultSession.start()
+        val transport = KtorTransport(defaultSession)
 
-        val sender = launch {
-            entered.complete(Unit)
-            transport.send(KrpcTransportMessage.StringMessage("blocked"))
+        // Enqueue an outgoing frame that blocks runOutgoingProcessor on the backpressured rawOutgoing channel.
+        transport.send(KrpcTransportMessage.StringMessage("in-flight"))
+
+        val receiveResult = async {
+            assertFailsWith<ClosedReceiveChannelException> {
+                transport.receive()
+            }
         }
-        entered.await()
-        sender.cancelAndJoin()
 
-        assertTrue(session.coroutineContext.job.isActive)
-        session.cancel()
+        // Peer initiates close with GOING_AWAY while our writer is still backpressured.
+        val expectedReason = CloseReason(CloseReason.Codes.GOING_AWAY, "Server restart")
+        rawSession.incomingChannel.send(Frame.Close(expectedReason))
+
+        // Ktor's incoming processor enqueues Frame.Close(GOING_AWAY) into outgoing and closes incoming immediately.
+        withTimeout(5.seconds) {
+            receiveResult.await()
+        }
+
+        // KtorTransport must not cancel the session before Ktor's outgoing processor sends the close reply.
+        assertTrue(defaultSession.coroutineContext.job.isActive)
+
+        // Drain the backpressured outgoing channel and verify the GOING_AWAY close reply is delivered.
+        withTimeout(5.seconds) {
+            val inFlightFrame = assertIs<Frame.Text>(rawSession.outgoingChannel.receive())
+            assertEquals("in-flight", inFlightFrame.readText())
+
+            val closeReply = assertIs<Frame.Close>(rawSession.outgoingChannel.receive())
+            assertEquals(expectedReason, closeReply.readReason())
+        }
+
+        // Simulate the underlying socket writer closing after sending the close reply frame so
+        // DefaultWebSocketSession's raw.close() completes and finishes the session job.
+        rawSession.outgoingChannel.cancel()
+        rawSession.incomingChannel.close()
+
+        withTimeout(5.seconds) {
+            defaultSession.coroutineContext.job.join()
+        }
+        assertTrue(defaultSession.coroutineContext.job.isCompleted)
+        rawSession.cancel()
+    }
+
+    @Test
+    fun testChannelFailureDoesNotForceCancelSession() = runTest {
+        val closedIncomingSession = FakeWebSocketSession(coroutineContext)
+        val closedIncomingTransport = KtorTransport(closedIncomingSession)
+        closedIncomingSession.simulateIncomingCloseWithoutFrame()
+        assertFailsWith<ClosedReceiveChannelException> {
+            closedIncomingTransport.receive()
+        }
+        assertTrue(closedIncomingSession.coroutineContext.job.isActive)
+        closedIncomingSession.cancel()
+
+        val cancelledOutgoingSession = FakeWebSocketSession(coroutineContext)
+        val cancelledOutgoingTransport = KtorTransport(cancelledOutgoingSession)
+        cancelledOutgoingSession.simulateOutgoingCancel()
+        assertFailsWith<CancellationException> {
+            cancelledOutgoingTransport.send(KrpcTransportMessage.StringMessage("payload"))
+        }
+        currentCoroutineContext().ensureActive()
+        assertTrue(cancelledOutgoingSession.coroutineContext.job.isActive)
+        cancelledOutgoingSession.cancel()
     }
 }
