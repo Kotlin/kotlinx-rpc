@@ -4,11 +4,8 @@ This page contains all changes throughout releases of the library.
 
 ## 0.11.0-grpc-191
 
-
-**Full Changelog**: [0.11.0-grpc-190...0.11.0-grpc-191](https://github.com/Kotlin/kotlinx-rpc/compare/0.11.0-grpc-190...0.11.0-grpc-191)
 - Support Kotlin 2.3.0 through 2.5.0 for gRPC.
 - Build the library with Kotlin 2.4.20.
-
 
 ## 0.11.0-grpc-190
 > Published 17 Sep 2026
