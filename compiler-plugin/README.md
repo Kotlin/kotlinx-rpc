@@ -37,16 +37,7 @@ Protocol-specific codegen and diagnostics details live alongside each protocol m
 
 ## Version Compatibility
 
-See the `verify-compiler-plugin-compatibility` skill.
-
-The gRPC release uses one set of four compiler plugin artifacts per Kotlin version.
-Build and stage a set with `publishAllPublicationsToBuildRepoRepository` in the
-`compiler-plugin` build. Set `-Pkotlin.compiler=<version>` to select the compiler.
-
-Run `:tests:compiler-plugin-tests:test -Pkotlin.test.compiler=<version>` from
-the root build to test a staged set with the matching Kotlin test framework.
-The build reads the artifacts from `build/repo` and puts version-specific test
-data in `tests/compiler-plugin-tests/build/test-workspaces/<version>`.
+See `verify-compiler-plugin-compatibility` skill.
 
 ## Compiler internals investigation tip
 

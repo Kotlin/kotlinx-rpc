@@ -19,8 +19,8 @@ import kotlin.io.path.exists
 import kotlin.io.path.readLines
 import kotlin.io.path.writeLines
 
-private const val ROOT_CHANGELOG_PATH = "CHANGELOG.md"
-private const val DOCS_CHANGELOG_PATH = "docs/pages/kotlinx-rpc/topics/changelog.md"
+private val ROOT_CHANGELOG_PATH = File("CHANGELOG.md")
+private val DOCS_CHANGELOG_PATH = File("docs/pages/kotlinx-rpc/topics/changelog.md")
 
 private val PULL_REGEX = "https://github.com/Kotlin/kotlinx-rpc/pull/(\\d+)".toRegex()
 private val COMPARE_REGEX = "https://github.com/Kotlin/kotlinx-rpc/compare/([+.\\w_-]+)".toRegex()
@@ -44,7 +44,7 @@ abstract class UpdateDocsChangelog : DefaultTask() {
         }
 
         var currentRelease = ""
-        val fullChangelogLines = mutableListOf<String>()
+        val fullChangelogLines = mutableMapOf<String, String>()
         val lines = inputPath.readLines().flatMap { line ->
             val updated = line
                 .replace(PULL_REGEX) {
@@ -81,7 +81,7 @@ abstract class UpdateDocsChangelog : DefaultTask() {
                 }
 
                 updated.startsWith("**Full Changelog**:") -> {
-                    fullChangelogLines.add(updated)
+                    fullChangelogLines[currentRelease] = updated
                     emptyList()
                 }
 
@@ -92,16 +92,23 @@ abstract class UpdateDocsChangelog : DefaultTask() {
         val result = mutableListOf<String>()
 
         var i = 0
-        var fci = 0
         while (i < lines.size) {
             val line = lines[i]
             result.add(line)
 
             if (line.startsWith("## ")) {
-                result.add(lines[i + 1])
-                result.add("")
-                result.add(fullChangelogLines[fci++])
-                i++
+                val release = line.drop(3).replace(".", "_")
+
+                // unreleased sections have neither a publication date nor a full changelog link
+                if (lines.getOrNull(i + 1)?.startsWith("> ") == true) {
+                    result.add(lines[i + 1])
+                    i++
+                }
+
+                fullChangelogLines[release]?.let {
+                    result.add("")
+                    result.add(it)
+                }
             }
 
             i++
@@ -125,7 +132,7 @@ abstract class UpdateDocsChangelog : DefaultTask() {
 
 fun Project.registerChangelogTask() {
     tasks.register<UpdateDocsChangelog>("updateDocsChangelog") {
-        input.set(project.file(ROOT_CHANGELOG_PATH))
-        output.set(project.file(DOCS_CHANGELOG_PATH))
+        input.set(ROOT_CHANGELOG_PATH)
+        output.set(DOCS_CHANGELOG_PATH)
     }
 }

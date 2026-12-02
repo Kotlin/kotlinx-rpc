@@ -27,7 +27,7 @@ private class RuntimeDependency(
 }
 
 private object RpcClasspathProvider {
-    private val testJar = File(System.getProperty("kotlinx.rpc.test.jar"))
+    private val TEST_RUNTIME = RuntimeDependency("build/libs/", "compiler-plugin-tests")
     private val KRPC_CORE_JVM = RuntimeDependency("$globalRootDir/krpc/krpc-core/build/libs/", "krpc-core-jvm")
     private val CORE_JVM = RuntimeDependency("$globalRootDir/core/build/libs/", "core-jvm")
     private val UTILS_JVM = RuntimeDependency("$globalRootDir/utils/build/libs/", "utils-jvm")
@@ -40,12 +40,13 @@ private object RpcClasspathProvider {
 
     fun provideClasspath(testServices: TestServices): List<File> {
         val additionalDependencies = listOf(
+            TEST_RUNTIME,
             CORE_JVM,
             KRPC_CORE_JVM,
             UTILS_JVM,
         ).map { it.getFile(testServices) }
 
-        return runtimeDependenciesPaths + testJar + additionalDependencies
+        return runtimeDependenciesPaths + additionalDependencies
     }
 
     private fun RuntimeDependency.getFile(testServices: TestServices): File {

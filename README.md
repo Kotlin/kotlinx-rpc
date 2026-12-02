@@ -191,7 +191,6 @@ Though possible, it is much more complicated way to use the library and generall
 
 ## gRPC integration
 The library provides experimental support for the [gRPC](https://grpc.io) protocol.
-Use `0.11.0-grpc-191` with Kotlin 2.3.0 through 2.5.0.
 The artifacts are published separately in our [Space repository](https://redirector.kotlinlang.org/maven/kxrpc-grpc).
 Current latest version: 
 
