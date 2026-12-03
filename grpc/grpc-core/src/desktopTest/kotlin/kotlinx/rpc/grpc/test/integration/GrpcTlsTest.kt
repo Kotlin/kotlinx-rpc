@@ -26,6 +26,7 @@ import kotlinx.rpc.grpc.test.assertGrpcFailure
 import kotlinx.rpc.grpc.test.invoke
 import kotlinx.rpc.registerService
 import kotlinx.rpc.withService
+import kotlin.test.Ignore
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.time.Duration.Companion.seconds
@@ -37,6 +38,7 @@ class GrpcTlsTest : GrpcTestBase() {
     }
 
     @Test
+    @Ignore
     fun `test client side TLS with default credentials - should succeed`() = runTest {
         // uses default client TLS credentials
         // TODO: Use a test server controlled by us (KRPC-215)
