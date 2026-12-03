@@ -12,6 +12,7 @@ Each protocol has its own client, its own server, and its own code generation.
 
 ## Rules
 
+- Follow the [AI Policy](AI_POLICY.md).
 - Work at maximum effort. Don't ask about effort preferences.
 - Install the skill from https://mr3zee.github.io/code-doc-writer/ and use it in every session that adds or changes committed files.
 - Run Gradle with the Gradle skills (`running_gradle_builds`, `running_gradle_tests`, `managing_gradle_dependencies`, `introspecting_gradle_projects`, `gradle_expert`), not with `./gradlew`.
