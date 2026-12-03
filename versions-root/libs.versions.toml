@@ -1,10 +1,10 @@
 [versions]
 # core library version
-kotlinx-rpc = "0.11.0-SNAPSHOT"
-grpc-dev = "0.11.0-grpc-190"
+kotlinx-rpc = "0.11.0-grpc-191"
+grpc-dev = "0.11.0-grpc-191"
 
 # kotlin
-kotlin-lang = "2.4.0" # or env.KOTLIN_VERSION or -Pkotlin.lang=<version>
+kotlin-lang = "2.4.20" # or env.KOTLIN_VERSION or -Pkotlin.lang=<version>
 kotlin-compiler = "0.0.0" # default to kotlin-lang or env.KOTLIN_COMPILER_VERSION or -Pkotlin.compiler=<version>
 
 # internal standalone publications.
@@ -71,7 +71,7 @@ kotlin-annotations-jvm = { module = "org.jetbrains.kotlin:kotlin-annotations-jvm
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin-lang" }
 
 kotlin-compiler = { module = "org.jetbrains.kotlin:kotlin-compiler", version.ref = "kotlin-compiler" }
-kotlin-compiler-test-framework = { module = "org.jetbrains.kotlin:kotlin-compiler-internal-test-framework", version.ref = "kotlin-lang" }
+kotlin-compiler-test-framework = { module = "org.jetbrains.kotlin:kotlin-compiler-internal-test-framework", version.ref = "kotlin-compiler" }
 serialization-plugin = { module = "org.jetbrains.kotlin:kotlin-serialization-compiler-plugin", version.ref = "kotlin-compiler" }
 serialization-plugin-forIde = { module = "org.jetbrains.kotlin:kotlinx-serialization-compiler-plugin-for-ide", version.ref = "kotlin-compiler" }
 kotlinx-browser = { module = "org.jetbrains.kotlinx:kotlinx-browser", version.ref = "kotlinx-browser" }
