@@ -30,17 +30,17 @@
             </tr>
             <tr>
                 <td><a href="https://github.com/grpc/grpc-java">gRPC Java</a></td>
-                <td>1.79.0</td>
+                <td>1.81.0</td>
                 <td>JVM transport layer (<code>grpc-api</code>, <code>grpc-stub</code>, <code>grpc-netty</code>, <code>grpc-protobuf</code>)</td>
             </tr>
             <tr>
                 <td><a href="https://github.com/protocolbuffers/protobuf">Protobuf Java</a></td>
-                <td>4.34.0</td>
+                <td>4.35.1</td>
                 <td>Protobuf runtime and utilities (<code>protobuf-java</code>, <code>protobuf-kotlin</code>)</td>
             </tr>
             <tr>
                 <td><a href="https://buf.build">Buf CLI</a></td>
-                <td>1.66.0</td>
+                <td>1.71.0</td>
                 <td>Manages the protoc workspace and runs code generation</td>
             </tr>
         </table>
@@ -53,7 +53,7 @@
         </p>
         <code-block lang="Kotlin">
             dependencies {
-                implementation("io.grpc:grpc-netty:1.79.0")
+                implementation("io.grpc:grpc-netty:1.81.0")
             }
         </code-block>
         <p>
@@ -83,7 +83,7 @@
         <code-block lang="Kotlin">
             configurations.all {
                 resolutionStrategy {
-                    force("io.grpc:grpc-netty:1.79.0")
+                    force("io.grpc:grpc-netty:1.81.0")
                 }
             }
         </code-block>

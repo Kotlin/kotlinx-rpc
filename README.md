@@ -108,7 +108,7 @@ To ensure that all IDE features of our compiler plugin work properly on IntelliJ
 We support all stable Kotlin versions starting from 2.2.0:
 - 2.2.0, 2.2.10, 2.2.20, 2.2.21
 - 2.3.0, 2.3.10, 2.3.20, 2.3.21
-- 2.4.0, 2.4.10, 2.4.20
+- 2.4.0, 2.4.10, 2.4.20, 2.4.21
 - 2.5.0
 
 For a full compatibility checklist,
@@ -141,8 +141,8 @@ that will set up code generation in a project.
 Example of a setup in a project's `build.gradle.kts`:
 ```kotlin
 plugins {
-    kotlin("multiplatform") version "2.4.0"
-    kotlin("plugin.serialization") version "2.4.0"
+    kotlin("multiplatform") version "2.5.0"
+    kotlin("plugin.serialization") version "2.5.0"
     id("org.jetbrains.kotlinx.rpc.plugin") version "0.10.4"
 }
 ```
