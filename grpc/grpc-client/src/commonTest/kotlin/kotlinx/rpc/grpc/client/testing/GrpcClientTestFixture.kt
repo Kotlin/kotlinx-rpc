@@ -14,7 +14,6 @@ import kotlinx.rpc.grpc.client.GrpcClientConfiguration
 import kotlinx.rpc.grpc.client.GrpcClientInterceptor
 import kotlinx.rpc.grpc.client.internal.ManagedChannel
 import kotlinx.rpc.test.TestCleanup
-import kotlinx.rpc.withService
 import kxrpc.testing.AllowInboundReadsRequest
 import kxrpc.testing.AwaitEventRequest
 import kxrpc.testing.Barrier
@@ -68,14 +67,14 @@ internal class GrpcClientTestFixture(
     private val controlClient: GrpcClient = GrpcClient(GrpcClientTestServer.HOST, GrpcClientTestServer.port) {
         credentials = plaintext()
     }
-    private val controlService: GrpcClientControlService = controlClient.withService()
+    private val controlService: GrpcClientControlService = controlClient.service()
 
     /**
      * The official interop service `grpc.testing.TestService`.
      *
      * The reference server implements it like the grpc-java interop server does.
      */
-    internal val testService: TestService = dataClient.withService()
+    internal val testService: TestService = dataClient.service()
 
     /**
      * An upstream service that the reference server doesn't implement.
@@ -83,7 +82,7 @@ internal class GrpcClientTestFixture(
      * Every call fails with `UNIMPLEMENTED` before the server applies a scenario, so tests that use it pass
      * `configureScenario = false` to [grpcClientTest].
      */
-    internal val unimplementedService: UnimplementedService = dataClient.withService()
+    internal val unimplementedService: UnimplementedService = dataClient.service()
 
     /**
      * A service that sends an invalid number of responses.
@@ -91,7 +90,7 @@ internal class GrpcClientTestFixture(
      * The server answers its unary and client-streaming methods with zero or two responses, as the scenario
      * selects. Every call needs a configured scenario.
      */
-    internal val invalidResponseCountService: InvalidResponseCountService = dataClient.withService()
+    internal val invalidResponseCountService: InvalidResponseCountService = dataClient.service()
 
     // Set before the client sends ConfigureScenario, so teardown also discards a scenario that the
     // server registered when the client saw the call fail.
@@ -219,7 +218,7 @@ internal class GrpcClientTestFixture(
         disposableEndpointStarted = true
         val client = createDataClient(endpoint.port.toInt())
         disposableDataClient = client
-        return client.withService()
+        return client.service()
     }
 
     /**

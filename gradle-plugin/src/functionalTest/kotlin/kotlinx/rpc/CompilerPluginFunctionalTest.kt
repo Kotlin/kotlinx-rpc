@@ -80,7 +80,8 @@ private val main = """
     import kotlinx.rpc.descriptor.flowInvokator
     import kotlinx.rpc.descriptor.serviceDescriptorOf
     import kotlinx.rpc.descriptor.unaryInvokator
-    import kotlinx.rpc.internal.utils.ExperimentalRpcApi
+    import kotlinx.rpc.internal.utils.DelicateRpcApi
+    import kotlinx.rpc.internal.utils.InternalRpcApi
     import kotlinx.rpc.withService
 
     class GreeterImpl : Greeter {
@@ -104,11 +105,11 @@ private val main = """
         }
     }
 
-    @OptIn(ExperimentalRpcApi::class)
+    @OptIn(DelicateRpcApi::class, InternalRpcApi::class)
     fun main(): Unit = runBlocking {
         val implementation = GreeterImpl()
 
-        val stub = LocalClient(implementation).withService<Greeter>()
+        val stub = LocalClient(implementation).service<Greeter>()
         println("client: " + stub.greet("stub"))
         println("client stream: " + stub.countTo(3).toList())
 
@@ -116,10 +117,10 @@ private val main = """
         println("descriptor: " + descriptor.fqName + " " + descriptor.callables.keys.sorted())
 
         val greet = descriptor.getCallable("greet")!!.unaryInvokator
-        println("server: " + greet.call(implementation, arrayOf("invokator")))
+        println("server: " + greet.call(implementation, listOf("invokator")))
 
         val countTo = descriptor.getCallable("countTo")!!.flowInvokator
-        println("server stream: " + countTo.call(implementation, arrayOf(2)).toList())
+        println("server stream: " + countTo.call(implementation, listOf(2)).toList())
     }
 """.trimIndent()
 

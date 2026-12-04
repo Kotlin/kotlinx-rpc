@@ -65,17 +65,17 @@ FILE fqName:<root> fileName:/flowParameter.kt
           FIELD PROPERTY_BACKING_FIELD name:streamInvokator type:kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService> visibility:private [final]
             EXPRESSION_BODY
               TYPE_OP type=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService> origin=SAM_CONVERSION typeOperand=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService>
-                FUN_EXPR type=kotlin.coroutines.SuspendFunction2<<root>.BoxService, kotlin.Array<out kotlin.Any?>, kotlin.Any?> origin=LAMBDA
+                FUN_EXPR type=kotlin.coroutines.SuspendFunction2<<root>.BoxService, kotlin.collections.List<out kotlin.Any?>, kotlin.Any?> origin=LAMBDA
                   FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.Any? [suspend]
                     VALUE_PARAMETER kind:Regular name:service index:0 type:<root>.BoxService
-                    VALUE_PARAMETER kind:Regular name:arguments index:1 type:kotlin.Array<out kotlin.Any?>
+                    VALUE_PARAMETER kind:Regular name:arguments index:1 type:kotlin.collections.List<out kotlin.Any?>
                     BLOCK_BODY
-                      RETURN type=kotlin.Nothing from='local final fun <anonymous> (service: <root>.BoxService, arguments: kotlin.Array<out kotlin.Any?>): kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.streamInvokator'
+                      RETURN type=kotlin.Nothing from='local final fun <anonymous> (service: <root>.BoxService, arguments: kotlin.collections.List<out kotlin.Any?>): kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.streamInvokator'
                         CALL 'public abstract fun stream (flow: kotlinx.coroutines.flow.Flow<kotlin.String>): kotlin.String declared in <root>.BoxService' type=kotlin.String origin=null
                           ARG <this>: GET_VAR 'service: <root>.BoxService declared in <root>.BoxService.$rpcServiceStub.Companion.streamInvokator.<anonymous>' type=<root>.BoxService origin=null
                           ARG flow: TYPE_OP type=kotlinx.coroutines.flow.Flow<kotlin.String> origin=CAST typeOperand=kotlinx.coroutines.flow.Flow<kotlin.String>
-                            CALL 'public final fun get (index: kotlin.Int): T of kotlin.Array declared in kotlin.Array' type=kotlin.Any? origin=GET_ARRAY_ELEMENT
-                              ARG <this>: GET_VAR 'arguments: kotlin.Array<out kotlin.Any?> declared in <root>.BoxService.$rpcServiceStub.Companion.streamInvokator.<anonymous>' type=kotlin.Array<out kotlin.Any?> origin=null
+                            CALL 'public abstract fun get (index: kotlin.Int): E of kotlin.collections.List declared in kotlin.collections.List' type=kotlin.Any? origin=GET_ARRAY_ELEMENT
+                              ARG <this>: GET_VAR 'arguments: kotlin.collections.List<out kotlin.Any?> declared in <root>.BoxService.$rpcServiceStub.Companion.streamInvokator.<anonymous>' type=kotlin.collections.List<out kotlin.Any?> origin=null
                               ARG index: CONST Int type=kotlin.Int value=0
           FUN DEFAULT_PROPERTY_ACCESSOR name:<get-streamInvokator> visibility:private modality:FINAL returnType:kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService>
             VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.BoxService.$rpcServiceStub.Companion
@@ -97,7 +97,7 @@ FILE fqName:<root> fileName:/flowParameter.kt
                     TYPE_ARG A: kotlin.String
                     TYPE_ARG B: kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService>
                     ARG <this>: CONST String type=kotlin.String value="stream"
-                    ARG that: CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, returnType: kotlinx.rpc.descriptor.RpcType, invokator: kotlinx.rpc.descriptor.RpcInvokator<Protocol of kotlinx.rpc.descriptor.RpcCallableDefault, Service of kotlinx.rpc.descriptor.RpcCallableDefault>, parameters: kotlin.Array<out kotlinx.rpc.descriptor.RpcParameter>) declared in kotlinx.rpc.descriptor.RpcCallableDefault' type=kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService> origin=null
+                    ARG that: CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, returnType: kotlinx.rpc.descriptor.RpcType, invokator: kotlinx.rpc.descriptor.RpcInvokator<Protocol of kotlinx.rpc.descriptor.RpcCallableDefault, Service of kotlinx.rpc.descriptor.RpcCallableDefault>, parameters: kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter>) declared in kotlinx.rpc.descriptor.RpcCallableDefault' type=kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService> origin=null
                       TYPE_ARG (of class) Protocol: kotlinx.rpc.krpc.KrpcProtocol
                       TYPE_ARG (of class) Service: <root>.BoxService
                       ARG name: CONST String type=kotlin.String value="stream"
@@ -108,7 +108,7 @@ FILE fqName:<root> fileName:/flowParameter.kt
                           TYPE_ARG T: kotlin.Annotation
                       ARG invokator: CALL 'private final fun <get-streamInvokator> (): kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion' type=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService> origin=GET_PROPERTY
                         ARG <this>: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
-                      ARG parameters: CALL 'public final fun arrayOf <T> (vararg elements: T of kotlin.arrayOf): kotlin.Array<T of kotlin.arrayOf> declared in kotlin' type=kotlin.Array<out kotlinx.rpc.descriptor.RpcParameter> origin=null
+                      ARG parameters: CALL 'public final fun listOf <T> (vararg elements: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter> origin=null
                         TYPE_ARG T: kotlinx.rpc.descriptor.RpcParameter
                         ARG elements: VARARG type=kotlin.Array<out kotlinx.rpc.descriptor.RpcParameter> varargElementType=kotlinx.rpc.descriptor.RpcParameter
                           CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, type: kotlinx.rpc.descriptor.RpcType, isOptional: kotlin.Boolean, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.descriptor.RpcParameterDefault' type=kotlinx.rpc.descriptor.RpcParameter origin=null
@@ -132,20 +132,20 @@ FILE fqName:<root> fileName:/flowParameter.kt
                   receiver: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion.<get-callables>' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
         PROPERTY name:serializers visibility:public modality:FINAL [val]
           overridden:
-            public abstract serializers: kotlin.collections.Map<kotlin.reflect.KClass<kotlinx.serialization.KSerializer<kotlin.Any?>>, kotlinx.serialization.KSerializer<kotlin.Any?>> declared in kotlinx.rpc.krpc.descriptor.KrpcServiceDescriptor
-          FIELD PROPERTY_BACKING_FIELD name:serializers type:kotlin.collections.Map<kotlin.reflect.KClass<kotlinx.serialization.KSerializer<kotlin.Any?>>, kotlinx.serialization.KSerializer<kotlin.Any?>> visibility:private [final]
+            public abstract serializers: kotlin.collections.Map<kotlin.String, kotlinx.rpc.krpc.descriptor.KrpcCallableSerializers> declared in kotlinx.rpc.krpc.descriptor.KrpcServiceDescriptor
+          FIELD PROPERTY_BACKING_FIELD name:serializers type:kotlin.collections.Map<kotlin.String, kotlinx.rpc.krpc.descriptor.KrpcCallableSerializers> visibility:private [final]
             EXPRESSION_BODY
-              CALL 'public final fun emptyMap <K, V> (): kotlin.collections.Map<K of kotlin.collections.emptyMap, V of kotlin.collections.emptyMap> declared in kotlin.collections' type=kotlin.collections.Map<kotlin.reflect.KClass<kotlinx.serialization.KSerializer<kotlin.Any?>>, kotlinx.serialization.KSerializer<kotlin.Any?>> origin=null
-                TYPE_ARG K: kotlin.reflect.KClass<kotlinx.serialization.KSerializer<kotlin.Any?>>
-                TYPE_ARG V: kotlinx.serialization.KSerializer<kotlin.Any?>
-          FUN DEFAULT_PROPERTY_ACCESSOR name:<get-serializers> visibility:public modality:FINAL returnType:kotlin.collections.Map<kotlin.reflect.KClass<kotlinx.serialization.KSerializer<kotlin.Any?>>, kotlinx.serialization.KSerializer<kotlin.Any?>>
+              CALL 'public final fun emptyMap <K, V> (): kotlin.collections.Map<K of kotlin.collections.emptyMap, V of kotlin.collections.emptyMap> declared in kotlin.collections' type=kotlin.collections.Map<kotlin.String, kotlinx.rpc.krpc.descriptor.KrpcCallableSerializers> origin=null
+                TYPE_ARG K: kotlin.String
+                TYPE_ARG V: kotlinx.rpc.krpc.descriptor.KrpcCallableSerializers
+          FUN DEFAULT_PROPERTY_ACCESSOR name:<get-serializers> visibility:public modality:FINAL returnType:kotlin.collections.Map<kotlin.String, kotlinx.rpc.krpc.descriptor.KrpcCallableSerializers>
             VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.BoxService.$rpcServiceStub.Companion
             correspondingProperty: PROPERTY name:serializers visibility:public modality:FINAL [val]
             overridden:
-              public abstract fun <get-serializers> (): kotlin.collections.Map<kotlin.reflect.KClass<kotlinx.serialization.KSerializer<kotlin.Any?>>, kotlinx.serialization.KSerializer<kotlin.Any?>> declared in kotlinx.rpc.krpc.descriptor.KrpcServiceDescriptor
+              public abstract fun <get-serializers> (): kotlin.collections.Map<kotlin.String, kotlinx.rpc.krpc.descriptor.KrpcCallableSerializers> declared in kotlinx.rpc.krpc.descriptor.KrpcServiceDescriptor
             BLOCK_BODY
-              RETURN type=kotlin.Nothing from='public final fun <get-serializers> (): kotlin.collections.Map<kotlin.reflect.KClass<kotlinx.serialization.KSerializer<kotlin.Any?>>, kotlinx.serialization.KSerializer<kotlin.Any?>> declared in <root>.BoxService.$rpcServiceStub.Companion'
-                GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:serializers type:kotlin.collections.Map<kotlin.reflect.KClass<kotlinx.serialization.KSerializer<kotlin.Any?>>, kotlinx.serialization.KSerializer<kotlin.Any?>> visibility:private [final]' type=kotlin.collections.Map<kotlin.reflect.KClass<kotlinx.serialization.KSerializer<kotlin.Any?>>, kotlinx.serialization.KSerializer<kotlin.Any?>> origin=null
+              RETURN type=kotlin.Nothing from='public final fun <get-serializers> (): kotlin.collections.Map<kotlin.String, kotlinx.rpc.krpc.descriptor.KrpcCallableSerializers> declared in <root>.BoxService.$rpcServiceStub.Companion'
+                GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:serializers type:kotlin.collections.Map<kotlin.String, kotlinx.rpc.krpc.descriptor.KrpcCallableSerializers> visibility:private [final]' type=kotlin.collections.Map<kotlin.String, kotlinx.rpc.krpc.descriptor.KrpcCallableSerializers> origin=null
                   receiver: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion.<get-serializers>' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
         CONSTRUCTOR visibility:private returnType:<root>.BoxService.$rpcServiceStub.Companion [primary]
           BLOCK_BODY
@@ -218,14 +218,14 @@ FILE fqName:<root> fileName:/flowParameter.kt
               TYPE_ARG T: kotlin.String
               ARG <this>: CALL 'private final fun <get-__rpc_caller> (): T of <root>.BoxService.$rpcServiceStub declared in <root>.BoxService.$rpcServiceStub' type=T of <root>.BoxService.$rpcServiceStub origin=GET_PROPERTY
                 ARG <this>: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub<T of <root>.BoxService.$rpcServiceStub> declared in <root>.BoxService.$rpcServiceStub.stream' type=<root>.BoxService.$rpcServiceStub<T of <root>.BoxService.$rpcServiceStub> origin=null
-              ARG call: CONSTRUCTOR_CALL 'public constructor <init> (descriptor: kotlinx.rpc.descriptor.RpcServiceDescriptor<Protocol of kotlinx.rpc.RpcCall, Service of kotlinx.rpc.RpcCall>, callableName: kotlin.String, arguments: kotlin.Array<kotlin.Any?>, serviceId: kotlin.Long) declared in kotlinx.rpc.RpcCall' type=kotlinx.rpc.RpcCall<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService> origin=null
+              ARG call: CONSTRUCTOR_CALL 'public constructor <init> (descriptor: kotlinx.rpc.descriptor.RpcServiceDescriptor<Protocol of kotlinx.rpc.RpcCall, Service of kotlinx.rpc.RpcCall>, callableName: kotlin.String, arguments: kotlin.collections.List<kotlin.Any?>, serviceId: kotlin.Long) declared in kotlinx.rpc.RpcCall' type=kotlinx.rpc.RpcCall<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService> origin=null
                 TYPE_ARG (of class) Protocol: kotlinx.rpc.krpc.KrpcProtocol
                 TYPE_ARG (of class) Service: <root>.BoxService
                 ARG descriptor: GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService>; kotlinx.rpc.krpc.descriptor.KrpcServiceDescriptor<<root>.BoxService>; kotlinx.rpc.RpcServiceStubFactory.UnaryResponse<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService>]' type=<root>.BoxService.$rpcServiceStub.Companion
                 ARG callableName: CONST String type=kotlin.String value="stream"
-                ARG arguments: CALL 'public final fun arrayOf <T> (vararg elements: T of kotlin.arrayOf): kotlin.Array<T of kotlin.arrayOf> declared in kotlin' type=kotlin.Array<out kotlin.Any?> origin=null
+                ARG arguments: CALL 'public final fun listOf <T> (vararg elements: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Any?> origin=null
                   TYPE_ARG T: kotlin.Any?
-                  ARG elements: VARARG type=kotlin.Array<kotlin.Any?> varargElementType=kotlin.Any?
+                  ARG elements: VARARG type=kotlin.Array<out kotlin.Any?> varargElementType=kotlin.Any?
                     GET_VAR 'flow: kotlinx.coroutines.flow.Flow<kotlin.String> declared in <root>.BoxService.$rpcServiceStub.stream' type=kotlinx.coroutines.flow.Flow<kotlin.String> origin=null
                 ARG serviceId: CALL 'private final fun <get-__rpc_stub_id> (): kotlin.Long declared in <root>.BoxService.$rpcServiceStub' type=kotlin.Long origin=GET_PROPERTY
                   ARG <this>: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub<T of <root>.BoxService.$rpcServiceStub> declared in <root>.BoxService.$rpcServiceStub.stream' type=<root>.BoxService.$rpcServiceStub<T of <root>.BoxService.$rpcServiceStub> origin=null
@@ -239,12 +239,12 @@ FILE fqName:<root> fileName:/flowParameter.kt
             public open fun <get-descriptor> (): kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService> declared in <root>.BoxService
       PROPERTY FAKE_OVERRIDE name:factory visibility:public modality:OPEN [fake_override,val]
         overridden:
-          public open factory: kotlinx.rpc.RpcServiceStubFactory.UnaryResponse<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService> declared in <root>.BoxService
-        FUN FAKE_OVERRIDE name:<get-factory> visibility:public modality:OPEN returnType:kotlinx.rpc.RpcServiceStubFactory.UnaryResponse<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService> [fake_override]
+          public open factory: kotlinx.rpc.RpcServiceStubFactory<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService> declared in <root>.BoxService
+        FUN FAKE_OVERRIDE name:<get-factory> visibility:public modality:OPEN returnType:kotlinx.rpc.RpcServiceStubFactory<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService> [fake_override]
           VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.BoxService.$rpcServiceStub<T of <root>.BoxService.$rpcServiceStub>
           correspondingProperty: PROPERTY FAKE_OVERRIDE name:factory visibility:public modality:OPEN [fake_override,val]
           overridden:
-            public open fun <get-factory> (): kotlinx.rpc.RpcServiceStubFactory.UnaryResponse<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService> declared in <root>.BoxService
+            public open fun <get-factory> (): kotlinx.rpc.RpcServiceStubFactory<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService> declared in <root>.BoxService
     FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
       VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
       VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
@@ -278,13 +278,13 @@ FILE fqName:<root> fileName:/flowParameter.kt
     PROPERTY GENERATED[kotlinx.rpc.codegen.FirRpcServiceFactoryPropertyKey] name:factory visibility:public modality:OPEN [val]
       overridden:
         public abstract factory: kotlinx.rpc.RpcServiceStubFactory<Protocol of kotlinx.rpc.RpcService, Self of kotlinx.rpc.RpcService> declared in kotlinx.rpc.RpcService
-      FUN DEFAULT_PROPERTY_ACCESSOR name:<get-factory> visibility:public modality:OPEN returnType:kotlinx.rpc.RpcServiceStubFactory.UnaryResponse<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService>
+      FUN DEFAULT_PROPERTY_ACCESSOR name:<get-factory> visibility:public modality:OPEN returnType:kotlinx.rpc.RpcServiceStubFactory<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService>
         VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.BoxService
         correspondingProperty: PROPERTY GENERATED[kotlinx.rpc.codegen.FirRpcServiceFactoryPropertyKey] name:factory visibility:public modality:OPEN [val]
         overridden:
           public abstract fun <get-factory> (): kotlinx.rpc.RpcServiceStubFactory<Protocol of kotlinx.rpc.RpcService, Self of kotlinx.rpc.RpcService> declared in kotlinx.rpc.RpcService
         BLOCK_BODY
-          RETURN type=kotlin.Nothing from='public open fun <get-factory> (): kotlinx.rpc.RpcServiceStubFactory.UnaryResponse<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService> declared in <root>.BoxService'
+          RETURN type=kotlin.Nothing from='public open fun <get-factory> (): kotlinx.rpc.RpcServiceStubFactory<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService> declared in <root>.BoxService'
             GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService>; kotlinx.rpc.krpc.descriptor.KrpcServiceDescriptor<<root>.BoxService>; kotlinx.rpc.RpcServiceStubFactory.UnaryResponse<kotlinx.rpc.krpc.KrpcProtocol, <root>.BoxService>]' type=<root>.BoxService.$rpcServiceStub.Companion
   FUN name:box visibility:public modality:FINAL returnType:kotlin.String
     BLOCK_BODY

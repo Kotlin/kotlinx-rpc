@@ -49,6 +49,11 @@ object RpcDiagnosticRendererFactory : BaseDiagnosticRendererFactory() {
             factory = FirRpcDiagnostics.TYPE_PARAMETERS_IN_RPC_INTERFACE,
             message = "Type parameters are not allowed in @Rpc interfaces.",
         )
+
+        map.put(
+            factory = FirRpcDiagnostics.MULTIPLE_RPC_META_ANNOTATIONS_ON_INTERFACE,
+            message = "An interface can have only one protocol annotation.",
+        )
     }
 }
 

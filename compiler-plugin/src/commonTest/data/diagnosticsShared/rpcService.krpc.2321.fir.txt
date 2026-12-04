@@ -1,5 +1,5 @@
 FILE: rpcService.kt
-    @FILE:R|kotlin/OptIn|(markerClass = vararg(<getClass>(Q|kotlinx/rpc/internal/utils/ExperimentalRpcApi|)) [evaluated = vararg(<getClass>(Q|kotlinx/rpc/internal/utils/ExperimentalRpcApi|))])
+    @FILE:R|kotlin/OptIn|(markerClass = vararg(<getClass>(Q|kotlinx/rpc/internal/utils/ExperimentalRpcApi|)))
     @R|kotlinx/rpc/krpc/annotations/Krpc|() public abstract interface MyService : R|kotlin/Any|, R|kotlinx/rpc/RpcService<kotlinx/rpc/krpc/KrpcProtocol, MyService>| {
         public abstract fun hello(): R|kotlin/Unit|
 
@@ -22,8 +22,8 @@ FILE: rpcService.kt
         public open override val descriptor: R|kotlinx/rpc/descriptor/RpcServiceDescriptor<kotlinx/rpc/krpc/KrpcProtocol, MyService>|
             public get(): R|kotlinx/rpc/descriptor/RpcServiceDescriptor<kotlinx/rpc/krpc/KrpcProtocol, MyService>|
 
-        public open override val factory: R|kotlinx/rpc/RpcServiceStubFactory.EitherResponse<kotlinx/rpc/krpc/KrpcProtocol, MyService>|
-            public get(): R|kotlinx/rpc/RpcServiceStubFactory.EitherResponse<kotlinx/rpc/krpc/KrpcProtocol, MyService>|
+        public open override val factory: R|kotlinx/rpc/RpcServiceStubFactory<kotlinx/rpc/krpc/KrpcProtocol, MyService>|
+            public get(): R|kotlinx/rpc/RpcServiceStubFactory<kotlinx/rpc/krpc/KrpcProtocol, MyService>|
 
         @R|kotlin/Deprecated|(message = String(This synthesized declaration should not be used directly), level = Q|kotlin/DeprecationLevel|.R|kotlin/DeprecationLevel.HIDDEN|) public final class $rpcServiceStub<T : R|kotlinx/rpc/RpcFlowResponseCaller<kotlinx/rpc/krpc/KrpcProtocol>|, R|kotlinx/rpc/RpcUnaryResponseCaller<kotlinx/rpc/krpc/KrpcProtocol>|> : R|kotlin/Any| {
             public final companion object Companion : R|kotlin/Any| {

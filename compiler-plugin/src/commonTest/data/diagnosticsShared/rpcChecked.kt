@@ -4,11 +4,11 @@
 
 // RUN_PIPELINE_TILL: FRONTEND
 
-@file:OptIn(ExperimentalRpcApi::class)
+@file:OptIn(DelicateRpcApi::class)
 
 // PROTOCOL_IMPORT
 import kotlinx.rpc.descriptor.serviceDescriptorOf
-import kotlinx.rpc.internal.utils.ExperimentalRpcApi
+import kotlinx.rpc.internal.utils.DelicateRpcApi
 
 @Protocol
 interface MyService
