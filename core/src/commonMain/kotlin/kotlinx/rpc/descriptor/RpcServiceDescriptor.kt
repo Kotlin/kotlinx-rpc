@@ -15,21 +15,23 @@ import kotlinx.rpc.internal.internalRpcError
 import kotlinx.rpc.internal.internalServiceDescriptorOf
 import kotlinx.rpc.internal.rpcInternalKClass
 import kotlinx.rpc.internal.rpcInternalQualifiedClassNameOrNull
-import kotlinx.rpc.internal.utils.ExperimentalRpcApi
+import kotlinx.rpc.internal.utils.DelicateRpcApi
+import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
+import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlin.reflect.KClass
 import kotlin.reflect.KType
 
-@ExperimentalRpcApi
+@DelicateRpcApi
 public inline fun <reified Service : RpcService<*, Service>> serviceDescriptorOf(): RpcServiceDescriptor<*, Service> {
     return serviceDescriptorOf(Service::class)
 }
 
-@ExperimentalRpcApi
+@DelicateRpcApi
 public fun <Service : RpcService<*, Service>> serviceDescriptorOf(kType: KType): RpcServiceDescriptor<*, Service> {
     return serviceDescriptorOf(kType.rpcInternalKClass())
 }
 
-@ExperimentalRpcApi
+@DelicateRpcApi
 public fun <Service : RpcService<*, Service>> serviceDescriptorOf(kClass: KClass<Service>): RpcServiceDescriptor<*, Service> {
     val maybeDescriptor = internalServiceDescriptorOf(kClass)
         ?: internalRpcError("Unable to find a service descriptor of the $kClass. " +
@@ -47,8 +49,8 @@ public fun <Service : RpcService<*, Service>> serviceDescriptorOf(kClass: KClass
     )
 }
 
-@IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
-@ExperimentalRpcApi
+@DelicateRpcApi
+@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
 public interface RpcServiceDescriptor<Protocol : RpcProtocol, Service : RpcService<Protocol, Service>> {
     public val simpleName: String
 
@@ -59,44 +61,42 @@ public interface RpcServiceDescriptor<Protocol : RpcProtocol, Service : RpcServi
     public val callables: Map<String, RpcCallable<Protocol, Service>>
 }
 
-@IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
-@ExperimentalRpcApi
+@DelicateRpcApi
+@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
 public interface RpcCallable<Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> {
     public val name: String
     public val returnType: RpcType
+    @InternalRpcApi
     public val invokator: RpcInvokator<Protocol, Service>
     @IntentionallyMutableCollection(reason = ExemptionReason.TODO, description = "review before 1.0")
     public val parameters: Array<out RpcParameter>
 }
 
-@ExperimentalRpcApi
+@InternalRpcApi
 public val <Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> RpcCallable<Protocol, Service>.unaryInvokator: RpcInvokator.UnaryResponse<Protocol, Service>
     get() = invokator as RpcInvokator.UnaryResponse<Protocol, Service>
 
-@ExperimentalRpcApi
+@InternalRpcApi
 public val <Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> RpcCallable<Protocol, Service>.flowInvokator: RpcInvokator.FlowResponse<Protocol, Service>
     get() = invokator as RpcInvokator.FlowResponse<Protocol, Service>
 
-@IntentionallyExhaustive(reason = ExemptionReason.API_DESIGN)
-@ExperimentalRpcApi
+@InternalRpcApi
 public sealed interface RpcInvokator<Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> {
-    @IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
-    @ExperimentalRpcApi
+    @InternalRpcApi
     public fun interface UnaryResponse<Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> : RpcInvokator<Protocol, Service> {
         @IntentionallyMutableCollection(reason = ExemptionReason.TODO, description = "review before 1.0")
         public suspend fun call(service: Service, arguments: Array<Any?>): Any?
     }
 
-    @IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
-    @ExperimentalRpcApi
+    @InternalRpcApi
     public fun interface FlowResponse<Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> : RpcInvokator<Protocol, Service> {
         @IntentionallyMutableCollection(reason = ExemptionReason.TODO, description = "review before 1.0")
         public fun call(service: Service, arguments: Array<Any?>): Flow<Any?>
     }
 }
 
-@IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
-@ExperimentalRpcApi
+@DelicateRpcApi
+@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
 public interface RpcParameter {
     public val name: String
     public val type: RpcType
@@ -110,8 +110,8 @@ public interface RpcParameter {
     public val annotations: List<Annotation>
 }
 
-@IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
-@ExperimentalRpcApi
+@DelicateRpcApi
+@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
 public interface RpcType {
     public val kType: KType
 

@@ -19,6 +19,7 @@ fun KotlinProjectExtension.optInForRpcApi() {
         languageSettings.optIn("kotlinx.rpc.internal.utils.InternalRpcApi")
         languageSettings.optIn("kotlinx.rpc.internal.utils.ExperimentalRpcApi")
         languageSettings.optIn("kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi")
+        languageSettings.optIn("kotlinx.rpc.internal.utils.DelicateRpcApi")
     }
 }
 
