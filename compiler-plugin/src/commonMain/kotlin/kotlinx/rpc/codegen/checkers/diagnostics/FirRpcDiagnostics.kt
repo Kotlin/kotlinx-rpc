@@ -32,6 +32,7 @@ object FirRpcDiagnostics : KtDiagnosticsContainer() {
     val AD_HOC_POLYMORPHISM_IN_RPC_SERVICE by error2<KtElement, Int, Name>()
     val TYPE_PARAMETERS_IN_RPC_FUNCTION by error0<KtElement>(SourceElementPositioningStrategies.TYPE_PARAMETERS_LIST)
     val TYPE_PARAMETERS_IN_RPC_INTERFACE by error0<KtElement>(SourceElementPositioningStrategies.TYPE_PARAMETERS_LIST)
+    val MULTIPLE_RPC_META_ANNOTATIONS_ON_INTERFACE by error0<KtElement>()
 
     override fun getRendererFactory(): BaseDiagnosticRendererFactory {
         return RpcDiagnosticRendererFactory

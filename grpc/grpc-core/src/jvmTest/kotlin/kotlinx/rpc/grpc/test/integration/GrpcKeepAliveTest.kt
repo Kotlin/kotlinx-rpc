@@ -193,7 +193,7 @@ fun GrpcTestBase.testServerKeepAlive(
     try {
         val builder = server.getField<ServerBuilder<*>>("serverBuilder")
         assertEquals(time, builder.getField<Long>("keepAliveTimeInNanos").nanoseconds)
-        assertEquals(tiwithServicemeout, builder.getField<Long>("keepAliveTimeoutInNanos").nanoseconds)
+        assertEquals(timeout, builder.getField<Long>("keepAliveTimeoutInNanos").nanoseconds)
     } finally {
         server.shutdownNow()
         server.awaitTermination(30.seconds)

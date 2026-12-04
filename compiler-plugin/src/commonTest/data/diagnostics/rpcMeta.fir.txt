@@ -1,0 +1,15 @@
+FILE: rpcMeta.kt
+    @R|kotlinx/rpc/krpc/annotations/Krpc|() @R|kotlinx/rpc/grpc/annotations/Grpc|() public abstract interface MultipleMetaService : R|kotlin/Any|, R|kotlinx/rpc/RpcService<kotlinx/rpc/krpc/KrpcProtocol, MultipleMetaService>| {
+        public open override val descriptor: R|kotlinx/rpc/descriptor/RpcServiceDescriptor<kotlinx/rpc/krpc/KrpcProtocol, MultipleMetaService>|
+            public get(): R|kotlinx/rpc/descriptor/RpcServiceDescriptor<kotlinx/rpc/krpc/KrpcProtocol, MultipleMetaService>|
+
+        public open override val factory: R|kotlinx/rpc/RpcServiceStubFactory<kotlinx/rpc/krpc/KrpcProtocol, MultipleMetaService>|
+            public get(): R|kotlinx/rpc/RpcServiceStubFactory<kotlinx/rpc/krpc/KrpcProtocol, MultipleMetaService>|
+
+        @R|kotlin/Deprecated|(message = String(This synthesized declaration should not be used directly), level = Q|kotlin/DeprecationLevel|.R|kotlin/DeprecationLevel.HIDDEN|) public final class $rpcServiceStub<T> : R|kotlin/Any| {
+            public final companion object Companion : R|kotlin/Any| {
+            }
+
+        }
+
+    }

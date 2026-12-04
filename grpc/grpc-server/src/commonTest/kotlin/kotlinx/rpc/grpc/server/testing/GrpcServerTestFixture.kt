@@ -15,17 +15,16 @@ import kotlinx.coroutines.test.TestResult
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import kotlinx.rpc.RpcServer
+import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.client.GrpcClient
 import kotlinx.rpc.grpc.client.GrpcClientConfiguration
 import kotlinx.rpc.grpc.server.GrpcServer
 import kotlinx.rpc.grpc.server.GrpcServerConfiguration
-import kotlinx.rpc.registerService
 import kotlinx.rpc.test.EventLog
 import kotlinx.rpc.test.TestCleanup
 import kotlinx.rpc.test.TestGate
 import kotlinx.rpc.test.combineFailures
 import kotlinx.rpc.test.runTestWithCoroutinesProbes
-import kotlinx.rpc.withService
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -76,7 +75,7 @@ internal class GrpcServerTestFixture {
     fun start(
         serverConfig: GrpcServerConfiguration.() -> Unit = {},
         clientConfig: GrpcClientConfiguration.() -> Unit = {},
-        services: RpcServer.() -> Unit = {},
+        services: RpcServer<GrpcProtocol>.() -> Unit = {},
         service: ScriptedTestServiceBuilder.() -> Unit = {},
     ) {
         check(!startAttempted) { "The fixture can start only once" }
@@ -95,8 +94,8 @@ internal class GrpcServerTestFixture {
             credentials = plaintext()
             clientConfig()
         }
-        fixtureTestService = client.withService<TestService>()
-        fixtureUnimplementedService = client.withService<UnimplementedService>()
+        fixtureTestService = client.service<TestService>()
+        fixtureUnimplementedService = client.service<UnimplementedService>()
     }
 
     /** Skips the observed-close and server-termination assertions after a shutdown test stops the server. */

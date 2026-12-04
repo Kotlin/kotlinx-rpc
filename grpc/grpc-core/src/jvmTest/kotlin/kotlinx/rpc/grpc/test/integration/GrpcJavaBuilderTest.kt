@@ -57,8 +57,6 @@ import kotlinx.rpc.grpc.test.EchoRequest
 import kotlinx.rpc.grpc.test.EchoService
 import kotlinx.rpc.grpc.test.EchoServiceImpl
 import kotlinx.rpc.grpc.test.assertGrpcFailure
-import kotlinx.rpc.registerService
-import kotlinx.rpc.withService
 import java.io.InputStream
 import java.net.InetSocketAddress
 import java.net.SocketAddress
@@ -498,7 +496,7 @@ class GrpcJavaBuilderTest {
     }
 
     private suspend fun GrpcClient.echo(message: String): String =
-        withService<EchoService>().unaryEcho(EchoRequest { this.message = message }).message
+        service<EchoService>().unaryEcho(EchoRequest { this.message = message }).message
 
     /**
      * Runs [block] while grpc-java makes an in-process builder with the name [name] for every port.

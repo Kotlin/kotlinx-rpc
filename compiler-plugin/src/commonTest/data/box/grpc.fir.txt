@@ -40,8 +40,8 @@ FILE: grpc.kt
         public open override val descriptor: R|kotlinx/rpc/descriptor/RpcServiceDescriptor<kotlinx/rpc/grpc/GrpcProtocol, BoxService>|
             public get(): R|kotlinx/rpc/descriptor/RpcServiceDescriptor<kotlinx/rpc/grpc/GrpcProtocol, BoxService>|
 
-        public open override val factory: R|kotlinx/rpc/RpcServiceStubFactory.EitherResponse<kotlinx/rpc/grpc/GrpcProtocol, BoxService>|
-            public get(): R|kotlinx/rpc/RpcServiceStubFactory.EitherResponse<kotlinx/rpc/grpc/GrpcProtocol, BoxService>|
+        public open override val factory: R|kotlinx/rpc/RpcServiceStubFactory<kotlinx/rpc/grpc/GrpcProtocol, BoxService>|
+            public get(): R|kotlinx/rpc/RpcServiceStubFactory<kotlinx/rpc/grpc/GrpcProtocol, BoxService>|
 
         @R|kotlin/Deprecated|(message = String(This synthesized declaration should not be used directly), level = Q|kotlin/DeprecationLevel|.R|kotlin/DeprecationLevel.HIDDEN|) public final class $rpcServiceStub<T : R|kotlinx/rpc/RpcFlowResponseCaller<kotlinx/rpc/grpc/GrpcProtocol>|, R|kotlinx/rpc/RpcUnaryResponseCaller<kotlinx/rpc/grpc/GrpcProtocol>|> : R|kotlin/Any| {
             public final companion object Companion : R|kotlin/Any| {
@@ -56,8 +56,8 @@ FILE: grpc.kt
         public open override val descriptor: R|kotlinx/rpc/descriptor/RpcServiceDescriptor<kotlinx/rpc/grpc/GrpcProtocol, ProtoPkgService>|
             public get(): R|kotlinx/rpc/descriptor/RpcServiceDescriptor<kotlinx/rpc/grpc/GrpcProtocol, ProtoPkgService>|
 
-        public open override val factory: R|kotlinx/rpc/RpcServiceStubFactory.UnaryResponse<kotlinx/rpc/grpc/GrpcProtocol, ProtoPkgService>|
-            public get(): R|kotlinx/rpc/RpcServiceStubFactory.UnaryResponse<kotlinx/rpc/grpc/GrpcProtocol, ProtoPkgService>|
+        public open override val factory: R|kotlinx/rpc/RpcServiceStubFactory<kotlinx/rpc/grpc/GrpcProtocol, ProtoPkgService>|
+            public get(): R|kotlinx/rpc/RpcServiceStubFactory<kotlinx/rpc/grpc/GrpcProtocol, ProtoPkgService>|
 
         @R|kotlin/Deprecated|(message = String(This synthesized declaration should not be used directly), level = Q|kotlin/DeprecationLevel|.R|kotlin/DeprecationLevel.HIDDEN|) public final class $rpcServiceStub<T : R|kotlinx/rpc/RpcUnaryResponseCaller<kotlinx/rpc/grpc/GrpcProtocol>|> : R|kotlin/Any| {
             public final companion object Companion : R|kotlin/Any| {

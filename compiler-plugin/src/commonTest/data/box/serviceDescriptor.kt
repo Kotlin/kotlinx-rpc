@@ -8,14 +8,14 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.rpc.descriptor.serviceDescriptorOf
 import kotlinx.rpc.krpc.annotations.Krpc
 import kotlinx.rpc.codegen.test.TestRpcClient
-import kotlinx.rpc.internal.utils.ExperimentalRpcApi
+import kotlinx.rpc.internal.utils.DelicateRpcApi
 
 @Krpc
 interface BoxService {
     suspend fun simple(): String
 }
 
-@OptIn(ExperimentalRpcApi::class)
+@OptIn(DelicateRpcApi::class)
 fun box(): String = runBlocking {
     val descriptor = serviceDescriptorOf<BoxService>()
     val result = descriptor.callables["simple"]?.name

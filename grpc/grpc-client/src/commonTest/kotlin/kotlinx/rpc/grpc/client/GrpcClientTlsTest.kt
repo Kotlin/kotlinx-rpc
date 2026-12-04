@@ -7,7 +7,6 @@ package kotlinx.rpc.grpc.client
 import com.google.protobuf.kotlin.Empty
 import io.grpc.testing.integration.TestService
 import kotlinx.coroutines.test.runTest
-import kotlinx.rpc.withService
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.time.Duration.Companion.seconds
@@ -18,7 +17,7 @@ class GrpcClientTlsTest {
         // TODO: Use a test server controlled by us (KRPC-215).
         val client = GrpcClient("grpc-test.sandbox.googleapis.com", 443)
         try {
-            val service = client.withService<TestService>()
+            val service = client.service<TestService>()
             assertEquals(Empty {}, service.emptyCall(Empty {}))
         } finally {
             client.shutdownNow()

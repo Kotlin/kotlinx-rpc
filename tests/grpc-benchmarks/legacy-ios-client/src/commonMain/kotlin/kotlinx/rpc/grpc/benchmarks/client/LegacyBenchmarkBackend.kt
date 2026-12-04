@@ -19,27 +19,27 @@ internal object LegacyBenchmarkBackend : BenchmarkBackend {
     override val implementationVersion: String? = "0.11.0-grpc-189"
 
     override fun prepareUnaryCall(client: GrpcClient): suspend (SimpleRequest) -> SimpleResponse {
-        val service = client.withService<BenchmarkService>()
+        val service = client.service<BenchmarkService>()
         return { request -> service.UnaryCall(request) }
     }
 
     override fun preparePingPongCall(client: GrpcClient): (Flow<SimpleRequest>) -> Flow<SimpleResponse> {
-        val service = client.withService<BenchmarkService>()
+        val service = client.service<BenchmarkService>()
         return service::StreamingCall
     }
 
     override fun prepareClientStreamingCall(client: GrpcClient): suspend (Flow<SimpleRequest>) -> SimpleResponse {
-        val service = client.withService<BenchmarkService>()
+        val service = client.service<BenchmarkService>()
         return service::StreamingFromClient
     }
 
     override fun prepareServerStreamingCall(client: GrpcClient): (SimpleRequest) -> Flow<SimpleResponse> {
-        val service = client.withService<BenchmarkService>()
+        val service = client.service<BenchmarkService>()
         return service::StreamingFromServer
     }
 
     override fun prepareFullDuplexCall(client: GrpcClient): (Flow<SimpleRequest>) -> Flow<SimpleResponse> {
-        val service = client.withService<BenchmarkService>()
+        val service = client.service<BenchmarkService>()
         return service::StreamingCall
     }
 }
