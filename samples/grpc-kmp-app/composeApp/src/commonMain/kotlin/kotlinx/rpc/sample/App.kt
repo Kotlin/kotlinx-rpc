@@ -58,6 +58,7 @@ import kotlinx.rpc.sample.messages.ChatEntry
 import kotlinx.rpc.sample.messages.MessageService
 import kotlinx.rpc.sample.messages.ReceiveMessagesRequest
 import kotlinx.rpc.sample.messages.SendMessageRequest
+import kotlinx.rpc.sample.messages.invoke
 import kotlinx.rpc.withService
 import kotlin.random.Random
 import kotlin.time.Clock
