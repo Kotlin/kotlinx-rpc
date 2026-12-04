@@ -8,5 +8,5 @@ import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyExhaustive
 import kotlinx.rpc.RpcProtocol
 
-@IntentionallyExhaustive(reason = ExemptionReason.API_DESIGN) // TODO: This right?
+@IntentionallyExhaustive(reason = ExemptionReason.API_DESIGN)
 public sealed interface GrpcProtocol : RpcProtocol

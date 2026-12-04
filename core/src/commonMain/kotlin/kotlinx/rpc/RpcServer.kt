@@ -5,8 +5,7 @@
 
 package kotlinx.rpc
 
-import kotlinx.library.watchdog.ExemptionReason
-import kotlinx.library.watchdog.IntentionallyOpen
+import kotlinx.rpc.internal.utils.DelicateRpcApi
 import kotlin.reflect.KClass
 
 /**
@@ -15,7 +14,7 @@ import kotlin.reflect.KClass
  *
  * @param Protocol the protocol this server implements. Only services of that protocol can be registered.
  */
-@IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
+@SubclassOptInRequired(DelicateRpcApi::class)
 public abstract class RpcServer<Protocol : RpcProtocol> {
     /**
      * Registers new service. Server will route all designated messages to it.

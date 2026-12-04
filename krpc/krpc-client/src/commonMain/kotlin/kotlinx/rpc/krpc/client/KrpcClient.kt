@@ -280,6 +280,7 @@ public abstract class KrpcClient :
         }
     }
 
+    @InternalRpcApi
     final override fun <T : KrpcService<T>> createStub(
         factory: RpcServiceStubFactory<KrpcProtocol, T>,
         serviceId: Long,
