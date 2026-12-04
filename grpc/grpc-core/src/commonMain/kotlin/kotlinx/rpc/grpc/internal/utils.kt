@@ -18,6 +18,21 @@ public fun internalError(message: String): Nothing {
 }
 
 @InternalRpcApi
+public inline fun internalCheck(value: Boolean, lazyMessage: () -> String) {
+    if (!value) {
+        internalError(lazyMessage())
+    }
+}
+
+@InternalRpcApi
+public inline fun <T> internalCheckNotNull(value: T?, lazyMessage: () -> String): T {
+    if (value == null) {
+        internalError(lazyMessage())
+    }
+    return value
+}
+
+@InternalRpcApi
 public inline fun applySetting(builder: Any, name: String, isSet: Boolean, set: () -> Unit) {
     try {
         set()
