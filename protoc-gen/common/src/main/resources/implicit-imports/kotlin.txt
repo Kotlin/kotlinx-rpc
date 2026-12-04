@@ -29,13 +29,16 @@ DoubleArray
 DslMarker
 EagerInitialization
 Enum
+EqualityBound
 Error
 Exception
+ExperimentalCollectionLiteralsApi
 ExperimentalContextParameters
 ExperimentalMultiplatform
 ExperimentalStdlibApi
 ExperimentalSubclassOptIn
 ExperimentalUnsignedTypes
+ExperimentalValueClassesApi
 ExperimentalVersionOverloading
 ExposedCopyVisibility
 ExtensionFunctionType
@@ -97,3 +100,4 @@ UninitializedPropertyAccessException
 Unit
 UnsafeVariance
 UnsupportedOperationException
+WillBecomeValue
