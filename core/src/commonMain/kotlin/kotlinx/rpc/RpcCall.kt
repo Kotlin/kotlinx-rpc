@@ -4,12 +4,9 @@
 
 package kotlinx.rpc
 
-import kotlinx.library.watchdog.ExemptionReason
-import kotlinx.library.watchdog.IntentionallyMutableCollection
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import kotlinx.rpc.descriptor.RpcServiceDescriptor
 import kotlinx.rpc.internal.utils.DelicateRpcApi
-import kotlinx.rpc.internal.utils.InternalRpcApi
 
 /**
  * Represents a method call from an RPC service.
@@ -27,4 +24,3 @@ public class RpcCall<Protocol : RpcProtocol, Service : RpcService<Protocol, Serv
     public val arguments: List<Any?>,
     public val serviceId: Long,
 )
-

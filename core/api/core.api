@@ -11,7 +11,6 @@ public final class kotlinx/rpc/RpcCall {
 
 public abstract class kotlinx/rpc/RpcClient {
 	public fun <init> ()V
-	protected abstract fun createStub (Lkotlinx/rpc/RpcServiceStubFactory;J)Lkotlinx/rpc/RpcService;
 	public final fun service (Lkotlin/reflect/KClass;)Lkotlinx/rpc/RpcService;
 	public final fun service (Lkotlin/reflect/KType;)Lkotlinx/rpc/RpcService;
 }
@@ -32,14 +31,6 @@ public abstract class kotlinx/rpc/RpcServer {
 public abstract interface class kotlinx/rpc/RpcService {
 	public abstract fun getDescriptor ()Lkotlinx/rpc/descriptor/RpcServiceDescriptor;
 	public abstract fun getFactory ()Lkotlinx/rpc/RpcServiceStubFactory;
-}
-
-public final class kotlinx/rpc/RpcServiceKt {
-	public static final fun getDescriptor (Lkotlin/reflect/KClass;)Lkotlinx/rpc/descriptor/RpcServiceDescriptor;
-	public static final fun getFactory (Lkotlin/reflect/KClass;)Lkotlinx/rpc/RpcServiceStubFactory;
-}
-
-public abstract interface class kotlinx/rpc/RpcServiceStubFactory {
 }
 
 public abstract interface class kotlinx/rpc/RpcServiceStubFactory$EitherResponse : kotlinx/rpc/RpcServiceStubFactory {

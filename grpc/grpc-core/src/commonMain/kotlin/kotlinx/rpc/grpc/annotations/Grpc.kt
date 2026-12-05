@@ -6,8 +6,6 @@ package kotlinx.rpc.grpc.annotations
 
 import kotlinx.rpc.annotations.RpcMeta
 import kotlinx.rpc.grpc.GrpcProtocol
-import kotlinx.rpc.grpc.GrpcService
-import kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor
 
 /**
  * Marks an interface as a gRPC service definition.

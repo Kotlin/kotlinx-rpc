@@ -6,7 +6,6 @@ package kotlinx.rpc.krpc.annotations
 
 import kotlinx.rpc.annotations.RpcMeta
 import kotlinx.rpc.krpc.KrpcProtocol
-import kotlinx.rpc.krpc.descriptor.KrpcServiceDescriptor
 
 // TODO: Adapt KDoc
 /**

@@ -17,8 +17,6 @@ import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.rpc.RpcServer
-import kotlinx.rpc.RpcService
-import kotlinx.rpc.RpcService
 import kotlinx.rpc.descriptor.RpcCallable
 import kotlinx.rpc.descriptor.flowInvokator
 import kotlinx.rpc.descriptor.unaryInvokator

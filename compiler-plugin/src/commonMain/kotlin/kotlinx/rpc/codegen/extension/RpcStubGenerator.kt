@@ -29,7 +29,6 @@ import org.jetbrains.kotlin.ir.builders.irCallConstructor
 import org.jetbrains.kotlin.ir.builders.irGet
 import org.jetbrains.kotlin.ir.builders.irGetField
 import org.jetbrains.kotlin.ir.builders.irReturn
-import org.jetbrains.kotlin.ir.builders.irVararg
 import org.jetbrains.kotlin.ir.declarations.IrAnnotationContainer
 import org.jetbrains.kotlin.ir.declarations.IrClass
 import org.jetbrains.kotlin.ir.declarations.IrDeclarationOrigin
@@ -559,7 +558,7 @@ internal open class RpcStubGenerator(
             superTypes = listOfNotNull(
                 ctx.rpcServiceDescriptor.typeWith(protocolType, declaration.serviceType),
                 getAdditionDescriptorSuperType(),
-                factoryType().typeWith(protocolType, declaration.serviceType)
+                factoryType()?.typeWith(protocolType, declaration.serviceType)
             )
 
             generateCompanionObjectConstructor(ctx.pluginContext)
@@ -587,7 +586,7 @@ internal open class RpcStubGenerator(
     }
 
     private fun IrClass.generateCreateFunction() {
-        val overriddenCreate = factoryType().getSimpleFunction(Factory.CREATE)?.owner ?: return
+        val overriddenCreate = factoryType()?.getSimpleFunction(Factory.CREATE)?.owner ?: return
 
         addFunction {
             name = Name.identifier(Factory.CREATE)
@@ -1375,17 +1374,15 @@ internal open class RpcStubGenerator(
         IrTypeOperatorCallImpl(startOffset, endOffset, type, IrTypeOperator.SAFE_CAST, type, argument)
 
 
-    private fun factoryType(): IrClassSymbol {
+    private fun factoryType(): IrClassSymbol? {
         val hasStreamingMethods = declaration.methods.any { !it.function.isSuspend }
         val hasSuspendingMethods = declaration.methods.any { it.function.isSuspend }
 
-        val factoryClass = when {
+        return when {
             hasStreamingMethods && hasSuspendingMethods -> ctx.rpcServiceStubFactoryMixed
             hasStreamingMethods -> ctx.rpcServiceStubFactoryStreaming
             hasSuspendingMethods -> ctx.rpcServiceStubFactorySuspending
-            else -> ctx.rpcServiceStubFactory
+            else -> null
         }
-
-        return factoryClass
     }
 }

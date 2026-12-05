@@ -72,24 +72,9 @@ abstract interface kotlinx.rpc/RemoteService // kotlinx.rpc/RemoteService|null[0
 
 abstract interface kotlinx.rpc/RpcProtocol // kotlinx.rpc/RpcProtocol|null[0]
 
-sealed interface <#A: kotlinx.rpc/RpcProtocol, #B: kotlinx.rpc/RpcService<#A, #B>> kotlinx.rpc/RpcServiceStubFactory { // kotlinx.rpc/RpcServiceStubFactory|null[0]
-    abstract interface <#A1: kotlinx.rpc/RpcProtocol, #B1: kotlinx.rpc/RpcService<#A1, #B1>> EitherResponse : kotlinx.rpc/RpcServiceStubFactory<#A1, #B1> { // kotlinx.rpc/RpcServiceStubFactory.EitherResponse|null[0]
-        abstract fun <#A2: kotlinx.rpc/RpcFlowResponseCaller<#A1> & kotlinx.rpc/RpcUnaryResponseCaller<#A1>> create(kotlin/Long, #A2): #B1 // kotlinx.rpc/RpcServiceStubFactory.EitherResponse.create|create(kotlin.Long;0:0){0§<kotlinx.rpc.RpcFlowResponseCaller<1:0>&kotlinx.rpc.RpcUnaryResponseCaller<1:0>>}[0]
-    }
-
-    abstract interface <#A1: kotlinx.rpc/RpcProtocol, #B1: kotlinx.rpc/RpcService<#A1, #B1>> FlowResponse : kotlinx.rpc/RpcServiceStubFactory<#A1, #B1> { // kotlinx.rpc/RpcServiceStubFactory.FlowResponse|null[0]
-        abstract fun create(kotlin/Long, kotlinx.rpc/RpcFlowResponseCaller<#A1>): #B1 // kotlinx.rpc/RpcServiceStubFactory.FlowResponse.create|create(kotlin.Long;kotlinx.rpc.RpcFlowResponseCaller<1:0>){}[0]
-    }
-
-    abstract interface <#A1: kotlinx.rpc/RpcProtocol, #B1: kotlinx.rpc/RpcService<#A1, #B1>> UnaryResponse : kotlinx.rpc/RpcServiceStubFactory<#A1, #B1> { // kotlinx.rpc/RpcServiceStubFactory.UnaryResponse|null[0]
-        abstract fun create(kotlin/Long, kotlinx.rpc/RpcUnaryResponseCaller<#A1>): #B1 // kotlinx.rpc/RpcServiceStubFactory.UnaryResponse.create|create(kotlin.Long;kotlinx.rpc.RpcUnaryResponseCaller<1:0>){}[0]
-    }
-}
-
 abstract class <#A: kotlinx.rpc/RpcProtocol> kotlinx.rpc/RpcClient { // kotlinx.rpc/RpcClient|null[0]
     constructor <init>() // kotlinx.rpc/RpcClient.<init>|<init>(){}[0]
 
-    abstract fun <#A1: kotlinx.rpc/RpcService<#A, #A1>> createStub(kotlinx.rpc/RpcServiceStubFactory<#A, #A1>, kotlin/Long): #A1 // kotlinx.rpc/RpcClient.createStub|createStub(kotlinx.rpc.RpcServiceStubFactory<1:0,0:0>;kotlin.Long){0§<kotlinx.rpc.RpcService<1:0,0:0>>}[0]
     final fun <#A1: kotlinx.rpc/RpcService<#A, #A1>> service(kotlin.reflect/KClass<#A1>): #A1 // kotlinx.rpc/RpcClient.service|service(kotlin.reflect.KClass<0:0>){0§<kotlinx.rpc.RpcService<1:0,0:0>>}[0]
     final fun <#A1: kotlinx.rpc/RpcService<#A, #A1>> service(kotlin.reflect/KType): #A1 // kotlinx.rpc/RpcClient.service|service(kotlin.reflect.KType){0§<kotlinx.rpc.RpcService<1:0,0:0>>}[0]
     final inline fun <#A1: reified kotlinx.rpc/RpcService<#A, #A1>> service(): #A1 // kotlinx.rpc/RpcClient.service|service(){0§<kotlinx.rpc.RpcService<1:0,0:0>>}[0]
@@ -115,11 +100,6 @@ final class <#A: kotlinx.rpc/RpcProtocol, #B: kotlinx.rpc/RpcService<#A, #B>> ko
     final val serviceId // kotlinx.rpc/RpcCall.serviceId|{}serviceId[0]
         final fun <get-serviceId>(): kotlin/Long // kotlinx.rpc/RpcCall.serviceId.<get-serviceId>|<get-serviceId>(){}[0]
 }
-
-final val kotlinx.rpc/descriptor // kotlinx.rpc/descriptor|@kotlin.reflect.KClass<0:1>{0§<kotlinx.rpc.RpcProtocol>;1§<kotlinx.rpc.RpcService<0:0,0:1>>}descriptor[0]
-    final fun <#A1: kotlinx.rpc/RpcProtocol, #B1: kotlinx.rpc/RpcService<#A1, #B1>> (kotlin.reflect/KClass<#B1>).<get-descriptor>(): kotlinx.rpc.descriptor/RpcServiceDescriptor<#A1, #B1> // kotlinx.rpc/descriptor.<get-descriptor>|<get-descriptor>@kotlin.reflect.KClass<0:1>(){0§<kotlinx.rpc.RpcProtocol>;1§<kotlinx.rpc.RpcService<0:0,0:1>>}[0]
-final val kotlinx.rpc/factory // kotlinx.rpc/factory|@kotlin.reflect.KClass<0:1>{0§<kotlinx.rpc.RpcProtocol>;1§<kotlinx.rpc.RpcService<0:0,0:1>>}factory[0]
-    final fun <#A1: kotlinx.rpc/RpcProtocol, #B1: kotlinx.rpc/RpcService<#A1, #B1>> (kotlin.reflect/KClass<#B1>).<get-factory>(): kotlinx.rpc/RpcServiceStubFactory<#A1, #B1> // kotlinx.rpc/factory.<get-factory>|<get-factory>@kotlin.reflect.KClass<0:1>(){0§<kotlinx.rpc.RpcProtocol>;1§<kotlinx.rpc.RpcService<0:0,0:1>>}[0]
 
 final fun <#A: kotlinx.rpc/RpcService<*, #A>> kotlinx.rpc.descriptor/serviceDescriptorOf(kotlin.reflect/KClass<#A>): kotlinx.rpc.descriptor/RpcServiceDescriptor<*, #A> // kotlinx.rpc.descriptor/serviceDescriptorOf|serviceDescriptorOf(kotlin.reflect.KClass<0:0>){0§<kotlinx.rpc.RpcService<*,0:0>>}[0]
 final fun <#A: kotlinx.rpc/RpcService<*, #A>> kotlinx.rpc.descriptor/serviceDescriptorOf(kotlin.reflect/KType): kotlinx.rpc.descriptor/RpcServiceDescriptor<*, #A> // kotlinx.rpc.descriptor/serviceDescriptorOf|serviceDescriptorOf(kotlin.reflect.KType){0§<kotlinx.rpc.RpcService<*,0:0>>}[0]
