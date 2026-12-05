@@ -29,8 +29,8 @@ import kotlinx.library.watchdog.IntentionallyOpen
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import kotlinx.rpc.RpcCall
 import kotlinx.rpc.RpcClient
-import kotlinx.rpc.RpcServiceStubFactory
 import kotlinx.rpc.RpcFlowResponseCaller
+import kotlinx.rpc.RpcServiceStubFactory
 import kotlinx.rpc.RpcUnaryResponseCaller
 import kotlinx.rpc.descriptor.RpcCallable
 import kotlinx.rpc.descriptor.RpcInvokator
@@ -88,12 +88,7 @@ public abstract class InitializedKrpcClient(
  */
 @IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
 @IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.FOR_BACKWARDS_COMPATIBILITY)
-// TODO: Split up into KrpcClient and KrpcClientImpl
-public abstract class KrpcClient :
-    RpcClient<KrpcProtocol>(),
-    KrpcEndpoint,
-    RpcFlowResponseCaller<KrpcProtocol>,
-    RpcUnaryResponseCaller<KrpcProtocol> {
+public abstract class KrpcClient : RpcClient<KrpcProtocol>() {
     /**
      * Called once to provide [KrpcTransport] for this client.
      *
@@ -109,36 +104,46 @@ public abstract class KrpcClient :
      */
     protected abstract fun initializeConfig(): KrpcConfig.Client
 
+    private val impl: KrpcClientImpl = KrpcClientImpl(
+        initializeTransport = { initializeTransport() },
+        initializeConfig = { initializeConfig() },
+        logger = RpcInternalCommonLogger.logger(this::class),
+    )
+
     /**
      * Close this client, removing all the services and stopping accepting messages.
      */
     public fun close(message: String? = null) {
-        if (!isTransportReady) {
-            return
-        }
-
-        internalScope.cancel(message ?: "Client closed")
+        impl.close(message)
     }
 
     /**
      * Waits until the client is closed.
      */
     public suspend fun awaitCompletion() {
-        if (!isTransportReady) {
-            return
-        }
-
-        internalScope.coroutineContext.job.join()
+        impl.awaitCompletion()
     }
 
-    /*
-     * #####################################################################
-     * #                                                                   #
-     * #                         INTERNALS AHEAD                           #
-     * #                                                                   #
-     * #####################################################################
-     */
+    @InternalRpcApi
+    public val internalScope: CoroutineScope
+        get() = impl.internalScope
 
+    @InternalRpcApi
+    final override fun <T : KrpcService<T>> createStub(
+        factory: RpcServiceStubFactory<KrpcProtocol, T>,
+        serviceId: Long,
+    ): T = when (factory) {
+        is RpcServiceStubFactory.UnaryResponse<KrpcProtocol, T> -> factory.create(serviceId, impl)
+        is RpcServiceStubFactory.FlowResponse<KrpcProtocol, T> -> factory.create(serviceId, impl)
+        is RpcServiceStubFactory.EitherResponse<KrpcProtocol, T> -> factory.create(serviceId, impl)
+    }
+}
+
+internal class KrpcClientImpl(
+    private val initializeTransport: suspend () -> KrpcTransport,
+    private val initializeConfig: () -> KrpcConfig.Client,
+    private val logger: RpcInternalCommonLogger,
+) : KrpcEndpoint, RpcFlowResponseCaller<KrpcProtocol>, RpcUnaryResponseCaller<KrpcProtocol> {
     private var isTransportReady: Boolean = false
     private var transport: KrpcTransport by Delegates.notNull()
 
@@ -152,6 +157,22 @@ public abstract class KrpcClient :
     @Volatile
     private var clientCancelledByServer = false
 
+    fun close(message: String?) {
+        if (!isTransportReady) {
+            return
+        }
+
+        internalScope.cancel(message ?: "Client closed")
+    }
+
+    suspend fun awaitCompletion() {
+        if (!isTransportReady) {
+            return
+        }
+
+        internalScope.coroutineContext.job.join()
+    }
+
     private fun checkTransportReadiness() {
         if (!isTransportReady) {
             error(
@@ -161,8 +182,7 @@ public abstract class KrpcClient :
         }
     }
 
-    @InternalRpcApi
-    public val internalScope: CoroutineScope by lazy {
+    val internalScope: CoroutineScope by lazy {
         checkTransportReadiness()
 
         val context = SupervisorJob(transport.coroutineContext.job)
@@ -208,20 +228,16 @@ public abstract class KrpcClient :
 
     private var connectionId: Long? = null
 
-    @InternalRpcApi
-    final override val sender: KrpcMessageSender
+    override val sender: KrpcMessageSender
         get() = connector
 
     private val callCounter = atomic(0L)
-
-    private val logger: RpcInternalCommonLogger = RpcInternalCommonLogger.logger(this::class)
 
     private val serverSupportedPlugins: CompletableDeferred<Set<KrpcPlugin>> = CompletableDeferred()
 
     private val requestChannels = RpcInternalConcurrentHashMap<String, Channel<Result<Any?>>>()
 
-    @InternalRpcApi
-    final override val supportedPlugins: Set<KrpcPlugin>
+    override val supportedPlugins: Set<KrpcPlugin>
         get() = serverSupportedPlugins.getOrNull() ?: emptySet()
 
     // callId to serviceTypeString
@@ -229,10 +245,6 @@ public abstract class KrpcClient :
 
     private val transportInitializationLock = Mutex()
 
-    /**
-     * Starts the handshake process and awaits for completion.
-     * If the handshake was completed before, nothing happens.
-     */
     private suspend fun initializeAndAwaitHandshakeCompletion() {
         if (!isTransportReady) {
             transportInitializationLock.withLock {
@@ -280,23 +292,13 @@ public abstract class KrpcClient :
         }
     }
 
-    @InternalRpcApi
-    final override fun <T : KrpcService<T>> createStub(
-        factory: RpcServiceStubFactory<KrpcProtocol, T>,
-        serviceId: Long,
-    ): T = when (factory) {
-        is RpcServiceStubFactory.UnaryResponse<KrpcProtocol, T> -> factory.create(serviceId, this)
-        is RpcServiceStubFactory.FlowResponse<KrpcProtocol, T> -> factory.create(serviceId, this)
-        is RpcServiceStubFactory.EitherResponse<KrpcProtocol, T> -> factory.create(serviceId, this)
-    }
-
-    final override suspend fun <Service : KrpcService<Service>, T> callWithUnaryResponse(
+    override suspend fun <Service : KrpcService<Service>, T> callWithUnaryResponse(
         call: RpcCall<KrpcProtocol, Service>,
     ): T {
         return callWithFlowResponse<Service, T>(call).first()
     }
 
-    final override fun <Service : KrpcService<Service>, T> callWithFlowResponse(
+    override fun <Service : KrpcService<Service>, T> callWithFlowResponse(
         call: RpcCall<KrpcProtocol, Service>,
     ): Flow<T> {
         return flow {
@@ -442,8 +444,7 @@ public abstract class KrpcClient :
         }
     }
 
-    @InternalRpcApi
-    final override suspend fun handleCancellation(message: KrpcGenericMessage) {
+    override suspend fun handleCancellation(message: KrpcGenericMessage) {
         when (val type = message.cancellationType()) {
             CancellationType.ENDPOINT -> {
                 clientCancelledByServer = true
