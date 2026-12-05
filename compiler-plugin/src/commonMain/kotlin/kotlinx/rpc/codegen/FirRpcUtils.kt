@@ -8,7 +8,6 @@ import kotlinx.rpc.codegen.common.ProtoNames
 import kotlinx.rpc.codegen.common.RpcClassId
 import kotlinx.rpc.codegen.common.RpcNames
 import org.jetbrains.kotlin.KtSourceElement
-import org.jetbrains.kotlin.builtins.StandardNames.FqNames.parameterName
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.declarations.FirClassLikeDeclaration
 import org.jetbrains.kotlin.fir.declarations.FirRegularClass
@@ -55,6 +54,7 @@ fun FirAnnotation.protocolType(session: FirSession): ConeClassLikeType {
     val annotationSymbol =
         resolvedType.toRegularClassSymbol(session) ?: error("No annotation symbol found for type $resolvedType")
 
+    // TODO: Can now do done somehow else? with devkit?
     val rpcMetaAnnotation = annotationSymbol.fir.annotations.firstOrNull {
         it.toAnnotationClassIdSafe(session) == RpcClassId.rpcMetaAnnotation
     } ?: error("No RPC meta annotation found $annotationSymbol")
@@ -63,7 +63,7 @@ fun FirAnnotation.protocolType(session: FirSession): ConeClassLikeType {
         ?: error("Protocol argument not found in RPC meta annotation $annotationSymbol")
 
     return argumentClass.resolvedType.typeArguments.firstOrNull()?.type as? ConeClassLikeType
-        ?: error("Argument '$parameterName' is not a class literal")
+        ?: error("Argument '${RpcNames.RPC_META_PROTOCOL_CLASS}' of the RPC meta annotation $annotationSymbol is not a class literal")
 }
 
 fun FirBasedSymbol<*>.rpcAnnotationSource(

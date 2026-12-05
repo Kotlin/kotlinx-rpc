@@ -8,17 +8,21 @@ import org.jetbrains.kotlin.cli.common.messages.MessageCollector
 import org.jetbrains.kotlin.descriptors.DescriptorVisibilities
 import org.jetbrains.kotlin.descriptors.Modality
 import org.jetbrains.kotlin.ir.UNDEFINED_OFFSET
+import org.jetbrains.kotlin.ir.builders.declarations.addBackingField
 import org.jetbrains.kotlin.ir.builders.declarations.addProperty
 import org.jetbrains.kotlin.ir.declarations.IrClass
+import org.jetbrains.kotlin.ir.declarations.createExpressionBody
 import org.jetbrains.kotlin.ir.expressions.IrClassReference
 import org.jetbrains.kotlin.ir.expressions.IrExpression
 import org.jetbrains.kotlin.ir.expressions.impl.IrConstructorCallImpl
 import org.jetbrains.kotlin.ir.expressions.impl.IrGetObjectValueImpl
 import org.jetbrains.kotlin.ir.types.IrType
 import org.jetbrains.kotlin.ir.types.classOrNull
+import org.jetbrains.kotlin.ir.types.defaultType
+import org.jetbrains.kotlin.ir.types.makeNullable
 import org.jetbrains.kotlin.ir.types.typeWith
 import org.jetbrains.kotlin.ir.util.classId
-import org.jetbrains.kotlin.ir.util.deepCopyWithSymbols
+import org.jetbrains.kotlin.ir.util.constructors
 import org.jetbrains.kotlin.ir.util.dumpKotlinLike
 import org.jetbrains.kotlin.ir.util.file
 import org.jetbrains.kotlin.ir.util.isObject
@@ -29,13 +33,6 @@ private object KrpcDescriptor {
     const val SERIALIZERS = "serializers"
 }
 
-/**
- * Adds kRPC specifics on top of the base stub:
- * the descriptor additionally implements `KrpcServiceDescriptor` with prebuilt serializer instances
- * for types annotated with `@Serializable(with = ...)`.
- *
- * kotlinx.serialization is always available for kRPC services, as `krpc-core` exposes it as an `api` dependency.
- */
 internal class KrpcStubGenerator(
     declaration: ServiceDeclaration,
     ctx: RpcIrContext,
@@ -50,38 +47,36 @@ internal class KrpcStubGenerator(
     }
 
     /**
-     * Serializers from all `@Serializable(with = ...)` annotations
-     * on the parameter and return types of the service's methods, mapped by their class.
+     * Serializers from the `@Serializable(with = ...)` annotations
+     * on the parameter and return types of the service's methods, mapped by the callable name.
+     * A method without annotated types has no entry.
      *
      * ```kotlin
-     * override val serializers: Map<KClass<KSerializer<Any?>>, KSerializer<Any?>> = mapOf(
-     *     Pair(<serializer-class-1>::class, <serializer-1-instance>),
+     * override val serializers: Map<String, KrpcCallableSerializers> = mapOf(
+     *     Pair(
+     *         "<callable-name>",
+     *         KrpcCallableSerializers(
+     *             parameters = listOf<KSerializer<Any?>?>(<serializer-instance-or-null>, ...), // or emptyList()
+     *             returnType = <serializer-instance-or-null>,
+     *         ),
+     *     ),
      *     ...
      * )
      *
      * // when none:
-     * override val serializers: Map<KClass<KSerializer<Any?>>, KSerializer<Any?>> = emptyMap()
+     * override val serializers: Map<String, KrpcCallableSerializers> = emptyMap()
      * ```
      *
      * Where:
-     *  - `<serializer-k-instance>` - the object itself or a call to the no-arg primary constructor
+     *  - `<serializer-instance-or-null>` - for a type with `@Serializable(with = ...)`,
+     *  the object itself or a call to the no-arg primary constructor. Else `null`.
+     *  - `parameters` has one element for each parameter of the callable, in the same order.
      */
     private fun IrClass.generateSerializersProperty() {
         val interfaceProperty = ctx.properties.krpcServiceDescriptorSerializers
-        val keyType = ctx.kSerializerAnyNullableKClass(declaration.stubClass.file)
-        val valueType = ctx.kSerializerAnyNullable(declaration.stubClass.file)
+        val keyType = ctx.irBuiltIns.stringType
+        val valueType = ctx.krpcCallableSerializers.defaultType
         val mapType = ctx.irBuiltIns.mapClass.typeWith(keyType, valueType)
-
-        val serializerReferences = declaration.methods
-            .flatMap { method -> method.arguments.map { it.type } + method.function.returnType.unwrapFlow() }
-            .flatMap { type -> type.annotations.filter { it.type.isSerializableAnnotation() }.map { it to type } }
-            .map { (annotation, type) ->
-                annotation.arguments.singleOrNull() as? IrClassReference
-                    ?: error("Expected single not null value parameter of KSerializer::class for @Serializable annotation on type '${type.dumpKotlinLike()}'")
-            }
-            // TODO: one instance per serializer class is shared by all methods of the service,
-            //  before it was one instance per annotated type. Check if this is fine for stateful serializers.
-            .distinctBy { it.classType.classOrNull }
 
         addProperty {
             name = Name.identifier(KrpcDescriptor.SERIALIZERS)
@@ -90,7 +85,7 @@ internal class KrpcStubGenerator(
         }.apply {
             overriddenSymbols = listOf(interfaceProperty)
 
-            addBackingFieldUtil {
+            addBackingField {
                 visibility = DescriptorVisibilities.PRIVATE
                 type = mapType
                 isFinal = true
@@ -99,8 +94,8 @@ internal class KrpcStubGenerator(
                     irMapOf(
                         keyType = keyType,
                         valueType = valueType,
-                        elements = serializerReferences.memoryOptimizedMap { reference ->
-                            reference.deepCopyWithSymbols() to reference.classType.irCreateInstance()
+                        elements = declaration.methods.mapNotNull { method ->
+                            irCallableSerializersOrNull(method)?.let { stringConst(method.name) to it }
                         },
                     )
                 )
@@ -111,6 +106,50 @@ internal class KrpcStubGenerator(
                 overriddenSymbols = listOf(interfaceProperty.owner.getterOrFail.symbol)
             }
         }
+    }
+
+    private fun irCallableSerializersOrNull(method: ServiceDeclaration.Method): IrExpression? {
+        val parameterSerializerTypes = method.arguments.map { it.type.customSerializerClassTypeOrNull() }
+        val returnTypeSerializerType = method.function.returnType.unwrapFlow().customSerializerClassTypeOrNull()
+
+        if (parameterSerializerTypes.all { it == null } && returnTypeSerializerType == null) {
+            return null
+        }
+
+        val serializerType = ctx.kSerializerAnyNullable(declaration.stubClass.file).makeNullable()
+
+        return IrConstructorCallImpl(
+            startOffset = UNDEFINED_OFFSET,
+            endOffset = UNDEFINED_OFFSET,
+            type = ctx.krpcCallableSerializers.defaultType,
+            symbol = ctx.krpcCallableSerializers.constructors.single(),
+            typeArgumentsCount = 0,
+            constructorTypeArgumentsCount = 0,
+        ).apply {
+            arguments {
+                values {
+                    +irListOf(
+                        valueType = serializerType,
+                        elements = parameterSerializerTypes.map { it.irCreateInstanceOrNull(serializerType) },
+                    )
+                    +returnTypeSerializerType.irCreateInstanceOrNull(serializerType)
+                }
+            }
+        }
+    }
+
+    private fun IrType.customSerializerClassTypeOrNull(): IrType? {
+        val annotation = annotations.lastOrNull { it.type.isSerializableAnnotation() }
+            ?: return null
+
+        val reference = annotation.arguments.singleOrNull() as? IrClassReference
+            ?: error("Expected single not null value parameter of KSerializer::class for @Serializable annotation on type '${dumpKotlinLike()}'")
+
+        return reference.classType
+    }
+
+    private fun IrType?.irCreateInstanceOrNull(serializerType: IrType): IrExpression {
+        return this?.irCreateInstance() ?: nullConst(serializerType)
     }
 
     private fun IrType.irCreateInstance(): IrExpression {

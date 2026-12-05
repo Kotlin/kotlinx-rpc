@@ -5,11 +5,10 @@
 package kotlinx.rpc.krpc.internal
 
 import kotlinx.rpc.descriptor.RpcCallable
-import kotlinx.rpc.descriptor.RpcType
 import kotlinx.rpc.internal.rpcInternalKClass
 import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlinx.rpc.krpc.KrpcProtocol
-import kotlinx.rpc.krpc.descriptor.KrpcSerializers
+import kotlinx.rpc.krpc.descriptor.KrpcCallableSerializers
 import kotlinx.serialization.*
 import kotlinx.serialization.builtins.nullable
 import kotlinx.serialization.descriptors.SerialDescriptor
@@ -18,7 +17,6 @@ import kotlinx.serialization.encoding.*
 import kotlinx.serialization.modules.SerializersModule
 import kotlin.reflect.KType
 
-@OptIn(ExperimentalSerializationApi::class)
 internal fun SerializersModule.buildContextualInternal(type: KType): KSerializer<Any?>? {
     val result = getContextual(
         kClass = type.rpcInternalKClass(),
@@ -34,17 +32,9 @@ internal fun SerializersModule.buildContextualInternal(type: KType): KSerializer
     return if (type.isMarkedNullable) { result?.nullable } else { result as? KSerializer<Any?> }
 }
 
-private fun SerializersModule.buildContextual(type: KType): KSerializer<Any?> {
-    return buildContextualInternal(type) ?: serializer(type)
-}
-
 @InternalRpcApi
-public fun SerializersModule.buildContextual(type: RpcType, serializers: KrpcSerializers): KSerializer<Any?> {
-    return type.annotations
-        .filterIsInstance<Serializable>()
-        .lastOrNull()
-        ?.let { serializers[it.with] }
-        ?: buildContextual(type.kType)
+public fun SerializersModule.buildContextual(type: KType): KSerializer<Any?> {
+    return buildContextualInternal(type) ?: serializer(type)
 }
 
 @InternalRpcApi
@@ -99,11 +89,11 @@ public fun <T> decodeMessageData(
 @InternalRpcApi
 public class CallableParametersSerializer(
     private val callable: RpcCallable<KrpcProtocol, *>,
-    serializers: KrpcSerializers,
+    serializers: KrpcCallableSerializers?,
     module: SerializersModule,
-) : KSerializer<Array<Any?>> {
+) : KSerializer<List<Any?>> {
     private val callableSerializers = Array(callable.parameters.size) { i ->
-        module.buildContextual(callable.parameters[i].type, serializers)
+        serializers?.parameters?.get(i) ?: module.buildContextual(callable.parameters[i].type.kType)
     }
 
     override val descriptor: SerialDescriptor = buildClassSerialDescriptor("CallableParametersSerializer") {
@@ -120,7 +110,7 @@ public class CallableParametersSerializer(
 
     override fun serialize(
         encoder: Encoder,
-        value: Array<Any?>,
+        value: List<Any?>,
     ) {
         encoder.encodeStructure(descriptor) {
             for (i in callable.parameters.indices) {
@@ -129,9 +119,9 @@ public class CallableParametersSerializer(
         }
     }
 
-    override fun deserialize(decoder: Decoder): Array<Any?> {
+    override fun deserialize(decoder: Decoder): List<Any?> {
         return decoder.decodeStructure(descriptor) {
-            val result = arrayOfNulls<Any?>(callable.parameters.size)
+            val result = arrayOfNulls<Any?>(callable.parameters.size).toMutableList()
             while (true) {
                 val index = decodeElementIndex(descriptor)
                 if (index == CompositeDecoder.DECODE_DONE) {

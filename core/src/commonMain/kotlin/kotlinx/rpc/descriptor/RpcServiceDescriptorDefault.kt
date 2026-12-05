@@ -14,7 +14,7 @@ public class RpcCallableDefault<Protocol: RpcProtocol, Service : RpcService<Prot
     override val name: String,
     override val returnType: RpcType,
     override val invokator: RpcInvokator<Protocol, Service>,
-    override val parameters: Array<out RpcParameter>,
+    override val parameters: List<RpcParameter>,
 ) : RpcCallable<Protocol, Service>
 
 @InternalRpcApi

@@ -208,7 +208,7 @@ private fun <Service : GrpcService<Service>> RpcCallable<GrpcProtocol, Service>.
                 responseKType = returnType.kType,
                 interceptors = interceptors,
             ) { request ->
-                unaryInvokator.call(service, arrayOf(request)) as ResponseType
+                unaryInvokator.call(service, listOf(request)) as ResponseType
             }
         }
 
@@ -218,7 +218,7 @@ private fun <Service : GrpcService<Service>> RpcCallable<GrpcProtocol, Service>.
                 responseKType = returnType.kType,
                 interceptors = interceptors,
             ) { requests ->
-                unaryInvokator.call(service, arrayOf(requests)) as ResponseType
+                unaryInvokator.call(service, listOf(requests)) as ResponseType
             }
         }
 
@@ -229,7 +229,7 @@ private fun <Service : GrpcService<Service>> RpcCallable<GrpcProtocol, Service>.
                 interceptors = interceptors,
             ) { request ->
                 @Suppress("UNCHECKED_CAST")
-                flowInvokator.call(service, arrayOf(request)) as Flow<ResponseType>
+                flowInvokator.call(service, listOf(request)) as Flow<ResponseType>
             }
         }
 
@@ -240,7 +240,7 @@ private fun <Service : GrpcService<Service>> RpcCallable<GrpcProtocol, Service>.
                 interceptors = interceptors,
             ) { requests ->
                 @Suppress("UNCHECKED_CAST")
-                flowInvokator.call(service, arrayOf(requests)) as Flow<ResponseType>
+                flowInvokator.call(service, listOf(requests)) as Flow<ResponseType>
             }
         }
 

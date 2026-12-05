@@ -14,6 +14,7 @@ import org.jetbrains.kotlin.descriptors.Modality
 import org.jetbrains.kotlin.ir.UNDEFINED_OFFSET
 import org.jetbrains.kotlin.ir.builders.IrBlockBodyBuilder
 import org.jetbrains.kotlin.ir.builders.IrBuilderWithScope
+import org.jetbrains.kotlin.ir.builders.declarations.addBackingField
 import org.jetbrains.kotlin.ir.builders.declarations.addConstructor
 import org.jetbrains.kotlin.ir.builders.declarations.addFunction
 import org.jetbrains.kotlin.ir.builders.declarations.addGetter
@@ -37,6 +38,7 @@ import org.jetbrains.kotlin.ir.declarations.IrFunction
 import org.jetbrains.kotlin.ir.declarations.IrProperty
 import org.jetbrains.kotlin.ir.declarations.IrSimpleFunction
 import org.jetbrains.kotlin.ir.declarations.IrValueParameter
+import org.jetbrains.kotlin.ir.declarations.createExpressionBody
 import org.jetbrains.kotlin.ir.expressions.IrCall
 import org.jetbrains.kotlin.ir.expressions.IrClassReference
 import org.jetbrains.kotlin.ir.expressions.IrExpression
@@ -62,11 +64,13 @@ import org.jetbrains.kotlin.ir.types.IrType
 import org.jetbrains.kotlin.ir.types.classOrNull
 import org.jetbrains.kotlin.ir.types.defaultType
 import org.jetbrains.kotlin.ir.types.makeNullable
+import org.jetbrains.kotlin.ir.types.typeOrFail
 import org.jetbrains.kotlin.ir.types.typeWith
 import org.jetbrains.kotlin.ir.util.companionObject
 import org.jetbrains.kotlin.ir.util.constructors
 import org.jetbrains.kotlin.ir.util.copyTo
 import org.jetbrains.kotlin.ir.util.copyTypeParametersFrom
+import org.jetbrains.kotlin.ir.util.createDispatchReceiverParameterWithClassParent
 import org.jetbrains.kotlin.ir.util.defaultType
 import org.jetbrains.kotlin.ir.util.file
 import org.jetbrains.kotlin.ir.util.functions
@@ -80,6 +84,7 @@ import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.name.SpecialNames
 import org.jetbrains.kotlin.types.Variance
 import org.jetbrains.kotlin.util.OperatorNameConventions
+import org.jetbrains.kotlin.utils.memoryOptimizedMap
 import kotlin.properties.Delegates
 
 internal object Stub {
@@ -163,7 +168,7 @@ internal open class RpcStubGenerator(
      * Constructor of a stub service:
      *
      * ```kotlin
-     * class `$rpcServiceStub`(private val __rpc_stub_id: Long, private val __rpc_client: RpcClient) : MyService
+     * class `$rpcServiceStub`<Caller>(private val __rpc_stub_id: Long, private val __rpc_caller: Caller) : MyService
      * ```
      */
     private fun IrClass.generateStubConstructor() {
@@ -231,7 +236,11 @@ internal open class RpcStubGenerator(
                 }.apply {
                     overriddenSymbols += interfaceGetter.symbol
 
-                    addDispatchReceiver(stubClassThisReceiver.copyTo(this@apply, origin = IrDeclarationOrigin.DEFINED))
+                    addDispatchReceiver(stubClassThisReceiver.copyTo(
+                            this@apply,
+                            origin = IrDeclarationOrigin.DEFINED,
+                            type = stubClassThisReceiver.type
+                    ))
                 }
             }
         }
@@ -240,7 +249,7 @@ internal open class RpcStubGenerator(
     private fun IrClass.generateProperties() {
         stubIdProperty()
 
-        clientProperty()
+        callerProperty()
     }
 
     private var stubIdProperty: IrProperty by Delegates.notNull()
@@ -249,14 +258,14 @@ internal open class RpcStubGenerator(
      * __rpc_stub_id property from the constructor
      *
      * ```kotlin
-     * class `$rpcServiceStub`(private val __rpc_stub_id: Long, private val __rpc_client: RpcClient) : MyService
+     * class `$rpcServiceStub`<Caller>(private val __rpc_stub_id: Long, private val __rpc_caller: Caller) : MyService
      * ```
      */
     private fun IrClass.stubIdProperty() {
         stubIdProperty = addConstructorProperty(Stub.STUB_ID, ctx.irBuiltIns.longType, stubIdValueParameter)
     }
 
-    private var clientProperty: IrProperty by Delegates.notNull()
+    private var callerProperty: IrProperty by Delegates.notNull()
 
     /**
      * __rpc_caller property from the constructor
@@ -266,8 +275,8 @@ internal open class RpcStubGenerator(
      *     where T : RpcUnaryResponseCaller<Protocol>, T : RpcFlowResponseCaller<Protocol> // bounds depend on methods
      * ```
      */
-    private fun IrClass.clientProperty() {
-        clientProperty = addConstructorProperty(
+    private fun IrClass.callerProperty() {
+        callerProperty = addConstructorProperty(
             Stub.CALLER,
             callerValueParameter.type,
             callerValueParameter
@@ -293,7 +302,7 @@ internal open class RpcStubGenerator(
             name = propertyName
             visibility = propertyVisibility
         }.apply {
-            val field = addBackingFieldUtil {
+            val field = addBackingField {
                 visibility = DescriptorVisibilities.PRIVATE
                 type = propertyType
                 isFinal = true
@@ -315,10 +324,7 @@ internal open class RpcStubGenerator(
                 visibility = propertyVisibility
                 returnType = propertyType
             }.apply {
-                val classThisReceiver = this@addConstructorProperty.thisReceiver
-                    ?: error("Expected thisReceiver for ${this@addConstructorProperty.name.asString()}")
-
-                val receiver = classThisReceiver.copyTo(this@apply, origin = IrDeclarationOrigin.DEFINED).also {
+                val receiver = createDispatchReceiverParameterWithClassParent(declarationOrigin = IrDeclarationOrigin.DEFINED).also {
                     addDispatchReceiver(it)
                 }
 
@@ -341,23 +347,20 @@ internal open class RpcStubGenerator(
      * All method classes MUST be already generated, so this plugin can use them.
      *
      * ```kotlin
-     *  final override suspend fun <method-name>(<method-args>): <return-type> {
-     *      return scopedClientCall(this) { // this: CoroutineScope
-     *          __rpc_client.call(RpcCall(
-     *              descriptor = Companion,
-     *              callableName = "<method-name>",
-     *              data = (<method-class>(<method-args>)|<method-object>),
-     *              serviceId = __rpc_stub_id,
-     *          ))
-     *      }
-     *  }
+     * final override suspend fun <method-name>(<method-args>): <return-type> {
+     *     return __rpc_caller.callWithUnaryResponse(RpcCall(
+     *         descriptor = Companion,
+     *         callableName = "<method-name>",
+     *         arguments = listOf(<method-args>),
+     *         serviceId = __rpc_stub_id,
+     *     ))
+     * }
      * ```
      *
      * Where:
      *  - `<method-name>` - the name of the RPC method
      *  - `<method-args>` - array of arguments for the method
      *  - `<return-type>` - the return type of the method
-     *  - `<method-class>` or `<method-object>` - generated class or object for this method
      */
     private fun IrClass.generateRpcMethod(method: ServiceDeclaration.Method) {
         addFunction {
@@ -368,7 +371,11 @@ internal open class RpcStubGenerator(
 
             isSuspend = method.function.isSuspend
         }.apply {
-            val functionThisReceiver = stubClassThisReceiver.copyTo(this@apply, origin = IrDeclarationOrigin.DEFINED).also {
+            val functionThisReceiver = stubClassThisReceiver.copyTo(
+                this@apply,
+                origin = IrDeclarationOrigin.DEFINED,
+                type = stubClassThisReceiver.type
+            ).also {
                 addDispatchReceiver(it)
             }
 
@@ -384,7 +391,7 @@ internal open class RpcStubGenerator(
             body = irBuilder(ctx.pluginContext, symbol).irBlockBody {
                 if (method.function.isNonSuspendingWithFlowReturn(declaration.stubClass.file)) {
                     +irReturn(
-                        irRpcMethodClientCall(
+                        irRpcMethodCall(
                             method = method,
                             functionThisReceiver = functionThisReceiver,
                             arguments = arguments,
@@ -394,7 +401,7 @@ internal open class RpcStubGenerator(
                     return@irBlockBody
                 }
 
-                val call = irRpcMethodClientCall(
+                val call = irRpcMethodCall(
                     method = method,
                     functionThisReceiver = functionThisReceiver,
                     arguments = arguments,
@@ -416,24 +423,24 @@ internal open class RpcStubGenerator(
      * __rpc_caller.callWith{Unary|Flow}Response<MyService, R | E>(RpcCall<Protocol, MyService>(
      *     descriptor = Companion,
      *     callableName = "<method-name>",
-     *     arguments = arrayOf(<method-arg-0>, ...),
+     *     arguments = listOf(<method-arg-0>, ...),
      *     serviceId = __rpc_stub_id,
      * ))
      * ```
      */
-    private fun IrBlockBodyBuilder.irRpcMethodClientCall(
+    private fun IrBlockBodyBuilder.irRpcMethodCall(
         method: ServiceDeclaration.Method,
         functionThisReceiver: IrValueParameter,
         arguments: List<IrValueParameter>,
     ): IrCall {
-        val clientCallee = if (method.function.isNonSuspendingWithFlowReturn(declaration.stubClass.file)) {
+        val calleeFunction = if (method.function.isNonSuspendingWithFlowReturn(declaration.stubClass.file)) {
             ctx.functions.rpcFlowResponseCallerCall.symbol
         } else {
             ctx.functions.rpcUnaryResponseCallerCall.symbol
         }
 
         val call = irCall(
-            callee = clientCallee,
+            callee = calleeFunction,
             type = method.function.returnType,
             typeArgumentsCount = 2,
         ).apply {
@@ -443,46 +450,13 @@ internal open class RpcStubGenerator(
             ).apply {
                 type = ctx.rpcCall.typeWith(protocolType, declaration.serviceType)
 
-                val callee = if (arguments.isEmpty()) {
-                    ctx.functions.emptyArray
-                } else {
-                    ctx.irBuiltIns.arrayOf
-                }
-
-                val argumentsParameter = irCall(callee, type = ctx.arrayOfAnyNullable).apply arrayOfCall@{
-                    if (arguments.isEmpty()) {
-                        arguments {
-                            types { +ctx.anyNullable }
-                        }
-
-                        return@arrayOfCall
-                    }
-
-                    val vararg = irVararg(
-                        elementType = ctx.anyNullable,
-                        values = arguments.memoryOptimizedMap { valueParameter ->
-                            irGet(valueParameter)
-                        },
-                    )
-
-                    arguments {
-                        types {
-                            +ctx.anyNullable
-                        }
-
-                        values {
-                            +vararg
-                        }
-                    }
-                }
-
                 arguments {
                     values {
                         +irGetDescriptor()
 
                         +stringConst(method.function.name.asString())
 
-                        +argumentsParameter
+                        +irListOf(ctx.anyNullable, arguments.memoryOptimizedMap { irGet(it) })
 
                         +irCallProperty(
                             clazz = stubClass,
@@ -496,7 +470,7 @@ internal open class RpcStubGenerator(
             arguments {
                 dispatchReceiver = irCallProperty(
                     clazz = stubClass,
-                    property = clientProperty,
+                    property = callerProperty,
                     symbol = functionThisReceiver.symbol,
                 )
 
@@ -706,7 +680,7 @@ internal open class RpcStubGenerator(
      * For suspend methods:
      * ```kotlin
      * private val <method-name>Invokator = RpcInvokator.UnaryResponse<MyService> {
-     *     service: MyService, arguments: Array<Any?> ->
+     *     service: MyService, arguments: List<Any?> ->
      *
      *     service.<method-name>(arguments[0] as<?> <argument-type-1>, ...)
      * }
@@ -715,7 +689,7 @@ internal open class RpcStubGenerator(
      * For flow methods:
      * ```kotlin
      * private val <method-name>Invokator = RpcInvokator.FlowResponse<MyService> {
-     *     service: MyService, arguments: Array<Any?> ->
+     *     service: MyService, arguments: List<Any?> ->
      *
      *     service.<method-name>(arguments[0] as<?> <argument-type-1>, ...)
      * }
@@ -752,7 +726,7 @@ internal open class RpcStubGenerator(
                 else -> ctx.anyNullable
             }
 
-            addBackingFieldUtil {
+            addBackingField {
                 visibility = DescriptorVisibilities.PRIVATE
                 type = propertyType
                 isFinal = true
@@ -776,7 +750,7 @@ internal open class RpcStubGenerator(
 
                     val argumentsParameter = addValueParameter {
                         name = Name.identifier("arguments")
-                        type = ctx.arrayOfAnyNullable
+                        type = ctx.listOfAnyNullable
                     }
 
                     body = irBuilder(ctx.pluginContext, symbol).irBlockBody {
@@ -787,7 +761,7 @@ internal open class RpcStubGenerator(
                                 values {
                                     method.arguments.forEachIndexed { argIndex, arg ->
                                         val argument = irCall(
-                                            callee = ctx.functions.arrayGet.symbol,
+                                            callee = ctx.functions.listGet.symbol,
                                             type = ctx.anyNullable,
                                         ).apply {
                                             origin = IrStatementOrigin.GET_ARRAY_ELEMENT
@@ -818,13 +792,13 @@ internal open class RpcStubGenerator(
                 val lambdaType = when {
                     returnsFlow -> ctx.irBuiltIns.functionN(2).typeWith(
                         declaration.serviceType, // service
-                        ctx.arrayOfAnyNullable, // data
+                        ctx.listOfAnyNullable, // data
                         resultType, // returnType
                     )
 
                     else -> ctx.irBuiltIns.suspendFunctionN(2).typeWith(
                         declaration.serviceType, // service
-                        ctx.arrayOfAnyNullable, // data
+                        ctx.listOfAnyNullable, // data
                         resultType, // returnType
                     )
                 }
@@ -910,7 +884,7 @@ internal open class RpcStubGenerator(
      *     name = "<callable-name>",
      *     returnType = RpcCall(typeOf<<callable-return-type>>()),
      *     invokator = <callable-invokator>,
-     *     parameters = arrayOf( // or emptyArray()
+     *     parameters = listOf( // or emptyList()
      *         RpcParameter(
      *             "<method-parameter-name-1>",
      *             RpcCall(typeOf<<method-parameter-type-1>>(), <method-parameter-type-1>.annotations),
@@ -948,67 +922,22 @@ internal open class RpcStubGenerator(
             val invokator = invokators[method.name]
                 ?: error("Expected invokator for ${method.name} in ${declaration.service.name}")
 
-            val parameters = method.arguments
-
-            val callee = if (parameters.isEmpty()) {
-                ctx.functions.emptyArray
-            } else {
-                ctx.irBuiltIns.arrayOf
-            }
-
-            val arrayParametersType = ctx.irBuiltIns.arrayClass.typeWith(
-                ctx.rpcParameter.defaultType,
-                Variance.OUT_VARIANCE,
-            )
-
-            val arrayOfCall = IrCallImpl(
-                startOffset = UNDEFINED_OFFSET,
-                endOffset = UNDEFINED_OFFSET,
-                type = arrayParametersType,
-                symbol = callee,
-                typeArgumentsCount = 1,
-            ).apply arrayOfCall@{
-                if (parameters.isEmpty()) {
-                    arguments {
-                        types { +ctx.rpcParameter.defaultType }
-                    }
-
-                    return@arrayOfCall
-                }
-
-                val vararg = IrVarargImpl(
+            val parameters = method.arguments.memoryOptimizedMap { parameter ->
+                IrConstructorCallImpl(
                     startOffset = UNDEFINED_OFFSET,
                     endOffset = UNDEFINED_OFFSET,
-                    type = arrayParametersType,
-                    varargElementType = ctx.rpcParameter.defaultType,
-                    elements = parameters.memoryOptimizedMap { parameter ->
-                        IrConstructorCallImpl(
-                            startOffset = UNDEFINED_OFFSET,
-                            endOffset = UNDEFINED_OFFSET,
-                            type = ctx.rpcParameter.defaultType,
-                            symbol = ctx.rpcParameterDefault.constructors.single(),
-                            typeArgumentsCount = 0,
-                            constructorTypeArgumentsCount = 0,
-                        ).apply {
-                            arguments {
-                                values {
-                                    +stringConst(parameter.value.name.asString())
-                                    +irRpcTypeCall(parameter.type)
-                                    +booleanConst(parameter.isOptional)
-                                    +irListOfAnnotations(parameter.value)
-                                }
-                            }
+                    type = ctx.rpcParameter.defaultType,
+                    symbol = ctx.rpcParameterDefault.constructors.single(),
+                    typeArgumentsCount = 0,
+                    constructorTypeArgumentsCount = 0,
+                ).apply {
+                    arguments {
+                        values {
+                            +stringConst(parameter.value.name.asString())
+                            +irRpcTypeCall(parameter.type)
+                            +booleanConst(parameter.isOptional)
+                            +irListOfAnnotations(parameter.value)
                         }
-                    },
-                )
-
-                arguments {
-                    types {
-                        +ctx.rpcParameter.defaultType
-                    }
-
-                    values {
-                        +vararg
                     }
                 }
             }
@@ -1025,7 +954,7 @@ internal open class RpcStubGenerator(
                     +irCallProperty(stubCompanionObject.owner, invokator)
 
                     // parameters
-                    +arrayOfCall
+                    +irListOf(ctx.rpcParameter.defaultType, parameters)
                 }
             }
         }
@@ -1190,7 +1119,7 @@ internal open class RpcStubGenerator(
         }
     }
 
-    private fun irListOf(
+    protected fun irListOf(
         valueType: IrType,
         elements: List<IrExpression>,
         isEmpty: Boolean = elements.isEmpty(),
@@ -1245,7 +1174,7 @@ internal open class RpcStubGenerator(
         }.apply {
             overriddenSymbols = listOf(propertySymbol)
 
-            addBackingFieldUtil {
+            addBackingField {
                 visibility = DescriptorVisibilities.PRIVATE
                 type = ctx.irBuiltIns.stringType
                 isFinal = true
@@ -1275,7 +1204,7 @@ internal open class RpcStubGenerator(
         }.apply {
             val mapType = ctx.irBuiltIns.mapClass.typeWith(ctx.irBuiltIns.stringType, valueType)
 
-            addBackingFieldUtil {
+            addBackingField {
                 type = mapType
                 isFinal = true
                 visibility = DescriptorVisibilities.PRIVATE

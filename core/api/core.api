@@ -2,8 +2,8 @@ public abstract interface class kotlinx/rpc/RemoteService {
 }
 
 public final class kotlinx/rpc/RpcCall {
-	public fun <init> (Lkotlinx/rpc/descriptor/RpcServiceDescriptor;Ljava/lang/String;[Ljava/lang/Object;J)V
-	public final fun getArguments ()[Ljava/lang/Object;
+	public fun <init> (Lkotlinx/rpc/descriptor/RpcServiceDescriptor;Ljava/lang/String;Ljava/util/List;J)V
+	public final fun getArguments ()Ljava/util/List;
 	public final fun getCallableName ()Ljava/lang/String;
 	public final fun getDescriptor ()Lkotlinx/rpc/descriptor/RpcServiceDescriptor;
 	public final fun getServiceId ()J
@@ -69,19 +69,8 @@ public abstract interface annotation class kotlinx/rpc/annotations/RpcMeta : jav
 public abstract interface class kotlinx/rpc/descriptor/RpcCallable {
 	public abstract fun getInvokator ()Lkotlinx/rpc/descriptor/RpcInvokator;
 	public abstract fun getName ()Ljava/lang/String;
-	public abstract fun getParameters ()[Lkotlinx/rpc/descriptor/RpcParameter;
+	public abstract fun getParameters ()Ljava/util/List;
 	public abstract fun getReturnType ()Lkotlinx/rpc/descriptor/RpcType;
-}
-
-public abstract interface class kotlinx/rpc/descriptor/RpcInvokator {
-}
-
-public abstract interface class kotlinx/rpc/descriptor/RpcInvokator$FlowResponse : kotlinx/rpc/descriptor/RpcInvokator {
-	public abstract fun call (Lkotlinx/rpc/RpcService;[Ljava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
-}
-
-public abstract interface class kotlinx/rpc/descriptor/RpcInvokator$UnaryResponse : kotlinx/rpc/descriptor/RpcInvokator {
-	public abstract fun call (Lkotlinx/rpc/RpcService;[Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public abstract interface class kotlinx/rpc/descriptor/RpcParameter {
@@ -99,8 +88,6 @@ public abstract interface class kotlinx/rpc/descriptor/RpcServiceDescriptor {
 }
 
 public final class kotlinx/rpc/descriptor/RpcServiceDescriptorKt {
-	public static final fun getFlowInvokator (Lkotlinx/rpc/descriptor/RpcCallable;)Lkotlinx/rpc/descriptor/RpcInvokator$FlowResponse;
-	public static final fun getUnaryInvokator (Lkotlinx/rpc/descriptor/RpcCallable;)Lkotlinx/rpc/descriptor/RpcInvokator$UnaryResponse;
 	public static final fun serviceDescriptorOf (Lkotlin/reflect/KClass;)Lkotlinx/rpc/descriptor/RpcServiceDescriptor;
 	public static final fun serviceDescriptorOf (Lkotlin/reflect/KType;)Lkotlinx/rpc/descriptor/RpcServiceDescriptor;
 }

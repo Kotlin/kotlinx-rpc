@@ -11,7 +11,7 @@ import org.jetbrains.kotlin.cli.common.messages.MessageCollector
 import org.jetbrains.kotlin.descriptors.Modality
 import org.jetbrains.kotlin.descriptors.Visibilities
 import org.jetbrains.kotlin.fir.FirSession
-import org.jetbrains.kotlin.fir.declarations.DirectDeclarationsAccess
+import org.jetbrains.kotlin.fir.declarations.declaredFunctions
 import org.jetbrains.kotlin.fir.declarations.utils.isInterface
 import org.jetbrains.kotlin.fir.extensions.FirDeclarationGenerationExtension
 import org.jetbrains.kotlin.fir.extensions.FirDeclarationPredicateRegistrar
@@ -22,16 +22,13 @@ import org.jetbrains.kotlin.fir.plugin.createCompanionObject
 import org.jetbrains.kotlin.fir.plugin.createMemberProperty
 import org.jetbrains.kotlin.fir.plugin.createNestedClass
 import org.jetbrains.kotlin.fir.resolve.defaultType
-import org.jetbrains.kotlin.fir.symbols.SymbolInternals
 import org.jetbrains.kotlin.fir.symbols.impl.FirClassLikeSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirClassSymbol
-import org.jetbrains.kotlin.fir.symbols.impl.FirNamedFunctionSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirPropertySymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
 import org.jetbrains.kotlin.fir.types.ConeKotlinType
 import org.jetbrains.kotlin.fir.types.constructClassLikeType
 import org.jetbrains.kotlin.name.CallableId
-import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.name.SpecialNames
 
@@ -132,7 +129,7 @@ class FirRpcServiceGenerator(
 
         val (key, returnType) = when (callableId.callableName) {
             RpcNames.SERVICE_FACTORY_PROPERTY_NAME -> {
-                FirRpcServiceFactoryPropertyKey to owner.getFactoryClass().constructClassLikeType(arrayOf(protocol, owner.defaultType()))
+                FirRpcServiceFactoryPropertyKey to RpcClassId.rpcServiceStubFactory.constructClassLikeType(arrayOf(protocol, owner.defaultType()))
             }
             RpcNames.SERVICE_DESCRIPTOR_PROPERTY_NAME -> {
                 FirRpcServiceDescriptorPropertyKey to RpcClassId.rpcServiceDescriptor.constructClassLikeType(arrayOf(protocol, owner.defaultType()))
@@ -200,29 +197,6 @@ class FirRpcServiceGenerator(
         }.symbol
     }
 
-    // TODO
-    /**
-     * Reads only the source declarations of the class.
-     * `declarationsVS` also gets the generated declarations, so it calls this generator again for the same class,
-     * and the recursion causes a `StackOverflowError`.
-     */
-    @OptIn(SymbolInternals::class, DirectDeclarationsAccess::class)
-    private fun FirRegularClassSymbol.containsFunction(isSuspend: Boolean): Boolean {
-        return fir.declarations
-            .map { it.symbol }
-            .filterIsInstance<FirNamedFunctionSymbol>()
-            .any { it.rawStatus.isSuspend == isSuspend }
-    }
-
-    private fun FirRegularClassSymbol.getFactoryClass(): ClassId {
-        val containsFlowResponse = containsFunction(isSuspend = false)
-        val containsUnaryResponse = containsFunction(isSuspend = true)
-
-        return when {
-            containsFlowResponse && containsUnaryResponse -> RpcClassId.rpcServiceStubFactoryEitherResponse
-            containsFlowResponse -> RpcClassId.rpcServiceStubFactoryFlowResponse
-            containsUnaryResponse -> RpcClassId.rpcServiceStubFactoryUnaryResponse
-            else -> RpcClassId.rpcServiceStubFactory
-        }
-    }
+    private fun FirRegularClassSymbol.containsFunction(isSuspend: Boolean): Boolean =
+        declaredFunctions(session).any { it.rawStatus.isSuspend == isSuspend }
 }

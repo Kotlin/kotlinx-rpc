@@ -34,9 +34,6 @@ object RpcClassId {
     val rpcFlowResponseCaller = ClassId(FqName("kotlinx.rpc"), Name.identifier("RpcFlowResponseCaller"))
 
     val rpcServiceStubFactory = ClassId(FqName("kotlinx.rpc"), Name.identifier("RpcServiceStubFactory"))
-    val rpcServiceStubFactoryUnaryResponse = rpcServiceStubFactory.createNestedClassId(Name.identifier("UnaryResponse"))
-    val rpcServiceStubFactoryFlowResponse = rpcServiceStubFactory.createNestedClassId(Name.identifier("FlowResponse"))
-    val rpcServiceStubFactoryEitherResponse = rpcServiceStubFactory.createNestedClassId(Name.identifier("EitherResponse"))
 }
 
 object RpcNames {
