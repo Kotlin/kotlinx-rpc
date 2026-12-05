@@ -16,6 +16,7 @@ import org.jetbrains.kotlin.ir.declarations.IrSimpleFunction
 import org.jetbrains.kotlin.ir.util.dumpKotlinLike
 import org.jetbrains.kotlin.ir.util.hasDefaultValue
 import org.jetbrains.kotlin.ir.util.kotlinFqName
+import org.jetbrains.kotlin.utils.memoryOptimizedMap
 
 /**
  * This class scans user declared RPC service

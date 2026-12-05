@@ -12,6 +12,7 @@ import kotlinx.rpc.grpc.GrpcService
 import kotlinx.rpc.grpc.internal.ServiceDescriptor
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver
+import kotlinx.rpc.internal.internalRpcError
 import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlin.reflect.KClass
 
@@ -32,4 +33,4 @@ public class GrpcServiceDelegate(
 public val <Service : GrpcService<Service>> KClass<Service>.grpcDescriptor: GrpcServiceDescriptor<Service>
     @Suppress("UNCHECKED_CAST")
     get() = serviceDescriptorOf(this) as? GrpcServiceDescriptor<Service>
-        ?: error("Service $this is not a gRPC service")
+        ?: internalRpcError("Service $this is not a gRPC service")

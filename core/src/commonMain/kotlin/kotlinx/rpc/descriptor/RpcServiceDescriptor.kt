@@ -68,8 +68,7 @@ public interface RpcCallable<Protocol: RpcProtocol, Service : RpcService<Protoco
     public val returnType: RpcType
     @InternalRpcApi
     public val invokator: RpcInvokator<Protocol, Service>
-    @IntentionallyMutableCollection(reason = ExemptionReason.TODO, description = "review before 1.0")
-    public val parameters: Array<out RpcParameter>
+    public val parameters: List<RpcParameter>
 }
 
 @InternalRpcApi
@@ -84,14 +83,12 @@ public val <Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> RpcC
 public sealed interface RpcInvokator<Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> {
     @InternalRpcApi
     public fun interface UnaryResponse<Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> : RpcInvokator<Protocol, Service> {
-        @IntentionallyMutableCollection(reason = ExemptionReason.TODO, description = "review before 1.0")
-        public suspend fun call(service: Service, arguments: Array<Any?>): Any?
+        public suspend fun call(service: Service, arguments: List<Any?>): Any?
     }
 
     @InternalRpcApi
     public fun interface FlowResponse<Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> : RpcInvokator<Protocol, Service> {
-        @IntentionallyMutableCollection(reason = ExemptionReason.TODO, description = "review before 1.0")
-        public fun call(service: Service, arguments: Array<Any?>): Flow<Any?>
+        public fun call(service: Service, arguments: List<Any?>): Flow<Any?>
     }
 }
 

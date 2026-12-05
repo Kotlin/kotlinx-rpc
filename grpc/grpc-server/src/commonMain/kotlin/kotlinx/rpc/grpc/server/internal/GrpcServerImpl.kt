@@ -134,7 +134,7 @@ public class GrpcServerImpl internal constructor(
                     responseKType = returnType.kType,
                     interceptors = interceptors,
                 ) { request ->
-                    unaryInvokator.call(service, arrayOf(request)) as ResponseType
+                    unaryInvokator.call(service, listOf(request)) as ResponseType
                 }
             }
 
@@ -144,7 +144,7 @@ public class GrpcServerImpl internal constructor(
                     responseKType = returnType.kType,
                     interceptors = interceptors,
                 ) { requests ->
-                    unaryInvokator.call(service, arrayOf(requests)) as ResponseType
+                    unaryInvokator.call(service, listOf(requests)) as ResponseType
                 }
             }
 
@@ -155,7 +155,7 @@ public class GrpcServerImpl internal constructor(
                     interceptors = interceptors,
                 ) { request ->
                     @Suppress("UNCHECKED_CAST")
-                    flowInvokator.call(service, arrayOf(request)) as Flow<ResponseType>
+                    flowInvokator.call(service, listOf(request)) as Flow<ResponseType>
                 }
             }
 
@@ -166,7 +166,7 @@ public class GrpcServerImpl internal constructor(
                     interceptors = interceptors,
                 ) { requests ->
                     @Suppress("UNCHECKED_CAST")
-                    flowInvokator.call(service, arrayOf(requests)) as Flow<ResponseType>
+                    flowInvokator.call(service, listOf(requests)) as Flow<ResponseType>
                 }
             }
 

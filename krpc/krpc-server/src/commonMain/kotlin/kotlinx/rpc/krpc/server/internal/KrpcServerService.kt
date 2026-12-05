@@ -135,7 +135,8 @@ internal class KrpcServerService<Service : KrpcService<Service>>(
             error("Service ${descriptor.fqName} has no $callType '$callableName'")
         }
 
-        val paramsSerializer = CallableParametersSerializer(callable, descriptor.serializers, serialFormat.serializersModule)
+        val serializers = descriptor.serializers[callable.name]
+        val paramsSerializer = CallableParametersSerializer(callable, serializers, serialFormat.serializersModule)
 
         val data = serverStreamContext.scoped(callId) {
             decodeMessageData(serialFormat, paramsSerializer, callData)
@@ -170,8 +171,7 @@ internal class KrpcServerService<Service : KrpcService<Service>>(
                             }
                         }
 
-                        val returnSerializer = serialFormat.serializersModule
-                            .buildContextual(callable.returnType, descriptor.serializers)
+                        val returnSerializer = serializers?.returnType ?: serialFormat.serializersModule.buildContextual(callable.returnType.kType)
 
                         sendMessageValue(serialFormat, returnSerializer, value, callData)
                     }
@@ -179,8 +179,7 @@ internal class KrpcServerService<Service : KrpcService<Service>>(
                     is RpcInvokator.FlowResponse<KrpcProtocol, Service> -> {
                         val value = invokator.call(service, data)
 
-                        val returnSerializer = serialFormat.serializersModule
-                            .buildContextual(callable.returnType, descriptor.serializers)
+                        val returnSerializer = serializers?.returnType ?: serialFormat.serializersModule.buildContextual(callable.returnType.kType)
 
                         startedCollecting = true
                         sendFlowMessages(serialFormat, returnSerializer, value, callData)

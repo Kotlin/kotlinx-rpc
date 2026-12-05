@@ -24,8 +24,7 @@ import kotlinx.rpc.internal.utils.InternalRpcApi
 public class RpcCall<Protocol : RpcProtocol, Service : RpcService<Protocol, Service>>(
     public val descriptor: RpcServiceDescriptor<Protocol, Service>,
     public val callableName: String,
-    @IntentionallyMutableCollection(reason = ExemptionReason.TODO, description = "review before 1.0")
-    public val arguments: Array<Any?>,
+    public val arguments: List<Any?>,
     public val serviceId: Long,
 )
 

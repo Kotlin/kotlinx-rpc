@@ -45,7 +45,7 @@ import kotlinx.rpc.krpc.client.internal.ClientStreamContext
 import kotlinx.rpc.krpc.client.internal.ClientStreamSerializer
 import kotlinx.rpc.krpc.client.internal.KrpcClientConnector
 import kotlinx.rpc.krpc.client.internal.StreamCall
-import kotlinx.rpc.krpc.descriptor.KrpcSerializers
+import kotlinx.rpc.krpc.descriptor.KrpcCallableSerializers
 import kotlinx.rpc.krpc.descriptor.KrpcServiceDescriptor
 import kotlinx.rpc.krpc.internal.*
 import kotlinx.rpc.krpc.internal.logging.RpcInternalCommonLogger
@@ -310,7 +310,7 @@ public abstract class KrpcClient :
             val callable = call.descriptor.getCallable(call.callableName)
                 ?: error("Unexpected callable '${call.callableName}' for ${call.descriptor.fqName} service")
 
-            val serializers = (call.descriptor as KrpcServiceDescriptor<*>).serializers
+            val serializers = (call.descriptor as KrpcServiceDescriptor<*>).serializers[callable.name]
 
             val callId = "$connectionId:${callable.name}:$id"
 
@@ -407,7 +407,7 @@ public abstract class KrpcClient :
         message: KrpcCallMessage,
         channel: Channel<Result<T>>,
         callable: RpcCallable<KrpcProtocol, *>,
-        serializers: KrpcSerializers,
+        serializers: KrpcCallableSerializers?,
     ) {
         when (message) {
             is KrpcCallMessage.CallData -> {
@@ -422,8 +422,7 @@ public abstract class KrpcClient :
 
             is KrpcCallMessage.CallSuccess, is KrpcCallMessage.StreamMessage -> {
                 val value = runCatching {
-                    val serializerResult = serialFormat.serializersModule.buildContextual(callable.returnType, serializers)
-
+                    val serializerResult = serializers?.returnType ?: serialFormat.serializersModule.buildContextual(callable.returnType.kType)
                     decodeMessageData(serialFormat, serializerResult, message)
                 }
 
@@ -464,7 +463,7 @@ public abstract class KrpcClient :
         callId: String,
         call: RpcCall<KrpcProtocol, *>,
         callable: RpcCallable<KrpcProtocol, *>,
-        serializers: KrpcSerializers,
+        serializers: KrpcCallableSerializers?,
         serialFormat: SerialFormat,
         pluginParams: Map<KrpcPluginKey, String> = emptyMap(),
     ): KrpcCallMessage {

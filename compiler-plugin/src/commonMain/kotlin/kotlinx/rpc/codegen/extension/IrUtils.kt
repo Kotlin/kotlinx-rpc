@@ -8,23 +8,18 @@ import org.jetbrains.kotlin.backend.common.extensions.IrPluginContext
 import org.jetbrains.kotlin.backend.common.lower.DeclarationIrBuilder
 import org.jetbrains.kotlin.descriptors.DescriptorVisibilities
 import org.jetbrains.kotlin.ir.IrBuiltIns
-import org.jetbrains.kotlin.ir.builders.declarations.IrFieldBuilder
 import org.jetbrains.kotlin.ir.builders.declarations.addConstructor
 import org.jetbrains.kotlin.ir.builders.declarations.addDefaultGetter
-import org.jetbrains.kotlin.ir.builders.declarations.buildField
 import org.jetbrains.kotlin.ir.builders.irBlockBody
 import org.jetbrains.kotlin.ir.builders.irDelegatingConstructorCall
 import org.jetbrains.kotlin.ir.declarations.*
 import org.jetbrains.kotlin.ir.expressions.IrConst
 import org.jetbrains.kotlin.ir.expressions.IrConstructorCall
 import org.jetbrains.kotlin.ir.expressions.IrExpression
-import org.jetbrains.kotlin.ir.expressions.IrExpressionBody
 import org.jetbrains.kotlin.ir.expressions.impl.IrInstanceInitializerCallImpl
 import org.jetbrains.kotlin.ir.symbols.IrClassifierSymbol
 import org.jetbrains.kotlin.ir.symbols.IrSymbol
 import org.jetbrains.kotlin.ir.types.IrType
-import org.jetbrains.kotlin.ir.types.IrTypeArgument
-import org.jetbrains.kotlin.ir.types.IrTypeProjection
 import org.jetbrains.kotlin.ir.types.SimpleTypeNullability
 import org.jetbrains.kotlin.ir.types.impl.IrSimpleTypeImpl
 import org.jetbrains.kotlin.ir.types.impl.makeTypeProjection
@@ -62,49 +57,6 @@ fun IrProperty.addDefaultGetter(
         configure()
     }
 }
-
-// TODO: Are these still necessary with the removed support of the older Kotlin versions?
-// A collection of functions that proved to be useful,
-// but appeared only in the latest Kotlin versions.
-// Copied and placed here as is
-
-val IrTypeArgument.typeOrFail: IrType
-    get() {
-        require(this is IrTypeProjection) {
-            "Type argument should be of type `IrTypeProjection`, but was `${this::class}` instead"
-        }
-
-        return this.type
-    }
-
-// originally named 'addBackingField'
-inline fun IrProperty.addBackingFieldUtil(builder: IrFieldBuilder.() -> Unit = {}): IrField {
-    return factory.buildField {
-        name = this@addBackingFieldUtil.name
-        origin = IrDeclarationOrigin.PROPERTY_BACKING_FIELD
-        builder()
-    }.also { field ->
-        this@addBackingFieldUtil.backingField = field
-        field.correspondingPropertySymbol = this@addBackingFieldUtil.symbol
-        field.parent = this@addBackingFieldUtil.parent
-    }
-}
-
-inline fun <T, R> Collection<T>.memoryOptimizedMap(transform: (T) -> R): List<R> {
-    return mapTo(ArrayList(size), transform).compactIfPossible()
-}
-
-fun <T> List<T>.compactIfPossible(): List<T> =
-    when (size) {
-        0 -> emptyList()
-        1 -> listOf(first())
-        else -> apply {
-            if (this is ArrayList<*>) trimToSize()
-        }
-    }
-
-fun IrFactory.createExpressionBody(expression: IrExpression): IrExpressionBody =
-    createExpressionBody(expression.startOffset, expression.endOffset, expression)
 
 fun IrClass.generateCompanionObjectConstructor(pluginContext: IrPluginContext) {
     // default object constructor

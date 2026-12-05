@@ -43,8 +43,8 @@ internal class RpcIrContext(
         irBuiltIns.anyType.makeNullable()
     }
 
-    val arrayOfAnyNullable by lazy {
-        irBuiltIns.arrayClass.typeWith(anyNullable, Variance.OUT_VARIANCE)
+    val listOfAnyNullable by lazy {
+        irBuiltIns.listClass.typeWith(anyNullable, Variance.OUT_VARIANCE)
     }
 
     val kTypeClass by lazy {
@@ -106,6 +106,10 @@ internal class RpcIrContext(
 
     val krpcServiceDescriptor by lazy {
         referenceIrBuiltinClassSymbol("kotlinx.rpc.krpc.descriptor", "KrpcServiceDescriptor")
+    }
+
+    val krpcCallableSerializers by lazy {
+        referenceIrBuiltinClassSymbol("kotlinx.rpc.krpc.descriptor", "KrpcCallableSerializers")
     }
 
     val grpcServiceDescriptor by lazy {
@@ -224,10 +228,6 @@ internal class RpcIrContext(
         return kSerializer(from).typeWith(anyNullable)
     }
 
-    fun kSerializerAnyNullableKClass(from: IrFile): IrType {
-        return irBuiltIns.kClassClass.typeWith(kSerializerAnyNullable(from))
-    }
-
     fun isJvmTarget(): Boolean {
         return pluginContext.platform.isJvm()
     }
@@ -245,10 +245,6 @@ internal class RpcIrContext(
 
         val typeOf by lazy {
             namedBuiltinFunction("kotlin.reflect", "typeOf")
-        }
-
-        val emptyArray by lazy {
-            namedBuiltinFunction("kotlin", "emptyArray")
         }
 
         val mapOf by lazy {
@@ -271,8 +267,8 @@ internal class RpcIrContext(
             irBuiltIns.mapClass.namedFunction("get")
         }
 
-        val arrayGet by lazy {
-            irBuiltIns.arrayClass.namedFunction("get")
+        val listGet by lazy {
+            irBuiltIns.listClass.namedFunction("get")
         }
 
         val emptyMap by lazy {
