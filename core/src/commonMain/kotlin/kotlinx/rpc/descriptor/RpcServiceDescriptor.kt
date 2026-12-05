@@ -5,10 +5,6 @@
 package kotlinx.rpc.descriptor
 
 import kotlinx.coroutines.flow.Flow
-import kotlinx.library.watchdog.ExemptionReason
-import kotlinx.library.watchdog.IntentionallyExhaustive
-import kotlinx.library.watchdog.IntentionallyMutableCollection
-import kotlinx.library.watchdog.IntentionallyOpen
 import kotlinx.rpc.RpcProtocol
 import kotlinx.rpc.RpcService
 import kotlinx.rpc.internal.internalRpcError

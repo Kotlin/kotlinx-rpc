@@ -28,7 +28,7 @@ object TestRpcClient : RpcClient<KrpcProtocol>(),
     override fun <Service : KrpcService<Service>, T> callWithFlowResponse(call: RpcCall<KrpcProtocol, Service>): Flow<T> {
         return flow { emit("stream_42" as T) }
     }
-    
+
     override fun <T : KrpcService<T>> createStub(
         factory: RpcServiceStubFactory<KrpcProtocol, T>,
         serviceId: Long

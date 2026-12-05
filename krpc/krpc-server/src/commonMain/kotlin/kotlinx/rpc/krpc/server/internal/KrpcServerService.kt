@@ -6,7 +6,6 @@ package kotlinx.rpc.krpc.server.internal
 
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.Flow
-import kotlinx.rpc.RpcService
 import kotlinx.rpc.descriptor.RpcInvokator
 import kotlinx.rpc.internal.utils.map.RpcInternalConcurrentHashMap
 import kotlinx.rpc.krpc.KrpcConfig

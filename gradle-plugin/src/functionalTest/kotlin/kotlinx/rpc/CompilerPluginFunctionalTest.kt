@@ -59,9 +59,17 @@ public class CompilerPluginFunctionalTest {
 @Language("kotlin")
 private val service = """
     import kotlinx.coroutines.flow.Flow
-    import kotlinx.rpc.annotations.Rpc
+    import kotlinx.rpc.RpcProtocol
+    import kotlinx.rpc.annotations.RpcMeta
+    import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 
-    @Rpc
+    @OptIn(InternalForSubclassingRpcApi::class)
+    object TestProtocol : RpcProtocol
+
+    @RpcMeta(TestProtocol::class)
+    annotation class TestRpc
+
+    @TestRpc
     interface Greeter {
         suspend fun greet(name: String): String
 
@@ -77,12 +85,16 @@ private val main = """
     import kotlinx.coroutines.runBlocking
     import kotlinx.rpc.RpcCall
     import kotlinx.rpc.RpcClient
+    import kotlinx.rpc.RpcFlowResponseCaller
+    import kotlinx.rpc.RpcService
+    import kotlinx.rpc.RpcServiceStubFactory
+    import kotlinx.rpc.RpcUnaryResponseCaller
+    import kotlinx.rpc.descriptor.RpcServiceDescriptor
     import kotlinx.rpc.descriptor.flowInvokator
     import kotlinx.rpc.descriptor.serviceDescriptorOf
     import kotlinx.rpc.descriptor.unaryInvokator
     import kotlinx.rpc.internal.utils.DelicateRpcApi
     import kotlinx.rpc.internal.utils.InternalRpcApi
-    import kotlinx.rpc.withService
 
     class GreeterImpl : Greeter {
         override suspend fun greet(name: String): String = "Hello, ${'$'}name"
@@ -91,17 +103,36 @@ private val main = """
     }
 
     // Answers each call with the service implementation, so the output shows the arguments of the generated stub.
-    class LocalClient(private val service: Greeter) : RpcClient {
+    @OptIn(DelicateRpcApi::class, InternalRpcApi::class)
+    class LocalClient(private val service: Greeter) : RpcClient<TestProtocol>(),
+        RpcUnaryResponseCaller<TestProtocol>,
+        RpcFlowResponseCaller<TestProtocol> {
+
         @Suppress("UNCHECKED_CAST")
-        override suspend fun <T> call(call: RpcCall): T {
+        override suspend fun <Service : RpcService<TestProtocol, Service>, T> callWithUnaryResponse(
+            call: RpcCall<TestProtocol, Service>,
+        ): T {
             check(call.callableName == "greet")
             return service.greet(call.arguments[0] as String) as T
         }
 
         @Suppress("UNCHECKED_CAST")
-        override fun <T> callServerStreaming(call: RpcCall): Flow<T> {
+        override fun <Service : RpcService<TestProtocol, Service>, T> callWithFlowResponse(
+            call: RpcCall<TestProtocol, Service>,
+        ): Flow<T> {
             check(call.callableName == "countTo")
             return service.countTo(call.arguments[0] as Int) as Flow<T>
+        }
+
+        override fun <T : RpcService<TestProtocol, T>> createStub(
+            factory: RpcServiceStubFactory<TestProtocol, T>,
+            serviceId: Long,
+        ): T {
+            return when (factory) {
+                is RpcServiceStubFactory.UnaryResponse -> factory.create(serviceId, this)
+                is RpcServiceStubFactory.FlowResponse -> factory.create(serviceId, this)
+                is RpcServiceStubFactory.EitherResponse -> factory.create(serviceId, this)
+            }
         }
     }
 
@@ -113,7 +144,8 @@ private val main = """
         println("client: " + stub.greet("stub"))
         println("client stream: " + stub.countTo(3).toList())
 
-        val descriptor = serviceDescriptorOf<Greeter>()
+        @Suppress("UNCHECKED_CAST")
+        val descriptor = serviceDescriptorOf<Greeter>() as RpcServiceDescriptor<TestProtocol, Greeter>
         println("descriptor: " + descriptor.fqName + " " + descriptor.callables.keys.sorted())
 
         val greet = descriptor.getCallable("greet")!!.unaryInvokator
@@ -126,9 +158,17 @@ private val main = """
 
 @Language("kotlin")
 private val notAnInterface = """
-    import kotlinx.rpc.annotations.Rpc
+    import kotlinx.rpc.RpcProtocol
+    import kotlinx.rpc.annotations.RpcMeta
+    import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 
-    @Rpc
+    @OptIn(InternalForSubclassingRpcApi::class)
+    object TestProtocol : RpcProtocol
+
+    @RpcMeta(TestProtocol::class)
+    annotation class TestRpc
+
+    @TestRpc
     class NotAnInterface
 """.trimIndent()
 

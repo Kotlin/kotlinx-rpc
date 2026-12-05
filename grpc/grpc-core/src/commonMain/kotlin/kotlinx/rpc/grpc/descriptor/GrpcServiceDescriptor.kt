@@ -4,7 +4,6 @@
 
 package kotlinx.rpc.grpc.descriptor
 
-import kotlinx.rpc.RpcService
 import kotlinx.rpc.descriptor.RpcServiceDescriptor
 import kotlinx.rpc.descriptor.serviceDescriptorOf
 import kotlinx.rpc.grpc.GrpcProtocol
