@@ -9,8 +9,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
-import kotlinx.coroutines.cancelAndJoin
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
@@ -61,7 +59,7 @@ private const val EPHEMERAL_PORT_ADDR = 0
  */
 internal suspend fun serveGrpcServer(
     serverBuilder: GrpcServerBuilder,
-    shutdownSignal: GrpcServerShutdownSignal,
+    shutdownSignal: GrpcServerShutdownSignal?,
     block: suspend (RunningGrpcServer) -> Unit,
 ) {
     currentCoroutineContext().ensureActive()
@@ -99,8 +97,8 @@ internal suspend fun serveGrpcServer(
 
     val shutdownCollector = CoroutineScope(Dispatchers.Default).launch {
         shutdownSignal
-            .gracePeriods(config.defaultGracePeriod)
-            .collect { manager.shutdown(it) }
+            ?.gracePeriods(config.defaultGracePeriod)
+            ?.collect { manager.shutdown(it) }
     }
 
     try {

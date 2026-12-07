@@ -7,6 +7,7 @@ package kotlinx.rpc.grpc.server
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import kotlinx.rpc.RpcServer
+import kotlinx.rpc.grpc.annotations.GrpcDsl
 import kotlinx.rpc.grpc.internal.validateConnectionDuration
 import kotlinx.rpc.grpc.marshaller.GrpcEmptyMarshallerResolver
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
@@ -256,6 +257,7 @@ public open class GrpcServerBaseConfiguration internal constructor() {
  * The configuration of the `GrpcServer` factory that takes a port.
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.TODO, description = "review before 1.0")
+@GrpcDsl
 public class GrpcServerConfiguration internal constructor() : GrpcServerBaseConfiguration() {
 
     // TODO: Kdocs
