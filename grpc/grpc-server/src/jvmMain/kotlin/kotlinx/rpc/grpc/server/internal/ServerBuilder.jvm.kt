@@ -7,21 +7,22 @@ package kotlinx.rpc.grpc.server.internal
 import io.grpc.Grpc
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runInterruptible
-import kotlinx.coroutines.withContext
 import kotlinx.rpc.grpc.internal.applySetting
 import kotlinx.rpc.grpc.server.GrpcServerBaseConfiguration
 import kotlinx.rpc.grpc.server.GrpcDefaultServerCredentials
+import kotlinx.rpc.grpc.server.GrpcServerBuilderConfiguration
 import kotlinx.rpc.grpc.server.GrpcServerConfiguration
 import kotlinx.rpc.grpc.server.GrpcServerCredentials
 import kotlinx.rpc.internal.utils.InternalRpcApi
 import java.util.concurrent.TimeUnit
 import kotlin.time.Duration
 
+private const val EPHEMERAL_PORT_ADDR = 0
+
 /**
  * Platform-specific gRPC server builder.
  */
-@InternalRpcApi
-public actual typealias ServerBuilder<T> = io.grpc.ServerBuilder<T>
+internal actual typealias ServerBuilder<T> = io.grpc.ServerBuilder<T>
 
 @InternalRpcApi
 public actual fun ServerBuilder(port: Int, credentials: GrpcServerCredentials): ServerBuilder<*> {
@@ -31,16 +32,26 @@ public actual fun ServerBuilder(port: Int, credentials: GrpcServerCredentials): 
     return Grpc.newServerBuilderForPort(port, credentials)
 }
 
-@InternalRpcApi
-public actual fun PlatformServer(builder: ServerBuilder<*>): PlatformServer {
+internal actual fun PlatformServer(builder: ServerBuilder<*>): PlatformServer {
     return builder.build().toKotlin()
 }
 
-internal actual fun ServerBuilder<*>.applyConfig(config: GrpcServerConfiguration): ServerBuilder<*> {
-    return applyConfig(config, explicitOnly = false)
+internal actual fun ServerBuilder(config: GrpcServerBaseConfiguration): ServerBuilder<*> {
+    return when (config) {
+        // Default KMP configuration
+        is GrpcServerConfiguration -> {
+            ServerBuilder(config.port ?: EPHEMERAL_PORT_ADDR, config.credentials)
+                .applyConfig(config, explicitOnly = false)
+        }
+        // JVM Builder specific configuration
+        is GrpcServerBuilderConfiguration -> {
+            config.jvmBuilder.applyConfig(config, explicitOnly = true)
+        }
+        else -> error("Unknown configuration type: $config")
+    }
 }
 
-internal fun ServerBuilder<*>.applyConfig(
+private fun ServerBuilder<*>.applyConfig(
     config: GrpcServerBaseConfiguration,
     explicitOnly: Boolean,
 ): ServerBuilder<*> {

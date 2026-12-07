@@ -64,7 +64,7 @@ import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
  * A shutdown can be triggered multiple times. If a new shutdown trigger defines a grace period that is
  * shorter than the remaining grace period of the ongoing shutdown, the new grace period is used.
  * E.g. `shutdown(10.sec) -> delay(2.sec) -> shutdown(0.sec)` will effectively result in a grace period of 2 seconds.
- * This is also the case for default grace period, e.i. if a trigger with the default grace period is shorter
+ * This is also the case for default grace period, i.e. if a trigger with the default grace period is shorter
  * than the remaining one of the ongoing shutdown, it will use the default grace period.
  *
  * ### Shutdown Signals
@@ -86,8 +86,9 @@ import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
  * ```
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.API_DESIGN)
-public class GrpcServerDefinition private constructor(
-    private val builder: GrpcServerBuilder
+public class GrpcServerDefinition internal constructor(
+    private val config: GrpcServerBaseConfiguration,
+    private val serviceBuilder: RpcServer.() -> Unit
 ) {
 
     /**
@@ -116,6 +117,11 @@ public class GrpcServerDefinition private constructor(
     public constructor(builder: GrpcServerBuilder.() -> Unit)
         : this(GrpcServerBuilder().apply(builder))
 
+    private constructor(builder: GrpcServerBuilder): this(
+        config =builder.configuration ?: GrpcServerConfiguration(),
+        serviceBuilder = builder.serviceBuilder
+    )
+
     /**
      * Runs a gRPC server, based on the [GrpcServerDefinition] definition, until [block] completes,
      * the coroutine scope gets canceled, or the [shutdownSignal] is triggered.
@@ -137,7 +143,7 @@ public class GrpcServerDefinition private constructor(
         shutdownSignal: GrpcServerShutdownSignal? = null,
         block: suspend (RunningGrpcServer) -> Unit
     ) {
-        serveGrpcServer(builder, shutdownSignal, block)
+        serveGrpcServer(config, serviceBuilder, shutdownSignal, block)
     }
 
     public companion object {
@@ -145,14 +151,14 @@ public class GrpcServerDefinition private constructor(
          * Runs a gRPC server and waits for the coroutine scope to be canceled or the [shutdownSignal] to be triggered.
          *
          * @param shutdownSignal Allows to trigger a server shutdown with custom grace period.
-         * @param configure The block to build the server definition with configuration like port, credentials,
+         * @param builder The block to build the server definition with configuration like port, credentials,
          * interceptors and service registration.
          */
         public suspend fun serve(
             shutdownSignal: GrpcServerShutdownSignal? = null,
-            configure: GrpcServerBuilder.() -> Unit
+            builder: GrpcServerBuilder.() -> Unit
         ) {
-            val grpcServer = GrpcServerDefinition(configure)
+            val grpcServer = GrpcServerDefinition(builder)
             grpcServer.serve(shutdownSignal) {
                 awaitCancellation()
             }
@@ -163,7 +169,8 @@ public class GrpcServerDefinition private constructor(
 /**
  * Represents a running gRPC server.
  *
- * @property port The port the server listens on.
+ * @property port The port number the server is listening on.
+ *      This can return `-1` if there is no actual port or the result otherwise doesn't make sense.
  */
 @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
 public interface RunningGrpcServer {
@@ -171,7 +178,10 @@ public interface RunningGrpcServer {
 }
 
 /**
+ * The builder DSL of a [GrpcServerDefinition] definition.
  *
+ * Contains the [configuration] DSL to set the [GrpcServerConfiguration] and the [services]
+ * block for service registration.
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.API_DESIGN)
 @GrpcDsl
@@ -179,6 +189,9 @@ public class GrpcServerBuilder {
     internal var configuration: GrpcServerConfiguration? = null
     internal var serviceBuilder: RpcServer.() -> Unit = { }
 
+    /**
+     * Allows to set the [GrpcServerConfiguration] of the server.
+     */
     public fun configuration(configure: GrpcServerConfiguration.() -> Unit) {
         configuration = GrpcServerConfiguration().apply(configure)
     }

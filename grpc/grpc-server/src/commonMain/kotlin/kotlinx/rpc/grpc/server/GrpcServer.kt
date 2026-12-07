@@ -5,9 +5,6 @@
 package kotlinx.rpc.grpc.server
 
 import kotlinx.rpc.RpcServer
-import kotlinx.rpc.grpc.server.internal.GrpcServerImpl
-import kotlinx.rpc.grpc.server.internal.ServerBuilder
-import kotlinx.rpc.grpc.server.internal.applyConfig
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext

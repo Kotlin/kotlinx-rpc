@@ -12,6 +12,7 @@ import kotlinx.rpc.grpc.internal.validateConnectionDuration
 import kotlinx.rpc.grpc.marshaller.GrpcEmptyMarshallerResolver
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver
+import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion
 import kotlin.time.Duration.Companion.INFINITE
@@ -34,6 +35,7 @@ import kotlin.time.Duration.Companion.seconds
  * @see GrpcServerConfiguration
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.TODO, description = "review before 1.0")
+@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
 public open class GrpcServerBaseConfiguration internal constructor() {
     internal val interceptors: MutableList<GrpcServerInterceptor> = mutableListOf()
     internal var keepAlive: KeepAlive? = null
@@ -260,7 +262,11 @@ public open class GrpcServerBaseConfiguration internal constructor() {
 @GrpcDsl
 public class GrpcServerConfiguration internal constructor() : GrpcServerBaseConfiguration() {
 
-    // TODO: Kdocs
+    /**
+     * The port the server listens on.
+     *
+     * If the port is not specified, the server will listen on any available port.
+     */
     public var port: Int? = null
 
     /**

@@ -27,6 +27,7 @@ import kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor
 import kotlinx.rpc.grpc.descriptor.methodType
 import kotlinx.rpc.grpc.marshaller.ThrowingGrpcMarshallerResolver
 import kotlinx.rpc.grpc.marshaller.plus
+import kotlinx.rpc.grpc.server.GrpcServerBaseConfiguration
 import kotlinx.rpc.grpc.server.GrpcServerBuilder
 import kotlinx.rpc.grpc.server.GrpcServerConfiguration
 import kotlinx.rpc.grpc.server.GrpcServerInterceptor
@@ -40,7 +41,6 @@ import kotlin.reflect.KClass
 
 private typealias RequestType = Any
 private typealias ResponseType = Any
-private const val EPHEMERAL_PORT_ADDR = 0
 
 /**
  * Runs a gRPC server until [block] completes, the coroutine scope gets cancelled,
@@ -50,7 +50,7 @@ private const val EPHEMERAL_PORT_ADDR = 0
  * During shutdown, this function is not cancellable.
  *
  * Cancellation and [block] completion will trigger a shutdown with the `defaultGracePeriod`
- * defined in the [serverBuilder]. If multiple shutdown triggers occur, with the more recent one
+ * defined in the [config]. If multiple shutdown triggers occur, with the more recent one
  * being shorter than the previous, the shorter grace period will be used.
  * E.g. `shutdown(10.sec) -> delay(2.sec) -> shutdown(0.sec)` in some outer scope, using the [shutdownSignal]
  * will effectively result in a grace period of 2 seconds.
@@ -58,15 +58,16 @@ private const val EPHEMERAL_PORT_ADDR = 0
  * If the [block] throws an exception, it will be propagated to the caller of this function (after shutdown).
  */
 internal suspend fun serveGrpcServer(
-    serverBuilder: GrpcServerBuilder,
+    config: GrpcServerBaseConfiguration,
+    serviceBuilder: RpcServer.() -> Unit,
     shutdownSignal: GrpcServerShutdownSignal?,
-    block: suspend (RunningGrpcServer) -> Unit,
+    block: suspend (RunningGrpcServer) -> Unit
 ) {
     currentCoroutineContext().ensureActive()
 
     val callHandlerJob = SupervisorJob()
     val callHandlerScope = CoroutineScope(callHandlerJob)
-    val (platformServer, config) = serverBuilder.buildPlatformServer(callHandlerScope)
+    val platformServer = buildPlatformServer(config, serviceBuilder, callHandlerScope)
 
     // If the server start throws an exception, we don't need to clean up the
     // callHandlerScope, as it was not used yet.
@@ -74,11 +75,7 @@ internal suspend fun serveGrpcServer(
 
     // Start a detached coroutine scope that runs the serve block.
     val serveBlockExecution = CoroutineScope(Dispatchers.Default).async {
-        val runningGrpcServer = object : RunningGrpcServer {
-            override val port: Int
-                get() = platformServer.port
-        }
-        block(runningGrpcServer)
+        block(RunningGrpcServerImpl(platformServer))
     }
 
     val manager = ShutdownManager(
@@ -114,16 +111,21 @@ internal suspend fun serveGrpcServer(
             joinAll(shutdownCollector, callHandlerJob)
         }
     }
-
 }
 
-// TODO: Refactor to context parameter ones we use 2.4 as language version.
-private fun GrpcServerBuilder.buildPlatformServer(callHandlerScope: CoroutineScope): Pair<PlatformServer, GrpcServerConfiguration> {
-    val config = configuration ?: GrpcServerConfiguration()
-    val serverBuilder = ServerBuilder(
-        port = config.port ?: EPHEMERAL_PORT_ADDR,
-        credentials = config.credentials
-    ).applyConfig(config)
+internal class RunningGrpcServerImpl(
+    val platformServer: PlatformServer
+): RunningGrpcServer {
+    override val port: Int
+        get() = platformServer.port
+}
+
+private fun buildPlatformServer(
+    config: GrpcServerBaseConfiguration,
+    serviceBuilder: RpcServer.() -> Unit,
+    callHandlerScope: CoroutineScope,
+): PlatformServer {
+    val serverBuilder = ServerBuilder(config)
 
     val fakeServiceRegistrationServer = ServiceRegistrationServer(config, serverBuilder, callHandlerScope)
     serviceBuilder(fakeServiceRegistrationServer)
@@ -132,7 +134,7 @@ private fun GrpcServerBuilder.buildPlatformServer(callHandlerScope: CoroutineSco
         serverBuilder.fallbackHandlerRegistry(it)
     }
 
-    return PlatformServer(serverBuilder) to config
+    return PlatformServer(serverBuilder)
 }
 
 /**
@@ -143,7 +145,7 @@ private fun GrpcServerBuilder.buildPlatformServer(callHandlerScope: CoroutineSco
  */
 // TODO(KXRPC-735): Refactor the RpcServer API to a more meaningful interface.
 private class ServiceRegistrationServer(
-    private val config: GrpcServerConfiguration,
+    private val config: GrpcServerBaseConfiguration,
     private val serverBuilder: ServerBuilder<*>,
     private val callHandlerScope: CoroutineScope,
 ) : RpcServer {
