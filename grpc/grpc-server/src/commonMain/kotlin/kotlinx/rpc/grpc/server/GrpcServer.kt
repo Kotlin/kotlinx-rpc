@@ -186,14 +186,14 @@ public interface RunningGrpcServer {
 @IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.API_DESIGN)
 @GrpcDsl
 public class GrpcServerBuilder {
-    internal var configuration: GrpcServerConfiguration? = null
+    internal var configuration: GrpcServerConfiguration = GrpcServerConfiguration()
     internal var serviceBuilder: RpcServer.() -> Unit = { }
 
     /**
      * Allows to set the [GrpcServerConfiguration] of the server.
      */
     public fun configuration(configure: GrpcServerConfiguration.() -> Unit) {
-        configuration = GrpcServerConfiguration().apply(configure)
+        configuration.apply(configure)
     }
 
     /**

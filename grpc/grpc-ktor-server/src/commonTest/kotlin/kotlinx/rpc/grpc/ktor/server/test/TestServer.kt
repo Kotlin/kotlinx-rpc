@@ -25,7 +25,10 @@ class TestServer {
     @Test
     fun testPlainRequests() = testApplication {
         application {
-            grpc(PORT) {
+            grpc {
+                configuration {
+                    port = PORT
+                }
                 services {
                     registerService<KtorTestService> { KtorTestServiceImpl() }
                 }

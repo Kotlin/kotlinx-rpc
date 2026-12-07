@@ -6,9 +6,12 @@ package kotlinx.rpc.grpc.ktor.server
 
 import io.ktor.server.application.*
 import io.ktor.server.config.*
-import io.ktor.util.*
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.launch
 import kotlinx.rpc.grpc.server.GrpcServer
-import kotlinx.rpc.grpc.server.GrpcServerConfiguration
+import kotlinx.rpc.grpc.server.GrpcServerBuilder
 
 @Suppress("ConstPropertyName")
 public object GrpcConfigKeys {
@@ -16,20 +19,14 @@ public object GrpcConfigKeys {
 }
 
 /**
- * Key used to store and retrieve the [GrpcServer] instance within the application's attributes.
- */
-public val GrpcServerKey: AttributeKey<GrpcServer> = AttributeKey<GrpcServer>("GrpcServerPluginAttributesKey")
-
-/**
- * Configures and starts a gRPC server within the Ktor application.
- * This function integrates with the Ktor lifecycle and manages the lifecycle of the gRPC server
- * by subscribing to [ApplicationStopping] and [ApplicationStopped] events.
- * It ensures that a gRPC server is properly initialized, started, and shutdown when the application stops.
+ * Runs a gRPC server in the coroutine scope of the Ktor application.
  *
- * Usage:
  * ```kotlin
- * fun Application.module() {
- *     grpc(port = PORT) {
+ * suspend fun Application.module() {
+ *     grpc {
+ *         configuration {
+ *             port = 8001
+ *         }
  *         services {
  *             registerService<MyService> { MyServiceImpl() }
  *         }
@@ -37,49 +34,40 @@ public val GrpcServerKey: AttributeKey<GrpcServer> = AttributeKey<GrpcServer>("G
  * }
  * ```
  *
- * @param port The port on which the gRPC server will listen for incoming connections.
- * Defaults to the value specified in the `ktor.deployment.grpcPort` configuration, or 8001 if not configured.
- * @param configure Allows additional configuration of the gRPC server using a [GrpcServerConfiguration].
- * @return The instance of the initialized and running [GrpcServer].
- * @throws IllegalStateException if a gRPC server is already installed, or the specified port conflicts with
- * an existing HTTP/HTTPS server port.
+ * The function returns when the server listens. If the server fails to start, the function throws the exception.
+ * When the application stops, the server shuts down with the `defaultGracePeriod` of its configuration.
+ *
+ * The port of the server is the first of these values that is set:
+ *
+ * 1. The `port` in the `configuration` block of [builder].
+ * 2. The `ktor.deployment.grpcPort` property of the application configuration.
+ * 3. The default of [GrpcServerConfiguration.port][kotlinx.rpc.grpc.server.GrpcServerConfiguration.port].
+ *
+ * @param builder The configuration and the services of the server, as in the [GrpcServer] constructor.
+ * @return The job that runs the server. To shut down the server before the application stops, cancel the job.
  */
-public fun Application.grpc(
-    port: Int = environment.config.propertyOrNull(GrpcConfigKeys.grpcHostPortPath)?.getAs<Int>() ?: 8001,
-    configure: GrpcServerConfiguration.() -> Unit = {},
-): GrpcServer {
-    if (attributes.contains(GrpcServerKey)) {
-        error("gRPC Server is already installed, second call to grpc() is not allowed")
+public suspend fun Application.grpc(builder: GrpcServerBuilder.() -> Unit): Job {
+    val deploymentPort = environment.config.propertyOrNull(GrpcConfigKeys.grpcHostPortPath)?.getAs<Int>()
+
+    val started = CompletableDeferred<Unit>()
+    val job = this@grpc.launch {
+        try {
+            GrpcServer {
+                configuration {
+                    deploymentPort?.let { port = it }
+                }
+                builder()
+            }.serve { server ->
+                log.debug("Started gRPC server on port ${server.port}")
+                started.complete(Unit)
+                awaitCancellation()
+            }
+        } catch (e: Throwable) {
+            // A failure before the server listens goes to the caller of `grpc`, not to the application scope.
+            if (!started.completeExceptionally(e)) throw e
+        }
     }
 
-    var newServer = false
-    val server = attributes.computeIfAbsent(GrpcServerKey) {
-        newServer = true
-        GrpcServer(
-            port = port,
-            parentContext = coroutineContext,
-            configure = configure,
-        )
-    }
-
-    if (!newServer) {
-        error("A race detected while installing gRPC Server, second call to grpc() is not allowed")
-    }
-
-    server.start()
-    log.debug("Started gRPC server on port $port")
-
-    val stoppingHandle = monitor.subscribe(ApplicationStopping) {
-        log.debug("Stopping gRPC server")
-        attributes.getOrNull(GrpcServerKey)?.shutdown()
-    }
-
-    monitor.subscribe(ApplicationStopped) {
-        log.debug("gRPC server complete shutdown")
-        attributes.getOrNull(GrpcServerKey)?.shutdownNow()
-
-        stoppingHandle.dispose()
-    }
-
-    return server
+    started.await()
+    return job
 }

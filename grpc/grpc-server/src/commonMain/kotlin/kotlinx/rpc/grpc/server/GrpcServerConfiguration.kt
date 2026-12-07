@@ -265,9 +265,10 @@ public class GrpcServerConfiguration internal constructor() : GrpcServerBaseConf
     /**
      * The port the server listens on.
      *
-     * If the port is not specified, the server will listen on any available port.
+     * If the port is null, the server will listen on any available port.
+     * Defaults to 50051.
      */
-    public var port: Int? = null
+    public var port: Int? = 50051
 
     /**
      * The transport credentials of the server:
