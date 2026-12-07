@@ -4,14 +4,9 @@
 
 package kotlinx.rpc.grpc.test.integration
 
-import kotlinx.coroutines.runBlocking
+import io.grpc.netty.NettyServerBuilder
 import kotlinx.coroutines.test.runTest
-import kotlinx.rpc.RpcServer
 import kotlinx.rpc.grpc.server.GrpcServer
-import kotlinx.rpc.grpc.server.internal.ServerBuilder
-import kotlinx.rpc.grpc.test.EchoService
-import kotlinx.rpc.grpc.test.EchoServiceImpl
-import kotlinx.rpc.registerService
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -20,76 +15,59 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.nanoseconds
 import kotlin.time.Duration.Companion.seconds
 
-class GrpcConnectionManagementTest : GrpcTestBase() {
-    override fun RpcServer.registerServices() {
-        registerService<EchoService> { EchoServiceImpl() }
-    }
-
+class GrpcConnectionManagementTest {
     @Test
-    fun `connection limits are propagated to the runtime`() = testConnectionManagement(
-        maxIdle = 5.seconds,
-        maxAge = 10.seconds,
-        maxAgeGrace = 2.seconds,
-    )
+    fun `connection limits are propagated to the runtime`() = runTest {
+        val builder = NettyServerBuilder.forPort(0)
+        GrpcServer(builder) {
+            configuration {
+                maxConnectionIdle = 5.seconds
+                maxConnectionAge = 10.seconds
+                maxConnectionAgeGrace = 2.seconds
+            }
+        }.serve {
+            assertEquals(5.seconds, builder.getField<Long>("maxConnectionIdleInNanos").nanoseconds)
+            assertEquals(10.seconds, builder.getField<Long>("maxConnectionAgeInNanos").nanoseconds)
+            assertEquals(2.seconds, builder.getField<Long>("maxConnectionAgeGraceInNanos").nanoseconds)
+        }
+    }
 
     @Test
     fun `connection idle rejects values below one second`() {
         assertFailsWith<IllegalArgumentException> {
-            GrpcServer(0) { maxConnectionIdle = 999.milliseconds }
+            GrpcServer { configuration { maxConnectionIdle = 999.milliseconds } }
         }
     }
 
     @Test
     fun `connection age rejects values below one second`() {
         assertFailsWith<IllegalArgumentException> {
-            GrpcServer(0) { maxConnectionAge = 999.milliseconds }
+            GrpcServer { configuration { maxConnectionAge = 999.milliseconds } }
         }
     }
 
     @Test
     fun `connection age grace rejects negative values`() {
         assertFailsWith<IllegalArgumentException> {
-            GrpcServer(0) { maxConnectionAgeGrace = (-1).milliseconds }
+            GrpcServer { configuration { maxConnectionAgeGrace = (-1).milliseconds } }
         }
     }
 
     @Test
     fun `connection limits reject the native unlimited sentinel as finite`() {
         assertFailsWith<IllegalArgumentException> {
-            GrpcServer(0) { maxConnectionAge = Int.MAX_VALUE.milliseconds }
+            GrpcServer { configuration { maxConnectionAge = Int.MAX_VALUE.milliseconds } }
         }
     }
 
     @Test
     fun `infinite connection limits are accepted`() = runTest {
-        val server = GrpcServer(0) {
-            maxConnectionIdle = Duration.INFINITE
-            maxConnectionAge = Duration.INFINITE
-            maxConnectionAgeGrace = Duration.INFINITE
-        }
-        server.shutdownNow()
-        server.awaitTermination(30.seconds)
-    }
-}
-
-internal fun GrpcTestBase.testConnectionManagement(
-    maxIdle: Duration,
-    maxAge: Duration,
-    maxAgeGrace: Duration,
-) = runBlocking {
-    val server = GrpcServer(0) {
-        maxConnectionIdle = maxIdle
-        maxConnectionAge = maxAge
-        maxConnectionAgeGrace = maxAgeGrace
-    }
-
-    try {
-        val builder = server.getField<ServerBuilder<*>>("serverBuilder")
-        assertEquals(maxIdle, builder.getField<Long>("maxConnectionIdleInNanos").nanoseconds)
-        assertEquals(maxAge, builder.getField<Long>("maxConnectionAgeInNanos").nanoseconds)
-        assertEquals(maxAgeGrace, builder.getField<Long>("maxConnectionAgeGraceInNanos").nanoseconds)
-    } finally {
-        server.shutdownNow()
-        server.awaitTermination(30.seconds)
+        GrpcServer {
+            configuration {
+                maxConnectionIdle = Duration.INFINITE
+                maxConnectionAge = Duration.INFINITE
+                maxConnectionAgeGrace = Duration.INFINITE
+            }
+        }.serve { }
     }
 }

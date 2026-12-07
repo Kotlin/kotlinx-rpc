@@ -4,12 +4,12 @@
 
 package kotlinx.rpc.grpc.test.integration
 
+import io.grpc.netty.NettyServerBuilder
 import kotlinx.coroutines.test.runTest
 import kotlinx.rpc.RpcServer
 import kotlinx.rpc.grpc.client.GrpcClient
 import kotlinx.rpc.grpc.client.internal.ManagedChannel
 import kotlinx.rpc.grpc.server.GrpcServer
-import kotlinx.rpc.grpc.server.internal.ServerBuilder
 import kotlinx.rpc.grpc.test.EchoRequest
 import kotlinx.rpc.grpc.test.EchoService
 import kotlinx.rpc.grpc.test.EchoServiceImpl
@@ -69,7 +69,7 @@ class GrpcKeepAliveTest : GrpcTestBase() {
     fun `server rejects keepalive time below ten seconds`() {
         for (time in listOf(Duration.ZERO, 1.milliseconds, 10.seconds - 1.nanoseconds)) {
             val error = assertFailsWith<IllegalArgumentException> {
-                GrpcServer(0) { keepAlive { this.time = time } }
+                GrpcServer { configuration { keepAlive { this.time = time } } }
             }
             assertContains(error.message!!, "keepalive time must be at least 10s")
         }
@@ -89,7 +89,7 @@ class GrpcKeepAliveTest : GrpcTestBase() {
     fun `server rejects keepalive timeout below ten milliseconds`() {
         for (timeout in listOf(Duration.ZERO, 1.milliseconds, 10.milliseconds - 1.nanoseconds)) {
             val error = assertFailsWith<IllegalArgumentException> {
-                GrpcServer(0) { keepAlive { this.timeout = timeout } }
+                GrpcServer { configuration { keepAlive { this.timeout = timeout } } }
             }
             assertContains(error.message!!, "keepalive timeout must be at least 10ms")
         }
@@ -135,7 +135,7 @@ class GrpcKeepAliveTest : GrpcTestBase() {
     @Test
     fun `server rejects negative keepalive time`() {
         val error = assertFailsWith<IllegalArgumentException> {
-            GrpcServer(0) { keepAlive { time = (-1).seconds } }
+            GrpcServer { configuration { keepAlive { time = (-1).seconds } } }
         }
         assertContains(error.message!!, "keepalive time must be at least 10s")
     }
@@ -143,7 +143,7 @@ class GrpcKeepAliveTest : GrpcTestBase() {
     @Test
     fun `server rejects negative keepalive timeout`() {
         val error = assertFailsWith<IllegalArgumentException> {
-            GrpcServer(0) { keepAlive { timeout = (-1).seconds } }
+            GrpcServer { configuration { keepAlive { timeout = (-1).seconds } } }
         }
         assertContains(error.message!!, "keepalive timeout must be at least 10ms")
     }
@@ -180,23 +180,20 @@ fun GrpcTestBase.testKeepAlive(
     }
 }
 
-fun GrpcTestBase.testServerKeepAlive(
+private fun testServerKeepAlive(
     time: Duration,
     timeout: Duration,
 ) = runTest {
-    val server = GrpcServer(0) {
-        keepAlive {
-            this.time = time
-            this.timeout = timeout
+    val builder = NettyServerBuilder.forPort(0)
+    GrpcServer(builder) {
+        configuration {
+            keepAlive {
+                this.time = time
+                this.timeout = timeout
+            }
         }
-    }
-
-    try {
-        val builder = server.getField<ServerBuilder<*>>("serverBuilder")
+    }.serve {
         assertEquals(time, builder.getField<Long>("keepAliveTimeInNanos").nanoseconds)
         assertEquals(timeout, builder.getField<Long>("keepAliveTimeoutInNanos").nanoseconds)
-    } finally {
-        server.shutdownNow()
-        server.awaitTermination(30.seconds)
     }
 }

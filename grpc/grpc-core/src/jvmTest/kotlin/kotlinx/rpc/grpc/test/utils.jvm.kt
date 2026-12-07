@@ -4,16 +4,29 @@
 
 package kotlinx.rpc.grpc.test
 
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
+import kotlinx.rpc.grpc.client.GrpcClient
 import java.util.logging.Handler
 import java.util.logging.Level
 import java.util.logging.LogRecord
 import java.util.logging.Logger
+import kotlin.time.Duration.Companion.seconds
 
 actual val runtime: Runtime
     get() = Runtime.JVM
 
 actual val grpcTestServerPort: Int by lazy {
     checkNotNull(System.getenv("GRPC_TEST_SERVER_PORT")) { "GRPC_TEST_SERVER_PORT isn't set" }.toInt()
+}
+
+internal suspend fun GrpcClient.useForTest(block: suspend (GrpcClient) -> Unit) {
+    try {
+        block(this)
+    } finally {
+        shutdownNow()
+        withContext(NonCancellable) { awaitTermination(30.seconds) }
+    }
 }
 
 actual suspend fun captureGrpcLogs(

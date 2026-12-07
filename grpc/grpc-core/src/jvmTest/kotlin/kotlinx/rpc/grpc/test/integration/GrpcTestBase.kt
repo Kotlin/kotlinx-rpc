@@ -8,7 +8,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.rpc.RpcServer
 import kotlinx.rpc.grpc.client.GrpcClientCallScope
 import kotlinx.rpc.grpc.client.GrpcClientInterceptor
@@ -21,6 +20,8 @@ import kotlinx.rpc.grpc.server.GrpcDefaultServerCredentials
 import kotlinx.rpc.grpc.server.GrpcServerCallScope
 import kotlinx.rpc.grpc.server.GrpcServerCredentials
 import kotlinx.rpc.grpc.server.GrpcServerInterceptor
+import kotlinx.rpc.grpc.test.useForTest
+import kotlin.time.Duration
 
 abstract class GrpcTestBase {
     private val serverMutex = Mutex()
@@ -38,34 +39,26 @@ abstract class GrpcTestBase {
         test: suspend (GrpcClient) -> Unit,
     ) = runBlocking {
         serverMutex.withLock {
-            val grpcServer = GrpcServer(0) {
-                credentials = serverCreds
-                serverInterceptors.forEach { intercept(it) }
-                services { registerServices() }
-                serverConfiguration()
-            }
-
-            grpcServer.start()
-
-            val grpcClient = GrpcClient("localhost", grpcServer.port) {
-                credentials = clientCreds ?: plaintext()
-                if (overrideAuthority != null) {
-                    this.overrideAuthority = overrideAuthority
+            val grpcServer = GrpcServer {
+                configuration {
+                    port = 0
+                    credentials = serverCreds
+                    defaultGracePeriod = Duration.ZERO
+                    serverInterceptors.forEach { intercept(it) }
+                    serverConfiguration()
                 }
-                clientInterceptors.forEach { intercept(it) }
-                clientConfiguration()
+                services { registerServices() }
             }
 
-            try {
-                test(grpcClient)
-            } finally {
-                // Use force shutdown (shutdownNow) to cancel in-flight calls immediately.
-                // On native failure paths, cancelled calls may leave orphaned CQ batches that
-                // delay graceful shutdown indefinitely, causing the test process to hang (KRPC-576).
-                grpcClient.shutdownNow()
-                grpcServer.shutdownNow()
-                grpcServer.awaitTermination(30.seconds)
-                grpcClient.awaitTermination(30.seconds)
+            grpcServer.serve { server ->
+                GrpcClient("localhost", server.port) {
+                    credentials = clientCreds ?: plaintext()
+                    if (overrideAuthority != null) {
+                        this.overrideAuthority = overrideAuthority
+                    }
+                    clientInterceptors.forEach { intercept(it) }
+                    clientConfiguration()
+                }.useForTest(test)
             }
         }
     }
