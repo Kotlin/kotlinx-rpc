@@ -4,15 +4,11 @@
 
 package kotlinx.rpc.grpc.server.internal
 
-import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -28,14 +24,8 @@ import kotlinx.rpc.grpc.descriptor.GrpcMethodDescriptor
 import kotlinx.rpc.grpc.descriptor.GrpcMethodType
 import kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor
 import kotlinx.rpc.grpc.descriptor.methodType
-import kotlinx.rpc.grpc.internal.internalCheck
-import kotlinx.rpc.grpc.internal.internalError
-import kotlinx.rpc.grpc.marshaller.GrpcEmptyMarshallerResolver
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver
 import kotlinx.rpc.grpc.marshaller.ThrowingGrpcMarshallerResolver
 import kotlinx.rpc.grpc.marshaller.plus
-import kotlinx.rpc.grpc.server.GrpcServer
 import kotlinx.rpc.grpc.server.GrpcServerBuilder
 import kotlinx.rpc.grpc.server.GrpcServerConfiguration
 import kotlinx.rpc.grpc.server.GrpcServerInterceptor
@@ -44,177 +34,128 @@ import kotlinx.rpc.grpc.server.GrpcServerShutdownException
 import kotlinx.rpc.grpc.server.GrpcServerShutdownSignal
 import kotlinx.rpc.grpc.server.RunningGrpcServer
 import kotlinx.rpc.grpc.server.serverServiceDefinition
-import kotlinx.rpc.internal.utils.InternalRpcApi
-import kotlin.coroutines.CoroutineContext
-import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.reflect.KClass
-import kotlin.time.Duration
 
 private typealias RequestType = Any
 private typealias ResponseType = Any
 private const val EPHEMERAL_PORT_ADDR = 0
 
+/**
+ * Runs a gRPC server until [block] completes, the coroutine scope gets cancelled,
+ * or the [shutdownSignal] is triggered.
+ *
+ * The function will only return after the server has been shut down.
+ * During shutdown, this function is not cancellable.
+ *
+ * Cancellation and [block] completion will trigger a shutdown with the `defaultGracePeriod`
+ * defined in the [serverBuilder]. If multiple shutdown triggers occur, with the more recent one
+ * being shorter than the previous, the shorter grace period will be used.
+ * E.g. `shutdown(10.sec) -> delay(2.sec) -> shutdown(0.sec)` in some outer scope, using the [shutdownSignal]
+ * will effectively result in a grace period of 2 seconds.
+ *
+ * If the [block] throws an exception, it will be propagated to the caller of this function (after shutdown).
+ */
 internal suspend fun serveGrpcServer(
     serverBuilder: GrpcServerBuilder,
     shutdownSignal: GrpcServerShutdownSignal,
     block: suspend (RunningGrpcServer) -> Unit,
-): Unit {
-    // Start the server and suspend.
-    serverBuilder.build().serve(shutdownSignal, block)
+) {
+    currentCoroutineContext().ensureActive()
+
+    val callHandlerJob = SupervisorJob()
+    val callHandlerScope = CoroutineScope(callHandlerJob)
+    val (platformServer, config) = serverBuilder.buildPlatformServer(callHandlerScope)
+
+    // If the server start throws an exception, we don't need to clean up the
+    // callHandlerScope, as it was not used yet.
+    platformServer.start()
+
+    // Start a detached coroutine scope that runs the serve block.
+    val serveBlockExecution = CoroutineScope(Dispatchers.Default).async {
+        val runningGrpcServer = object : RunningGrpcServer {
+            override val port: Int
+                get() = platformServer.port
+        }
+        block(runningGrpcServer)
+    }
+
+    val manager = ShutdownManager(
+        serveBlockExecution,
+        platformServer,
+        config.defaultGracePeriod,
+    )
+
+    // On serve block execution completion, call shutdown only if it wasn't the
+    // shutdown routine itself causing the cancellation of the serve block execution.
+    serveBlockExecution.invokeOnCompletion { exception ->
+        if (exception !is CancellationException || exception.cause !is GrpcServerShutdownException) {
+            manager.shutdown()
+        }
+    }
+
+    try {
+        // TODO: Refactor shutdown signal
+        shutdownSignal.attach(manager, config.defaultGracePeriod)
+        manager.termination.await()
+    } finally {
+        withContext(NonCancellable) {
+            if (!manager.termination.isCompleted) {
+                manager.shutdown()
+                manager.termination.join()
+            }
+            shutdownSignal.detach(manager)
+            callHandlerJob.cancelAndJoin()
+        }
+    }
+
 }
 
-
-private fun GrpcServerBuilder.build(): GrpcServerImpl {
+// TODO: Refactor to context parameter ones we use 2.4 as language version.
+private fun GrpcServerBuilder.buildPlatformServer(callHandlerScope: CoroutineScope): Pair<PlatformServer, GrpcServerConfiguration> {
     val config = configuration ?: GrpcServerConfiguration()
     val serverBuilder = ServerBuilder(
         port = config.port ?: EPHEMERAL_PORT_ADDR,
         credentials = config.credentials
     ).applyConfig(config)
 
-    // TODO(KXRPC-735): Register build-time services in the primary registry.
-    val handlerRegistry = ServiceHandlerRegistry(config.fallbackHandlerRegistry)
-    serverBuilder.fallbackHandlerRegistry(handlerRegistry)
+    val fakeServiceRegistrationServer = ServiceRegistrationServer(config, serverBuilder, callHandlerScope)
+    serviceBuilder(fakeServiceRegistrationServer)
 
-    return GrpcServerImpl(
-        platformServer = PlatformServer(serverBuilder),
-        interceptors = config.interceptors,
-        messageMarshallerResolver = config.messageMarshallerResolver,
-        marshallerConfig = config.marshallerConfig,
-        handlerRegistry = handlerRegistry,
-        defaultGracePeriod = config.defaultGracePeriod
-    ).apply(serviceBuilder)
+    config.fallbackHandlerRegistry?.let {
+        serverBuilder.fallbackHandlerRegistry(it)
+    }
+
+    return PlatformServer(serverBuilder) to config
 }
 
 /**
- * GrpcServer is an implementation of both [RpcServer] and [GrpcServer] interfaces,
- * providing the ability to host gRPC services.
+ * Registers services to the given [serverBuilder].
  *
- * This class is not thread-safe. The only method that can be called concurrently is [shutdown].
- *
- * Start must be strictly called before any `shutdown` call.
- *
- * @param serverBuilder exposes platform-specific Server builder.
- * @param interceptors a list of interceptors that will be applied to all incoming gRPC calls
- * @param messageMarshallerResolver a custom [GrpcMarshallerResolver] that will be used to resolve message marshallers
- * @param marshallerConfig default [GrpcMarshallerConfig] that will be passed applied to all used message resolvers
- * during message serialization and deserialization.
+ * This class is an implementation of [RpcServer] to satisfy the `services { }` DSL in the
+ * [GrpcServerBuilder].
  */
-@InternalRpcApi
-public class GrpcServerImpl internal constructor(
-    private val platformServer: PlatformServer,
-    private val interceptors: List<GrpcServerInterceptor>,
-    messageMarshallerResolver: GrpcMarshallerResolver = GrpcEmptyMarshallerResolver,
-    private val marshallerConfig: GrpcMarshallerConfig? = null,
-    parentContext: CoroutineContext = EmptyCoroutineContext,
-    private val handlerRegistry: ServiceHandlerRegistry,
-    private val defaultGracePeriod: Duration
-) : GrpcServer {
-    private val internalContext = SupervisorJob(parentContext[Job])
-    private val internalScope = CoroutineScope(parentContext + internalContext)
+// TODO(KXRPC-735): Refactor the RpcServer API to a more meaningful interface.
+private class ServiceRegistrationServer(
+    private val config: GrpcServerConfiguration,
+    private val serverBuilder: ServerBuilder<*>,
+    private val callHandlerScope: CoroutineScope,
+) : RpcServer {
 
-    private val messageMarshallerResolver = messageMarshallerResolver + ThrowingGrpcMarshallerResolver
-
-    override val port: Int
-        get() = platformServer.port
-
-    // Set by serve() and manages the whole shutdown process.
-    private var shutdownManager: ShutdownManager? = null
-
-    internal suspend fun serve(
-        shutdownSignal: GrpcServerShutdownSignal,
-        block: suspend (RunningGrpcServer) -> Unit,
-    ) {
-        currentCoroutineContext().ensureActive()
-        internalCheck(shutdownManager == null) { "Server already started" }
-        // TODO: Check whether we should start the server on construction instead.
-        platformServer.start()
-
-        // The server must complete the deferred when it terminates.
-        val termination = CompletableDeferred<Unit>()
-
-        // Start a detached coroutine scope that runs the serve block.
-        val serveBlockExecution = CoroutineScope(Dispatchers.Default).async {
-                val runningGrpcServer = object : RunningGrpcServer {
-                    override val port: Int
-                        get() = this@GrpcServerImpl.port
-                }
-
-                block(runningGrpcServer)
-            }
-
-        // Set the shutdown manager that handles ordered server shutdown.
-        val manager = ShutdownManager(
-            serveBlockExecution,
-            platformServer,
-            defaultGracePeriod,
-        ) { exception ->
-            // Complete the `serve` termination deferred after the server shutdown.
-            if (exception == null) {
-                termination.complete(Unit)
-            } else {
-                termination.completeExceptionally(exception)
-            }
-        }
-        shutdownManager = manager
-
-        // On serve block execution completion, call shutdown only if it wasn't the
-        // shutdown routine itself causing the cancellation of the serve block execution.
-        serveBlockExecution.invokeOnCompletion { exception ->
-            if (exception !is CancellationException || exception.cause !is GrpcServerShutdownException) {
-                manager.shutdown()
-            }
-        }
-
-        try {
-            // TODO: Refactor shutdown signal
-            shutdownSignal.attach(manager, defaultGracePeriod)
-            termination.await()
-        } finally {
-            withContext(NonCancellable) {
-                if (!termination.isCompleted) {
-                    manager.shutdown()
-                    termination.join()
-                }
-                shutdownSignal.detach(manager)
-                internalContext.cancelAndJoin()
-            }
-        }
-    }
-
-    // TODO: Return Unit
-    /**
-     * Start the server.
-     *
-     * Must only be called once.
-     */
-    override fun start(): GrpcServerImpl {
-        TODO("REMOVE")
-    }
-
-    override fun shutdown(): GrpcServerImpl {
-        val manager = shutdownManager
-        if (manager == null) {
-            internalContext.cancel()
-            platformServer.shutdown()
-        } else {
-            manager.shutdown()
-        }
-        return this
-    }
+    private val messageMarshallerResolver = config.messageMarshallerResolver + ThrowingGrpcMarshallerResolver
 
     override fun <@Grpc Service : Any> registerService(
         serviceKClass: KClass<Service>,
-        serviceFactory: () -> Service,
+        serviceFactory: () -> Service
     ) {
         val service = serviceFactory()
 
         val definition: GrpcServerServiceDefinition = getDefinition(service, serviceKClass)
-        handlerRegistry.addService(serviceKClass, definition)
+        serverBuilder.addService(definition)
     }
 
-    override fun <Service : Any> deregisterService(serviceKClass: KClass<Service>) {
-        handlerRegistry.removeService(serviceKClass)
+    override fun <@Grpc Service : Any> deregisterService(serviceKClass: KClass<Service>) {
+        // TODO, what should we do here? At the moment deregister a service doesn't make sense.
     }
 
     private fun <@Grpc Service : Any> getDefinition(
@@ -225,7 +166,10 @@ public class GrpcServerImpl internal constructor(
         val descriptor = serviceDescriptorOf(serviceKClass) as? GrpcServiceDescriptor<Service>
             ?: error("Service $serviceKClass is not a gRPC service")
 
-        val delegate = descriptor.delegate(messageMarshallerResolver, marshallerConfig)
+        val delegate = descriptor.delegate(
+            messageMarshallerResolver,
+            config.marshallerConfig
+        )
 
         val methods = descriptor.callables.values.map {
             @Suppress("UNCHECKED_CAST")
@@ -234,85 +178,64 @@ public class GrpcServerImpl internal constructor(
                 ?: error("Expected a gRPC method descriptor")
 
             // TODO: support per service and per method interceptors (KRPC-222)
-            it.toDefinitionOn(methodDescriptor, service, interceptors)
+            it.toDefinitionOn(callHandlerScope, methodDescriptor, service, config.interceptors)
         }
 
         return serverServiceDefinition(delegate.serviceDescriptor, methods)
     }
+}
 
-    private fun <@Grpc Service : Any> RpcCallable<Service>.toDefinitionOn(
-        descriptor: GrpcMethodDescriptor<RequestType, ResponseType>,
-        service: Service,
-        interceptors: List<GrpcServerInterceptor>,
-    ): ServerMethodDefinition<RequestType, ResponseType> {
-        return when (descriptor.methodType) {
-            GrpcMethodType.UNARY -> {
-                internalScope.unaryServerMethodDefinition(
-                    descriptor = descriptor,
-                    responseKType = returnType.kType,
-                    interceptors = interceptors,
-                ) { request ->
-                    unaryInvokator.call(service, arrayOf(request)) as ResponseType
-                }
-            }
-
-            GrpcMethodType.CLIENT_STREAMING -> {
-                internalScope.clientStreamingServerMethodDefinition(
-                    descriptor = descriptor,
-                    responseKType = returnType.kType,
-                    interceptors = interceptors,
-                ) { requests ->
-                    unaryInvokator.call(service, arrayOf(requests)) as ResponseType
-                }
-            }
-
-            GrpcMethodType.SERVER_STREAMING -> {
-                internalScope.serverStreamingServerMethodDefinition(
-                    descriptor = descriptor,
-                    responseKType = returnType.kType,
-                    interceptors = interceptors,
-                ) { request ->
-                    @Suppress("UNCHECKED_CAST")
-                    flowInvokator.call(service, arrayOf(request)) as Flow<ResponseType>
-                }
-            }
-
-            GrpcMethodType.BIDI_STREAMING -> {
-                internalScope.bidiStreamingServerMethodDefinition(
-                    descriptor = descriptor,
-                    responseKType = returnType.kType,
-                    interceptors = interceptors,
-                ) { requests ->
-                    @Suppress("UNCHECKED_CAST")
-                    flowInvokator.call(service, arrayOf(requests)) as Flow<ResponseType>
-                }
-            }
-
-            GrpcMethodType.UNKNOWN -> {
-                error("Unsupported method type ${descriptor.methodType} for ${descriptor.getFullMethodName()}")
+private fun <@Grpc Service : Any> RpcCallable<Service>.toDefinitionOn(
+    callHandlerScope: CoroutineScope,
+    descriptor: GrpcMethodDescriptor<RequestType, ResponseType>,
+    service: Service,
+    interceptors: List<GrpcServerInterceptor>,
+): ServerMethodDefinition<RequestType, ResponseType> {
+    return when (descriptor.methodType) {
+        GrpcMethodType.UNARY -> {
+            callHandlerScope.unaryServerMethodDefinition(
+                descriptor = descriptor,
+                responseKType = returnType.kType,
+                interceptors = interceptors,
+            ) { request ->
+                unaryInvokator.call(service, arrayOf(request)) as ResponseType
             }
         }
-    }
 
-    // TODO: Remove
-    override val isShutdown: Boolean
-        get() = platformServer.isShutdown
+        GrpcMethodType.CLIENT_STREAMING -> {
+            callHandlerScope.clientStreamingServerMethodDefinition(
+                descriptor = descriptor,
+                responseKType = returnType.kType,
+                interceptors = interceptors,
+            ) { requests ->
+                unaryInvokator.call(service, arrayOf(requests)) as ResponseType
+            }
+        }
 
-    // TODO: Remove
-    override val isTerminated: Boolean
-        get() = platformServer.isTerminated
+        GrpcMethodType.SERVER_STREAMING -> {
+            callHandlerScope.serverStreamingServerMethodDefinition(
+                descriptor = descriptor,
+                responseKType = returnType.kType,
+                interceptors = interceptors,
+            ) { request ->
+                @Suppress("UNCHECKED_CAST")
+                flowInvokator.call(service, arrayOf(request)) as Flow<ResponseType>
+            }
+        }
 
-    // TODO: Remove
-    override fun shutdownNow(): GrpcServerImpl {
-        internalContext.cancel("Shutting down server now")
-        platformServer.shutdownNow()
-        return this
-    }
+        GrpcMethodType.BIDI_STREAMING -> {
+            callHandlerScope.bidiStreamingServerMethodDefinition(
+                descriptor = descriptor,
+                responseKType = returnType.kType,
+                interceptors = interceptors,
+            ) { requests ->
+                @Suppress("UNCHECKED_CAST")
+                flowInvokator.call(service, arrayOf(requests)) as Flow<ResponseType>
+            }
+        }
 
-    // TODO: Remove
-    override suspend fun awaitTermination(duration: Duration): GrpcServerImpl {
-        internalContext.join()
-        platformServer.awaitTermination(duration)
-        return this
+        GrpcMethodType.UNKNOWN -> {
+            error("Unsupported method type ${descriptor.methodType} for ${descriptor.getFullMethodName()}")
+        }
     }
 }

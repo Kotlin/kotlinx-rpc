@@ -10,6 +10,7 @@ import kotlinx.rpc.grpc.server.GrpcHandlerRegistry
 import kotlinx.rpc.grpc.server.GrpcServerServiceDefinition
 import kotlin.reflect.KClass
 
+// TODO: Remove
 internal expect class ServiceHandlerRegistry(fallback: GrpcHandlerRegistry?) : GrpcHandlerRegistry {
     internal fun addService(serviceClass: KClass<*>, service: GrpcServerServiceDefinition): Unit
     internal fun removeService(serviceClass: KClass<*>): Unit

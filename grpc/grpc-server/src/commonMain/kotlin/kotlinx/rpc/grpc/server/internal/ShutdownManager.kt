@@ -4,6 +4,7 @@
 
 package kotlinx.rpc.grpc.server.internal
 
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred
@@ -28,8 +29,12 @@ internal class ShutdownManager(
     private val serveBlock: Deferred<Unit>,
     private val platformServer: PlatformServer,
     private val defaultGracePeriod: Duration,
-    private val onTermination: (e: Throwable?) -> Unit,
 ) {
+
+    private val _terminationCompletable = CompletableDeferred<Unit>()
+    val termination: Deferred<Unit>
+        get() = _terminationCompletable
+
 
     // Holds the shortest shutdown grace period until now.
     private val shortestGrace = MutableStateFlow(Duration.INFINITE)
@@ -39,7 +44,12 @@ internal class ShutdownManager(
     private val shutdownRoutine = CoroutineScope(Dispatchers.Default)
         .async(start = CoroutineStart.LAZY) { executeShutdownRoutine() }
         .also { routine ->
-            routine.invokeOnCompletion { onTermination(serveErrorOrException(it)) }
+            routine.invokeOnCompletion {
+                when (val exception = serveErrorOrException(it)) {
+                    null -> _terminationCompletable.complete(Unit)
+                    else -> _terminationCompletable.completeExceptionally(exception)
+                }
+            }
         }
 
     fun shutdown(gracePeriod: Duration? = null) {
