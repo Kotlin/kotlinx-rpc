@@ -5,7 +5,12 @@
 package kotlinx.rpc.grpc.server.testing
 
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.job
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.rpc.grpc.GrpcMetadata
 import kotlinx.rpc.grpc.GrpcStatus
@@ -18,7 +23,7 @@ import kotlinx.rpc.test.EventLog
 internal class ObservedClose(val status: GrpcStatus, val trailers: GrpcMetadata)
 
 /** A call observed after its server job starts, with metadata copies for later assertions. */
-internal class ObservedCall(val method: String, val requestHeaders: GrpcMetadata) {
+internal class ObservedCall(val method: String, val requestHeaders: GrpcMetadata, val job: Job) {
     internal val close = CompletableDeferred<ObservedClose>()
 
     suspend fun awaitClose(): ObservedClose =
@@ -34,11 +39,11 @@ internal class ServerCallObserver : GrpcServerInterceptor {
 
     override fun <Request, Response> GrpcServerCallScope<Request, Response>.intercept(
         request: Flow<Request>,
-    ): Flow<Response> {
-        val call = ObservedCall(method.getFullMethodName(), requestHeaders.copy())
+    ): Flow<Response> = flow {
+        val call = ObservedCall(method.getFullMethodName(), requestHeaders.copy(), currentCoroutineContext().job)
         callLog.add(call)
         onClose { status, trailers -> call.close.complete(ObservedClose(status, trailers.copy())) }
-        return proceed(request)
+        emitAll(proceed(request))
     }
 
     /** Waits for the call at the zero-based [index] among calls to [method]. */

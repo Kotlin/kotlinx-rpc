@@ -17,6 +17,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
 import kotlinx.rpc.grpc.server.testing.AWAIT_TIMEOUT
 import kotlinx.rpc.grpc.server.testing.GrpcServerTestFixture
+import kotlinx.rpc.grpc.server.testing.TestServiceMethods
 import kotlinx.rpc.grpc.server.testing.grpcServerTest
 import kotlinx.rpc.grpc.server.testing.runFixture
 import kotlinx.rpc.test.TestGate
@@ -65,15 +66,17 @@ class FixtureTeardownTest {
             }
             try {
                 heldCall.awaitReached(AWAIT_TIMEOUT)
-                server.shutdown()
-                markServerStoppedByTest()
+                val callJob = observer.awaitCall(TestServiceMethods.UNARY_CALL).job
+                callJob.cancel()
+                shutdownServer()
+                assertTrue(callJob.isCancelled)
                 assertFalse(response.isCompleted)
 
                 val failure = withContext(NonCancellable) { close(null) }
 
-                assertContains(assertIs<AssertionError>(failure).message.orEmpty(), "1 server call jobs didn't end")
+                assertContains(assertIs<AssertionError>(failure).message.orEmpty(), "Server call jobs still incomplete")
                 assertNotNull(response.await())
-                assertTrue(server.isTerminated)
+                assertTrue(isServerTerminated)
                 assertFalse(heldCall.hasWaiters)
             } finally {
                 heldCall.open()
@@ -92,7 +95,7 @@ class FixtureTeardownTest {
                 testService.emptyCall(Empty {})
             }
 
-            assertTrue(fixture.server.isTerminated)
+            assertTrue(fixture.isServerTerminated)
         }
     }
 }

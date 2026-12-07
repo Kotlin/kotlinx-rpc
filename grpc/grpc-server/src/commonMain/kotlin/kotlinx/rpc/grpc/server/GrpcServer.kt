@@ -32,7 +32,7 @@ import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
  * }
  * ```
  *
- * The companion object `GrpcServer.server { }` function, provides a convenience function to serve a gRPC server in the current scope and awaiting the
+ * The companion object `GrpcServer.serve { }` function, provides a convenience function to serve a gRPC server in the current scope and awaiting the
  * scope cancellation.
  * ```koltin
  * // Starts a gRPC server and awaits scope cancellation
