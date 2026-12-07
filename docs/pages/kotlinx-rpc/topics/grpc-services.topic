@@ -72,17 +72,19 @@
         <tabs>
             <tab title="Server">
                 <code-block lang="Kotlin">
-                    val server = GrpcServer(8080) {
-                        registerService&lt;ImageRecognizer&gt; { ImageRecognizerImpl() }
+                    GrpcServer.serve {
+                        configuration {
+                            port = 50051
+                        }
+                        services {
+                            registerService&lt;ImageRecognizer&gt; { ImageRecognizerImpl() }
+                        }
                     }
-
-                    server.start()
-                    server.awaitTermination()
                 </code-block>
             </tab>
             <tab title="Client">
                 <code-block lang="Kotlin">
-                    val client = GrpcClient("localhost", 8080) {
+                    val client = GrpcClient("localhost", 50051) {
                         credentials = plaintext()
                     }
 
@@ -181,20 +183,20 @@
             <tabs>
                 <tab title="Server">
                     <code-block lang="Kotlin">
-                        val server = GrpcServer(8080) {
-                            messageMarshallerResolver = Json.asMarshallerResolver()
-
+                        GrpcServer.serve {
+                            configuration {
+                                port = 50051
+                                messageMarshallerResolver = Json.asMarshallerResolver()
+                            }
                             services {
                                 registerService&lt;EchoService&gt; { EchoServiceImpl() }
                             }
                         }
-
-                        server.start()
                     </code-block>
                 </tab>
                 <tab title="Client">
                     <code-block lang="Kotlin">
-                        val client = GrpcClient("localhost", 8080) {
+                        val client = GrpcClient("localhost", 50051) {
                             messageMarshallerResolver = Json.asMarshallerResolver()
                             credentials = plaintext()
                         }

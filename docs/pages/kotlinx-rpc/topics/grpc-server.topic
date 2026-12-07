@@ -11,31 +11,61 @@
 
     <p>
         <code>GrpcServer</code> listens for incoming gRPC calls and dispatches them to registered service implementations.
+        The server runs in a coroutine scope: <code>GrpcServer.serve</code> starts the server,
+        suspends until the server shuts down, and then returns.
     </p>
     <code-block lang="Kotlin">
-        val server = GrpcServer(8080) {
+        GrpcServer.serve {
+            configuration {
+                port = 50051
+            }
             services {
                 registerService&lt;ImageRecognizer&gt; { ImageRecognizerImpl() }
             }
         }
-
-        server.start()
-        server.awaitTermination()
     </code-block>
     <p>
-        Multiple services can be registered in the same <code>services</code> block:
+        <code>GrpcServer.serve</code> suspends until the coroutine scope is cancelled or a
+        <a anchor="grpc-server-shutdown-signal">shutdown signal</a> triggers.
+        To run code while the server is up, create a <code>GrpcServer</code> definition
+        and pass a block to its <code>serve</code> function.
+        The server shuts down when the block completes:
     </p>
     <code-block lang="Kotlin">
-        val server = GrpcServer(8080) {
+        val definition = GrpcServer {
+            configuration {
+                port = 50051
+            }
             services {
                 registerService&lt;ImageRecognizer&gt; { ImageRecognizerImpl() }
                 registerService&lt;EchoService&gt; { EchoServiceImpl() }
             }
         }
+
+        definition.serve { server ->
+            println("Server running on port ${server.port}")
+            awaitCancellation()
+        }
     </code-block>
+    <p>
+        The <code>GrpcServer</code> definition doesn't start a server,
+        but each call of <code>serve</code> starts a new one.
+    </p>
 
     <chapter title="Configuration" id="grpc-server-configuration">
+        <p>
+            Set the options in the <code>configuration { ... }</code> block of the server builder.
+        </p>
         <deflist>
+            <def title="port">
+                The port that the server listens on.
+                Defaults to 50051. With <code>null</code>, the server listens on any available port.
+                <code>RunningGrpcServer.port</code> returns the actual port.
+            </def>
+            <def title="defaultGracePeriod">
+                The time that the server waits for active calls to finish after a shutdown starts.
+                Defaults to 30 seconds. See <a anchor="grpc-server-shutdown"/>.
+            </def>
             <def title="credentials">
                 Sets server credentials.
                 By default the server uses plaintext.
@@ -127,12 +157,80 @@
         </note>
     </chapter>
 
-    <chapter title="Lifecycle" id="grpc-server-lifecycle">
+    <chapter title="Shutdown" id="grpc-server-shutdown">
         <p>
-            Call <code>start()</code> to begin listening for connections.
-            Use <code>shutdown()</code> for an orderly shutdown (existing calls finish,
-            new calls are rejected) or <code>shutdownNow()</code> to cancel everything immediately.
-            <code>awaitTermination()</code> blocks until all calls have completed.
+            A server shuts down when one of these events occurs:
         </p>
+        <list>
+            <li>The coroutine scope of <code>serve</code> is cancelled.</li>
+            <li>The block that you pass to <code>serve</code> completes.</li>
+            <li>A <code>GrpcServerShutdownSignal</code> that you pass to <code>serve</code> triggers.</li>
+        </list>
+        <p>
+            At shutdown, the server rejects new calls and waits for active calls to finish during the grace period.
+            After the grace period, the server cancels the remaining calls.
+            <code>serve</code> only returns after the server fully terminates.
+        </p>
+        <p>
+            Cancellation and the completion of the block use <code>defaultGracePeriod</code>.
+            If more than one shutdown starts, the server uses the shortest remaining grace period.
+        </p>
+
+        <chapter title="Shutdown signal" id="grpc-server-shutdown-signal">
+            <p>
+                A <code>GrpcServerShutdownSignal</code> starts a shutdown from outside the coroutine scope of the server.
+                <code>shutdown()</code> accepts a grace period which overwrites the <code>defaultGracePeriod</code>.
+            </p>
+            <code-block lang="Kotlin">
+                val shutdownSignal = GrpcServerShutdownSignal()
+
+                val serving = launch {
+                    GrpcServer.serve(shutdownSignal) {
+                        services {
+                            registerService&lt;ImageRecognizer&gt; { ImageRecognizerImpl() }
+                        }
+                    }
+                }
+
+                // Later, from any part of the application
+                shutdownSignal.shutdown(gracePeriod = 4.seconds)
+                serving.join()
+            </code-block>
+            <p>
+                If the signal triggers before <code>serve</code> starts, the server shuts down as soon as it starts.
+            </p>
+        </chapter>
+    </chapter>
+
+    <chapter title="Custom grpc-java server builder" id="grpc-server-jvm-builder">
+        <p>
+            On the JVM, <code>GrpcServer(builder)</code> accepts a grpc-java <code>io.grpc.ServerBuilder</code>.
+            Use it for an in-process server, a Unix domain socket, a custom transport,
+            or a grpc-java setting that <code>configuration</code> doesn't have.
+        </p>
+        <code-block lang="Kotlin">
+            val definition = GrpcServer(InProcessServerBuilder.forName("my-server")) {
+                services {
+                    registerService&lt;ImageRecognizer&gt; { ImageRecognizerImpl() }
+                }
+            }
+
+            definition.serve { server ->
+                println("Listening on ${server.listenAddresses}")
+                awaitCancellation()
+            }
+        </code-block>
+        <list>
+            <li>
+                A setting that <code>configuration</code> doesn't set keeps the value of the builder.
+            </li>
+            <li>
+                The configuration has no <code>port</code> and no credentials. Set them on the builder.
+            </li>
+            <li>
+                <code>RunningGrpcServer.listenAddresses</code> lists the addresses of a server without a TCP port.
+                For such a server, <code>port</code> is <code>-1</code>.
+            </li>
+        </list>
     </chapter>
 </topic>

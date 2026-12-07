@@ -45,7 +45,9 @@ public open class GrpcServerBaseConfiguration internal constructor() {
     internal var isMaxConnectionAgeExplicitlySet = false
     internal var isMaxConnectionAgeGraceExplicitlySet = false
 
-    // TODO: Kdocs
+    /**
+     * The time that the server waits for active calls to finish after a shutdown starts.
+     */
     public var defaultGracePeriod: Duration = 30.seconds
 
     /**
