@@ -10,9 +10,12 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.rpc.RpcServer
 import kotlinx.rpc.descriptor.RpcCallable
@@ -94,9 +97,13 @@ internal suspend fun serveGrpcServer(
         }
     }
 
+    val shutdownCollector = CoroutineScope(Dispatchers.Default).launch {
+        shutdownSignal
+            .gracePeriods(config.defaultGracePeriod)
+            .collect { manager.shutdown(it) }
+    }
+
     try {
-        // TODO: Refactor shutdown signal
-        shutdownSignal.attach(manager, config.defaultGracePeriod)
         manager.termination.await()
     } finally {
         withContext(NonCancellable) {
@@ -104,8 +111,9 @@ internal suspend fun serveGrpcServer(
                 manager.shutdown()
                 manager.termination.join()
             }
-            shutdownSignal.detach(manager)
-            callHandlerJob.cancelAndJoin()
+            shutdownCollector.cancel()
+            callHandlerJob.cancel()
+            joinAll(shutdownCollector, callHandlerJob)
         }
     }
 

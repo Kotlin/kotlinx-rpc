@@ -4,11 +4,53 @@
 
 package kotlinx.rpc.grpc.server
 
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.mapNotNull
+import kotlinx.coroutines.flow.update
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import kotlin.time.Duration
 
+/**
+ * Triggers a server shutdown for all gRPC servers that use this signal.
+ *
+ * If the signal is triggered, before it is passed to a gRPC server, the server will shut down
+ * immediately on start up.
+ * [shutdown] can be called multiple times, the shortest `gracePeriod` will be used.
+ */
+@IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.API_DESIGN)
 public class GrpcServerShutdownSignal {
+    private data class Requests(
+        val useDefault: Boolean = false,
+        val shortestExplicit: Duration? = null,
+    )
 
-    public fun shutdown(gracePeriod: Duration? = null) {
+    private val requests = MutableStateFlow(Requests())
 
+    /**
+     * Requests shutdown with [gracePeriod].
+     *
+     * If [gracePeriod] is `null`, the server's default grace period will be used.
+     */
+    public fun shutdown(gracePeriod: Duration? = null): Unit {
+        requests.update { current ->
+            if (gracePeriod == null) {
+                current.copy(useDefault = true)
+            } else {
+                current.copy(shortestExplicit = minOf(current.shortestExplicit ?: gracePeriod, gracePeriod))
+            }
+        }
+    }
+
+    internal fun gracePeriods(defaultGrace: Duration): Flow<Duration> {
+        return requests.mapNotNull { requests ->
+            if (requests.useDefault) {
+                minOf(defaultGrace, requests.shortestExplicit ?: defaultGrace)
+            } else {
+                requests.shortestExplicit
+            }
+        }.distinctUntilChanged()
     }
 }
