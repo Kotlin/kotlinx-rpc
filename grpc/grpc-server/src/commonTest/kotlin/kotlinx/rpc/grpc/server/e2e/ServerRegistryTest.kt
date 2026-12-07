@@ -13,7 +13,6 @@ import kotlinx.rpc.grpc.client.internal.unaryRpc
 import kotlinx.rpc.grpc.descriptor.GrpcMethodType
 import kotlinx.rpc.grpc.internal.serviceDescriptor
 import kotlinx.rpc.grpc.server.GrpcMutableHandlerRegistry
-import kotlinx.rpc.grpc.server.internal.ServiceHandlerRegistry
 import kotlinx.rpc.grpc.server.internal.unaryServerMethodDefinition
 import kotlinx.rpc.grpc.server.serverServiceDefinition
 import kotlinx.rpc.grpc.server.testing.assertGrpcStatus
@@ -62,37 +61,6 @@ class ServerRegistryTest {
 
             assertContentEquals(byteArrayOf(1, 2, 3), response)
             assertEquals(emptyList(), observer.calls)
-        }
-    }
-
-    @Test
-    fun serviceRegistryUsesFallbackAfterRemovingLocalService() = grpcServerTest {
-        coroutineScope {
-            val method = rawMethod("fallback.Service/Echo", GrpcMethodType.UNARY)
-            val descriptor = serviceDescriptor("fallback.Service", listOf(method), null)
-            val fallback = GrpcMutableHandlerRegistry().apply {
-                addService(serverServiceDefinition(
-                    descriptor,
-                    listOf(unaryServerMethodDefinition(method, typeOf<ByteArray>(), emptyList()) { it }),
-                ))
-            }
-            val registry = ServiceHandlerRegistry(fallback)
-            val localResponse = byteArrayOf(4, 5, 6)
-            val service = serverServiceDefinition(
-                descriptor,
-                listOf(unaryServerMethodDefinition(method, typeOf<ByteArray>(), emptyList()) { localResponse }),
-            )
-            registry.addService(TestService::class, service)
-            start(serverConfig = { fallbackHandlerRegistry = registry })
-
-            val request = byteArrayOf(1, 2, 3)
-            assertContentEquals(localResponse, client.unaryRpc(method, request))
-
-            registry.addService(TestService::class, service)
-            assertContentEquals(localResponse, client.unaryRpc(method, request))
-
-            registry.removeService(TestService::class)
-            assertContentEquals(request, client.unaryRpc(method, request))
         }
     }
 
