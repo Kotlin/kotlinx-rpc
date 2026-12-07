@@ -16,8 +16,7 @@ import kotlin.time.Duration
 /**
  * Triggers a server shutdown for all gRPC servers that use this signal.
  *
- * If the signal is triggered, before it is passed to a gRPC server, the server will shut down
- * immediately on start up.
+ * If the signal triggers before a server starts, the server shuts down as soon as it starts.
  * [shutdown] can be called multiple times, the shortest `gracePeriod` will be used.
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.API_DESIGN)

@@ -21,16 +21,17 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 /**
- * The settings that every `GrpcServer` factory accepts. [GrpcServerConfiguration] adds the credentials.
+ * The settings that every [GrpcServer] definition accepts.
+ * [GrpcServerConfiguration] adds the port and the credentials.
  *
- * The documented defaults are for the factory that takes a port.
+ * The documented defaults are for a server with a [GrpcServerConfiguration].
  *
  * On the JVM, a setting that the configuration block doesn't set has the value of the grpc-java builder
  * in two cases:
  *
- * - The factory takes a grpc-java `ServerBuilder`.
- * - A custom `io.grpc.ServerProvider` gives the factory that takes a port a builder,
- *   and the builder doesn't support the setting.
+ * - The definition is from a grpc-java `ServerBuilder`.
+ * - A custom `io.grpc.ServerProvider` gives the builder of the server,
+ *   and that builder doesn't support the setting.
  *
  * @see GrpcServerConfiguration
  */
@@ -60,8 +61,10 @@ public open class GrpcServerBaseConfiguration internal constructor() {
      */
     public var messageMarshallerResolver: GrpcMarshallerResolver = GrpcEmptyMarshallerResolver
 
+    /**
+     * The configuration that the server passes to the message marshallers.
+     */
     public var marshallerConfig: GrpcMarshallerConfig? = null
-
 
     /**
      * The maximum size, in bytes, of an inbound message.
@@ -258,7 +261,7 @@ public open class GrpcServerBaseConfiguration internal constructor() {
 }
 
 /**
- * The configuration of the `GrpcServer` factory that takes a port.
+ * The configuration of a [GrpcServer] that listens on a port.
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.TODO, description = "review before 1.0")
 @GrpcDsl

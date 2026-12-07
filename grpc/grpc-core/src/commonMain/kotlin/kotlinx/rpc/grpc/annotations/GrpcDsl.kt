@@ -4,6 +4,9 @@
 
 package kotlinx.rpc.grpc.annotations
 
+/**
+ * Marks the builder types of the gRPC DSL.
+ */
 @DslMarker
 @Target(AnnotationTarget.CLASS, AnnotationTarget.TYPE)
 public annotation class GrpcDsl()

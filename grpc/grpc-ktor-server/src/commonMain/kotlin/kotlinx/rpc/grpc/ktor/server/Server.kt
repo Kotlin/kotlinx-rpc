@@ -25,7 +25,7 @@ public object GrpcConfigKeys {
  * suspend fun Application.module() {
  *     grpc {
  *         configuration {
- *             port = 8001
+ *             port = 50051
  *         }
  *         services {
  *             registerService<MyService> { MyServiceImpl() }

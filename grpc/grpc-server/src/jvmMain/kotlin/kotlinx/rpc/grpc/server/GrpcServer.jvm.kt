@@ -78,6 +78,8 @@ public class GrpcServerBuilderConfiguration internal constructor(
  *
  * The [configuration] allows to set [GrpcServerBuilderConfiguration].
  * To register services use the [services] DSL.
+ *
+ * @param serverBuilder The grpc-java builder of the server.
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.API_DESIGN)
 @GrpcDsl
@@ -88,7 +90,8 @@ public class GrpcServerJvmBuilder(
     internal var serviceBuilder: RpcServer.() -> Unit = { }
 
     /**
-     * Allows to set the [GrpcServerBuilderConfiguration] of the server.
+     * Configures the [GrpcServerBuilderConfiguration] of the server.
+     * If it is called more than once, the settings of all calls are combined.
      */
     public fun configuration(configure: GrpcServerBuilderConfiguration.() -> Unit) {
         configuration.apply(configure)
@@ -117,11 +120,7 @@ public class GrpcServerJvmBuilder(
  * Use this property for a server without a TCP port, where [RunningGrpcServer.port] returns `-1`.
  * The type of address depends on the transport. A TCP address is a [java.net.InetSocketAddress].
  *
- * The list is empty:
- *
- * - Before [GrpcServer.start].
- * - After the server terminates.
- * - For a grpc-java server that doesn't report its addresses.
+ * The list is empty after the server terminates, and for a grpc-java server that doesn't report its addresses.
  */
 public val RunningGrpcServer.listenAddresses: List<SocketAddress>
     get() {
