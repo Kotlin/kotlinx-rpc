@@ -15,13 +15,13 @@ import kotlinx.rpc.grpc.server.internal.RunningGrpcServerImpl
 import java.net.SocketAddress
 
 /**
- * Creates a [GrpcServerDefinition] definition from a grpc-java server builder.
+ * Creates a [GrpcServer] definition from a grpc-java server builder.
  *
  * Use this function for an in-process server, a Unix domain socket, a custom transport,
  * or a grpc-java setting that [GrpcServerConfiguration] doesn't have.
  *
  * ```kotlin
- * val serverDef: GrpcServerDefinition = GrpcServer(InProcessServerBuilder.forName("my-server")) {
+ * val serverDef: GrpcServer = GrpcServer(InProcessServerBuilder.forName("my-server")) {
  *     services {
  *         registerService<MyService> { MyServiceImpl() }
  *     }
@@ -48,7 +48,7 @@ import java.net.SocketAddress
  *   A call to a service of [builder] doesn't run these interceptors.
  * - Credentials: [GrpcServerJvmBuilder.configuration] has none. Set them on [builder].
  *
- * Run the server via the [GrpcServerDefinition.serve] function.
+ * Run the server via the [GrpcServer.serve] function.
  * The server doesn't shut down an executor or an event loop group that the caller gave to [builder].
  *
  * @throws GrpcUnsupportedSettingException when [builder] rejects a setting from [GrpcServerJvmBuilder.configuration]
@@ -57,13 +57,13 @@ import java.net.SocketAddress
 public fun GrpcServer(
     builder: io.grpc.ServerBuilder<*>,
     define: GrpcServerJvmBuilder.() -> Unit = {},
-): GrpcServerDefinition {
+): GrpcServer {
     val grpcServerBuilder = GrpcServerJvmBuilder(builder).apply(define)
-    return GrpcServerDefinition(grpcServerBuilder.configuration, grpcServerBuilder.serviceBuilder)
+    return GrpcServer(grpcServerBuilder.configuration, grpcServerBuilder.serviceBuilder)
 }
 
 /**
- * The configuration of a [GrpcServerDefinition] on a grpc-java `ServerBuilder`.
+ * The configuration of a [GrpcServer] on a grpc-java `ServerBuilder`.
  *
  * A setting that the configuration block doesn't set has the value of the builder, not the documented default.
  * Set the credentials on the builder. This configuration has none.
@@ -74,7 +74,7 @@ public class GrpcServerBuilderConfiguration internal constructor(
 ) : GrpcServerBaseConfiguration()
 
 /**
- * The builder DSL of a [GrpcServerDefinition] definition on a grpc-java `ServerBuilder`.
+ * The builder DSL of a [GrpcServer] definition on a grpc-java `ServerBuilder`.
  *
  * The [configuration] allows to set [GrpcServerBuilderConfiguration].
  * To register services use the [services] DSL.

@@ -1,125 +1,214 @@
 /*
- * Copyright 2023-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
 package kotlinx.rpc.grpc.server
 
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import kotlinx.rpc.RpcServer
+import kotlinx.rpc.grpc.annotations.GrpcDsl
+import kotlinx.rpc.grpc.server.internal.serveGrpcServer
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
-import kotlin.coroutines.CoroutineContext
-import kotlin.coroutines.EmptyCoroutineContext
-import kotlin.time.Duration
 
 /**
- * Server for listening for and dispatching incoming calls.
- * It is not expected to be implemented by application code or interceptors.
- */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
-public interface GrpcServer : RpcServer {
-    /**
-     * Returns the port number the server is listening on.
-     * This can return -1 if there is no actual port or the result otherwise doesn't make sense.
-     * The result is undefined after the server is terminated.
-     * If there are multiple possible ports, this will return one arbitrarily.
-     * Implementations are encouraged to return the same port on each call.
-     *
-     * @throws [IllegalStateException] – if the server has not yet been started.
-     */
-    public val port: Int
-
-    /**
-     * Returns whether the server is shutdown.
-     * Shutdown servers reject any new calls but may still have some calls being processed.
-     */
-    public val isShutdown: Boolean
-
-    /**
-     * Returns whether the server is terminated.
-     * Terminated servers have no running calls and relevant resources released (like TCP connections).
-     */
-    public val isTerminated: Boolean
-
-    /**
-     * Bind and start the server.
-     * After this call returns, clients may begin connecting to the listening socket(s).
-     * @return `this`
-     * @throws IllegalStateException if already started or shut down
-     * Throws `IOException` if unable to bind.
-     */
-    // TODO, What is IOException in KMP? KRPC-163
-    public fun start(): GrpcServer
-
-    /**
-     * Initiates an orderly shutdown in which preexisting calls continue but new calls are rejected.
-     * After this call returns, this server has released the listening socket(s) and may be reused by
-     * another server.
-     *
-     * Note that this method will not wait for preexisting calls to finish before returning.
-     * [awaitTermination] needs to be called to wait for existing calls to finish.
-     *
-     * Calling this method before [start] will shut down and terminate the server like
-     * normal, but prevents starting the server in the future.
-     *
-     * @return `this`
-     */
-    public fun shutdown(): GrpcServer
-
-    /**
-     * Initiates a forceful shutdown in which preexisting and new calls are rejected. Although
-     * forceful, the shutdown process is still not instantaneous; [isTerminated] will likely
-     * return `false` immediately after this method returns. After this call returns, this
-     * server has released the listening socket(s) and may be reused by another server.
-     *
-     * Calling this method before [start] will shut down and terminate the server like
-     * normal, but prevents starting the server in the future.
-     *
-     * @return `this`
-     */
-    public fun shutdownNow(): GrpcServer
-
-    /**
-     * Waits for the server to become terminated, giving up if the timeout is reached.
-     *
-     * Calling this method before [start] or [shutdown] is permitted and doesn't
-     * change its behavior.
-     *
-     * @return `this`
-     */
-    public suspend fun awaitTermination(duration: Duration = Duration.INFINITE): GrpcServer
-}
-
-/**
- * Creates and configures a gRPC server instance.
+ * A gRPC server definition to start a new gRPC server in a coroutine scoped manner.
  *
- * This function initializes a gRPC server with the provided port and a configuration block
- * ([GrpcServerConfiguration]).
- *
- * To start the server, call the [GrpcServer.start] method.
- * To clean up resources, call the [GrpcServer.shutdown] or [GrpcServer.shutdownNow] methods.
- *
- * ```kt
- * GrpcServer(port) {
- *     credentials = tls(myCertChain, myPrivateKey)
+ * ```kotlin
+ * val serverDef = GrpcServer {
+ *     configuration {
+ *         port = 5051
+ *         defaultGracePeriod = 30.seconds
+ *     }
  *     services {
- *         registerService<MyService> { MyServiceImpl() }
- *         registerService<MyOtherService> { MyOtherServiceImpl() }
+ *         registerService<UserService> { UserServiceImpl() }
+ *     }
+ * }
+ *
+ * serverDef.serve { server ->
+ *     println("Server running on port ${server.port}")
+ *     awaitCancellation()
+ * }
+ * ```
+ *
+ * The companion object `GrpcServer.server { }` function, provides a convenience function to serve a gRPC server in the current scope and awaiting the
+ * scope cancellation.
+ * ```koltin
+ * // Starts a gRPC server and awaits scope cancellation
+ * GrpcServer.serve {
+ *     configuration {
+ *         port = 5051
+ *         defaultGracePeriod = 30.seconds
+ *     }
+ *     services {
+ *         registerService<UserService> { UserServiceImpl() }
  *     }
  * }
  * ```
  *
- * @param port The port number where the gRPC server will listen for incoming connections.
- *             This must be a valid and available port on the host system.
- * @param parentContext The parent coroutine context used for managing server-related operations.
- *                      Defaults to an empty coroutine context if not specified.
- * @param configure A configuration lambda receiver,
- *                  allowing customization of server behavior such as credentials, interceptors,
- *                  marshallers, and service registration logic.
- * @return A fully configured `GrpcServer` instance, which must be started explicitly to handle requests.
+ * ## Shutdown Behavior
+ *
+ * A gRPC server shuts down in the following cases:
+ * - Its coroutine scope is getting canceled
+ * - The `serve { server -> }` function block completes
+ * - A registered [GrpcServerShutdownSignal] triggers
+ *
+ * If one of the above events occurs, the gRPC server initializes shutdown after which
+ * the `serve { }` function returns. Scope cancellation and `serve` block completion uses the
+ * default grace period, configured in the `configuration { }` block.
+ * A shutdown signal may provide a custom grace period.
+ * The grace period defines the time the server waits for all active RPCs to complete before shutting down.
+ * After the grace period expires, all ongoing RPCs are canceled.
+ *
+ * A shutdown can be triggered multiple times. If a new shutdown trigger defines a grace period that is
+ * shorter than the remaining grace period of the ongoing shutdown, the new grace period is used.
+ * E.g. `shutdown(10.sec) -> delay(2.sec) -> shutdown(0.sec)` will effectively result in a grace period of 2 seconds.
+ * This is also the case for default grace period, i.e. if a trigger with the default grace period is shorter
+ * than the remaining one of the ongoing shutdown, it will use the default grace period.
+ *
+ * ### Shutdown Signals
+ * [GrpcServerShutdownSignal]s allow to trigger the server shutdown from outside the coroutine scope and
+ * takes a grace period as argument to overwrite the default one.
+ *
+ * ```kotlin
+ * val shutdownSignal = GrpcServerShutdownSignal()
+ * launch {
+ *     // After 1 minute, it triggers a server shutdown with a 4 seconds grace period.
+ *     delay(1.minutes)
+ *     shutdownSignal.shutdown(gracePeriod = 4.seconds)
+ * }
+ * GrpcServer.serve(shutdownSignal) {
+ *     services {
+ *         registerService<UserService> { UserServiceImpl() }
+ *     }
+ * }
+ * ```
  */
-public fun GrpcServer(
-    port: Int,
-    parentContext: CoroutineContext = EmptyCoroutineContext,
-    configure: GrpcServerConfiguration.() -> Unit = {},
-): GrpcServer {
-    TODO("REMOVE")
+@IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.API_DESIGN)
+public class GrpcServer internal constructor(
+    private val config: GrpcServerBaseConfiguration,
+    private val serviceBuilder: RpcServer.() -> Unit
+) {
+
+    /**
+     * Constructs a gRPC server definition which can be used to start a new gRPC server in a coroutine scoped manner.
+     *
+     * ```kotlin
+     * val serverDef = GrpcServer {
+     *     configuration {
+     *         port = 5051
+     *         defaultGracePeriod = 30.seconds
+     *     }
+     *     services {
+     *         registerService<UserService> { UserServiceImpl() }
+     *     }
+     * }
+     *
+     * serverDef.serve { server ->
+     *     println("Server running on port ${server.port}")
+     *     awaitCancellation()
+     * }
+     * ```
+     *
+     * @param builder The builder lambda to define the gRPC server configuration and services,
+     * such as port, credentials, interceptors and marshallers.
+     */
+    public constructor(builder: GrpcServerBuilder.() -> Unit)
+        : this(GrpcServerBuilder().apply(builder))
+
+    private constructor(builder: GrpcServerBuilder): this(
+        config =builder.configuration ?: GrpcServerConfiguration(),
+        serviceBuilder = builder.serviceBuilder
+    )
+
+    /**
+     * Runs a gRPC server, based on the [GrpcServer] definition, until [block] completes,
+     * the coroutine scope gets canceled, or the [shutdownSignal] is triggered.
+     *
+     * The function only completes after the server has been shut down.
+     *
+     * Cancellation and [block] completion will trigger a shutdown with the `defaultGracePeriod`
+     * defined in the [GrpcServer]. If multiple shutdown triggers occur, with the more recent one
+     * being shorter than the previous, the shorter grace period will be used.
+     * E.g. `shutdown(10.sec) -> delay(2.sec) -> shutdown(0.sec)` will effectively result
+     * in a grace period of 2 seconds.
+     *
+     * @param shutdownSignal Allows to trigger a server shutdown with custom grace period.
+     * @param block The block to execute when the server is running. It provides a [RunningGrpcServer] instance that
+     * exposes API on a running server, such as the port. The server will only shut down after this block completes.
+     * When a shutdown is triggered, the block will be canceled and awaited before continuing with the actual shutdown.
+     */
+    public suspend fun serve(
+        shutdownSignal: GrpcServerShutdownSignal? = null,
+        block: suspend (RunningGrpcServer) -> Unit
+    ) {
+        serveGrpcServer(config, serviceBuilder, shutdownSignal, block)
+    }
+
+    public companion object {
+        /**
+         * Runs a gRPC server and waits for the coroutine scope to be canceled or the [shutdownSignal] to be triggered.
+         *
+         * @param shutdownSignal Allows to trigger a server shutdown with custom grace period.
+         * @param builder The block to build the server definition with configuration like port, credentials,
+         * interceptors and service registration.
+         */
+        public suspend fun serve(
+            shutdownSignal: GrpcServerShutdownSignal? = null,
+            builder: GrpcServerBuilder.() -> Unit
+        ) {
+            val grpcServer = GrpcServer(builder)
+            grpcServer.serve(shutdownSignal) {
+                awaitCancellation()
+            }
+        }
+    }
+}
+
+/**
+ * Represents a running gRPC server.
+ *
+ * @property port The port number the server is listening on.
+ *      This can return `-1` if there is no actual port or the result otherwise doesn't make sense.
+ */
+@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+public interface RunningGrpcServer {
+    public val port: Int
+}
+
+/**
+ * The builder DSL of a [GrpcServer] definition.
+ *
+ * Contains the [configuration] DSL to set the [GrpcServerConfiguration] and the [services]
+ * block for service registration.
+ */
+@IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.API_DESIGN)
+@GrpcDsl
+public class GrpcServerBuilder {
+    internal var configuration: GrpcServerConfiguration? = null
+    internal var serviceBuilder: RpcServer.() -> Unit = { }
+
+    /**
+     * Allows to set the [GrpcServerConfiguration] of the server.
+     */
+    public fun configuration(configure: GrpcServerConfiguration.() -> Unit) {
+        configuration = GrpcServerConfiguration().apply(configure)
+    }
+
+    /**
+     * Registers the services of the server. A second call replaces the block of the first call.
+     *
+     * ```kt
+     * GrpcServer {
+     *     services {
+     *         registerService<MyService> { MyServiceImpl() }
+     *         registerService<MyOtherService> { MyOtherServiceImpl() }
+     *     }
+     * }
+     * ```
+     */
+    public fun services(block: RpcServer.() -> Unit) {
+        serviceBuilder = block
+    }
 }
