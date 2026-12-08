@@ -69,6 +69,12 @@ public suspend fun Application.grpc(builder: GrpcServerBuilder.() -> Unit): Job 
             }
         }
     }
+    job.invokeOnCompletion { cause ->
+        // Handles Application cancellation before on launch
+        if (cause != null) {
+            started.completeExceptionally(cause)
+        }
+    }
 
     started.await()
     return job

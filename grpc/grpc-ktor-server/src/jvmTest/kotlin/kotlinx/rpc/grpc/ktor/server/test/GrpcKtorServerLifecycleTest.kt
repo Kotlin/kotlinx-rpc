@@ -14,14 +14,19 @@ import io.grpc.netty.NettyServerBuilder
 import io.ktor.server.config.MapApplicationConfig
 import io.ktor.server.testing.TestApplication
 import io.ktor.server.testing.runTestApplication
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import kotlinx.rpc.grpc.client.GrpcClient
 import kotlinx.rpc.grpc.ktor.server.GrpcConfigKeys
 import kotlinx.rpc.grpc.ktor.server.grpc
@@ -30,11 +35,14 @@ import kotlinx.rpc.registerService
 import kotlinx.rpc.withService
 import java.io.IOException
 import java.util.concurrent.TimeUnit
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlin.test.fail
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
@@ -82,6 +90,23 @@ class GrpcKtorServerLifecycleTest {
                 }
                 assertTrue(app.application.isActive)
             }
+        }
+    }
+
+    @Test
+    fun applicationCancellationBeforeLaunchBodyReachesTheCaller() = runTest {
+        withApplication(applicationContext = StandardTestDispatcher(testScheduler)) { app ->
+            val application = app.application
+            val cancellation = CancellationException("Application cancelled before gRPC startup.")
+            val startup = async(start = CoroutineStart.UNDISPATCHED) {
+                assertFailsWith<CancellationException> {
+                    application.grpc { fail("The gRPC builder ran.") }
+                }
+            }
+
+            application.cancel(cancellation)
+
+            assertEquals(cancellation.message, withTimeout(1.seconds) { startup.await() }.message)
         }
     }
 
@@ -149,8 +174,13 @@ class GrpcKtorServerLifecycleTest {
         }
     }
 
-    private suspend fun withApplication(deploymentPort: Int? = null, test: suspend (TestApplication) -> Unit) {
+    private suspend fun withApplication(
+        deploymentPort: Int? = null,
+        applicationContext: CoroutineContext = EmptyCoroutineContext,
+        test: suspend (TestApplication) -> Unit,
+    ) {
         val app = TestApplication {
+            serverConfig { parentCoroutineContext += applicationContext }
             environment {
                 config = MapApplicationConfig().apply {
                     deploymentPort?.let { put(GrpcConfigKeys.grpcHostPortPath, it.toString()) }
