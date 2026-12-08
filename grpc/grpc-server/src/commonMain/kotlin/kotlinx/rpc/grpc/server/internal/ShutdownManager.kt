@@ -23,7 +23,12 @@ import kotlin.time.Duration
 import kotlin.time.TimeSource
 
 /**
- * @param onTermination called when the server is terminated. Called exactly once.
+ * Takes care of the whole shutdown process of the gRPC server.
+ *
+ * This includes cancellation of the [serveBlock], waiting for ongoing requests to finish,
+ * while updating the remaining grace period on each call to [shutdown], and finally terminating the server.
+ *
+ * Final termination can be awaited by [termination], which will also hold any [serveBlock] and shutdown exception.
  */
 internal class ShutdownManager(
     private val serveBlock: Deferred<Unit>,

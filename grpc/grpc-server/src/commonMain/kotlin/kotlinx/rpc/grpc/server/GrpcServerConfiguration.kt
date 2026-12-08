@@ -6,7 +6,6 @@ package kotlinx.rpc.grpc.server
 
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
-import kotlinx.rpc.RpcServer
 import kotlinx.rpc.grpc.annotations.GrpcDsl
 import kotlinx.rpc.grpc.internal.validateConnectionDuration
 import kotlinx.rpc.grpc.marshaller.GrpcEmptyMarshallerResolver
@@ -14,8 +13,6 @@ import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlin.time.Duration
-import kotlin.time.Duration.Companion
-import kotlin.time.Duration.Companion.INFINITE
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds

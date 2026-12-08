@@ -7,7 +7,6 @@
 package kotlinx.rpc.grpc.server.internal
 
 import kotlinx.rpc.grpc.server.GrpcHandlerRegistry
-import kotlinx.rpc.grpc.server.GrpcServerConfiguration
 import kotlinx.rpc.grpc.server.GrpcDefaultServerCredentials
 import kotlinx.rpc.grpc.server.GrpcServerBaseConfiguration
 import kotlinx.rpc.grpc.server.GrpcServerCredentials
