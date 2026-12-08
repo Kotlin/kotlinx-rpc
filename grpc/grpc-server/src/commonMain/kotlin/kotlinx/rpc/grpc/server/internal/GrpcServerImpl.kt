@@ -6,6 +6,7 @@ package kotlinx.rpc.grpc.server.internal
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
@@ -62,10 +63,12 @@ internal suspend fun serveGrpcServer(
     shutdownSignal: GrpcServerShutdownSignal?,
     block: suspend (RunningGrpcServer) -> Unit
 ) {
-    currentCoroutineContext().ensureActive()
+    val callerContext = currentCoroutineContext()
+    callerContext.ensureActive()
 
+    val serverContext = callerContext.minusKey(Job)
     val callHandlerJob = SupervisorJob()
-    val callHandlerScope = CoroutineScope(callHandlerJob)
+    val callHandlerScope = CoroutineScope(serverContext + callHandlerJob)
     val platformServer = buildPlatformServer(config, serviceBuilder, callHandlerScope)
 
     // If the server start throws an exception, we don't need to clean up the
@@ -73,7 +76,7 @@ internal suspend fun serveGrpcServer(
     platformServer.start()
 
     // Start a detached coroutine scope that runs the serve block.
-    val serveBlockExecution = CoroutineScope(Dispatchers.Default).async {
+    val serveBlockExecution = CoroutineScope(serverContext).async {
         block(RunningGrpcServerImpl(platformServer))
     }
 

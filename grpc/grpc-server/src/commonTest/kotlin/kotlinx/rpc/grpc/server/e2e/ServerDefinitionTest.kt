@@ -10,9 +10,13 @@ import io.grpc.testing.integration.SimpleResponse
 import io.grpc.testing.integration.TestService
 import io.grpc.testing.integration.UnimplementedService
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineName
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
 import kotlinx.rpc.grpc.GrpcStatusCode
 import kotlinx.rpc.grpc.server.GrpcServer
 import kotlinx.rpc.grpc.server.GrpcServerBuilder
@@ -24,10 +28,13 @@ import kotlinx.rpc.grpc.server.testing.withServerClient
 import kotlinx.rpc.grpc.server.testing.zeros
 import kotlinx.rpc.registerService
 import kotlinx.rpc.withService
+import kotlin.coroutines.ContinuationInterceptor
+import kotlin.coroutines.CoroutineContext
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 import kotlin.time.Duration
 
@@ -103,6 +110,41 @@ class ServerDefinitionTest {
         assertEquals(1, factoryCalls)
         definition.serve { assertUnaryResponse(it.port, size = 2) }
         assertEquals(2, factoryCalls)
+    }
+
+    @Test
+    fun serveBlockAndRpcHandlerInheritCallerContext() = runTest {
+        val dispatcher = Dispatchers.Default.limitedParallelism(1)
+        val name = CoroutineName("gRPC server")
+        val handlerContext = CompletableDeferred<CoroutineContext>()
+        val definition = GrpcServer {
+            configuration { port = null }
+            services {
+                registerService<TestService> {
+                    ScriptedTestService(ScriptedTestServiceBuilder().apply {
+                        unaryCall = {
+                            handlerContext.complete(currentCoroutineContext())
+                            SimpleResponse {}
+                        }
+                    })
+                }
+            }
+        }
+
+        withContext(dispatcher + name) {
+            definition.serve { server ->
+                val blockContext = currentCoroutineContext()
+                assertSame(dispatcher, blockContext[ContinuationInterceptor])
+                assertEquals(name, blockContext[CoroutineName])
+
+                withServerClient(server.port) { client ->
+                    client.withService<TestService>().unaryCall(SimpleRequest {})
+                }
+                val rpcContext = handlerContext.await()
+                assertSame(dispatcher, rpcContext[ContinuationInterceptor])
+                assertEquals(name, rpcContext[CoroutineName])
+            }
+        }
     }
 
     @Test
