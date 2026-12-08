@@ -48,12 +48,6 @@ internal expect abstract class ServerBuilder<T : ServerBuilder<T>> {
     abstract fun fallbackHandlerRegistry(registry: GrpcHandlerRegistry?): T
 }
 
-// TODO: Remove after tests were moved
-internal expect fun ServerBuilder(
-    port: Int,
-    credentials: GrpcServerCredentials = GrpcDefaultServerCredentials,
-): ServerBuilder<*>
-
 internal expect fun ServerBuilder(
     config: GrpcServerBaseConfiguration
 ): ServerBuilder<*>

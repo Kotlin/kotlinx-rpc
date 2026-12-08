@@ -24,16 +24,15 @@ private const val EPHEMERAL_PORT_ADDR = 0
  */
 internal actual typealias ServerBuilder<T> = io.grpc.ServerBuilder<T>
 
-@InternalRpcApi
-public actual fun ServerBuilder(port: Int, credentials: GrpcServerCredentials): ServerBuilder<*> {
+internal actual fun PlatformServer(builder: ServerBuilder<*>): PlatformServer {
+    return builder.build().toKotlin()
+}
+
+private fun ServerBuilder(port: Int, credentials: GrpcServerCredentials): ServerBuilder<*> {
     if (credentials == GrpcDefaultServerCredentials) {
         return io.grpc.ServerBuilder.forPort(port)
     }
     return Grpc.newServerBuilderForPort(port, credentials)
-}
-
-internal actual fun PlatformServer(builder: ServerBuilder<*>): PlatformServer {
-    return builder.build().toKotlin()
 }
 
 internal actual fun ServerBuilder(config: GrpcServerBaseConfiguration): ServerBuilder<*> {
