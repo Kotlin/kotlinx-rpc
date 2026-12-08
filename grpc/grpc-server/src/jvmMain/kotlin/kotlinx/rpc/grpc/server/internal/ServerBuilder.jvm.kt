@@ -13,7 +13,6 @@ import kotlinx.rpc.grpc.server.GrpcDefaultServerCredentials
 import kotlinx.rpc.grpc.server.GrpcServerBuilderConfiguration
 import kotlinx.rpc.grpc.server.GrpcServerConfiguration
 import kotlinx.rpc.grpc.server.GrpcServerCredentials
-import kotlinx.rpc.internal.utils.InternalRpcApi
 import java.util.concurrent.TimeUnit
 import kotlin.time.Duration
 

@@ -142,7 +142,11 @@ class GrpcKtorServerLifecycleTest {
                         try {
                             handlerEntered.await()
                             val stop = launch {
-                                if (stopApplication) app.stop() else serverJob.cancel()
+                                if (stopApplication) {
+                                    app.stop()
+                                } else {
+                                    serverJob.cancel()
+                                }
                             }
                             provider.shutdownStarted.await()
                             assertFalse(serverJob.isCompleted)
@@ -236,7 +240,9 @@ class GrpcKtorServerLifecycleTest {
         override fun builderForPort(port: Int): ServerBuilder<*> = NettyServerBuilder.forPort(port)
 
         override fun newServerBuilderForPort(port: Int, creds: ServerCredentials): NewServerBuilderResult {
-            if (creds !== credentials) return NewServerBuilderResult.error("Unsupported test credentials")
+            if (creds !== credentials) {
+                return NewServerBuilderResult.error("Unsupported test credentials")
+            }
             requestedPort.complete(port)
             return NewServerBuilderResult.serverBuilder(TestServerBuilder())
         }
