@@ -185,7 +185,7 @@ private fun testServerKeepAlive(
     timeout: Duration,
 ) = runTest {
     val builder = NettyServerBuilder.forPort(0)
-    GrpcServer(builder) {
+    GrpcServer(builderFactory = { builder }) {
         configuration {
             keepAlive {
                 this.time = time

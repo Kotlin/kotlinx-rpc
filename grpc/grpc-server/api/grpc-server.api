@@ -98,7 +98,7 @@ public abstract interface class kotlinx/rpc/grpc/server/GrpcServerInterceptor {
 }
 
 public final class kotlinx/rpc/grpc/server/GrpcServerJvmBuilder {
-	public fun <init> (Lio/grpc/ServerBuilder;)V
+	public fun <init> (Lkotlin/jvm/functions/Function0;)V
 	public final fun configuration (Lkotlin/jvm/functions/Function1;)V
 	public final fun services (Lkotlin/jvm/functions/Function1;)V
 }
@@ -114,8 +114,8 @@ public final class kotlinx/rpc/grpc/server/GrpcServerShutdownSignal {
 }
 
 public final class kotlinx/rpc/grpc/server/GrpcServer_jvmKt {
-	public static final fun GrpcServer (Lio/grpc/ServerBuilder;Lkotlin/jvm/functions/Function1;)Lkotlinx/rpc/grpc/server/GrpcServer;
-	public static synthetic fun GrpcServer$default (Lio/grpc/ServerBuilder;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lkotlinx/rpc/grpc/server/GrpcServer;
+	public static final fun GrpcServer (Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)Lkotlinx/rpc/grpc/server/GrpcServer;
+	public static synthetic fun GrpcServer$default (Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lkotlinx/rpc/grpc/server/GrpcServer;
 	public static final fun getListenAddresses (Lkotlinx/rpc/grpc/server/RunningGrpcServer;)Ljava/util/List;
 }
 

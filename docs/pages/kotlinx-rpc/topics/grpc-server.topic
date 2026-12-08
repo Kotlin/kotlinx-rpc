@@ -204,12 +204,15 @@
 
     <chapter title="Custom grpc-java server builder" id="grpc-server-jvm-builder">
         <p>
-            On the JVM, <code>GrpcServer(builder)</code> accepts a grpc-java <code>io.grpc.ServerBuilder</code>.
+            On the JVM, <code>GrpcServer</code> accepts a factory for a grpc-java <code>io.grpc.ServerBuilder</code>.
             Use it for an in-process server, a Unix domain socket, a custom transport,
             or a grpc-java setting that <code>configuration</code> doesn't have.
         </p>
+        <p>
+            Each call to <code>serve</code> calls the factory. Return a new builder each time.
+        </p>
         <code-block lang="Kotlin">
-            val definition = GrpcServer(InProcessServerBuilder.forName("my-server")) {
+            val definition = GrpcServer(builderFactory = { InProcessServerBuilder.forName("my-server") }) {
                 services {
                     registerService&lt;ImageRecognizer&gt; { ImageRecognizerImpl() }
                 }

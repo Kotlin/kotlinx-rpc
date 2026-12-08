@@ -15,13 +15,13 @@ import kotlinx.rpc.grpc.server.internal.RunningGrpcServerImpl
 import java.net.SocketAddress
 
 /**
- * Creates a [GrpcServer] definition from a grpc-java server builder.
+ * Creates a [GrpcServer] definition from a grpc-java server builder factory.
  *
  * Use this function for an in-process server, a Unix domain socket, a custom transport,
  * or a grpc-java setting that [GrpcServerConfiguration] doesn't have.
  *
  * ```kotlin
- * val serverDef: GrpcServer = GrpcServer(InProcessServerBuilder.forName("my-server")) {
+ * val serverDef: GrpcServer = GrpcServer(builderFactory = { InProcessServerBuilder.forName("my-server") }) {
  *     services {
  *         registerService<MyService> { MyServiceImpl() }
  *     }
@@ -33,32 +33,33 @@ import java.net.SocketAddress
  * }
  * ```
  *
- * A setting from [GrpcServerJvmBuilder.configuration] replaces the value of [builder].
- * A setting that [GrpcServerJvmBuilder.configuration] doesn't set has the value of [builder],
- * not the default of [GrpcServerBaseConfiguration]. Exceptions:
+ * A setting from [GrpcServerJvmBuilder.configuration] replaces the value of the builder.
+ * Settings omitted from [GrpcServerJvmBuilder.configuration] use the values from the builder.
  *
  * - [GrpcServerBuilderConfiguration.keepAlive]:
  *   replaces the [GrpcServerBuilderConfiguration.KeepAlive.time]
- *   and the [GrpcServerBuilderConfiguration.KeepAlive.timeout] of [builder].
+ *   and the [GrpcServerBuilderConfiguration.KeepAlive.timeout] of the builder.
  *   A value that the block doesn't set has the default of [GrpcServerBaseConfiguration.KeepAlive].
- * - [GrpcServerJvmBuilder.services]: the server also has the services of [builder].
- *   A service from [GrpcServerJvmBuilder.services] replaces a service of [builder] that has the same name.
- * - [GrpcServerBuilderConfiguration.intercept]: each call runs the interceptors of [builder], then these interceptors.
- *   The interceptors of [builder] run nearer to the network.
- *   A call to a service of [builder] doesn't run these interceptors.
- * - Credentials: [GrpcServerJvmBuilder.configuration] has none. Set them on [builder].
+ * - [GrpcServerJvmBuilder.services]: the server also has the services of the builder.
+ *   A service from [GrpcServerJvmBuilder.services] replaces a service of the builder that has the same name.
+ * - [GrpcServerBuilderConfiguration.intercept]: each call runs the interceptors of the builder,
+ *   then these interceptors. The interceptors of the builder run nearer to the network.
+ *   A call to a service of the builder doesn't run these interceptors.
+ * - Credentials: [GrpcServerJvmBuilder.configuration] has none. Set them on the builder.
  *
  * Run the server via the [GrpcServer.serve] function.
- * The server doesn't shut down an executor or an event loop group that the caller gave to [builder].
+ * The server doesn't shut down an executor or an event loop group that the caller gave to the builder.
  *
- * @throws GrpcUnsupportedSettingException when [builder] rejects a setting from [GrpcServerJvmBuilder.configuration]
- * with [UnsupportedOperationException]. [builder] then has a part of the settings, so don't use it again.
+ * If the builder rejects a setting from [GrpcServerJvmBuilder.configuration] with [UnsupportedOperationException],
+ * [GrpcServer.serve] throws [GrpcUnsupportedSettingException].
+ *
+ * @param builderFactory A function that returns a new grpc-java server builder for each call to [GrpcServer.serve].
  */
 public fun GrpcServer(
-    builder: io.grpc.ServerBuilder<*>,
+    builderFactory: () -> io.grpc.ServerBuilder<*>,
     define: GrpcServerJvmBuilder.() -> Unit = {},
 ): GrpcServer {
-    val grpcServerBuilder = GrpcServerJvmBuilder(builder).apply(define)
+    val grpcServerBuilder = GrpcServerJvmBuilder(builderFactory).apply(define)
     return GrpcServer(grpcServerBuilder.configuration, grpcServerBuilder.serviceBuilder)
 }
 
@@ -70,7 +71,7 @@ public fun GrpcServer(
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.API_DESIGN)
 public class GrpcServerBuilderConfiguration internal constructor(
-    internal val jvmBuilder: io.grpc.ServerBuilder<*>
+    internal val jvmBuilderFactory: () -> io.grpc.ServerBuilder<*>
 ) : GrpcServerBaseConfiguration()
 
 /**
@@ -79,14 +80,14 @@ public class GrpcServerBuilderConfiguration internal constructor(
  * The [configuration] allows to set [GrpcServerBuilderConfiguration].
  * To register services use the [services] DSL.
  *
- * @param serverBuilder The grpc-java builder of the server.
+ * @param builderFactory A function that returns a new grpc-java server builder each time it runs.
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.API_DESIGN)
 @GrpcDsl
 public class GrpcServerJvmBuilder(
-    serverBuilder: io.grpc.ServerBuilder<*>
+    builderFactory: () -> io.grpc.ServerBuilder<*>
 ) {
-    internal val configuration: GrpcServerBuilderConfiguration = GrpcServerBuilderConfiguration(serverBuilder)
+    internal val configuration: GrpcServerBuilderConfiguration = GrpcServerBuilderConfiguration(builderFactory)
     internal var serviceBuilder: RpcServer.() -> Unit = { }
 
     /**

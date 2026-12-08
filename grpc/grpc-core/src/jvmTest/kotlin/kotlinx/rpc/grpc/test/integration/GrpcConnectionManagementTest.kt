@@ -19,7 +19,7 @@ class GrpcConnectionManagementTest {
     @Test
     fun `connection limits are propagated to the runtime`() = runTest {
         val builder = NettyServerBuilder.forPort(0)
-        GrpcServer(builder) {
+        GrpcServer(builderFactory = { builder }) {
             configuration {
                 maxConnectionIdle = 5.seconds
                 maxConnectionAge = 10.seconds

@@ -68,6 +68,7 @@ GrpcServer.serve {
 | Before | After |
 |---|---|
 | `GrpcServer(8080) { ... }` | `GrpcServer { configuration { port = 8080 } }`. The default port is 50051. |
+| `GrpcServer(builder) { ... }` on the JVM | `GrpcServer(builderFactory = { createBuilder() }) { ... }`. Return a new grpc-java builder from the factory for each run. |
 | `credentials = ...`, `intercept(...)`, and the other options in the builder block | The same options in the `configuration { ... }` block |
 | `GrpcServer(8080, parentContext) { ... }` | Call `serve` in the coroutine context that the server must use. |
 | `server.start()`, then `server.awaitTermination()` | `GrpcServer.serve { ... }`, or `definition.serve { server -> ... }` to run code while the server runs |
