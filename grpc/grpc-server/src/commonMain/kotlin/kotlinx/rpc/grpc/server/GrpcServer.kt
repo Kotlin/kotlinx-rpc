@@ -177,6 +177,7 @@ public class GrpcServer internal constructor(
  * A gRPC server that runs. Use it only inside the block of [GrpcServer.serve].
  *
  * @property port The port that the server listens on, or `-1` if the server has no TCP port.
+ * The value is undefined after the server stops.
  */
 @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
 public interface RunningGrpcServer {

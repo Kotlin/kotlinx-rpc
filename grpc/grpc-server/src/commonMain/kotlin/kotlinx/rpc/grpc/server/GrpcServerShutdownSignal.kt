@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.update
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
+import kotlinx.rpc.grpc.server.internal.validateShutdownGracePeriod
 import kotlin.time.Duration
 
 /**
@@ -32,8 +33,10 @@ public class GrpcServerShutdownSignal {
      * Requests shutdown with [gracePeriod].
      *
      * If [gracePeriod] is `null`, the server's default grace period will be used.
+     * A grace period must be zero or positive. Use [Duration.INFINITE] to wait without a deadline.
      */
-    public fun shutdown(gracePeriod: Duration? = null): Unit {
+    public fun shutdown(gracePeriod: Duration? = null) {
+        gracePeriod?.validateShutdownGracePeriod("gracePeriod")
         requests.update { current ->
             if (gracePeriod == null) {
                 current.copy(useDefault = true)

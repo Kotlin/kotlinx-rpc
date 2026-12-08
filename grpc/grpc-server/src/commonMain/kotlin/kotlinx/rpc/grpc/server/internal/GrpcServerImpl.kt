@@ -162,7 +162,7 @@ private class ServiceRegistrationServer(
     }
 
     override fun <@Grpc Service : Any> deregisterService(serviceKClass: KClass<Service>) {
-        // TODO, what should we do here? At the moment deregister a service doesn't make sense.
+        // A no-op at the moment. Will be removed with KXRPC-735
     }
 
     private fun <@Grpc Service : Any> getDefinition(

@@ -5,6 +5,7 @@
 package kotlinx.rpc.grpc.server.internal
 
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred
@@ -19,6 +20,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.rpc.grpc.server.GrpcServerShutdownException
 import kotlin.coroutines.cancellation.CancellationException
+import kotlin.time.ComparableTimeMark
 import kotlin.time.Duration
 import kotlin.time.TimeSource
 
@@ -34,6 +36,8 @@ internal class ShutdownManager(
     private val serveBlock: Deferred<Unit>,
     private val platformServer: PlatformServer,
     private val defaultGracePeriod: Duration,
+    dispatcher: CoroutineDispatcher = Dispatchers.Default,
+    private val timeSource: TimeSource.WithComparableMarks = TimeSource.Monotonic,
 ) {
 
     private val _terminationCompletable = CompletableDeferred<Unit>()
@@ -46,7 +50,7 @@ internal class ShutdownManager(
 
     // The shutdown routine is a oneshot coroutine that is triggered by the first call to [shutdown].
     // There is no way to cancel this process, as shutting down the server, is already part of the cancellation routine.
-    private val shutdownRoutine = CoroutineScope(Dispatchers.Default)
+    private val shutdownRoutine = CoroutineScope(dispatcher)
         .async(start = CoroutineStart.LAZY) { executeShutdownRoutine() }
         .also { routine ->
             routine.invokeOnCompletion {
@@ -69,7 +73,7 @@ internal class ShutdownManager(
         serveBlock.join()
 
         val initialGrace = shortestGrace.value
-        val startedAt = TimeSource.Monotonic.markNow()
+        val startedAt = timeSource.markNow()
         platformServer.shutdown()
 
         coroutineScope {
@@ -91,14 +95,14 @@ internal class ShutdownManager(
     }
 
     private suspend fun awaitUpdatingGraceDeadline(
-        startedAt: TimeSource.Monotonic.ValueTimeMark,
+        startedAt: ComparableTimeMark,
         initialGrace: Duration,
     ) {
         var observedGrace = initialGrace
         var deadline = startedAt + initialGrace
 
         while (true) {
-            val remaining = deadline - TimeSource.Monotonic.markNow()
+            val remaining = deadline - timeSource.markNow()
             if (remaining <= Duration.ZERO) {
                 return
             }
@@ -112,7 +116,7 @@ internal class ShutdownManager(
             // While waiting, a shorter grace period was observed.
             // We update the deadline, if the new grace period completes before the current deadline.
             observedGrace = shorterGrace
-            deadline = minOf(deadline, TimeSource.Monotonic.markNow() + shorterGrace)
+            deadline = minOf(deadline, timeSource.markNow() + shorterGrace)
         }
     }
 

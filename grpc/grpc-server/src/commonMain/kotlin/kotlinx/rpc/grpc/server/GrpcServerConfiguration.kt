@@ -11,6 +11,7 @@ import kotlinx.rpc.grpc.internal.validateConnectionDuration
 import kotlinx.rpc.grpc.marshaller.GrpcEmptyMarshallerResolver
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver
+import kotlinx.rpc.grpc.server.internal.validateShutdownGracePeriod
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
@@ -45,8 +46,15 @@ public open class GrpcServerBaseConfiguration internal constructor() {
 
     /**
      * The time that the server waits for active calls to finish after a shutdown starts.
+     *
+     * The default is 30 seconds. The value must be zero or positive.
+     * [Duration.INFINITE] lets active calls finish without a deadline.
      */
     public var defaultGracePeriod: Duration = 30.seconds
+        set(value) {
+            value.validateShutdownGracePeriod("defaultGracePeriod")
+            field = value
+        }
 
     /**
      * Sets a custom [GrpcMarshallerResolver] to be used by the gRPC server for resolving the appropriate

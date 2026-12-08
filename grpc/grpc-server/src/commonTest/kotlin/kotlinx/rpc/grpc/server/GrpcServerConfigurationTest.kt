@@ -4,6 +4,7 @@
 
 package kotlinx.rpc.grpc.server
 
+import kotlinx.rpc.grpc.GrpcIllegalArgumentException
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
@@ -17,6 +18,26 @@ import kotlin.time.Duration.Companion.nanoseconds
 import kotlin.time.Duration.Companion.seconds
 
 class GrpcServerConfigurationTest {
+    @Test
+    fun defaultGracePeriodIsThirtySeconds() {
+        assertEquals(30.seconds, GrpcServerConfiguration().defaultGracePeriod)
+    }
+
+    @Test
+    fun defaultGracePeriodAcceptsZeroAndInfinityAndRejectsNegativeValues() {
+        val config = GrpcServerConfiguration()
+        config.defaultGracePeriod = Duration.ZERO
+        assertEquals(Duration.ZERO, config.defaultGracePeriod)
+        config.defaultGracePeriod = Duration.INFINITE
+        assertEquals(Duration.INFINITE, config.defaultGracePeriod)
+
+        for (negative in listOf((-1).nanoseconds, -Duration.INFINITE)) {
+            val failure = assertFailsWith<GrpcIllegalArgumentException> { config.defaultGracePeriod = negative }
+            assertContains(failure.message.orEmpty(), "defaultGracePeriod")
+            assertEquals(Duration.INFINITE, config.defaultGracePeriod)
+        }
+    }
+
     @Test
     fun connectionManagementDefaults() {
         val config = GrpcServerConfiguration()
