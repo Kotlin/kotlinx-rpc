@@ -64,7 +64,9 @@ public suspend fun Application.grpc(builder: GrpcServerBuilder.() -> Unit): Job 
             }
         } catch (e: Throwable) {
             // A failure before the server listens goes to the caller of `grpc`, not to the application scope.
-            if (!started.completeExceptionally(e)) throw e
+            if (!started.completeExceptionally(e)) {
+                throw e
+            }
         }
     }
 

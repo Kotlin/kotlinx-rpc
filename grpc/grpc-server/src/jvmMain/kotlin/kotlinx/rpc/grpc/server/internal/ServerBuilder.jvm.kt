@@ -47,7 +47,9 @@ internal actual fun ServerBuilder(config: GrpcServerBaseConfiguration): ServerBu
         is GrpcServerBuilderConfiguration -> {
             config.jvmBuilder.applyConfig(config, explicitOnly = true)
         }
-        else -> error("Unknown configuration type: $config")
+        else -> {
+            error("Unknown configuration type: $config")
+        }
     }
 }
 

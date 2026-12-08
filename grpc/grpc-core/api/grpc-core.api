@@ -111,6 +111,9 @@ public abstract interface annotation class kotlinx/rpc/grpc/annotations/Grpc$Met
 	public abstract fun sampledToLocalTracing ()Z
 }
 
+public abstract interface annotation class kotlinx/rpc/grpc/annotations/GrpcDsl : java/lang/annotation/Annotation {
+}
+
 public final class kotlinx/rpc/grpc/descriptor/GrpcMethodDescriptor_jvmKt {
 	public static final fun getMethodType (Lio/grpc/MethodDescriptor;)Lkotlinx/rpc/grpc/descriptor/GrpcMethodType;
 }

@@ -8,6 +8,6 @@ package kotlinx.rpc.grpc.server
  * The cause of the [CancellationException][kotlin.coroutines.cancellation.CancellationException]
  * that cancels the block of [GrpcServer.serve] when the server shuts down.
  */
-public class GrpcServerShutdownException: Exception(
+public class GrpcServerShutdownException : Exception(
     "The gRPC server is shutting down"
 )

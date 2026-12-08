@@ -32,8 +32,8 @@ import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
  * }
  * ```
  *
- * The companion object `GrpcServer.serve { }` function, provides a convenience function to serve a gRPC server in the current scope and awaiting the
- * scope cancellation.
+ * The `GrpcServer.serve { }` companion function serves a gRPC server in the current scope
+ * and awaits scope cancellation.
  * ```kotlin
  * // Starts a gRPC server and awaits scope cancellation
  * GrpcServer.serve {
@@ -119,7 +119,7 @@ public class GrpcServer internal constructor(
         : this(GrpcServerBuilder().apply(builder))
 
     private constructor(builder: GrpcServerBuilder): this(
-        config =builder.configuration ?: GrpcServerConfiguration(),
+        config = builder.configuration,
         serviceBuilder = builder.serviceBuilder
     )
 

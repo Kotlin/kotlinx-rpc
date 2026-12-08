@@ -9,4 +9,4 @@ package kotlinx.rpc.grpc.annotations
  */
 @DslMarker
 @Target(AnnotationTarget.CLASS, AnnotationTarget.TYPE)
-public annotation class GrpcDsl()
+public annotation class GrpcDsl
