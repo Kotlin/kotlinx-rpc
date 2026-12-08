@@ -44,6 +44,47 @@ Minimum platform versions: iOS 18, macOS 15, tvOS 18, watchOS 11. They also requ
 
 Read more in the docs: https://kotlin.github.io/kotlinx-rpc/grpc-configuration.html#grpc-ios-xcode
 
+### gRPC server lifecycle
+
+`GrpcServer` is a server definition now, not a running server. Its suspend function `serve` starts a server
+in the coroutine scope of the caller and returns after the server shuts down.
+The `GrpcServer` interface with `start`, `shutdown`, `shutdownNow`, and `awaitTermination` is removed.
+
+```kotlin
+GrpcServer.serve {
+    configuration {
+        port = 8080
+    }
+    services {
+        registerService<MyService> { MyServiceImpl() }
+    }
+}
+```
+
+| Before | After |
+|---|---|
+| `GrpcServer(8080) { ... }` | `GrpcServer { configuration { port = 8080 } }`. The default port is 50051. |
+| `credentials = ...`, `intercept(...)`, and the other options in the builder block | The same options in the `configuration { ... }` block |
+| `GrpcServer(8080, parentContext) { ... }` | Call `serve` in the coroutine context that the server must use. |
+| `server.start()`, then `server.awaitTermination()` | `GrpcServer.serve { ... }`, or `definition.serve { server -> ... }` to run code while the server runs |
+| `server.shutdown()` | Cancel the coroutine scope of `serve`, or pass a `GrpcServerShutdownSignal` to `serve` and call `shutdown()` on it. |
+| `server.shutdownNow()` | `shutdownSignal.shutdown(gracePeriod = Duration.ZERO)` |
+| `server.port` and `server.listenAddresses` | The same properties of the `RunningGrpcServer` that the block of `serve` gets |
+| `server.isShutdown`, `server.isTerminated` | Removed. `serve` returns after the server terminates. |
+| `server.registerService` and `server.deregisterService` on a built server | Removed. Register all services in the `services { ... }` block. |
+
+At shutdown, the server waits for active calls to finish, then cancels the calls that remain.
+The new `defaultGracePeriod` option sets the time that the server waits. The default is 30 seconds.
+
+With Ktor, `Application.grpc` is a suspend function that returns when the server listens:
+
+| Before | After |
+|---|---|
+| `grpc(port = PORT) { ... }` | `grpc { configuration { port = PORT } }` |
+| `application.attributes[GrpcServerKey]` | Removed. The server shuts down when the application stops. |
+
+Read more in the docs: https://kotlin.github.io/kotlinx-rpc/grpc-server.html
+
 ### gRPC server on Kotlin/Native
 
 The gRPC server supports the JVM only. The `kotlinx-rpc-grpc-server` and

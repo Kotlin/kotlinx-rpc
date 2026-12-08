@@ -86,7 +86,7 @@ internal class GrpcServerTestFixture {
         val handlers = ScriptedTestServiceBuilder().apply(service)
         val server = GrpcServer {
             configuration {
-                port = 0
+                port = null
                 intercept(observer)
                 serverConfig()
             }
