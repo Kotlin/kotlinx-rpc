@@ -57,7 +57,7 @@ import java.net.SocketAddress
  */
 public fun GrpcServer(
     builderFactory: () -> io.grpc.ServerBuilder<*>,
-    define: GrpcServerJvmBuilder.() -> Unit = {},
+    define: GrpcServerJvmBuilder.() -> Unit,
 ): GrpcServer {
     val grpcServerBuilder = GrpcServerJvmBuilder(builderFactory).apply(define)
     return GrpcServer(grpcServerBuilder.configuration, grpcServerBuilder.serviceBuilder)
