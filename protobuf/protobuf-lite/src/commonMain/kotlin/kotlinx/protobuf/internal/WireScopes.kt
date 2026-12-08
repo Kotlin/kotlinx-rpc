@@ -18,13 +18,8 @@ import kotlinx.rpc.grpc.marshaller.internal.BufferMessageReader
 import kotlinx.rpc.grpc.marshaller.internal.BufferMessageWriter
 import kotlinx.rpc.grpc.marshaller.internal.ByteArrayMessageReader
 import kotlinx.rpc.grpc.marshaller.internal.ByteArrayMessageWriter
-import kotlinx.rpc.internal.utils.InternalRpcApi
 
-/**
- * Appends the bytes encoded by [block] to [buffer].
- */
-@InternalRpcApi
-public fun <R> encodeWire(buffer: Buffer, block: (WireEncoder) -> R): R {
+internal fun <R> encodeWire(buffer: Buffer, block: (WireEncoder) -> R): R {
     val output = WireOutput(BufferOutputSegments(buffer, UNKNOWN_SIZE))
     try {
         val result = block(WireEncoder(output))
@@ -35,13 +30,7 @@ public fun <R> encodeWire(buffer: Buffer, block: (WireEncoder) -> R): R {
     }
 }
 
-/**
- * Runs [block] with a decoder over all bytes of [buffer], and then removes these bytes from [buffer].
- *
- * The decoder is valid only inside [block].
- */
-@InternalRpcApi
-public fun <R> decodeWire(
+internal fun <R> decodeWire(
     buffer: Buffer,
     recursionLimit: Int = ProtoConfig.DEFAULT_RECURSION_LIMIT,
     block: (WireDecoder) -> R,

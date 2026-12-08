@@ -4,135 +4,64 @@
 
 package proto2_unittest
 
-import kotlinx.io.Buffer
 import kotlinx.protobuf.ProtoConfig
-import kotlinx.protobuf.internal.InternalMessage
 import kotlinx.protobuf.ProtobufDecodingException
-import kotlinx.protobuf.internal.WireDecoder
-import kotlinx.protobuf.internal.decodeWire
+import kotlinx.rpc.grpc.marshaller.decodeFromByteArray
+import kotlinx.rpc.grpc.marshaller.encodeToByteArray
+import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 
-/**
- * Tests for the message recursion limit in [WireDecoder].
- */
 class RecursionLimitTest {
+    private val marshaller = grpcMarshallerOf<TestRecursiveMessage>()
 
-    /**
-     * A minimal InternalMessage for testing.
-     */
-    private class SimpleMsg : InternalMessage(fieldsWithPresence = 0) {
-        var nested: SimpleMsg? = null
-        var value: Int = 0
-
-        override val _size: Int get() = 0
-        override val _unknownFields: Buffer = Buffer()
-
-        override fun copyInternal(): InternalMessage {
-            val copy = SimpleMsg()
-            copy.nested = nested?.copyInternal() as? SimpleMsg
-            copy.value = value
-            return copy
-        }
-    }
-
-    /**
-     * Builds raw protobuf bytes for a nested message structure.
-     * Schema: field 1 = sub-message, field 2 = int32.
-     * The innermost message has field 2 = 42.
-     */
-    private fun buildNestedBytes(depth: Int): ByteArray {
-        // Innermost message: tag(2, VARINT) + varint(42) = [0x10, 0x2A]
-        var inner = byteArrayOf(0x10, 0x2A)
-
+    private fun nestedBytes(depth: Int): ByteArray {
+        var message = TestRecursiveMessage { i = 42 }
         repeat(depth) {
-            // Wrap in a sub-message: tag(1, LENGTH_DELIMITED) + length + inner
-            val tag: Byte = 0x0A // (1 << 3) | 2
-            val len = inner.size
-            // Simple varint encoding for length (works for len < 128)
-            inner = byteArrayOf(tag, len.toByte()) + inner
+            val inner = message
+            message = TestRecursiveMessage { a = inner }
         }
-
-        return inner
+        return marshaller.encodeToByteArray(message)
     }
 
-    private fun decodeNested(bytes: ByteArray, recursionLimit: Int): SimpleMsg {
-        val buffer = Buffer()
-        buffer.write(bytes)
-        return decodeWire(buffer, recursionLimit) { decoder -> SimpleMsg().also { decodeWith(it, decoder) } }
+    private fun decodeNested(bytes: ByteArray, recursionLimit: Int? = null): TestRecursiveMessage {
+        val config = recursionLimit?.let { limit -> ProtoConfig { this.recursionLimit = limit } }
+        return marshaller.decodeFromByteArray(bytes, config)
     }
 
-    private fun decodeWith(msg: SimpleMsg, decoder: WireDecoder) {
-        while (true) {
-            val tag = decoder.readTag()
-            if (tag.isEnd) {
-                break
-            }
-            when (tag.fieldNr) {
-                1 -> {
-                    if (msg.nested == null) {
-                        msg.nested = SimpleMsg()
-                    }
-                    decoder.readMessage(msg.nested!!) { nested, dec ->
-                        decodeWith(nested, dec)
-                    }
-                }
-                2 -> {
-                    msg.value = decoder.readInt32()
-                }
-                else -> decoder.skipUnknownField(tag)
-            }
-        }
+    private fun TestRecursiveMessage.innermostValue(depth: Int): Int {
+        var current = this
+        repeat(depth) { current = current.a }
+        return current.i
     }
 
     @Test
     fun testRecursionWithinLimit() {
-        val depth = 5
-        val bytes = buildNestedBytes(depth)
-        val msg = decodeNested(bytes, recursionLimit = 10)
-
-        // Walk down to the deepest level
-        var current: SimpleMsg? = msg
-        repeat(depth) {
-            current = current?.nested
-        }
-        assertEquals(42, current?.value)
+        assertEquals(42, decodeNested(nestedBytes(5), recursionLimit = 10).innermostValue(5))
     }
 
     @Test
     fun testRecursionLimitExceeded() {
-        val depth = 10
-        val bytes = buildNestedBytes(depth)
-
         assertFailsWith<ProtobufDecodingException> {
-            decodeNested(bytes, recursionLimit = 5)
+            decodeNested(nestedBytes(10), recursionLimit = 5)
         }
     }
 
     @Test
     fun testRecursionLimitExactBoundary() {
         val depth = 5
-
-        // Exactly at the limit should succeed
-        val msg = decodeNested(buildNestedBytes(depth), recursionLimit = depth)
-        var current: SimpleMsg? = msg
-        repeat(depth) {
-            current = current?.nested
-        }
-        assertEquals(42, current?.value)
-
-        // One below the limit should fail
+        assertEquals(42, decodeNested(nestedBytes(depth), recursionLimit = depth).innermostValue(depth))
         assertFailsWith<ProtobufDecodingException> {
-            decodeNested(buildNestedBytes(depth), recursionLimit = depth - 1)
+            decodeNested(nestedBytes(depth), recursionLimit = depth - 1)
         }
     }
 
     @Test
     fun testDefaultRecursionLimit() {
-        decodeWire(Buffer()) { decoder ->
-            assertEquals(ProtoConfig.DEFAULT_RECURSION_LIMIT, decoder.recursionLimit)
-            assertEquals(100, decoder.recursionLimit)
-        }
+        val limit = ProtoConfig.DEFAULT_RECURSION_LIMIT
+        assertEquals(100, limit)
+        assertEquals(42, decodeNested(nestedBytes(limit)).innermostValue(limit))
+        assertFailsWith<ProtobufDecodingException> { decodeNested(nestedBytes(limit + 1)) }
     }
 }
