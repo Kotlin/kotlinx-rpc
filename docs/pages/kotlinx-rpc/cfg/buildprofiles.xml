@@ -13,7 +13,7 @@
 
         <primary-color>purple</primary-color>
         <header-logo>logo.svg</header-logo>
-        <custom-favicons>icon16.png,icon32.png,icon96.png,icon300.png,icon500.png</custom-favicons>
+        <custom-favicons>icon16.png,icon32.png,icon40.png,icon128.png</custom-favicons>
 
         <browser-edits-url>%docs-edit-path%/</browser-edits-url>
         <enable-browser-edits>true</enable-browser-edits>
