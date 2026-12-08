@@ -92,8 +92,8 @@ class GrpcJavaBuilderTest {
     @Test
     fun occupiedInProcessNameFailsBeforeTheServeBlock() = runTest {
         val name = InProcessServerBuilder.generateName()
-        val first = GrpcServer(builderFactory = { InProcessServerBuilder.forName(name) })
-        val second = GrpcServer(builderFactory = { InProcessServerBuilder.forName(name) })
+        val first = GrpcServer(builderFactory = { InProcessServerBuilder.forName(name) }) { }
+        val second = GrpcServer(builderFactory = { InProcessServerBuilder.forName(name) }) { }
 
         first.serve {
             val failure = assertFailsWith<IOException> {
@@ -221,7 +221,7 @@ class GrpcJavaBuilderTest {
     @Test
     fun `listenAddresses after termination - should be empty`() = runTest {
         val name = InProcessServerBuilder.generateName()
-        val server = GrpcServer(builderFactory = { InProcessServerBuilder.forName(name) })
+        val server = GrpcServer(builderFactory = { InProcessServerBuilder.forName(name) }) { }
         lateinit var runningServer: RunningGrpcServer
         server.serve {
             runningServer = it

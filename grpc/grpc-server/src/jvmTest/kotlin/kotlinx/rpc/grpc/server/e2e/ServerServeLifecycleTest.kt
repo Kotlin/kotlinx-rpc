@@ -55,7 +55,7 @@ class ServerServeLifecycleTest {
         val signal = GrpcServerShutdownSignal().apply { shutdown(Duration.ZERO) }
         val builder = ObservedServerBuilder()
 
-        GrpcServer(builderFactory = { builder }).serve(signal) { awaitCancellation() }
+        GrpcServer(builderFactory = { builder }) { }.serve(signal) { awaitCancellation() }
 
         assertTrue(builder.server.started.isCompleted)
         assertTrue(builder.server.terminated.isCompleted)
@@ -194,7 +194,7 @@ class ServerServeLifecycleTest {
     fun platformShutdownFailurePropagatesFromServe() = runTest {
         val builder = ObservedServerBuilder(shutdownError = PlatformFailure("Shutdown failed"))
 
-        val failure = assertFailsWith<PlatformFailure> { GrpcServer(builderFactory = { builder }).serve {} }
+        val failure = assertFailsWith<PlatformFailure> { GrpcServer(builderFactory = { builder }) { }.serve {} }
         assertEquals("Shutdown failed", failure.message)
     }
 
@@ -202,7 +202,7 @@ class ServerServeLifecycleTest {
     fun platformAwaitTerminationFailurePropagatesFromServe() = runTest {
         val builder = ObservedServerBuilder(terminationError = PlatformFailure("Await termination failed"))
 
-        val failure = assertFailsWith<PlatformFailure> { GrpcServer(builderFactory = { builder }).serve {} }
+        val failure = assertFailsWith<PlatformFailure> { GrpcServer(builderFactory = { builder }) { }.serve {} }
         assertEquals("Await termination failed", failure.message)
     }
 
