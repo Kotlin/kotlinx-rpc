@@ -49,10 +49,6 @@ public abstract interface class kotlinx/rpc/RpcUnaryResponseCaller {
 	public abstract fun callWithUnaryResponse (Lkotlinx/rpc/RpcCall;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
-public abstract interface annotation class kotlinx/rpc/annotations/CheckedTypeAnnotation : java/lang/annotation/Annotation {
-	public abstract fun checkFor ()Ljava/lang/Class;
-}
-
 public abstract interface annotation class kotlinx/rpc/annotations/RpcMeta : java/lang/annotation/Annotation {
 	public abstract fun protocolClass ()Ljava/lang/Class;
 }

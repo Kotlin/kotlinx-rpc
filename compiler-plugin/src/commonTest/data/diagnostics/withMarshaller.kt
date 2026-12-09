@@ -99,7 +99,7 @@ object TestMarshaller9 : CustomMarshaller4<Test8> {
 }
 
 class Test10
-val testMarshaller10 = grpcMarshallerOf<<!CHECKED_ANNOTATION_VIOLATION!>Test10<!>>()
+val testMarshaller10 = grpcMarshallerOf<<!UPPER_BOUND_VIOLATED!>Test10<!>>()
 
 val testMarshaller = grpcMarshallerOf<Test>()
 

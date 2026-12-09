@@ -25,10 +25,6 @@ object FirRpcPredicates {
         annotated(RpcClassId.withGrpcMarshallerAnnotation.asSingleFqName())
     }
 
-    internal val checkedAnnotationMeta = DeclarationPredicate.create {
-        metaAnnotated(RpcClassId.checkedTypeAnnotation.asSingleFqName(), includeItself = false)
-    }
-
     internal val generatedProtoMessage = DeclarationPredicate.create {
         annotated(ProtoClassId.protoMessageAnnotation.asSingleFqName())
     }

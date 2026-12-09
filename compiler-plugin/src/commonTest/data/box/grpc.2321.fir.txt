@@ -1,6 +1,6 @@
 FILE: grpc.kt
     @FILE:R|kotlin/OptIn|(markerClass = vararg(<getClass>(Q|kotlinx/rpc/internal/utils/ExperimentalRpcApi|), <getClass>(Q|kotlinx/rpc/internal/utils/InternalRpcApi|)))
-    @R|kotlinx/rpc/grpc/marshaller/WithGrpcMarshaller|(marshaller = <getClass>(Q|Custom.Companion|)) public final class Custom : R|kotlin/Any| {
+    @R|kotlinx/rpc/grpc/marshaller/WithGrpcMarshaller|(marshaller = <getClass>(Q|Custom.Companion|)) public final class Custom : R|kotlin/Any|, R|kotlinx/rpc/grpc/marshaller/HasGrpcMarshaller| {
         public constructor(content: R|kotlin/String|): R|Custom| {
             super<R|kotlin/Any|>()
         }

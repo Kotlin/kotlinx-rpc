@@ -4,7 +4,10 @@
 
 package kotlinx.rpc.codegen
 
+import kotlinx.rpc.codegen.FirRpcPredicates.generatedProtoMessage
 import kotlinx.rpc.codegen.FirRpcPredicates.rpcMeta
+import kotlinx.rpc.codegen.FirRpcPredicates.withMarshaller
+import kotlinx.rpc.codegen.common.ProtoClassId
 import kotlinx.rpc.codegen.common.RpcClassId
 import org.jetbrains.kotlin.descriptors.ClassKind
 import org.jetbrains.kotlin.fir.FirSession
@@ -44,3 +47,46 @@ class FirRpcServiceSuperTypeExtension(session: FirSession) : FirSupertypeGenerat
     }
 }
 
+class FirGrpcMarshallerSuperTypeExtension(session: FirSession) : FirSupertypeGenerationExtension(session) {
+    override fun needTransformSupertypes(declaration: FirClassLikeDeclaration): Boolean {
+        if (declaration !is FirClass || (declaration.classKind != ClassKind.INTERFACE && declaration.classKind != ClassKind.CLASS && declaration.classKind != ClassKind.OBJECT)) {
+            return false
+        }
+
+        return session.predicateBasedProvider.matches(withMarshaller, declaration)
+    }
+
+    override fun computeAdditionalSupertypes(
+        classLikeDeclaration: FirClassLikeDeclaration,
+        resolvedSupertypes: List<FirResolvedTypeRef>,
+        typeResolver: TypeResolveService,
+    ): List<ConeKotlinType> {
+        return listOf(RpcClassId.hasGrpcMarshaller.constructClassLikeType())
+    }
+
+    override fun FirDeclarationPredicateRegistrar.registerPredicates() {
+        register(withMarshaller)
+    }
+}
+
+class FirGeneratedProtoMessageSuperTypeExtension(session: FirSession) : FirSupertypeGenerationExtension(session) {
+    override fun needTransformSupertypes(declaration: FirClassLikeDeclaration): Boolean {
+        if (declaration !is FirClass || declaration.classKind != ClassKind.INTERFACE) {
+            return false
+        }
+
+        return session.predicateBasedProvider.matches(generatedProtoMessage, declaration)
+    }
+
+    override fun computeAdditionalSupertypes(
+        classLikeDeclaration: FirClassLikeDeclaration,
+        resolvedSupertypes: List<FirResolvedTypeRef>,
+        typeResolver: TypeResolveService,
+    ): List<ConeKotlinType> {
+        return listOf(ProtoClassId.generatedProto.constructClassLikeType())
+    }
+
+    override fun FirDeclarationPredicateRegistrar.registerPredicates() {
+        register(generatedProtoMessage)
+    }
+}

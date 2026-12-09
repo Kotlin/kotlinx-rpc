@@ -19,16 +19,6 @@ object RpcDiagnosticRendererFactory : BaseDiagnosticRendererFactory() {
         )
 
         map.put(
-            factory = FirRpcDiagnostics.CHECKED_ANNOTATION_VIOLATION,
-            message = "{0} type argument is marked with @{1} annotation, but inferred type is {2}. " +
-                    "Provide a type that is marked with @{1} annotation explicitly " +
-                    "or remove the annotation from the type argument declaration.",
-            rendererA = Renderer { it.indexPositionSpelled() },
-            rendererB = FirDiagnosticRenderers.RENDER_TYPE,
-            rendererC = FirDiagnosticRenderers.SYMBOL,
-        )
-
-        map.put(
             factory = FirRpcDiagnostics.NON_SUSPENDING_REQUEST_WITHOUT_STREAMING_RETURN_TYPE,
             message = "Non suspending request function is not allowed for functions that doesn't return Flow.",
         )
@@ -55,18 +45,6 @@ object RpcDiagnosticRendererFactory : BaseDiagnosticRendererFactory() {
             message = "An interface can have only one protocol annotation.",
         )
     }
-}
-
-private fun Int.indexPositionSpelled(): String {
-    val padded = this + 1
-    val suffix = when (padded % 10) {
-        1 -> "st"
-        2 -> "nd"
-        3 -> "rd"
-        else -> "th"
-    }
-
-    return "$padded$suffix"
 }
 
 object RpcStrictModeDiagnosticRendererFactory : BaseDiagnosticRendererFactory() {
