@@ -6,7 +6,7 @@ package kotlinx.rpc.internal.utils
 
 
 @RequiresOptIn(
-    message = "This is a delicate kotlinx.rpc api, and its use requires care. Read its documentation before you opt in.",
+    message = "This is a delicate kotlinx-rpc api, and its use requires care. Read its documentation before you opt in.",
     level = RequiresOptIn.Level.WARNING,
 )
 @Target(

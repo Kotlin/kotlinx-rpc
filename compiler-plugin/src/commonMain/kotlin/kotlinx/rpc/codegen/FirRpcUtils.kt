@@ -48,13 +48,11 @@ import org.jetbrains.kotlin.types.ConstantValueKind
 import kotlin.collections.plus
 import kotlin.collections.set
 
-@OptIn(SymbolInternals::class)
 fun FirAnnotation.protocolType(session: FirSession): ConeClassLikeType {
     val annotationSymbol =
         resolvedType.toRegularClassSymbol(session) ?: error("No annotation symbol found for type $resolvedType")
 
-    // TODO: Can now do done somehow else? with devkit?
-    val rpcMetaAnnotation = annotationSymbol.fir.annotations.firstOrNull {
+    val rpcMetaAnnotation = annotationSymbol.resolvedCompilerAnnotationsWithClassIds.firstOrNull {
         it.toAnnotationClassIdSafe(session) == RpcClassId.rpcMetaAnnotation
     } ?: error("No RPC meta annotation found $annotationSymbol")
 
