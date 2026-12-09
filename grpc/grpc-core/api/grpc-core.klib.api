@@ -120,6 +120,10 @@ final class <#A: kotlin/Any?> kotlinx.rpc.grpc/GrpcMetadataKey { // kotlinx.rpc.
         final fun <get-name>(): kotlin/String // kotlinx.rpc.grpc/GrpcMetadataKey.name.<get-name>|<get-name>(){}[0]
 }
 
+final class kotlinx.rpc.grpc/GrpcIllegalArgumentException : kotlin/IllegalArgumentException { // kotlinx.rpc.grpc/GrpcIllegalArgumentException|null[0]
+    constructor <init>(kotlin/String) // kotlinx.rpc.grpc/GrpcIllegalArgumentException.<init>|<init>(kotlin.String){}[0]
+}
+
 final class kotlinx.rpc.grpc/GrpcMetadata { // kotlinx.rpc.grpc/GrpcMetadata|null[0]
     final fun toString(): kotlin/String // kotlinx.rpc.grpc/GrpcMetadata.toString|toString(){}[0]
 }

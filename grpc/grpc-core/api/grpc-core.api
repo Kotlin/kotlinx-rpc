@@ -12,6 +12,10 @@ public final class kotlinx/rpc/grpc/GrpcCompression$None : kotlinx/rpc/grpc/Grpc
 	public fun getName ()Ljava/lang/String;
 }
 
+public final class kotlinx/rpc/grpc/GrpcIllegalArgumentException : java/lang/IllegalArgumentException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
 public final class kotlinx/rpc/grpc/GrpcMetadataKey {
 	public fun <init> (Ljava/lang/String;Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;)V
 }
