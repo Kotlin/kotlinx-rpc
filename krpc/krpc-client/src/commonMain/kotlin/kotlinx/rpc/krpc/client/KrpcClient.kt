@@ -129,7 +129,11 @@ public abstract class KrpcClient : RpcClient<KrpcProtocol>() {
         get() = impl.internalScope
 
     @InternalRpcApi
-    final override fun <T : KrpcService<T>> createStub(
+    public val supportedPlugins: Set<KrpcPlugin>
+        get() = impl.supportedPlugins
+
+    @InternalRpcApi
+    protected final override fun <T : KrpcService<T>> createStub(
         factory: RpcServiceStubFactory<KrpcProtocol, T>,
         serviceId: Long,
     ): T = when (factory) {

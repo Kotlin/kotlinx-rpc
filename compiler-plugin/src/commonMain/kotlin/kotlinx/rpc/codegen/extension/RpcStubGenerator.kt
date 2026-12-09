@@ -115,17 +115,17 @@ internal open class RpcStubGenerator(
     protected var stubClassThisReceiver: IrValueParameter by Delegates.notNull()
 
     protected val protocolType: IrType by lazy {
-        declaration.service.annotations.firstNotNullOf { annotation ->
+        declaration.service.annotations.firstNotNullOfOrNull { annotation ->
             val annotationClass = annotation.symbol.owner.parentAsClass
 
             val rpcMeta = annotationClass.getAnnotation(RpcClassId.rpcMetaAnnotation.asSingleFqName())
-                ?: error("No RPC meta annotation found ${annotationClass.symbol}")
+                ?: return@firstNotNullOfOrNull null
 
             val protocolClass = rpcMeta.valueArgumentByName(RpcNames.RPC_META_PROTOCOL_CLASS) as? IrClassReference
-                ?: error("Protocol argument not found in RPC meta annotation ${annotationClass.symbol}")
+                ?: return@firstNotNullOfOrNull null
 
             protocolClass.classType
-        }
+        } ?: error("No RPC meta annotation found on ${declaration.service.symbol}")
     }
 
     /**
