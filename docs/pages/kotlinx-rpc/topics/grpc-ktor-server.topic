@@ -34,7 +34,7 @@ suspend fun Application.module() {
     </code-block>
     <p>
         <code>grpc</code> is a suspend function. It returns as soon as the server is ready to accept requests.
-        If the server fails to start, <code>grpc</code> throws a <code>java.io.IOException</code>.
+        If the server can't bind to the configured port, <code>grpc</code> throws a <code>java.io.IOException</code>.
     </p>
     <p>
         The gRPC server runs in the coroutine scope of the Ktor application and shuts down when the application stops.

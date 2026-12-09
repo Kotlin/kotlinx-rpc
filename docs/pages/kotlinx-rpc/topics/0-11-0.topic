@@ -102,6 +102,17 @@
                 The call returns when the server is ready to accept requests.
             </p>
             <p>
+                The default gRPC port changes from 8001 to 50051.
+                If both the DSL port and <code>ktor.deployment.grpcPort</code> are unset,
+                clients that use port 8001 can't reach the server after the upgrade.
+                To keep port 8001, set it explicitly in the <code>grpc</code> block.
+            </p>
+            <code-block lang="kotlin">
+                configuration {
+                    port = 8001
+                }
+            </code-block>
+            <p>
                 Remove access to <code>application.attributes[GrpcServerKey]</code>.
                 The server runs in the application's coroutine scope and shuts down when the application stops.
                 <a href="grpc-ktor-server.topic">gRPC with Ktor</a>
