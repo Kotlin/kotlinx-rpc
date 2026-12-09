@@ -10,26 +10,14 @@
        title="Server" id="grpc-server">
 
     <p>
-        <code>GrpcServer</code> listens for incoming gRPC calls and dispatches them to registered service implementations.
-        The server runs in a coroutine scope: <code>GrpcServer.serve</code> starts the server,
-        suspends until the server shuts down, and then returns.
+        A <code>GrpcServer</code> definition holds the server configuration and service registrations.
+        Each call to <code>serve</code> starts a new server and suspends until
+        <a anchor="grpc-server-shutdown">shutdown</a> completes.
     </p>
-    <code-block lang="Kotlin">
-        GrpcServer.serve {
-            configuration {
-                port = 50051
-            }
-            services {
-                registerService&lt;ImageRecognizer&gt; { ImageRecognizerImpl() }
-            }
-        }
-    </code-block>
     <p>
-        <code>GrpcServer.serve</code> suspends until the coroutine scope is cancelled or a
-        <a anchor="grpc-server-shutdown-signal">shutdown signal</a> triggers.
-        To run code while the server is up, create a <code>GrpcServer</code> definition
-        and pass a block to its <code>serve</code> function.
-        The server shuts down when the block completes:
+        To run code after the server starts, call <code>serve</code> on the definition.
+        The function passes a <code>RunningGrpcServer</code> to the block.
+        The server starts shutting down when the block completes.
     </p>
     <code-block lang="Kotlin">
         val definition = GrpcServer {
@@ -48,8 +36,19 @@
         }
     </code-block>
     <p>
-        The <code>GrpcServer</code> definition doesn't start a server,
-        but each call of <code>serve</code> starts a new one.
+        To configure and start a server in one call, pass the builder block directly to
+        <code>GrpcServer.serve</code>.
+    </p>
+    <code-block lang="Kotlin">
+        GrpcServer.serve {
+            services {
+                registerService&lt;EchoService&gt; { EchoServiceImpl() }
+            }
+        }
+    </code-block>
+    <p>
+        The builder block runs before the server starts. The server runs until the caller's coroutine scope
+        is cancelled or a <a anchor="grpc-server-shutdown-signal">shutdown signal</a> triggers.
     </p>
 
     <chapter title="Configuration" id="grpc-server-configuration">
@@ -162,14 +161,13 @@
             A server shuts down when one of these events occurs:
         </p>
         <list>
-            <li>The coroutine scope of <code>serve</code> is cancelled.</li>
-            <li>The block that you pass to <code>serve</code> completes.</li>
+            <li>The caller's coroutine scope is cancelled.</li>
+            <li>The <code>serve { server -&gt; ... }</code> block completes.</li>
             <li>A <code>GrpcServerShutdownSignal</code> that you pass to <code>serve</code> triggers.</li>
         </list>
         <p>
             At shutdown, the server rejects new calls and waits for active calls to finish during the grace period.
             After the grace period, the server cancels the remaining calls.
-            <code>serve</code> only returns after the server fully terminates.
         </p>
         <p>
             Cancellation and the completion of the block use <code>defaultGracePeriod</code>.
@@ -225,7 +223,7 @@
         </code-block>
         <list>
             <li>
-                A setting that <code>configuration</code> doesn't set keeps the value of the builder.
+                A setting that <code>configuration</code> doesn't have keeps the value of the builder.
             </li>
             <li>
                 The configuration has no <code>port</code> and no credentials. Set them on the builder.
