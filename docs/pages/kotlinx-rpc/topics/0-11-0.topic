@@ -13,8 +13,9 @@
 
     <chapter title="gRPC server lifecycle" id="grpc-server-lifecycle">
         <p>
-            <code>GrpcServer</code> defines a server. The suspend function <code>serve</code>
-            runs the server in the caller's coroutine scope and returns after the server shuts down.
+            Use <code>GrpcServer { ... }</code> to build a <code>GrpcServerDefinition</code> with the server's settings
+            and services. To configure and start the server in one call, use <code>GrpcServer.serve { ... }</code>.
+            The call runs the server in the caller's coroutine scope and returns after the server shuts down.
         </p>
         <code-block lang="kotlin">
             GrpcServer.serve {

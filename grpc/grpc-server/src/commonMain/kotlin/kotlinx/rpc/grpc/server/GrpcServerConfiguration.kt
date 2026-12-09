@@ -19,17 +19,13 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 /**
- * The settings that every [GrpcServer] definition accepts.
- * [GrpcServerConfiguration] adds the port and the credentials.
+ * Settings that apply to all server definitions. The [GrpcServerConfiguration] used by [GrpcServerBuilder] also
+ * includes the port and credentials.
  *
- * The documented defaults are for a server with a [GrpcServerConfiguration].
+ * The defaults documented here apply to [GrpcServerConfiguration].
  *
- * On the JVM, a setting that the configuration block doesn't set has the value of the grpc-java builder
- * in two cases:
- *
- * - The definition is from a grpc-java `ServerBuilder`.
- * - A custom `io.grpc.ServerProvider` gives the builder of the server,
- *   and that builder doesn't support the setting.
+ * With a grpc-java `ServerBuilder`, the server uses the builder's values for settings omitted from the configuration
+ * block. This also applies to settings that a builder from a custom `io.grpc.ServerProvider` doesn't support.
  *
  * @see GrpcServerConfiguration
  */
@@ -189,11 +185,9 @@ public open class GrpcServerBaseConfiguration internal constructor() {
     }
 
     /**
-     * Sets a custom [GrpcHandlerRegistry] to be used by the gRPC server for resolving service implementations
-     * that were not registered before via the [services] configuration block.
-     *
-     * If not set, unknown services not registered will cause a `UNIMPLEMENTED` status
-     * to be returned to the client.
+     * When a call targets a service that the server hasn't registered, the server uses this [GrpcHandlerRegistry]
+     * to look up the implementation. Without a fallback registry, the server returns `UNIMPLEMENTED` for unknown
+     * services.
      */
     public var fallbackHandlerRegistry: GrpcHandlerRegistry? = null
 
@@ -266,7 +260,7 @@ public open class GrpcServerBaseConfiguration internal constructor() {
 }
 
 /**
- * The configuration of a [GrpcServer] that listens on a port.
+ * The port, credentials, and other settings for a server that listens on a TCP port.
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.TODO, description = "review before 1.0")
 @GrpcDsl

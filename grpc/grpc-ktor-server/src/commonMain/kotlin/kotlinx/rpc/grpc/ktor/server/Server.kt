@@ -18,7 +18,9 @@ public object GrpcConfigKeys {
 }
 
 /**
- * Runs a gRPC server in the coroutine scope of the Ktor application.
+ * Starts a gRPC server in the Ktor application's coroutine scope and returns when the server is ready to accept
+ * requests. If the server can't bind to the configured port, the call throws a `java.io.IOException`.
+ * When the application stops, the server uses its configured `defaultGracePeriod` to shut down.
  *
  * ```kotlin
  * suspend fun Application.module() {
@@ -33,17 +35,13 @@ public object GrpcConfigKeys {
  * }
  * ```
  *
- * The function returns when the server is ready to accept requests.
- * If the server fails to start, the function throws the `java.io.IOException`.
- * When the application stops, the server shuts down with the `defaultGracePeriod` of its configuration.
- *
- * The port of the server is the first of these values that is set:
+ * The server uses the first port set in this order.
  *
  * 1. The `port` in the `configuration` block of [builder].
  * 2. The `ktor.deployment.grpcPort` property of the application configuration.
  * 3. The default of [GrpcServerConfiguration.port][kotlinx.rpc.grpc.server.GrpcServerConfiguration.port].
  *
- * @param builder The configuration and the services of the server, as in the [GrpcServer] constructor.
+ * @param builder Use this block to configure the server and register its services.
  */
 public suspend fun Application.grpc(builder: GrpcServerBuilder.() -> Unit) {
     val deploymentPort = environment.config.propertyOrNull(GrpcConfigKeys.grpcHostPortPath)?.getAs<Int>()

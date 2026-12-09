@@ -17,6 +17,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withTimeout
 import kotlinx.rpc.grpc.server.GrpcServer
+import kotlinx.rpc.grpc.server.GrpcServerDefinition
 import kotlinx.rpc.grpc.server.GrpcServerShutdownException
 import kotlinx.rpc.grpc.server.GrpcServerShutdownSignal
 import kotlin.test.Test
@@ -126,7 +127,7 @@ class ServerServeTest {
     }
 
     @Test
-    fun companionServeStopsOnSignal() = runTest {
+    fun serveStopsOnSignal() = runTest {
         val signal = GrpcServerShutdownSignal()
         val serving = async(start = CoroutineStart.UNDISPATCHED) {
             GrpcServer.serve(signal) { configuration { port = null } }
@@ -138,7 +139,7 @@ class ServerServeTest {
     }
 
     @Test
-    fun companionServeStopsOnCallerCancellation() = runTest {
+    fun serveStopsOnCallerCancellation() = runTest {
         val serving = launch(start = CoroutineStart.UNDISPATCHED) {
             GrpcServer.serve { configuration { port = null } }
         }
@@ -149,7 +150,7 @@ class ServerServeTest {
         assertTrue(serving.isCancelled)
     }
 
-    private fun ephemeralServer(): GrpcServer = GrpcServer {
+    private fun ephemeralServer(): GrpcServerDefinition = GrpcServer {
         configuration { port = null }
     }
 

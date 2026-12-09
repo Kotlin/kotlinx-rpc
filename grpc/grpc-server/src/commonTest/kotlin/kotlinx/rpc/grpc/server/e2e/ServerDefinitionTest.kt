@@ -178,7 +178,7 @@ class ServerDefinitionTest {
     }
 
     @Test
-    fun companionServePropagatesAServiceFactoryFailure() = runTest {
+    fun servePropagatesAServiceFactoryFailure() = runTest {
         val failure = assertFailsWith<FactoryFailure> {
             GrpcServer.serve {
                 configuration { port = null }

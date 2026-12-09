@@ -11,15 +11,9 @@ public final class kotlinx/rpc/grpc/server/GrpcDefaultServerCredentials : io/grp
 }
 
 public final class kotlinx/rpc/grpc/server/GrpcServer {
-	public static final field Companion Lkotlinx/rpc/grpc/server/GrpcServer$Companion;
-	public fun <init> (Lkotlin/jvm/functions/Function1;)V
-	public final fun serve (Lkotlinx/rpc/grpc/server/GrpcServerShutdownSignal;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public static synthetic fun serve$default (Lkotlinx/rpc/grpc/server/GrpcServer;Lkotlinx/rpc/grpc/server/GrpcServerShutdownSignal;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
-}
-
-public final class kotlinx/rpc/grpc/server/GrpcServer$Companion {
+	public static final field INSTANCE Lkotlinx/rpc/grpc/server/GrpcServer;
 	public final fun serve (Lkotlinx/rpc/grpc/server/GrpcServerShutdownSignal;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public static synthetic fun serve$default (Lkotlinx/rpc/grpc/server/GrpcServer$Companion;Lkotlinx/rpc/grpc/server/GrpcServerShutdownSignal;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun serve$default (Lkotlinx/rpc/grpc/server/GrpcServer;Lkotlinx/rpc/grpc/server/GrpcServerShutdownSignal;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 }
 
 public class kotlinx/rpc/grpc/server/GrpcServerBaseConfiguration {
@@ -93,6 +87,11 @@ public final class kotlinx/rpc/grpc/server/GrpcServerConfiguration : kotlinx/rpc
 	public final fun tls (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lio/grpc/ServerCredentials;
 }
 
+public final class kotlinx/rpc/grpc/server/GrpcServerDefinition {
+	public final fun serve (Lkotlinx/rpc/grpc/server/GrpcServerShutdownSignal;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun serve$default (Lkotlinx/rpc/grpc/server/GrpcServerDefinition;Lkotlinx/rpc/grpc/server/GrpcServerShutdownSignal;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
 public abstract interface class kotlinx/rpc/grpc/server/GrpcServerInterceptor {
 	public abstract fun intercept (Lkotlinx/rpc/grpc/server/GrpcServerCallScope;Lkotlinx/coroutines/flow/Flow;)Lkotlinx/coroutines/flow/Flow;
 }
@@ -101,6 +100,10 @@ public final class kotlinx/rpc/grpc/server/GrpcServerJvmBuilder {
 	public fun <init> (Lkotlin/jvm/functions/Function0;)V
 	public final fun configuration (Lkotlin/jvm/functions/Function1;)V
 	public final fun services (Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class kotlinx/rpc/grpc/server/GrpcServerKt {
+	public static final fun GrpcServer (Lkotlin/jvm/functions/Function1;)Lkotlinx/rpc/grpc/server/GrpcServerDefinition;
 }
 
 public final class kotlinx/rpc/grpc/server/GrpcServerShutdownException : java/lang/Exception {
@@ -114,8 +117,7 @@ public final class kotlinx/rpc/grpc/server/GrpcServerShutdownSignal {
 }
 
 public final class kotlinx/rpc/grpc/server/GrpcServer_jvmKt {
-	public static final fun GrpcServer (Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)Lkotlinx/rpc/grpc/server/GrpcServer;
-	public static synthetic fun GrpcServer$default (Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lkotlinx/rpc/grpc/server/GrpcServer;
+	public static final fun GrpcServer (Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)Lkotlinx/rpc/grpc/server/GrpcServerDefinition;
 	public static final fun getListenAddresses (Lkotlinx/rpc/grpc/server/RunningGrpcServer;)Ljava/util/List;
 }
 

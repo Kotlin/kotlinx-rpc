@@ -35,9 +35,10 @@
 
     <chapter title="Advanced usage" id="grpc-server-advanced-usage">
         <p>
-            To run code after the server starts, use the <code>serve</code> instance function.
-            The function passes a <code>RunningGrpcServer</code> to the block.
-            When the block completes, the server starts to shut down.
+            To run code after the server starts, build a <code>GrpcServerDefinition</code> with
+            <code>GrpcServer { ... }</code> and call <code>serve</code> on that definition.
+            Once the server is ready, <code>serve</code> passes a <code>RunningGrpcServer</code> with the bound port
+            to the block. The server starts to shut down when the block completes.
         </p>
         <code-block lang="Kotlin">
             GrpcServer {

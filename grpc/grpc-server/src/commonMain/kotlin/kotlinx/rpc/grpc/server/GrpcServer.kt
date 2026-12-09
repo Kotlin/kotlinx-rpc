@@ -13,63 +13,83 @@ import kotlinx.rpc.grpc.server.internal.serveGrpcServer
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 
 /**
- * A gRPC server definition with configuration and service registrations.
+ * Builds a [GrpcServerDefinition] from the configuration and services in [builder].
  *
- * Use `GrpcServer.serve { }` to configure and run a server in the current coroutine scope.
- * Scope cancellation or a [GrpcServerShutdownSignal] starts shutdown.
- *
- * ```kotlin
- * GrpcServer.serve {
- *     configuration {
- *         port = 50051
- *         defaultGracePeriod = 30.seconds
- *     }
- *     services {
- *         registerService<UserService> { UserServiceImpl() }
- *     }
- * }
- * ```
- *
- * To run code after the server starts, use the `serve` instance function.
- * The function passes a [RunningGrpcServer] to the block so you can read the port.
+ * Call [GrpcServerDefinition.serve] to start the server. With `port = null`, the server chooses an available port
+ * and exposes it through the [RunningGrpcServer] passed to the `serve` block.
  *
  * ```kotlin
- * GrpcServer {
+ * val definition = GrpcServer {
  *     configuration {
  *         port = null
  *     }
  *     services {
  *         registerService<UserService> { UserServiceImpl() }
  *     }
- * }.serve { server ->
+ * }
+ *
+ * definition.serve { server ->
  *     println("Server running on port ${server.port}")
  *     awaitCancellation()
  * }
  * ```
+ */
+public fun GrpcServer(builder: GrpcServerBuilder.() -> Unit): GrpcServerDefinition {
+    val serverBuilder = GrpcServerBuilder().apply(builder)
+    return GrpcServerDefinition(serverBuilder.configuration, serverBuilder.serviceBuilder)
+}
+
+/**
+ * Use [serve] to configure and run a gRPC server in a single call.
+ */
+public object GrpcServer {
+    /**
+     * Configures and starts a gRPC server in the current coroutine scope. The server starts to shut down when the
+     * scope is canceled or [shutdownSignal] is triggered. `serve` waits for shutdown to finish before it returns.
+     *
+     * ```kotlin
+     * GrpcServer.serve {
+     *     configuration {
+     *         port = 50051
+     *         defaultGracePeriod = 30.seconds
+     *     }
+     *     services {
+     *         registerService<UserService> { UserServiceImpl() }
+     *     }
+     * }
+     * ```
+     *
+     * @param shutdownSignal Use this signal to start shutdown from outside the serving coroutine.
+     * @param builder Use this block to configure the server and register its services.
+     * @see GrpcServer
+     * @see GrpcServerDefinition
+     */
+    public suspend fun serve(
+        shutdownSignal: GrpcServerShutdownSignal? = null,
+        builder: GrpcServerBuilder.() -> Unit
+    ) {
+        GrpcServer(builder).serve(shutdownSignal) {
+            awaitCancellation()
+        }
+    }
+}
+
+/**
+ * A gRPC server's configuration and services. Pass a block to [serve] to run code after the server starts.
  *
  * ## Shutdown Behavior
  *
- * A gRPC server shuts down in the following cases:
- * - Its coroutine scope is getting canceled
- * - The `serve { server -> }` function block completes
- * - A registered [GrpcServerShutdownSignal] triggers
+ * The server starts to shut down when the [serve] block completes, the coroutine scope is canceled, or a shutdown
+ * signal is triggered. During shutdown, the server gives active RPCs time to finish and cancels any that are still
+ * active when the grace period ends. [serve] returns after shutdown is complete.
  *
- * If one of the above events occurs, the gRPC server initializes shutdown after which
- * the `serve { }` function returns. Scope cancellation and `serve` block completion uses the
- * default grace period, configured in the `configuration { }` block.
- * A shutdown signal may provide a custom grace period.
- * The grace period defines the time the server waits for all active RPCs to complete before shutting down.
- * After the grace period expires, all ongoing RPCs are canceled.
- *
- * A shutdown can be triggered multiple times. If a new shutdown trigger defines a grace period that is
- * shorter than the remaining grace period of the ongoing shutdown, the new grace period is used.
- * E.g. `shutdown(10.seconds) -> delay(2.seconds) -> shutdown(0.seconds)` will effectively result in a grace period of 2 seconds.
- * This is also the case for default grace period, i.e. if a trigger with the default grace period is shorter
- * than the remaining one of the ongoing shutdown, it will use the default grace period.
+ * The server uses the grace period set in `configuration { }` unless the shutdown signal supplies one of its own.
+ * If another shutdown request arrives with a grace period shorter than the time left, the server uses that shorter
+ * period. This applies even when the new request uses the configured default.
  *
  * ### Shutdown Signals
- * [GrpcServerShutdownSignal]s allow to trigger the server shutdown from outside the coroutine scope and
- * takes a grace period as argument to overwrite the default one.
+ * To start shutdown from outside the serving coroutine, pass a [GrpcServerShutdownSignal] to `serve` and call
+ * [GrpcServerShutdownSignal.shutdown] on that signal.
  *
  * ```kotlin
  * val shutdownSignal = GrpcServerShutdownSignal()
@@ -87,43 +107,25 @@ import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
  * ```
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.API_DESIGN)
-public class GrpcServer internal constructor(
+public class GrpcServerDefinition internal constructor(
     private val config: GrpcServerBaseConfiguration,
     private val serviceBuilder: RpcServer.() -> Unit
 ) {
-
     /**
-     * Builds a server definition for the `serve { server -> ... }` instance function.
+     * Starts the server in the current coroutine scope and calls [block] when the server is ready.
+     * The server starts to shut down when the block completes, the scope is canceled, or [shutdownSignal] is triggered.
+     * In each case, `serve` waits for the server to shut down before it returns.
      *
-     * @param builder Configures the server and registers its services.
-     */
-    public constructor(builder: GrpcServerBuilder.() -> Unit)
-        : this(GrpcServerBuilder().apply(builder))
-
-    private constructor(builder: GrpcServerBuilder): this(
-        config = builder.configuration,
-        serviceBuilder = builder.serviceBuilder
-    )
-
-    /**
-     * Runs a gRPC server, based on the [GrpcServer] definition, until [block] completes,
-     * the coroutine scope gets canceled, or the [shutdownSignal] is triggered.
+     * If the scope is canceled or the block completes, the server uses the configured `defaultGracePeriod`.
+     * A later shutdown request can shorten the grace period if it specifies less time than remains.
      *
-     * The function only completes after the server has been shut down.
+     * If startup fails, `serve` propagates the exception to the caller. If the block throws an exception, `serve`
+     * propagates it after the server shuts down.
      *
-     * Cancellation and [block] completion will trigger a shutdown with the `defaultGracePeriod`
-     * defined in the [GrpcServer]. If multiple shutdown triggers occur, with the more recent one
-     * being shorter than the previous, the shorter grace period will be used.
-     * E.g. `shutdown(10.seconds) -> delay(2.seconds) -> shutdown(0.seconds)` will effectively result
-     * in a grace period of 2 seconds.
-     *
-     * If the server fails to start, the function throws the exception.
-     * If [block] throws an exception, the function rethrows it after the server shuts down.
-     *
-     * @param shutdownSignal Allows to trigger a server shutdown with custom grace period.
-     * @param block The block to execute when the server is running. It provides a [RunningGrpcServer] instance that
-     * exposes API on a running server, such as the port. The server will only shut down after this block completes.
-     * When a shutdown is triggered, the block will be canceled and awaited before continuing with the actual shutdown.
+     * @param shutdownSignal Use this signal to start shutdown from outside the serving coroutine. It can supply a
+     * custom grace period.
+     * @param block Receives a [RunningGrpcServer] once the server is ready. If shutdown starts while the block is
+     * still running, `serve` cancels it and waits for it to finish before it shuts down the server.
      */
     public suspend fun serve(
         shutdownSignal: GrpcServerShutdownSignal? = null,
@@ -131,35 +133,12 @@ public class GrpcServer internal constructor(
     ) {
         serveGrpcServer(config, serviceBuilder, shutdownSignal, block)
     }
-
-    /**
-     * Configures and runs a gRPC server in a single call.
-     */
-    public companion object {
-        /**
-         * Runs a gRPC server and waits for the coroutine scope to be canceled or the [shutdownSignal] to be triggered.
-         *
-         * @param shutdownSignal Allows to trigger a server shutdown with custom grace period.
-         * @param builder The block to build the server definition with configuration like port, credentials,
-         * interceptors and service registration.
-         */
-        public suspend fun serve(
-            shutdownSignal: GrpcServerShutdownSignal? = null,
-            builder: GrpcServerBuilder.() -> Unit
-        ) {
-            val grpcServer = GrpcServer(builder)
-            grpcServer.serve(shutdownSignal) {
-                awaitCancellation()
-            }
-        }
-    }
 }
 
 /**
- * A gRPC server that runs. Use it only inside the block of [GrpcServer.serve].
+ * A handle to the running server. Use it inside the block passed to [GrpcServerDefinition.serve].
  *
- * @property port The port that the server listens on, or `-1` if the server has no TCP port.
- * The value is undefined after the server stops.
+ * @property port The port the server listens on, or `-1` if it has no TCP port. The value is undefined after shutdown.
  */
 @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
 public interface RunningGrpcServer {
@@ -167,10 +146,8 @@ public interface RunningGrpcServer {
 }
 
 /**
- * The builder DSL of a [GrpcServer] definition.
- *
- * Contains the [configuration] DSL to set the [GrpcServerConfiguration] and the [services]
- * block for service registration.
+ * Collects the settings and services for a [GrpcServerDefinition]. Set options such as the port in
+ * `configuration { }` and register the services in `services { }`.
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.API_DESIGN)
 @GrpcDsl
