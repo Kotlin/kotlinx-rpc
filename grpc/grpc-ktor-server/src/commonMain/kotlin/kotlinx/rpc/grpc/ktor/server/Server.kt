@@ -7,7 +7,6 @@ package kotlinx.rpc.grpc.ktor.server
 import io.ktor.server.application.*
 import io.ktor.server.config.*
 import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.launch
 import kotlinx.rpc.grpc.server.GrpcServer
@@ -34,7 +33,8 @@ public object GrpcConfigKeys {
  * }
  * ```
  *
- * The function returns when the server listens. If the server fails to start, the function throws the exception.
+ * The function returns when the server is ready to accept requests.
+ * If the server fails to start, the function throws the `java.io.IOException`.
  * When the application stops, the server shuts down with the `defaultGracePeriod` of its configuration.
  *
  * The port of the server is the first of these values that is set:
@@ -44,9 +44,8 @@ public object GrpcConfigKeys {
  * 3. The default of [GrpcServerConfiguration.port][kotlinx.rpc.grpc.server.GrpcServerConfiguration.port].
  *
  * @param builder The configuration and the services of the server, as in the [GrpcServer] constructor.
- * @return The job that runs the server. To shut down the server before the application stops, cancel the job.
  */
-public suspend fun Application.grpc(builder: GrpcServerBuilder.() -> Unit): Job {
+public suspend fun Application.grpc(builder: GrpcServerBuilder.() -> Unit) {
     val deploymentPort = environment.config.propertyOrNull(GrpcConfigKeys.grpcHostPortPath)?.getAs<Int>()
 
     val started = CompletableDeferred<Unit>()
@@ -77,5 +76,4 @@ public suspend fun Application.grpc(builder: GrpcServerBuilder.() -> Unit): Job 
     }
 
     started.await()
-    return job
 }

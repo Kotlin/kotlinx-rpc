@@ -40,7 +40,6 @@ import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
-import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlin.test.fail
 import kotlin.time.Duration
@@ -111,17 +110,12 @@ class GrpcKtorServerLifecycleTest {
     }
 
     @Test
-    fun cancellingTheReturnedJobAllowsAnActiveCallToFinish() = gracefulShutdownTest(stopApplication = false)
-
-    @Test
-    fun stoppingTheApplicationAllowsAnActiveCallToFinish() = gracefulShutdownTest(stopApplication = true)
-
-    private fun gracefulShutdownTest(stopApplication: Boolean) = runTest {
+    fun stoppingTheApplicationAllowsAnActiveCallToFinish() = runTest {
         withServerProvider { provider ->
             withApplication { app ->
                 val handlerEntered = CompletableDeferred<Unit>()
                 val releaseHandler = CompletableDeferred<Unit>()
-                val serverJob = app.application.grpc {
+                app.application.grpc {
                     configuration {
                         credentials = provider.credentials
                         defaultGracePeriod = Duration.INFINITE
@@ -141,19 +135,11 @@ class GrpcKtorServerLifecycleTest {
                         val response = async { service.sayHello(request) }
                         try {
                             handlerEntered.await()
-                            val stop = launch {
-                                if (stopApplication) {
-                                    app.stop()
-                                } else {
-                                    serverJob.cancel()
-                                }
-                            }
+                            val stop = launch { app.stop() }
                             provider.shutdownStarted.await()
-                            assertFalse(serverJob.isCompleted)
 
                             releaseHandler.complete(Unit)
                             assertEquals(request, response.await())
-                            serverJob.join()
                             stop.join()
                         } finally {
                             releaseHandler.complete(Unit)

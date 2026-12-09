@@ -33,13 +33,13 @@ suspend fun Application.module() {
 }
     </code-block>
     <p>
-        <code>grpc</code> is a suspend function. It returns when the server listens.
-        If the server fails to start, <code>grpc</code> throws the exception.
+        <code>grpc</code> is a suspend function. It returns as soon as the server is ready to accept requests.
+        If the server fails to start, <code>grpc</code> throws a <code>java.io.IOException</code>.
     </p>
     <p>
         The gRPC server runs in the coroutine scope of the Ktor application and shuts down when the application stops.
         If the block doesn't set the port, the server uses the <code>ktor.deployment.grpcPort</code> property
-        of the application configuration.
+        of the application configuration. Otherwise it uses the default port 50051.
     </p>
     Add the Ktor dependency to your project:
     <code-block lang="kotlin">

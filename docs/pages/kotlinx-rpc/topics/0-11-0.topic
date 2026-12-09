@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  - Copyright 2023-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+  -->
+
+<!DOCTYPE topic
+        SYSTEM "https://resources.jetbrains.com/writerside/1.0/xhtml-entities.dtd">
+<topic xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="https://resources.jetbrains.com/writerside/1.0/topic.v2.xsd"
+       title="Migration to 0.11.0" id="0-11-0">
+
+    <p>Use this guide to upgrade from <code>0.10.0</code> or <code>0.11.0-grpc-191</code>.</p>
+
+    <chapter title="gRPC server lifecycle" id="grpc-server-lifecycle">
+        <p>
+            <code>GrpcServer</code> defines a server. The suspend function <code>serve</code>
+            runs the server in the caller's coroutine scope and returns after the server shuts down.
+        </p>
+        <code-block lang="kotlin">
+            GrpcServer.serve {
+                configuration {
+                    port = 8080
+                }
+                services {
+                    registerService&lt;MyService&gt; { MyServiceImpl() }
+                }
+            }
+        </code-block>
+        <table>
+            <tr>
+                <td>Before</td>
+                <td>After</td>
+            </tr>
+            <tr>
+                <td><code>GrpcServer(8080) { ... }</code></td>
+                <td><code>GrpcServer { configuration { port = 8080 } }</code>. The default port is 50051.</td>
+            </tr>
+            <tr>
+                <td><code>GrpcServer(builder) { ... }</code> on the JVM</td>
+                <td>
+                    <code>GrpcServer(builderFactory = { createBuilder() }) { ... }</code>.
+                    Return a new grpc-java builder each time the factory runs.
+                </td>
+            </tr>
+            <tr>
+                <td><code>credentials</code>, <code>intercept(...)</code>, and other settings in the builder block</td>
+                <td>
+                    Move the settings to <code>configuration { ... }</code>.
+                    With a custom grpc-java builder, set the port and credentials on that builder.
+                </td>
+            </tr>
+            <tr>
+                <td><code>GrpcServer(8080, parentContext) { ... }</code></td>
+                <td>Set the port in <code>configuration</code> and call <code>serve</code> in the server's coroutine context.</td>
+            </tr>
+            <tr>
+                <td><code>server.start()</code> followed by <code>server.awaitTermination()</code></td>
+                <td>
+                    Call <code>GrpcServer.serve { ... }</code>.
+                    To run code while the server is active, call <code>definition.serve { server -&gt; ... }</code>.
+                    The server starts to shut down when that block completes.
+                </td>
+            </tr>
+            <tr>
+                <td><code>server.shutdown()</code></td>
+                <td>
+                    Cancel the coroutine that runs <code>serve</code>, or pass a <code>GrpcServerShutdownSignal</code>
+                    to <code>serve</code> and call <code>shutdown()</code> on the signal.
+                </td>
+            </tr>
+            <tr>
+                <td><code>server.shutdownNow()</code></td>
+                <td><code>shutdownSignal.shutdown(gracePeriod = Duration.ZERO)</code></td>
+            </tr>
+            <tr>
+                <td><code>server.port</code> and <code>server.listenAddresses</code></td>
+                <td>
+                    Read <code>port</code> and the JVM property <code>listenAddresses</code> on the
+                    <code>RunningGrpcServer</code> passed to the <code>serve</code> block.
+                </td>
+            </tr>
+            <tr>
+                <td><code>server.isShutdown</code> and <code>server.isTerminated</code></td>
+                <td>Wait for <code>serve</code> to return before you continue with work that depends on server shutdown.</td>
+            </tr>
+            <tr>
+                <td><code>server.registerService</code> and <code>server.deregisterService</code> on a built server</td>
+                <td>Register services in the <code>services { ... }</code> block before the server starts.</td>
+            </tr>
+        </table>
+        <p>
+            At shutdown, the server waits for active calls to finish and cancels any calls that exceed the grace period.
+            Set <code>defaultGracePeriod</code> in <code>configuration</code> to change the default of 30 seconds.
+            <a href="grpc-server.topic#grpc-server-shutdown">gRPC server shutdown</a>
+        </p>
+
+        <chapter title="Ktor integration" id="ktor-integration">
+            <p>
+                Call <code>Application.grpc</code> from a suspend function.
+                Replace <code>grpc(port = PORT) { ... }</code> with <code>grpc { configuration { port = PORT } }</code>.
+                The call returns when the server is ready to accept requests.
+            </p>
+            <p>
+                Remove access to <code>application.attributes[GrpcServerKey]</code>.
+                The server runs in the application's coroutine scope and shuts down when the application stops.
+                <a href="grpc-ktor-server.topic">gRPC with Ktor</a>
+            </p>
+        </chapter>
+    </chapter>
+
+    <chapter title="gRPC platform support" id="grpc-platform-support">
+        <chapter title="Apple client requirements" id="apple-client-requirements">
+            <p>
+                The Apple gRPC client uses grpc-swift-2 with Network.framework.
+                Set the deployment target to at least iOS 18, macOS 15, tvOS 18, or watchOS 11 for each platform you support.
+                Use Swift tools 6.3 or newer and configure Xcode linkage in your app.
+                <a href="grpc-configuration.topic#grpc-ios-xcode">iOS and Xcode integration</a>
+            </p>
+        </chapter>
+        <chapter title="JVM-only server" id="jvm-only-server">
+            <p>
+                Use <code>kotlinx-rpc-grpc-server</code> and <code>kotlinx-rpc-grpc-ktor-server</code> from JVM source sets.
+                These artifacts support the JVM only.
+            </p>
+        </chapter>
+        <chapter title="Linux client targets" id="linux-client-targets">
+            <p>
+                Remove the dependencies on <code>kotlinx-rpc-grpc-core</code>, <code>kotlinx-rpc-grpc-client</code>,
+                and <code>kotlinx-rpc-grpc-marshaller-kotlinx-serialization</code> from
+                <code>linuxX64</code> and <code>linuxArm64</code> source sets.
+            </p>
+        </chapter>
+    </chapter>
+
+    <chapter title="Protobuf Gradle tasks and packages" id="protobuf-tasks-and-packages">
+        <list>
+            <li>
+                Replace <code>bufGenerate&lt;SourceSet&gt;</code> with <code>protobufGenerate&lt;SourceSet&gt;</code> in Gradle scripts.
+            </li>
+            <li>Replace <code>BufGenerateTask</code> with <code>ProtobufGenerateTask</code> in imports and type references.</li>
+            <li>Replace <code>kotlinx.rpc.protobuf</code> with <code>kotlinx.protobuf</code> in Kotlin and Java imports.</li>
+            <li>
+                For well-known types, replace <code>com.google.protobuf.kotlin</code> with <code>com.google.protobuf.kotlinx</code>.
+            </li>
+        </list>
+        <p>Regenerate your Protobuf and gRPC sources with the updated protoc plugins.</p>
+    </chapter>
+
+    <chapter title="Protobuf oneof fields" id="protobuf-oneof-fields">
+        <p>
+            The generator creates a non-nullable message property for each <code>oneof</code> member.
+            Inactive members return their default values. Use the generated case enum to find the active member.
+        </p>
+        <table>
+            <tr>
+                <td>Before</td>
+                <td>After</td>
+            </tr>
+            <tr>
+                <td><code>payload = Event.Payload.Text("hi")</code></td>
+                <td><code>text = "hi"</code></td>
+            </tr>
+            <tr>
+                <td><code>(event.payload as Event.Payload.Text).value</code></td>
+                <td>
+                    <code>event.text</code>.
+                    If you enable <code>optionalFieldOrNullGetters</code>, <code>event.textOrNull</code> returns
+                    <code>null</code> when <code>text</code> is inactive.
+                </td>
+            </tr>
+            <tr>
+                <td>Match <code>is Event.Payload.Text</code> in a <code>when</code> expression on <code>event.payload</code>.</td>
+                <td>
+                    Call <code>event.whenPayload(text = { it }, ...)</code> or match <code>EventPayloadCase.TEXT</code>
+                    in a <code>when</code> expression on <code>event.payload</code>.
+                </td>
+            </tr>
+            <tr>
+                <td><code>event.payload == null</code></td>
+                <td><code>event.payload == EventPayloadCase.NOT_SET</code></td>
+            </tr>
+        </table>
+        <p>
+            The generator emits <code>when&lt;Oneof&gt;</code> functions by default.
+            To disable them, set the protoc option <code>generateOneOfWhenFunctions</code>
+            or the Gradle option <code>rpc.protoc.buf.generate.oneOfWhenFunctions</code> to <code>false</code>.
+        </p>
+        <p>
+            The message's <code>toString()</code> prints only the active member of a <code>oneof</code>, such as <code>text=hi</code>.
+            <a href="grpc-generated-code.topic#grpc-oneof-fields">Generated oneof API</a>
+        </p>
+    </chapter>
+
+    <chapter title="Custom gRPC marshallers" id="custom-grpc-marshallers">
+        <p>
+            Replace <code>encode(value): Source</code> with <code>prepare(value): GrpcEncodedMessage</code>.
+            Replace <code>decode(source: Source)</code> with <code>decode(reader: GrpcMessageReader)</code>.
+        </p>
+        <p>
+            Use <code>StreamingGrpcMarshaller</code> if your encoding format needs a buffer to compute the message size.
+            Outside the gRPC runtime, use <code>encodeToByteArray</code>, <code>encodeToBuffer</code>,
+            <code>decodeFromByteArray</code>, or <code>decodeFromSource</code>.
+        </p>
+    </chapter>
+
+    <chapter title="Protobuf runtime" id="protobuf-runtime">
+        <p>
+            The Protobuf runtime uses pure Kotlin on all platforms.
+            On the JVM, <code>protobuf-lite</code> no longer depends on <code>protobuf-javalite</code>.
+            On Kotlin/Native, it no longer depends on the Protobuf shim.
+        </p>
+        <list>
+            <li>The encoder writes a lone surrogate in a string as <code>?</code>.</li>
+            <li>The decoder reads the entire message input.</li>
+            <li>
+                If a custom <code>GrpcMessageReader</code> reports an incorrect <code>remaining</code> value,
+                decoding fails with <code>ProtobufDecodingException</code>.
+            </li>
+            <li>
+                If a custom <code>GrpcMessageWriter</code> reports an incorrect <code>remaining</code> value,
+                encoding fails with <code>ProtobufEncodingException</code>.
+            </li>
+        </list>
+    </chapter>
+
+    <chapter title="gRPC client behavior" id="grpc-client-behavior">
+        <list>
+            <li>
+                Unary and server-streaming calls fail with <code>INTERNAL</code> if an interceptor sends
+                zero requests or more than one request.
+            </li>
+            <li>
+                Each collection of a response <code>Flow</code> gets its own copies of the call headers and options.
+                Interceptors operate on these copies.
+            </li>
+            <li>
+                Metadata keys are case-insensitive on the JVM. The client rejects empty names and the bare name <code>-bin</code>.
+            </li>
+            <li>On Kotlin/Native, the client calls <code>onHeaders</code> before it delivers the first response message.</li>
+        </list>
+    </chapter>
+</topic>

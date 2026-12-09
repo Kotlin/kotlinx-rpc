@@ -4,122 +4,27 @@ This page contains all changes throughout releases of the library.
 
 ## Unreleased
 
-### Migration from 0.11.0-grpc-190 {id=Migration_from_0.11.0-grpc-190_Unreleased}
+### Breaking changes {id=Breaking_changes_Unreleased}
 
-#### Oneof fields {id=Oneof_fields_Unreleased}
+* `GrpcServer` uses a coroutine-scoped lifecycle.
+* The Ktor `Application.grpc` function is now suspending.
+* The gRPC server supports the JVM only. This release removes Linux support from the gRPC client.
+* The gRPC client on Apple platforms has new OS and build requirements.
+* The Protobuf generator creates non-nullable message properties for `oneof` members.
+* Custom gRPC marshallers use a new encoding and decoding API.
+* Protobuf Gradle generation tasks and runtime packages have new names.
 
-The generated API for `oneof` declarations was changed. 
+[Migration guide for 0.11.0](https://kotlin.github.io/kotlinx-rpc/0-11-0.html)
 
-Every oneof member is now a flat, non-nullable property of the message with generated supporting declarations.
+### Features {id=Features_Unreleased}
 
-| Before | After |
-|---|---|
-| `payload = Event.Payload.Text("hi")` | `text = "hi"` |
-| `(e.payload as Event.Payload.Text).value` | `e.text` or `e.textOrNull` |
-| `when (val p = e.payload) { is Event.Payload.Text -> p.value }` | `e.whenPayload(text = { it }, ...)` or `when (e.payload) { EventPayloadCase.TEXT -> e.text }` |
-| `e.payload == null` | `e.payload == EventPayloadCase.NOT_SET` |
+* The Protobuf runtime uses pure Kotlin on all platforms.
+* The gRPC client on Apple platforms uses grpc-swift-2.
 
-`toString()` of a message now prints only the active member of a oneof, as `text=hi`.
-The new `generateOneOfWhenFunctions` protoc option (`rpc.protoc.buf.generate.oneOfWhenFunctions` in Gradle,
-default `true`) controls the `when<Oneof>` functions.
+### Fixes {id=Fixes_Unreleased}
 
-Read more in the docs: https://kotlin.github.io/kotlinx-rpc/grpc-generated-code.html#grpc-oneof-fields
-
-#### Custom gRPC marshallers {id=Custom_gRPC_marshallers_Unreleased}
-
-gRPC custom marshallers now implement `prepare(value): GrpcEncodedMessage` and
-`decode(reader: GrpcMessageReader)`. The previous `encode(value): Source` and
-`decode(source: Source)` methods have been removed. Use `StreamingGrpcMarshaller`
-for formats that need buffering to determine size, and the `encodeToByteArray`,
-`encodeToBuffer`, `decodeFromByteArray`, or `decodeFromSource` helpers outside
-a gRPC runtime. Regenerate protobuf code with the updated protoc plugin.
-
-#### gRPC client fixes {id=gRPC_client_fixes_Unreleased}
-
-* Unary and server-streaming calls fail with `INTERNAL` when an interceptor supplies no request or more than one.
-* Re-collecting a response `Flow` uses fresh copies of the call headers and options, so interceptors never mutate the caller's instances.
-* Metadata keys are case-insensitive on the JVM, and empty or bare `-bin` metadata names are rejected.
-* On Kotlin/Native, `onHeaders` is always delivered before the first response message.
-
-#### gRPC client on Apple platforms {id=gRPC_client_on_Apple_platforms_Unreleased}
-
-The gRPC clients on iOS, macOS, tvOS, and watchOS now use grpc-swift-2 with Network.framework instead of gRPC Core.
-Minimum platform versions: iOS 18, macOS 15, tvOS 18, watchOS 11. They also require Swift tools 6.3 or newer and Xcode linkage setup in the consuming app.
-
-Read more in the docs: https://kotlin.github.io/kotlinx-rpc/grpc-configuration.html#grpc-ios-xcode
-
-#### gRPC server lifecycle {id=gRPC_server_lifecycle_Unreleased}
-
-`GrpcServer` is a server definition now, not a running server. Its suspend function `serve` starts a server
-in the coroutine scope of the caller and returns after the server shuts down.
-The `GrpcServer` interface with `start`, `shutdown`, `shutdownNow`, and `awaitTermination` is removed.
-
-```kotlin
-GrpcServer.serve {
-    configuration {
-        port = 8080
-    }
-    services {
-        registerService<MyService> { MyServiceImpl() }
-    }
-}
-```
-
-| Before | After |
-|---|---|
-| `GrpcServer(8080) { ... }` | `GrpcServer { configuration { port = 8080 } }`. The default port is 50051. |
-| `GrpcServer(builder) { ... }` on the JVM | `GrpcServer(builderFactory = { createBuilder() }) { ... }`. Return a new grpc-java builder from the factory for each run. |
-| `credentials = ...`, `intercept(...)`, and the other options in the builder block | The same options in the `configuration { ... }` block |
-| `GrpcServer(8080, parentContext) { ... }` | Call `serve` in the coroutine context that the server must use. |
-| `server.start()`, then `server.awaitTermination()` | `GrpcServer.serve { ... }`, or `definition.serve { server -> ... }` to run code while the server runs |
-| `server.shutdown()` | Cancel the coroutine scope of `serve`, or pass a `GrpcServerShutdownSignal` to `serve` and call `shutdown()` on it. |
-| `server.shutdownNow()` | `shutdownSignal.shutdown(gracePeriod = Duration.ZERO)` |
-| `server.port` and `server.listenAddresses` | The same properties of the `RunningGrpcServer` that the block of `serve` gets |
-| `server.isShutdown`, `server.isTerminated` | Removed. `serve` returns after the server terminates. |
-| `server.registerService` and `server.deregisterService` on a built server | Removed. Register all services in the `services { ... }` block. |
-
-At shutdown, the server waits for active calls to finish, then cancels the calls that remain.
-The new `defaultGracePeriod` option sets the time that the server waits. The default is 30 seconds.
-
-With Ktor, `Application.grpc` is a suspend function that returns when the server listens:
-
-| Before | After |
-|---|---|
-| `grpc(port = PORT) { ... }` | `grpc { configuration { port = PORT } }` |
-| `application.attributes[GrpcServerKey]` | Removed. The server shuts down when the application stops. |
-
-Read more in the docs: https://kotlin.github.io/kotlinx-rpc/grpc-server.html
-
-#### gRPC server on Kotlin/Native {id=gRPC_server_on_Kotlin/Native_Unreleased}
-
-The gRPC server supports the JVM only. The `kotlinx-rpc-grpc-server` and
-`kotlinx-rpc-grpc-ktor-server` modules no longer publish Kotlin/Native artifacts.
-
-#### gRPC client on Linux {id=gRPC_client_on_Linux_Unreleased}
-
-The Linux targets `linuxX64` and `linuxArm64` are removed from the `kotlinx-rpc-grpc-core`,
-`kotlinx-rpc-grpc-client`, and `kotlinx-rpc-grpc-marshaller-kotlinx-serialization` modules.
-
-#### Protobuf Gradle tasks {id=Protobuf_Gradle_tasks_Unreleased}
-
-Replace `bufGenerate<SourceSet>` with `protobufGenerate<SourceSet>` in Gradle build scripts.
-In imports and type references, replace `BufGenerateTask` with `ProtobufGenerateTask`.
-
-#### Protobuf packages {id=Protobuf_packages_Unreleased}
-
-Replace `kotlinx.rpc.protobuf` with `kotlinx.protobuf` in Kotlin and Java imports.
-Replace `com.google.protobuf.kotlin` with `com.google.protobuf.kotlinx` for well-known types.
-Regenerate your Protobuf and gRPC sources with the updated protoc plugins.
-
-#### Protobuf runtime {id=Protobuf_runtime_Unreleased}
-
-The protobuf runtime is pure Kotlin on all platforms:
-
-* On the JVM, `protobuf-lite` doesn't depend on `protobuf-javalite`. On native, it doesn't depend on the protobuf native shim.
-* The encoder writes a lone surrogate in a string as `?` on all platforms.
-* The decoder reads the whole input of a message on all platforms.
-* If a custom `GrpcMessageReader` reports a wrong `remaining` value, decoding fails with `ProtobufDecodingException`.
-* If a custom `GrpcMessageWriter` reports a wrong `remaining` value, encoding fails with `ProtobufEncodingException`.
+* The gRPC client validates interceptor request counts and copies call headers and options for each response flow collection.
+* The gRPC client fixes metadata validation, JVM metadata key matching, and Kotlin/Native response header order.
 
 ## 0.11.0-grpc-190
 > Published 17 Sep 2026
