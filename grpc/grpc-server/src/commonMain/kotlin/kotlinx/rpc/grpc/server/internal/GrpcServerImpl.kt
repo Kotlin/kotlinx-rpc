@@ -46,14 +46,14 @@ private typealias ResponseType = Any
  * Runs a gRPC server until [block] completes, the coroutine scope gets cancelled,
  * or the [shutdownSignal] is triggered.
  *
- * The function will only return after the server has been shut down.
+ * The function will only return after the server has been shut down and all launched coroutines are completed.
  * During shutdown, this function is not cancellable.
  *
  * Cancellation and [block] completion will trigger a shutdown with the `defaultGracePeriod`
  * defined in the [config]. If multiple shutdown triggers occur, with the more recent one
  * being shorter than the previous, the shorter grace period will be used.
- * E.g. `shutdown(10.sec) -> delay(2.sec) -> shutdown(0.sec)` in some outer scope, using the [shutdownSignal]
- * will effectively result in a grace period of 2 seconds.
+ * E.g. `shutdown(10.seconds) -> delay(2.seconds) -> shutdown(0.seconds)` in some outer scope,
+ * using the [shutdownSignal] will effectively result in a grace period of 2 seconds.
  *
  * If the [block] throws an exception, it will be propagated to the caller of this function (after shutdown).
  */

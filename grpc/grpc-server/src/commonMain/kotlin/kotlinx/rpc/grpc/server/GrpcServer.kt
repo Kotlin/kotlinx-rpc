@@ -13,29 +13,12 @@ import kotlinx.rpc.grpc.server.internal.serveGrpcServer
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 
 /**
- * A gRPC server definition to start a new gRPC server in a coroutine scoped manner.
+ * A gRPC server definition with configuration and service registrations.
+ *
+ * Use `GrpcServer.serve { }` to configure and run a server in the current coroutine scope.
+ * Scope cancellation or a [GrpcServerShutdownSignal] starts shutdown.
  *
  * ```kotlin
- * val serverDef = GrpcServer {
- *     configuration {
- *         port = 50051
- *         defaultGracePeriod = 30.seconds
- *     }
- *     services {
- *         registerService<UserService> { UserServiceImpl() }
- *     }
- * }
- *
- * serverDef.serve { server ->
- *     println("Server running on port ${server.port}")
- *     awaitCancellation()
- * }
- * ```
- *
- * The `GrpcServer.serve { }` companion function serves a gRPC server in the current scope
- * and awaits scope cancellation.
- * ```kotlin
- * // Starts a gRPC server and awaits scope cancellation
  * GrpcServer.serve {
  *     configuration {
  *         port = 50051
@@ -44,6 +27,23 @@ import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
  *     services {
  *         registerService<UserService> { UserServiceImpl() }
  *     }
+ * }
+ * ```
+ *
+ * To run code after the server starts, use the `serve` instance function.
+ * The function passes a [RunningGrpcServer] to the block so you can read the port.
+ *
+ * ```kotlin
+ * GrpcServer {
+ *     configuration {
+ *         port = null
+ *     }
+ *     services {
+ *         registerService<UserService> { UserServiceImpl() }
+ *     }
+ * }.serve { server ->
+ *     println("Server running on port ${server.port}")
+ *     awaitCancellation()
  * }
  * ```
  *
@@ -63,7 +63,7 @@ import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
  *
  * A shutdown can be triggered multiple times. If a new shutdown trigger defines a grace period that is
  * shorter than the remaining grace period of the ongoing shutdown, the new grace period is used.
- * E.g. `shutdown(10.sec) -> delay(2.sec) -> shutdown(0.sec)` will effectively result in a grace period of 2 seconds.
+ * E.g. `shutdown(10.seconds) -> delay(2.seconds) -> shutdown(0.seconds)` will effectively result in a grace period of 2 seconds.
  * This is also the case for default grace period, i.e. if a trigger with the default grace period is shorter
  * than the remaining one of the ongoing shutdown, it will use the default grace period.
  *
@@ -93,27 +93,9 @@ public class GrpcServer internal constructor(
 ) {
 
     /**
-     * Constructs a gRPC server definition which can be used to start a new gRPC server in a coroutine scoped manner.
+     * Builds a server definition for the `serve { server -> ... }` instance function.
      *
-     * ```kotlin
-     * val serverDef = GrpcServer {
-     *     configuration {
-     *         port = 50051
-     *         defaultGracePeriod = 30.seconds
-     *     }
-     *     services {
-     *         registerService<UserService> { UserServiceImpl() }
-     *     }
-     * }
-     *
-     * serverDef.serve { server ->
-     *     println("Server running on port ${server.port}")
-     *     awaitCancellation()
-     * }
-     * ```
-     *
-     * @param builder The builder lambda to define the gRPC server configuration and services,
-     * such as port, credentials, interceptors and marshallers.
+     * @param builder Configures the server and registers its services.
      */
     public constructor(builder: GrpcServerBuilder.() -> Unit)
         : this(GrpcServerBuilder().apply(builder))
@@ -132,7 +114,7 @@ public class GrpcServer internal constructor(
      * Cancellation and [block] completion will trigger a shutdown with the `defaultGracePeriod`
      * defined in the [GrpcServer]. If multiple shutdown triggers occur, with the more recent one
      * being shorter than the previous, the shorter grace period will be used.
-     * E.g. `shutdown(10.sec) -> delay(2.sec) -> shutdown(0.sec)` will effectively result
+     * E.g. `shutdown(10.seconds) -> delay(2.seconds) -> shutdown(0.seconds)` will effectively result
      * in a grace period of 2 seconds.
      *
      * If the server fails to start, the function throws the exception.
@@ -151,7 +133,7 @@ public class GrpcServer internal constructor(
     }
 
     /**
-     * Runs a server without a separate [GrpcServer] definition.
+     * Configures and runs a gRPC server in a single call.
      */
     public companion object {
         /**
@@ -208,7 +190,7 @@ public class GrpcServerBuilder {
      * Registers the services of the server. A second call replaces the block of the first call.
      *
      * ```kt
-     * GrpcServer {
+     * GrpcServer.serve {
      *     services {
      *         registerService<MyService> { MyServiceImpl() }
      *         registerService<MyOtherService> { MyOtherServiceImpl() }

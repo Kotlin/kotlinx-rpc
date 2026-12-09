@@ -10,46 +10,49 @@
        title="Server" id="grpc-server">
 
     <p>
-        A <code>GrpcServer</code> definition holds the server configuration and service registrations.
-        Each call to <code>serve</code> starts a new server and suspends until
-        <a anchor="grpc-server-shutdown">shutdown</a> completes.
-    </p>
-    <p>
-        To run code after the server starts, call <code>serve</code> on the definition.
-        The function passes a <code>RunningGrpcServer</code> to the block.
-        The server starts shutting down when the block completes.
+        Use <code>GrpcServer.serve { ... }</code> to configure and run a gRPC server in the current coroutine scope.
     </p>
     <code-block lang="Kotlin">
-        val definition = GrpcServer {
+        GrpcServer.serve {
             configuration {
                 port = 50051
+                defaultGracePeriod = 30.seconds
             }
             services {
                 registerService&lt;ImageRecognizer&gt; { ImageRecognizerImpl() }
                 registerService&lt;EchoService&gt; { EchoServiceImpl() }
             }
         }
+    </code-block>
+    <p>
+        <code>defaultGracePeriod</code> sets how long the server waits for active RPCs to finish during shutdown.
+    </p>
+    <p>
+        Scope cancellation or a <a anchor="grpc-server-shutdown-signal">shutdown signal</a> starts shutdown.
+        Each call to <code>serve</code> starts a new server and suspends until
+        <a anchor="grpc-server-shutdown">shutdown</a> completes.
+    </p>
 
-        definition.serve { server ->
-            println("Server running on port ${server.port}")
-            awaitCancellation()
-        }
-    </code-block>
-    <p>
-        To configure and start a server in one call, pass the builder block directly to
-        <code>GrpcServer.serve</code>.
-    </p>
-    <code-block lang="Kotlin">
-        GrpcServer.serve {
-            services {
-                registerService&lt;EchoService&gt; { EchoServiceImpl() }
+    <chapter title="Advanced usage" id="grpc-server-advanced-usage">
+        <p>
+            To run code after the server starts, use the <code>serve</code> instance function.
+            The function passes a <code>RunningGrpcServer</code> to the block.
+            When the block completes, the server starts to shut down.
+        </p>
+        <code-block lang="Kotlin">
+            GrpcServer {
+                configuration {
+                    port = null
+                }
+                services {
+                    registerService&lt;EchoService&gt; { EchoServiceImpl() }
+                }
+            }.serve { server ->
+                println("Server running on port ${server.port}")
+                awaitCancellation()
             }
-        }
-    </code-block>
-    <p>
-        The builder block runs before the server starts. The server runs until the caller's coroutine scope
-        is cancelled or a <a anchor="grpc-server-shutdown-signal">shutdown signal</a> triggers.
-    </p>
+        </code-block>
+    </chapter>
 
     <chapter title="Configuration" id="grpc-server-configuration">
         <p>
