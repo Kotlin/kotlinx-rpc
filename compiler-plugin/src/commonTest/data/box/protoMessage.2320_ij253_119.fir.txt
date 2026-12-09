@@ -2,7 +2,7 @@ FILE: module_main_protoMessage.kt
     @FILE:R|kotlin/OptIn|(markerClass = vararg(<getClass>(Q|kotlinx/rpc/internal/utils/InternalRpcApi|), <getClass>(Q|kotlinx/rpc/internal/utils/ExperimentalRpcApi|)))
     package test.my_message
 
-    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage : R|kotlin/Any| {
+    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage : R|kotlin/Any|, R|kotlinx/rpc/protobuf/GeneratedProto| {
         public abstract val field: R|kotlin/Int|
             public get(): R|kotlin/Int|
 

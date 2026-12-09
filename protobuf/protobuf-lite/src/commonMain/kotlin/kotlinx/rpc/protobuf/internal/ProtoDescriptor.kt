@@ -6,6 +6,7 @@ package kotlinx.rpc.protobuf.internal
 
 import kotlinx.rpc.internal.internalRpcError
 import kotlinx.rpc.internal.utils.InternalRpcApi
+import kotlinx.rpc.protobuf.GeneratedProto
 import kotlin.reflect.KClass
 import kotlin.reflect.KType
 
@@ -20,16 +21,16 @@ public expect annotation class WithProtoDescriptor(
 )
 
 @InternalRpcApi
-public interface ProtoDescriptor<@GeneratedProtoMessage Message: Any> {
+public interface ProtoDescriptor<Message: GeneratedProto> {
     public val fullName: String
 }
 
 @InternalRpcApi
-public inline fun <@GeneratedProtoMessage reified T : Any> protoDescriptorOf(): ProtoDescriptor<T> =
+public inline fun <reified T : GeneratedProto> protoDescriptorOf(): ProtoDescriptor<T> =
     protoDescriptorOf(T::class)
 
 @InternalRpcApi
-public fun <@GeneratedProtoMessage T: Any> protoDescriptorOf(kType: KType): ProtoDescriptor<T> {
+public fun <T: GeneratedProto> protoDescriptorOf(kType: KType): ProtoDescriptor<T> {
     val classifier = kType.classifier ?: error("Expected denotable type, found $kType")
     val classifierClass = classifier as? KClass<*> ?: error("Expected class type, found $kType")
 
@@ -38,7 +39,7 @@ public fun <@GeneratedProtoMessage T: Any> protoDescriptorOf(kType: KType): Prot
 }
 
 @InternalRpcApi
-public fun <@GeneratedProtoMessage T: Any> protoDescriptorOf(clazz: KClass<T>): ProtoDescriptor<T> {
+public fun <T: GeneratedProto> protoDescriptorOf(clazz: KClass<T>): ProtoDescriptor<T> {
     val maybeDescriptor = findProtoDescriptorOf(clazz)
         ?: internalRpcError("Unable to find a proto descriptor of the $clazz. " +
             "Check that you have applied the “kotlinx.rpc” plugin to your build module.")
@@ -51,5 +52,5 @@ public fun <@GeneratedProtoMessage T: Any> protoDescriptorOf(clazz: KClass<T>): 
                 "instead found $maybeDescriptor of the class ${maybeDescriptor::class}")
 }
 
-internal expect fun <@GeneratedProtoMessage T: Any> findProtoDescriptorOf(kClass: KClass<T>): Any?
+internal expect fun <T: GeneratedProto> findProtoDescriptorOf(kClass: KClass<T>): Any?
 

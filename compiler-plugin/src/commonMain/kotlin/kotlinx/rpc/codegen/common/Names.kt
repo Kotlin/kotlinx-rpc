@@ -16,9 +16,7 @@ object RpcClassId {
     val grpcMethodAnnotation = ClassId(FqName("kotlinx.rpc.grpc.annotations"), Name.identifier("Grpc.Method"))
     val withGrpcMarshallerAnnotation = ClassId(FqName("kotlinx.rpc.grpc.marshaller"), Name.identifier("WithGrpcMarshaller"))
     val grpcMarshaller = ClassId(FqName("kotlinx.rpc.grpc.marshaller"), Name.identifier("GrpcMarshaller"))
-
-    // TODO: Remove
-    val checkedTypeAnnotation = ClassId(FqName("kotlinx.rpc.annotations"), Name.identifier("CheckedTypeAnnotation"))
+    val hasGrpcMarshaller = ClassId(FqName("kotlinx.rpc.grpc.marshaller"), Name.identifier("HasGrpcMarshaller"))
 
     val serializableAnnotation = ClassId(FqName("kotlinx.serialization"), Name.identifier("Serializable"))
     val serializationTransient = ClassId.topLevel(FqName("kotlinx.serialization.Transient"))
@@ -39,8 +37,6 @@ object RpcClassId {
 object RpcNames {
     val SERVICE_STUB_NAME: Name = Name.identifier("\$rpcServiceStub")
 
-    val CHECK_FOR_ARGUMENT_NAME = Name.identifier("checkFor")
-
     val SERVICE_DESCRIPTOR_PROPERTY_NAME: Name = Name.identifier("descriptor")
     val SERVICE_FACTORY_PROPERTY_NAME: Name = Name.identifier("factory")
 
@@ -49,6 +45,7 @@ object RpcNames {
 
 object ProtoClassId {
     val protoMessageAnnotation = ClassId(FqName("kotlinx.rpc.protobuf.internal"), Name.identifier("GeneratedProtoMessage"))
+    val generatedProto = ClassId(FqName("kotlinx.rpc.protobuf"), Name.identifier("GeneratedProto"))
     val protoOneOfsAnnotation = ClassId(FqName("kotlinx.rpc.protobuf.internal"), Name.identifier("GeneratedProtoOneOfs"))
     val protoDescriptor = ClassId(FqName("kotlinx.rpc.protobuf.internal"), Name.identifier("ProtoDescriptor"))
     val ClassId.builderClassId: ClassId get() = createNestedClassId(ProtoNames.MESSAGE_BUILDER_NAME)

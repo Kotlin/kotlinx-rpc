@@ -2,7 +2,6 @@ public abstract interface annotation class kotlinx/rpc/RpcDangerousApi : java/la
 }
 
 public class kotlinx/rpc/RpcExtension {
-	public final fun getAnnotationTypeSafetyEnabled ()Lorg/gradle/api/provider/Provider;
 	public final fun getProtoc ()Lorg/gradle/api/provider/Provider;
 	public final fun getStrict ()Lkotlinx/rpc/RpcStrictModeExtension;
 	public final fun protoc (Lorg/gradle/api/Action;)V

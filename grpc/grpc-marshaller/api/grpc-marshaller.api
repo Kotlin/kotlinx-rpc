@@ -81,7 +81,7 @@ public final class kotlinx/rpc/grpc/marshaller/GrpcMessageWriter$DefaultImpls {
 	public static synthetic fun write$default (Lkotlinx/rpc/grpc/marshaller/GrpcMessageWriter;[BIIILjava/lang/Object;)V
 }
 
-public abstract interface annotation class kotlinx/rpc/grpc/marshaller/HasWithGrpcMarshaller : java/lang/annotation/Annotation {
+public abstract interface class kotlinx/rpc/grpc/marshaller/HasGrpcMarshaller {
 }
 
 public abstract class kotlinx/rpc/grpc/marshaller/StreamingGrpcMarshaller : kotlinx/rpc/grpc/marshaller/GrpcMarshaller {

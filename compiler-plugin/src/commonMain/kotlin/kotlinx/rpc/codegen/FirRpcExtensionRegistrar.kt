@@ -19,8 +19,10 @@ class FirRpcExtensionRegistrar(private val configuration: CompilerConfiguration)
 
         +DGFactory { FirRpcServiceGenerator(it, logger) }
         +DGFactory { FirProtobufMessageGenerator(it, logger) }
-        +CFactory { FirRpcAdditionalCheckers(it, configuration) }
+        +CFactory { FirRpcAdditionalCheckers(it) }
         +SCFactory { FirSerializablePropertiesProvider(it) }
         +SGFactory { FirRpcServiceSuperTypeExtension(it) }
+        +SGFactory { FirGrpcMarshallerSuperTypeExtension(it) }
+        +SGFactory { FirGeneratedProtoMessageSuperTypeExtension(it) }
     }
 }

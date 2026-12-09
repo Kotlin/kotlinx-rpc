@@ -6,12 +6,14 @@
 // - Show declarations: true
 
 // Library unique name: <org.jetbrains.kotlinx:protobuf-lite>
-abstract interface <#A: kotlin/Any, #B: kotlin/Any> kotlinx.rpc.protobuf/ProtoExtensionDescriptor { // kotlinx.rpc.protobuf/ProtoExtensionDescriptor|null[0]
+abstract interface <#A: kotlinx.rpc.protobuf/GeneratedProto, #B: kotlin/Any> kotlinx.rpc.protobuf/ProtoExtensionDescriptor { // kotlinx.rpc.protobuf/ProtoExtensionDescriptor|null[0]
     abstract val fieldNumber // kotlinx.rpc.protobuf/ProtoExtensionDescriptor.fieldNumber|{}fieldNumber[0]
         abstract fun <get-fieldNumber>(): kotlin/Int // kotlinx.rpc.protobuf/ProtoExtensionDescriptor.fieldNumber.<get-fieldNumber>|<get-fieldNumber>(){}[0]
     abstract val messageType // kotlinx.rpc.protobuf/ProtoExtensionDescriptor.messageType|{}messageType[0]
         abstract fun <get-messageType>(): kotlin.reflect/KClass<#A> // kotlinx.rpc.protobuf/ProtoExtensionDescriptor.messageType.<get-messageType>|<get-messageType>(){}[0]
 }
+
+abstract interface kotlinx.rpc.protobuf/GeneratedProto : kotlinx.rpc.grpc.marshaller/HasGrpcMarshaller // kotlinx.rpc.protobuf/GeneratedProto|null[0]
 
 final class kotlinx.rpc.protobuf/ProtoConfig : kotlinx.rpc.grpc.marshaller/GrpcMarshallerConfig { // kotlinx.rpc.protobuf/ProtoConfig|null[0]
     final val discardUnknownFields // kotlinx.rpc.protobuf/ProtoConfig.discardUnknownFields|{}discardUnknownFields[0]
@@ -45,7 +47,7 @@ final class kotlinx.rpc.protobuf/ProtoConfig : kotlinx.rpc.grpc.marshaller/GrpcM
 }
 
 final class kotlinx.rpc.protobuf/ProtoExtensionRegistry { // kotlinx.rpc.protobuf/ProtoExtensionRegistry|null[0]
-    final fun <#A1: kotlin/Any> getAllExtensionsForMessage(kotlin.reflect/KClass<#A1>): kotlin.collections/Map<kotlin/Int, kotlinx.rpc.protobuf/ProtoExtensionDescriptor<#A1, *>> // kotlinx.rpc.protobuf/ProtoExtensionRegistry.getAllExtensionsForMessage|getAllExtensionsForMessage(kotlin.reflect.KClass<0:0>){0§<kotlin.Any>}[0]
+    final fun <#A1: kotlinx.rpc.protobuf/GeneratedProto> getAllExtensionsForMessage(kotlin.reflect/KClass<#A1>): kotlin.collections/Map<kotlin/Int, kotlinx.rpc.protobuf/ProtoExtensionDescriptor<#A1, *>> // kotlinx.rpc.protobuf/ProtoExtensionRegistry.getAllExtensionsForMessage|getAllExtensionsForMessage(kotlin.reflect.KClass<0:0>){0§<kotlinx.rpc.protobuf.GeneratedProto>}[0]
 
     final inner class Builder { // kotlinx.rpc.protobuf/ProtoExtensionRegistry.Builder|null[0]
         constructor <init>() // kotlinx.rpc.protobuf/ProtoExtensionRegistry.Builder.<init>|<init>(){}[0]

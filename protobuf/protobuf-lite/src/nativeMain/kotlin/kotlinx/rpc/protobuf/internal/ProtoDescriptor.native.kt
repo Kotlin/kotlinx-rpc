@@ -5,6 +5,7 @@
 package kotlinx.rpc.protobuf.internal
 
 import kotlinx.rpc.internal.utils.InternalRpcApi
+import kotlinx.rpc.protobuf.GeneratedProto
 import kotlin.reflect.AssociatedObjectKey
 import kotlin.reflect.ExperimentalAssociatedObjects
 import kotlin.reflect.KClass
@@ -20,6 +21,6 @@ public actual annotation class WithProtoDescriptor(
 )
 
 @OptIn(ExperimentalAssociatedObjects::class)
-internal actual fun <@GeneratedProtoMessage T : Any> findProtoDescriptorOf(kClass: KClass<T>): Any? {
+internal actual fun <T : GeneratedProto> findProtoDescriptorOf(kClass: KClass<T>): Any? {
     return kClass.findAssociatedObject<WithProtoDescriptor>()
 }

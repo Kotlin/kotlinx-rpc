@@ -1,7 +1,7 @@
 FILE fqName:<root> fileName:/grpc.kt
   annotations:
     OptIn(markerClass = [ExperimentalRpcApi::class, InternalRpcApi::class] type=kotlin.Array<out kotlin.reflect.KClass<out kotlin.Annotation>> varargElementType=kotlin.reflect.KClass<out kotlin.Annotation>)
-  CLASS CLASS name:Custom modality:FINAL visibility:public superTypes:[kotlin.Any]
+  CLASS CLASS name:Custom modality:FINAL visibility:public superTypes:[kotlin.Any; kotlinx.rpc.grpc.marshaller.HasGrpcMarshaller]
     annotations:
       WithGrpcMarshaller(marshaller = Companion::class)
     thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:<root>.Custom
@@ -57,20 +57,23 @@ FILE fqName:<root> fileName:/grpc.kt
       VALUE_PARAMETER kind:Regular name:content index:0 type:kotlin.String
       BLOCK_BODY
         DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
-        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:Custom modality:FINAL visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:Custom modality:FINAL visibility:public superTypes:[kotlin.Any; kotlinx.rpc.grpc.marshaller.HasGrpcMarshaller]' type=kotlin.Unit
     FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
       VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
       VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
       overridden:
         public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlinx.rpc.grpc.marshaller.HasGrpcMarshaller
     FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
       VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
       overridden:
         public open fun hashCode (): kotlin.Int declared in kotlin.Any
+        public open fun hashCode (): kotlin.Int declared in kotlinx.rpc.grpc.marshaller.HasGrpcMarshaller
     FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
       VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
       overridden:
         public open fun toString (): kotlin.String declared in kotlin.Any
+        public open fun toString (): kotlin.String declared in kotlinx.rpc.grpc.marshaller.HasGrpcMarshaller
   CLASS INTERFACE name:BoxService modality:ABSTRACT visibility:public superTypes:[kotlin.Any; kotlinx.rpc.RpcService<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>]
     annotations:
       Grpc(protoPackage = <null>, protoServiceName = <null>)

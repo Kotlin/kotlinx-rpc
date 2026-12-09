@@ -1,6 +1,6 @@
 FILE: module_main_protoMessage.kt
     @FILE:R|kotlin/OptIn|(markerClass = vararg(<getClass>(Q|kotlinx/rpc/internal/utils/InternalRpcApi|), <getClass>(Q|kotlinx/rpc/internal/utils/ExperimentalRpcApi|)) [evaluated = vararg(<getClass>(Q|kotlinx/rpc/internal/utils/InternalRpcApi|), <getClass>(Q|kotlinx/rpc/internal/utils/ExperimentalRpcApi|))])
-    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage1 : R|kotlin/Any| {
+    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage1 : R|kotlin/Any|, R|kotlinx/rpc/protobuf/GeneratedProto| {
         public final companion object Companion : R|kotlin/Any| {
             public final operator fun invoke(body: R|MyMessage1.Builder.() -> kotlin/Unit|): R|MyMessage1|
 
@@ -41,7 +41,7 @@ FILE: module_main_protoMessage.kt
         }
 
     }
-    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage9 : R|kotlin/Any| {
+    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage9 : R|kotlin/Any|, R|kotlinx/rpc/protobuf/GeneratedProto| {
         public final companion object Companion : R|kotlin/Any| {
             public final operator fun invoke(body: R|MyMessage9.Builder.() -> kotlin/Unit|): R|MyMessage9|
 
@@ -82,7 +82,7 @@ FILE: module_main_protoMessage.kt
         }
 
     }
-    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public open class MyMessage2 : R|kotlin/Any| {
+    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public open class MyMessage2 : R|kotlin/Any|, R|kotlinx/rpc/protobuf/GeneratedProto| {
         public constructor(): R|MyMessage2| {
             super<R|kotlin/Any|>()
         }
@@ -119,7 +119,7 @@ FILE: module_main_protoMessage.kt
         }
 
     }
-    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage3 : R|kotlin/Any| {
+    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage3 : R|kotlin/Any|, R|kotlinx/rpc/protobuf/GeneratedProto| {
         public final companion object Companion : R|kotlin/Any| {
             public final operator fun invoke(body: R|MyMessage3.Builder.() -> kotlin/Unit|): R|MyMessage3|
 
@@ -129,7 +129,7 @@ FILE: module_main_protoMessage.kt
         }
 
     }
-    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage4 : R|kotlin/Any| {
+    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage4 : R|kotlin/Any|, R|kotlinx/rpc/protobuf/GeneratedProto| {
         public final companion object Companion : R|kotlin/Any| {
             public final operator fun invoke(body: R|MyMessage4.Builder.() -> kotlin/Unit|): R|MyMessage4|
 
@@ -160,7 +160,7 @@ FILE: module_main_protoMessage.kt
         }
 
     }
-    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage5 : R|kotlin/Any| {
+    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage5 : R|kotlin/Any|, R|kotlinx/rpc/protobuf/GeneratedProto| {
         public final companion object Companion : R|kotlin/Any| {
             public final operator fun invoke(body: R|MyMessage5.Builder.() -> kotlin/Unit|): R|MyMessage5|
 
@@ -201,7 +201,7 @@ FILE: module_main_protoMessage.kt
         }
 
     }
-    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage6 : R|kotlin/Any| {
+    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage6 : R|kotlin/Any|, R|kotlinx/rpc/protobuf/GeneratedProto| {
         public final companion object Companion : R|kotlin/Any| {
             public final operator fun invoke(body: R|MyMessage6.Builder.() -> kotlin/Unit|): R|MyMessage6|
 
@@ -239,7 +239,7 @@ FILE: module_main_protoMessage.kt
         }
 
     }
-    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage7 : R|kotlin/Any| {
+    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage7 : R|kotlin/Any|, R|kotlinx/rpc/protobuf/GeneratedProto| {
         public final companion object Companion : R|kotlin/Any| {
             public final operator fun invoke(body: R|MyMessage7.Builder.() -> kotlin/Unit|): R|MyMessage7|
 
@@ -272,7 +272,7 @@ FILE: module_main_protoMessage.kt
         }
 
     }
-    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage8 : R|kotlin/Any| {
+    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage8 : R|kotlin/Any|, R|kotlinx/rpc/protobuf/GeneratedProto| {
         public final companion object Companion : R|kotlin/Any| {
             public final operator fun invoke(body: R|MyMessage8.Builder.() -> kotlin/Unit|): R|MyMessage8|
 

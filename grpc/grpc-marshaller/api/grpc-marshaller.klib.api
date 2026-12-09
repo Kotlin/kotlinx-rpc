@@ -6,10 +6,6 @@
 // - Show declarations: true
 
 // Library unique name: <org.jetbrains.kotlinx:grpc-marshaller>
-open annotation class kotlinx.rpc.grpc.marshaller/HasWithGrpcMarshaller : kotlin/Annotation { // kotlinx.rpc.grpc.marshaller/HasWithGrpcMarshaller|null[0]
-    constructor <init>() // kotlinx.rpc.grpc.marshaller/HasWithGrpcMarshaller.<init>|<init>(){}[0]
-}
-
 open annotation class kotlinx.rpc.grpc.marshaller/WithGrpcMarshaller : kotlin/Annotation { // kotlinx.rpc.grpc.marshaller/WithGrpcMarshaller|null[0]
     constructor <init>(kotlin.reflect/KClass<out kotlinx.rpc.grpc.marshaller/GrpcMarshaller<*>>) // kotlinx.rpc.grpc.marshaller/WithGrpcMarshaller.<init>|<init>(kotlin.reflect.KClass<out|kotlinx.rpc.grpc.marshaller.GrpcMarshaller<*>>){}[0]
 
@@ -65,6 +61,8 @@ abstract interface kotlinx.rpc.grpc.marshaller/GrpcMessageWriter { // kotlinx.rp
     abstract fun writeByte(kotlin/Byte) // kotlinx.rpc.grpc.marshaller/GrpcMessageWriter.writeByte|writeByte(kotlin.Byte){}[0]
 }
 
+abstract interface kotlinx.rpc.grpc.marshaller/HasGrpcMarshaller // kotlinx.rpc.grpc.marshaller/HasGrpcMarshaller|null[0]
+
 abstract class <#A: kotlin/Any?> kotlinx.rpc.grpc.marshaller/StreamingGrpcMarshaller : kotlinx.rpc.grpc.marshaller/GrpcMarshaller<#A> { // kotlinx.rpc.grpc.marshaller/StreamingGrpcMarshaller|null[0]
     constructor <init>() // kotlinx.rpc.grpc.marshaller/StreamingGrpcMarshaller.<init>|<init>(){}[0]
 
@@ -79,10 +77,10 @@ final object kotlinx.rpc.grpc.marshaller/GrpcEmptyMarshallerResolver : kotlinx.r
 }
 
 final fun (kotlinx.rpc.grpc.marshaller/GrpcMarshallerResolver).kotlinx.rpc.grpc.marshaller/plus(kotlinx.rpc.grpc.marshaller/GrpcMarshallerResolver): kotlinx.rpc.grpc.marshaller/GrpcMarshallerResolver // kotlinx.rpc.grpc.marshaller/plus|plus@kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver(kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver){}[0]
-final fun <#A: kotlin/Any> kotlinx.rpc.grpc.marshaller/grpcMarshallerOf(kotlin.reflect/KClass<#A>, kotlinx.rpc.grpc.marshaller/GrpcMarshallerConfig? = ...): kotlinx.rpc.grpc.marshaller/GrpcMarshaller<#A> // kotlinx.rpc.grpc.marshaller/grpcMarshallerOf|grpcMarshallerOf(kotlin.reflect.KClass<0:0>;kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?){0§<kotlin.Any>}[0]
-final fun <#A: kotlin/Any> kotlinx.rpc.grpc.marshaller/grpcMarshallerOf(kotlin.reflect/KType, kotlinx.rpc.grpc.marshaller/GrpcMarshallerConfig? = ...): kotlinx.rpc.grpc.marshaller/GrpcMarshaller<#A> // kotlinx.rpc.grpc.marshaller/grpcMarshallerOf|grpcMarshallerOf(kotlin.reflect.KType;kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?){0§<kotlin.Any>}[0]
 final fun <#A: kotlin/Any?> (kotlinx.rpc.grpc.marshaller/GrpcMarshaller<#A>).kotlinx.rpc.grpc.marshaller/decodeFromByteArray(kotlin/ByteArray, kotlinx.rpc.grpc.marshaller/GrpcMarshallerConfig? = ...): #A // kotlinx.rpc.grpc.marshaller/decodeFromByteArray|decodeFromByteArray@kotlinx.rpc.grpc.marshaller.GrpcMarshaller<0:0>(kotlin.ByteArray;kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?){0§<kotlin.Any?>}[0]
 final fun <#A: kotlin/Any?> (kotlinx.rpc.grpc.marshaller/GrpcMarshaller<#A>).kotlinx.rpc.grpc.marshaller/decodeFromSource(kotlinx.io/Source, kotlinx.rpc.grpc.marshaller/GrpcMarshallerConfig? = ...): #A // kotlinx.rpc.grpc.marshaller/decodeFromSource|decodeFromSource@kotlinx.rpc.grpc.marshaller.GrpcMarshaller<0:0>(kotlinx.io.Source;kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?){0§<kotlin.Any?>}[0]
 final fun <#A: kotlin/Any?> (kotlinx.rpc.grpc.marshaller/GrpcMarshaller<#A>).kotlinx.rpc.grpc.marshaller/encodeToBuffer(#A, kotlinx.rpc.grpc.marshaller/GrpcMarshallerConfig? = ...): kotlinx.io/Buffer // kotlinx.rpc.grpc.marshaller/encodeToBuffer|encodeToBuffer@kotlinx.rpc.grpc.marshaller.GrpcMarshaller<0:0>(0:0;kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?){0§<kotlin.Any?>}[0]
 final fun <#A: kotlin/Any?> (kotlinx.rpc.grpc.marshaller/GrpcMarshaller<#A>).kotlinx.rpc.grpc.marshaller/encodeToByteArray(#A, kotlinx.rpc.grpc.marshaller/GrpcMarshallerConfig? = ...): kotlin/ByteArray // kotlinx.rpc.grpc.marshaller/encodeToByteArray|encodeToByteArray@kotlinx.rpc.grpc.marshaller.GrpcMarshaller<0:0>(0:0;kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?){0§<kotlin.Any?>}[0]
-final inline fun <#A: reified kotlin/Any> kotlinx.rpc.grpc.marshaller/grpcMarshallerOf(kotlinx.rpc.grpc.marshaller/GrpcMarshallerConfig? = ...): kotlinx.rpc.grpc.marshaller/GrpcMarshaller<#A> // kotlinx.rpc.grpc.marshaller/grpcMarshallerOf|grpcMarshallerOf(kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?){0§<kotlin.Any>}[0]
+final fun <#A: kotlinx.rpc.grpc.marshaller/HasGrpcMarshaller> kotlinx.rpc.grpc.marshaller/grpcMarshallerOf(kotlin.reflect/KClass<#A>, kotlinx.rpc.grpc.marshaller/GrpcMarshallerConfig? = ...): kotlinx.rpc.grpc.marshaller/GrpcMarshaller<#A> // kotlinx.rpc.grpc.marshaller/grpcMarshallerOf|grpcMarshallerOf(kotlin.reflect.KClass<0:0>;kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?){0§<kotlinx.rpc.grpc.marshaller.HasGrpcMarshaller>}[0]
+final fun <#A: kotlinx.rpc.grpc.marshaller/HasGrpcMarshaller> kotlinx.rpc.grpc.marshaller/grpcMarshallerOf(kotlin.reflect/KType, kotlinx.rpc.grpc.marshaller/GrpcMarshallerConfig? = ...): kotlinx.rpc.grpc.marshaller/GrpcMarshaller<#A> // kotlinx.rpc.grpc.marshaller/grpcMarshallerOf|grpcMarshallerOf(kotlin.reflect.KType;kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?){0§<kotlinx.rpc.grpc.marshaller.HasGrpcMarshaller>}[0]
+final inline fun <#A: reified kotlinx.rpc.grpc.marshaller/HasGrpcMarshaller> kotlinx.rpc.grpc.marshaller/grpcMarshallerOf(kotlinx.rpc.grpc.marshaller/GrpcMarshallerConfig? = ...): kotlinx.rpc.grpc.marshaller/GrpcMarshaller<#A> // kotlinx.rpc.grpc.marshaller/grpcMarshallerOf|grpcMarshallerOf(kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?){0§<kotlinx.rpc.grpc.marshaller.HasGrpcMarshaller>}[0]
