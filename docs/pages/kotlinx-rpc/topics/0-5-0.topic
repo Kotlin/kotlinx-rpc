@@ -11,7 +11,7 @@
 
     <chapter title="Annotation type-safety" id="annotation-type-safety">
         <p>
-            This release introduces <a href="annotation-type-safety.topic">annotation type-safety</a>.
+            This release introduces annotation type-safety.
             As a result, some code that previously compiled successfully may now produce errors:
         </p>
         <code-block lang="Kotlin">

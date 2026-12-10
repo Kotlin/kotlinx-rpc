@@ -23,7 +23,7 @@
                 val innerFlow: Flow&lt;Int&gt;
             )
 
-            @Rpc
+            @Krpc
             interface MyService {
                 fun sendStream(stream: Flow&lt;Int&gt;): Flow&lt;String&gt;
 
@@ -43,7 +43,7 @@
                 val innerFlow: Flow&lt;Int&gt;
             )
 
-            @Rpc
+            @Krpc
             interface MyService {
                 fun serverStream(): Flow&lt;String&gt; // ok
                 suspend fun serverStream(): Flow&lt;String&gt; // not ok

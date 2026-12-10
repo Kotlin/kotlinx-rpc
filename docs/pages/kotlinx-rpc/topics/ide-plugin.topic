@@ -23,7 +23,7 @@
         </p>
         <list>
             <li>
-                <code>@Rpc</code> and <code>@Grpc</code> service metadata used by <code>withService</code>,
+                <code>@Krpc</code> and <code>@Grpc</code> service metadata used by <code>service</code>,
                 <code>registerService</code>, and <code>serviceDescriptorOf</code>.
             </li>
             <li>

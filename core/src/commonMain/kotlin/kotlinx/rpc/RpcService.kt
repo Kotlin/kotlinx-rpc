@@ -10,6 +10,15 @@ import kotlinx.rpc.internal.utils.DelicateRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlin.reflect.KClass
 
+/**
+ * The supertype of each RPC service interface.
+ *
+ * The compiler plugin adds this supertype to each interface with an RPC annotation.
+ * Don't add it by hand.
+ *
+ * @param Protocol the protocol of the RPC annotation.
+ * @param Self the service interface.
+ */
 @SubclassOptInRequired(DelicateRpcApi::class)
 public interface RpcService<Protocol : RpcProtocol, Self : RpcService<Protocol, Self>> {
     @InternalRpcApi

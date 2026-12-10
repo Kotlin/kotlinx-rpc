@@ -47,7 +47,7 @@ class FirRpcServiceGenerator(
      * They can be of two kinds:
      * - Nested Service Stub class.
      * In that case [classSymbol] will not have any RPC-generated [FirClassSymbol.origin].
-     * The only check we do - presence of the `@Rpc` annotation and return [RpcNames.SERVICE_STUB_NAME].
+     * The only check we do - presence of an RPC annotation and return [RpcNames.SERVICE_STUB_NAME].
      *
      * - Companion object of the service stub
      * If we generate this companion object, we will have [FirClassSymbol.origin]

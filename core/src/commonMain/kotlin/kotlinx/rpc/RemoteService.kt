@@ -9,9 +9,10 @@ import kotlinx.library.watchdog.IntentionallyOpen
 
 /**
  * Marker interface for an RPC service.
- *
- * @see Rpc
  */
 @IntentionallyOpen(reason = ExemptionReason.FOR_DEPRECATION)
-@Deprecated("Use of RemoteService is deprecated. Use only @Rpc annotation", level = DeprecationLevel.ERROR)
+@Deprecated(
+    "Use of RemoteService is deprecated. Use the @Krpc or @Grpc annotation.",
+    level = DeprecationLevel.ERROR
+)
 public interface RemoteService

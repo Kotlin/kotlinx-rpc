@@ -23,10 +23,23 @@ public abstract class RpcServer<Protocol : RpcProtocol> {
      * @param Service the exact type of the server to be registered.
      * For example, for a service with `MyService` interface and `MyServiceImpl` implementation
      * the type `MyService` should be specified explicitly.
+     * @param serviceFactory function that produces the actual implementation of the service that will handle the calls.
+     */
+    public inline fun <reified Service : RpcService<Protocol, Service>> registerService(
+        noinline serviceFactory: () -> Service,
+    ) {
+        registerService(Service::class, serviceFactory)
+    }
+
+    /**
+     * Registers new service. Server will route all designated messages to it.
+     * Service of any type should be unique on the server, but RpcServer doesn't specify the actual retention policy.
+     *
+     * @param Service the exact type of the server to be registered.
+     * For example, for a service with `MyService` interface and `MyServiceImpl` implementation
+     * the type `MyService` should be specified explicitly.
      * @param serviceKClass [KClass] of the [Service].
      * @param serviceFactory function that produces the actual implementation of the service that will handle the calls.
-     *
-     * @see kotlinx.rpc.annotations.CheckedTypeAnnotation
      */
     public abstract fun <Service : RpcService<Protocol, Service>> registerService(
         serviceKClass: KClass<Service>,
@@ -40,27 +53,8 @@ public abstract class RpcServer<Protocol : RpcProtocol> {
      * For example, for a service with `MyService` interface and `MyServiceImpl` implementation
      * the type `MyService` should be specified explicitly.
      * @param serviceKClass [KClass] of the [Service].
-     *
-     * @see kotlinx.rpc.annotations.CheckedTypeAnnotation
      */
     public abstract fun <Service : RpcService<Protocol, Service>> deregisterService(
         serviceKClass: KClass<Service>,
     )
-
-    /**
-     * Registers new service to the server. Server will route all designated messages to it.
-     * Service of any type should be unique on the server, but RpcServer doesn't specify the actual retention policy.
-     *
-     * @param Service the exact type of the server to be registered.
-     * For example, for a service with `MyService` interface and `MyServiceImpl` implementation
-     * the type `MyService` should be specified explicitly.
-     * @param serviceFactory function that produces the actual implementation of the service that will handle the calls.
-     *
-     * @see kotlinx.rpc.annotations.CheckedTypeAnnotation
-     */
-    public inline fun <reified Service : RpcService<Protocol, Service>> registerService(
-        noinline serviceFactory: () -> Service,
-    ) {
-        registerService(Service::class, serviceFactory)
-    }
 }

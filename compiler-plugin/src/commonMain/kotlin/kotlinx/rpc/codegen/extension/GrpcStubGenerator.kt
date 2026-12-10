@@ -159,17 +159,17 @@ internal class GrpcStubGenerator(
     }
 
     /**
-     * A map that holds MethodDescriptors.
+     * A map that holds GrpcMethodDescriptors.
      *
      * ```kotlin
-     *  mapOf<String, MethodDescriptors<*, *>>(
+     *  mapOf<String, GrpcMethodDescriptor<*, *>>(
      *      Pair("<callable-name-1>", methodDescriptor(...)),
      *      ...
      *      Pair("<callable-name-n>", methodDescriptor(...)),
      *  )
      *
      *  // when n=0:
-     *  emptyMap<String, MethodDescriptors<*, *>>()
+     *  emptyMap<String, GrpcMethodDescriptor<*, *>>()
      * ```
      *
      * Where:
@@ -198,7 +198,7 @@ internal class GrpcStubGenerator(
      *     fullMethodName = "${descriptor.serviceFqName}/${<from Grpc.Method annotation> ?: callable.name}",
      *     requestMarshaller = <request-marshaller>,
      *     responseMarshaller = <response-marshaller>,
-     *     type = MethodType.<method-type>,
+     *     type = GrpcMethodType.<method-type>,
      *     schemaDescriptor = null, // null for now
      *     idempotent = <from Grpc.Method annotation>,
      *     safe = <from Grpc.Method annotation>,
@@ -209,9 +209,7 @@ internal class GrpcStubGenerator(
      * Where:
      *   - <request-type> - the type of the request, namely the first parameter, unwrapped if a Flow
      *   - <response-type> - the type of the response, unwrapped if a Flow
-     *   - <method-name> - the name of the method
-     *   - <method-type> - one of MethodType.UNARY, MethodType.SERVER_STREAMING,
-     *   MethodType.CLIENT_STREAMING, MethodType.BIDI_STREAMING
+     *   - <method-type> - one of UNARY, SERVER_STREAMING, CLIENT_STREAMING, BIDI_STREAMING
      *   - <request-marshaller>/<response-marshaller> - a GrpcMarshaller getter, see [irMarshallerWithConfigCheck]
      */
     private fun IrBlockBodyBuilder.irMethodDescriptor(
@@ -322,7 +320,7 @@ internal class GrpcStubGenerator(
      * if (marshallerConfig == null) {
      *    return marshaller // marshaller from irMarshaller
      * } else {
-     *   return ConfiguredGrpcMarshallerDelegate(config, marshaller)
+     *   return ConfiguredGrpcMarshallerDelegate(marshallerConfig, marshaller)
      * }
      * ```
      */
@@ -431,7 +429,7 @@ internal class GrpcStubGenerator(
      * ```kotlin
      * serviceDescriptor(
      *     name = my.proto.package.MyService, // $declaration.serviceFqName
-     *     methods = methodDescriptorMap.values, // Collection<MethodDescriptor<*, *>>
+     *     methods = methodDescriptorMap.values, // Collection<GrpcMethodDescriptor<*, *>>
      *     schemaDescriptor = null, // for now, only null
      * )
      * ```

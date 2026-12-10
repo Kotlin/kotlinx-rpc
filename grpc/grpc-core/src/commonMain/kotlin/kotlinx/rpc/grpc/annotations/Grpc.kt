@@ -32,7 +32,6 @@ import kotlinx.rpc.grpc.GrpcProtocol
  *   interface name, such as when multiple client/server interfaces map to the same proto service.
  *
  * @see Grpc.Method
- * @see kotlinx.rpc.annotations.Rpc
  */
 @RpcMeta(GrpcProtocol::class)
 @Target(AnnotationTarget.CLASS)
