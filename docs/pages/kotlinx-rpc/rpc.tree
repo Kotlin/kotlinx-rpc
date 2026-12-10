@@ -8,53 +8,53 @@
 
 <instance-profile id="rpc"
                  name="kotlinx.rpc"
-                 start-page="get-started.topic">
+                 start-page="get-started.md">
 
-    <toc-element topic="get-started.topic"/>
-    <toc-element topic="ide-plugin.topic"/>
-    <toc-element topic="plugins.topic"/>
+    <toc-element topic="get-started.md"/>
+    <toc-element topic="ide-plugin.md"/>
+    <toc-element topic="plugins.md"/>
     <toc-element toc-title="Core concepts">
-        <toc-element topic="services.topic"/>
-        <toc-element topic="service-descriptors.topic"/>
-        <toc-element topic="rpc-clients.topic"/>
-        <toc-element topic="rpc-servers.topic"/>
-        <toc-element topic="annotation-type-safety.topic"/>
+        <toc-element topic="services.md"/>
+        <toc-element topic="service-descriptors.md"/>
+        <toc-element topic="rpc-clients.md"/>
+        <toc-element topic="rpc-servers.md"/>
+        <toc-element topic="annotation-type-safety.md"/>
     </toc-element>
     <toc-element toc-title="Protocols">
         <toc-element toc-title="kRPC">
-            <toc-element topic="configuration.topic"/>
-            <toc-element topic="features.topic"/>
-            <toc-element topic="krpc-client.topic"/>
-            <toc-element topic="krpc-server.topic"/>
-            <toc-element topic="transport.topic">
-                <toc-element topic="krpc-ktor.topic"/>
+            <toc-element topic="configuration.md"/>
+            <toc-element topic="features.md"/>
+            <toc-element topic="krpc-client.md"/>
+            <toc-element topic="krpc-server.md"/>
+            <toc-element topic="transport.md">
+                <toc-element topic="krpc-ktor.md"/>
             </toc-element>
         </toc-element>
         <toc-element toc-title="gRPC">
-            <toc-element topic="grpc-configuration.topic"/>
-            <toc-element topic="grpc-services.topic"/>
-            <toc-element topic="grpc-codegen.topic"/>
-            <toc-element topic="grpc-generated-code.topic"/>
-            <toc-element topic="grpc-client.topic"/>
-            <toc-element topic="grpc-server.topic"/>
-            <toc-element topic="grpc-ktor-server.topic"/>
-            <toc-element topic="grpc-limitations.topic"/>
-            <toc-element topic="grpc-versions.topic"/>
+            <toc-element topic="grpc-configuration.md"/>
+            <toc-element topic="grpc-services.md"/>
+            <toc-element topic="grpc-codegen.md"/>
+            <toc-element topic="grpc-generated-code.md"/>
+            <toc-element topic="grpc-client.md"/>
+            <toc-element topic="grpc-server.md"/>
+            <toc-element topic="grpc-ktor-server.md"/>
+            <toc-element topic="grpc-limitations.md"/>
+            <toc-element topic="grpc-versions.md"/>
         </toc-element>
     </toc-element>
-    <toc-element topic="strict-mode.topic"/>
-    <toc-element topic="versions.topic"/>
-    <toc-element topic="platforms.topic"/>
+    <toc-element topic="strict-mode.md"/>
+    <toc-element topic="versions.md"/>
+    <toc-element topic="platforms.md"/>
     <toc-element toc-title="Migration guides">
-        <toc-element topic="0-11-0.topic"/>
-        <toc-element topic="0-10-0.topic"/>
-        <toc-element topic="0-8-0.topic"/>
-        <toc-element topic="0-6-0.topic"/>
-        <toc-element topic="0-5-0.topic"/>
-        <toc-element topic="0-4-0.topic"/>
-        <toc-element topic="0-3-0.topic"/>
-        <toc-element topic="0-2-4.topic"/>
-        <toc-element topic="0-2-1.topic"/>
+        <toc-element topic="0-11-0.md"/>
+        <toc-element topic="0-10-0.md"/>
+        <toc-element topic="0-8-0.md"/>
+        <toc-element topic="0-6-0.md"/>
+        <toc-element topic="0-5-0.md"/>
+        <toc-element topic="0-4-0.md"/>
+        <toc-element topic="0-3-0.md"/>
+        <toc-element topic="0-2-4.md"/>
+        <toc-element topic="0-2-1.md"/>
     </toc-element>
     <toc-element topic="changelog.md"/>
     <toc-element toc-title="API Reference" href="%host%/kotlinx-rpc/api/"/>

@@ -253,7 +253,7 @@ alongside).
 usually after Kotlin version update.
 - `updateDocsChangelog` - put modified [CONTRIBUTING.md](../CONTRIBUTING.md) into [topics](pages/kotlinx-rpc/topics)
 - `detekt` - run detekt checks.
-- `dumpPlatformTable` - Update [platforms.topic](pages/kotlinx-rpc/topics/platforms.topic)
+- `dumpPlatformTable` - Update [platforms.md](pages/kotlinx-rpc/topics/platforms.md)
 - `clean` / `cleanTest` / `cleanAllTests` - clean tasks.
   - `clean` - everything
   - `cleanTest` - JVM test results

@@ -22,7 +22,7 @@ jobs:
       - name: Verify Platforms Table
         run: |
           set -euo pipefail
-          if [[ -n "$(git status --porcelain | grep docs/pages/kotlinx-rpc/topics/platforms.topic)" ]]; then
+          if [[ -n "$(git status --porcelain | grep docs/pages/kotlinx-rpc/topics/platforms.md)" ]]; then
             echo "Platform table is not up-to-date. Please run `./gradlew dumpPlatformTable --no-configuration-cache` and commit changes"
             git status --porcelain
             git diff --minimal | cat

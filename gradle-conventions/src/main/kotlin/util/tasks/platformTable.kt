@@ -27,7 +27,7 @@ import util.other.optionalPropertyValue
 import java.io.File
 import java.nio.file.Files
 
-private val PLATFORM_TOPIC_PATH = File("docs/pages/kotlinx-rpc/topics/platforms.topic")
+private val PLATFORM_TOPIC_PATH = File("docs/pages/kotlinx-rpc/topics/platforms.md")
 
 private const val TABLE_START_TAG = "PLATFORMS_TABLE_START"
 private const val TABLE_END_TAG = "PLATFORMS_TABLE_END"
@@ -231,7 +231,7 @@ abstract class DumpPlatformsTask : DefaultTask() {
             throw GradleException("Table start and end tags are not found in the file ${input.absolutePath}")
         }
 
-        val newLines = modules.mapNotNull { (moduleName, description) ->
+        val rows = modules.mapNotNull { (moduleName, description) ->
             if (description == PlatformsDescription.None) {
                 return@mapNotNull null
             }
@@ -313,8 +313,8 @@ abstract class DumpPlatformsTask : DefaultTask() {
             original.subList(0, tableStart + 1).forEach { line ->
                 writer.appendLine(line)
             }
-            newLines.forEach { line ->
-                writer.appendLine(line)
+            rows.forEach { row ->
+                writer.append(row)
             }
             original.subList(tableEnd, original.size).forEach { line ->
                 writer.appendLine(line)
