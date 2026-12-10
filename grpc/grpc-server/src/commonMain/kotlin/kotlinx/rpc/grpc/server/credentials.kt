@@ -10,8 +10,7 @@ import kotlinx.library.watchdog.IntentionallyExhaustive
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 
 /**
- * Credentials used by a gRPC server to accept incoming connections. The same instance may be
- * safely passed to multiple [GrpcServer]s.
+ * Credentials a gRPC server uses to accept incoming connections. A single instance can be shared across servers.
  */
 public expect abstract class GrpcServerCredentials
 

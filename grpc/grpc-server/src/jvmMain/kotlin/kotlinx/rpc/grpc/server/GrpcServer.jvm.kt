@@ -4,84 +4,122 @@
 
 package kotlinx.rpc.grpc.server
 
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
+import kotlinx.rpc.RpcServer
 import kotlinx.rpc.grpc.GrpcUnsupportedSettingException
+import kotlinx.rpc.grpc.annotations.GrpcDsl
 import kotlinx.rpc.grpc.internal.internalError
-import kotlinx.rpc.grpc.server.internal.GrpcServerImpl
 import kotlinx.rpc.grpc.server.internal.JvmPlatformServer
-import kotlinx.rpc.grpc.server.internal.applyConfig
+import kotlinx.rpc.grpc.server.internal.RunningGrpcServerImpl
 import java.net.SocketAddress
-import kotlin.coroutines.CoroutineContext
-import kotlin.coroutines.EmptyCoroutineContext
 
 /**
- * Creates a gRPC server from a grpc-java server builder.
- *
- * Use this function for an in-process server, a Unix domain socket, a custom transport,
- * or a grpc-java setting that [GrpcServerConfiguration] doesn't have.
+ * Builds a [GrpcServerDefinition] that uses a grpc-java server builder. Use this overload for an in-process server,
+ * a Unix domain socket, a custom transport, or a setting outside [GrpcServerConfiguration]. Each call to
+ * [GrpcServerDefinition.serve] invokes [builderFactory] to get a new builder.
  *
  * ```kotlin
- * val server = GrpcServer(InProcessServerBuilder.forName("my-server")) {
+ * val definition = GrpcServer(builderFactory = { InProcessServerBuilder.forName("my-server") }) {
  *     services {
  *         registerService<MyService> { MyServiceImpl() }
  *     }
  * }
+ *
+ * definition.serve { server ->
+ *     println("Server listening on ${server.listenAddresses}")
+ *     awaitCancellation()
+ * }
  * ```
  *
- * A setting from [configure] replaces the value of [builder]. A setting that [configure] doesn't set
- * has the value of [builder], not the default of [GrpcServerBaseConfiguration]. Exceptions:
+ * The server uses the values from [GrpcServerJvmBuilder.configuration] and falls back to the builder's values
+ * for omitted settings. Keepalive, services, and interceptors have additional rules.
  *
- * - [GrpcServerBuilderConfiguration.keepAlive]:
- *   replaces the [GrpcServerBuilderConfiguration.KeepAlive.time]
- *   and the [GrpcServerBuilderConfiguration.KeepAlive.timeout] of [builder].
- *   A value that the block doesn't set has the default of [GrpcServerBaseConfiguration.KeepAlive].
- * - [GrpcServerBuilderConfiguration.services]: the server also has the services of [builder].
- *   A service from [GrpcServerBuilderConfiguration.services] replaces a service of [builder] that has the same name.
- * - [GrpcServerBuilderConfiguration.intercept]: each call runs the interceptors of [builder], then these interceptors.
- *   The interceptors of [builder] run nearer to the network.
- *   A call to a service of [builder] doesn't run these interceptors.
- * - Credentials: [configure] has none. Set them on [builder].
+ * - A call to [GrpcServerBuilderConfiguration.keepAlive] replaces the builder's
+ *   [keepalive time][GrpcServerBuilderConfiguration.KeepAlive.time] and
+ *   [keepalive timeout][GrpcServerBuilderConfiguration.KeepAlive.timeout].
+ *   Omitted values take their defaults from [GrpcServerBaseConfiguration.KeepAlive].
+ * - The server includes services from both the builder and [GrpcServerJvmBuilder.services]. If two services have
+ *   the same name, the registration from [GrpcServerJvmBuilder.services] takes precedence.
+ * - The interceptors on the builder run first, nearer to the network. For services registered through
+ *   [GrpcServerJvmBuilder.services], the interceptors from [GrpcServerBuilderConfiguration.intercept] run next.
+ * - Set credentials directly on the grpc-java builder.
  *
- * To start the server, call [GrpcServer.start].
- * The server doesn't shut down an executor or an event loop group that the caller gave to [builder].
+ * The caller must shut down any executor or event loop group supplied to the builder.
  *
- * @param parentContext The parent coroutine context of the service calls.
- * @throws GrpcUnsupportedSettingException when [builder] rejects a setting from [configure]
- * with [UnsupportedOperationException]. [builder] then has a part of the settings, so don't use it again.
+ * If the builder rejects a setting from [GrpcServerJvmBuilder.configuration] with [UnsupportedOperationException],
+ * [GrpcServerDefinition.serve] throws [GrpcUnsupportedSettingException].
+ *
+ * @param builderFactory Supply a factory that creates a new grpc-java server builder each time it runs.
  */
 public fun GrpcServer(
-    builder: io.grpc.ServerBuilder<*>,
-    parentContext: CoroutineContext = EmptyCoroutineContext,
-    configure: GrpcServerBuilderConfiguration.() -> Unit = {},
-): GrpcServer {
-    val config = GrpcServerBuilderConfiguration().apply(configure)
-
-    return buildGrpcServer(builder.applyConfig(config, explicitOnly = true), config, parentContext)
+    builderFactory: () -> io.grpc.ServerBuilder<*>,
+    define: GrpcServerJvmBuilder.() -> Unit,
+): GrpcServerDefinition {
+    val grpcServerBuilder = GrpcServerJvmBuilder(builderFactory).apply(define)
+    return GrpcServerDefinition(grpcServerBuilder.configuration, grpcServerBuilder.serviceBuilder)
 }
 
 /**
- * The configuration of a [GrpcServer] on a grpc-java `ServerBuilder`.
- *
- * A setting that the configuration block doesn't set has the value of the builder, not the documented default.
- * Set the credentials on the builder. This configuration has none.
+ * Settings that override the values on a grpc-java `ServerBuilder`. The server uses the builder's value for
+ * settings omitted from the configuration block. Set credentials directly on the grpc-java builder.
  */
-public class GrpcServerBuilderConfiguration internal constructor() : GrpcServerBaseConfiguration()
+@IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.API_DESIGN)
+public class GrpcServerBuilderConfiguration internal constructor(
+    internal val jvmBuilderFactory: () -> io.grpc.ServerBuilder<*>
+) : GrpcServerBaseConfiguration()
+
+/**
+ * Collects the settings and services for a [GrpcServerDefinition] that uses a grpc-java `ServerBuilder`.
+ * Set options on the builder in `configuration { }` and register the services in `services { }`.
+ *
+ * @param builderFactory Supply a factory that creates a new grpc-java server builder each time it runs.
+ */
+@IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.API_DESIGN)
+@GrpcDsl
+public class GrpcServerJvmBuilder(
+    builderFactory: () -> io.grpc.ServerBuilder<*>
+) {
+    internal val configuration: GrpcServerBuilderConfiguration = GrpcServerBuilderConfiguration(builderFactory)
+    internal var serviceBuilder: RpcServer.() -> Unit = { }
+
+    /**
+     * Configures the [GrpcServerBuilderConfiguration] of the server.
+     * If it is called more than once, the settings of all calls are combined.
+     */
+    public fun configuration(configure: GrpcServerBuilderConfiguration.() -> Unit) {
+        configuration.apply(configure)
+    }
+
+    /**
+     * Registers the services of the server. A second call replaces the block of the first call.
+     *
+     * ```kt
+     * GrpcServer {
+     *     services {
+     *         registerService<MyService> { MyServiceImpl() }
+     *         registerService<MyOtherService> { MyOtherServiceImpl() }
+     *     }
+     * }
+     * ```
+     */
+    public fun services(block: RpcServer.() -> Unit) {
+        serviceBuilder = block
+    }
+}
 
 /**
  * The addresses that the server listens on.
  *
- * Use this property for a server without a TCP port, where [GrpcServer.port] returns `-1`.
- * The type of an address depends on the transport. A TCP address is a [java.net.InetSocketAddress].
+ * Use this property for a server without a TCP port, where [RunningGrpcServer.port] returns `-1`.
+ * The type of address depends on the transport. A TCP address is a [java.net.InetSocketAddress].
  *
- * The list is empty:
- *
- * - Before [GrpcServer.start].
- * - After the server terminates.
- * - For a grpc-java server that doesn't report its addresses.
+ * The list is empty after the server terminates, and for a grpc-java server that doesn't report its addresses.
  */
-public val GrpcServer.listenAddresses: List<SocketAddress>
+public val RunningGrpcServer.listenAddresses: List<SocketAddress>
     get() {
-        val platformServer = (this as? GrpcServerImpl)?.platformServer as? JvmPlatformServer
-            ?: internalError("Unknown GrpcServer implementation: ${this::class}")
+        val platformServer = (this as? RunningGrpcServerImpl)?.platformServer as? JvmPlatformServer
+            ?: internalError("Unknown RunningGrpcServer implementation: ${this::class}")
 
         return try {
             platformServer.server.listenSockets

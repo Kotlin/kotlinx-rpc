@@ -10,9 +10,10 @@ import kotlinx.rpc.grpc.client.GrpcClient
 import kotlinx.rpc.grpc.server.GrpcServer
 import kotlinx.rpc.grpc.annotations.Grpc
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver
+import kotlinx.rpc.grpc.test.useForTest
 import kotlinx.rpc.withService
 import kotlin.reflect.KClass
-import kotlin.time.Duration.Companion.seconds
+import kotlin.time.Duration
 
 abstract class  BaseGrpcServiceTest {
     protected inline fun <@Grpc reified Service : Any> runServiceTest(
@@ -29,32 +30,22 @@ abstract class  BaseGrpcServiceTest {
         impl: Service,
         block: suspend (Service) -> Unit,
     ) = runTest {
-        val server = GrpcServer(
-            port = 0,
-            parentContext = coroutineContext,
-        ) {
-            messageMarshallerResolver = resolver
+        val server = GrpcServer {
+            configuration {
+                port = 0
+                defaultGracePeriod = Duration.ZERO
+                messageMarshallerResolver = resolver
+            }
             services {
                 registerService(kClass) { impl }
             }
         }
 
-        server.start()
-
-        val client = GrpcClient("localhost", server.port) {
-            messageMarshallerResolver = resolver
-            credentials = plaintext()
-        }
-
-        val service = client.withService(kClass)
-
-        try {
-            block(service)
-        } finally {
-            client.shutdownNow()
-            server.shutdownNow()
-            server.awaitTermination(30.seconds)
-            client.awaitTermination(30.seconds)
+        server.serve { runningServer ->
+            GrpcClient("localhost", runningServer.port) {
+                messageMarshallerResolver = resolver
+                credentials = plaintext()
+            }.useForTest { block(it.withService(kClass)) }
         }
     }
 }

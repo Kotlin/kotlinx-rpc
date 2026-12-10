@@ -34,6 +34,7 @@ kotlin {
 
         jvmTest {
             dependencies {
+                implementation(libs.grpc.inprocess)
                 implementation(libs.grpc.netty)
             }
         }

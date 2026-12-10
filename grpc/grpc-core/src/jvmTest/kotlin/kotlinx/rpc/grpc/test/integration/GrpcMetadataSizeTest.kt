@@ -176,7 +176,7 @@ class GrpcMetadataSizeTest : GrpcTestBase() {
     @Test
     fun `server rejects non-positive maximum inbound metadata size`() {
         assertFailsWith<IllegalArgumentException> {
-            GrpcServer(0) { maxInboundMetadataSize = 0 }
+            GrpcServer { configuration { maxInboundMetadataSize = 0 } }
         }
     }
 

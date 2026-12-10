@@ -18,13 +18,13 @@ import kotlin.time.TimeSource
 class ServerKeepaliveTest {
     @Test
     fun keepaliveAcceptsAnAcknowledgementAndClosesAnUnresponsiveConnection() = grpcServerTest {
-        start(serverConfig = {
+        val port = start(serverConfig = {
             keepAlive {
                 time = 10.seconds
                 timeout = 5.seconds
             }
         })
-        withHttp2Peer(server.port) {
+        withHttp2Peer(port) {
             withTimeout(20.seconds) { acknowledgePing(awaitPing()) }
             val acknowledgedAt = TimeSource.Monotonic.markNow()
             withTimeout(20.seconds) { awaitPing() }
@@ -36,9 +36,9 @@ class ServerKeepaliveTest {
 
     @Test
     fun keepaliveUsesDefaultTimeoutWhenOnlyTheIntervalIsConfigured() = grpcServerTest {
-        start(serverConfig = { keepAlive { time = 10.seconds } })
+        val port = start(serverConfig = { keepAlive { time = 10.seconds } })
 
-        withHttp2Peer(server.port) {
+        withHttp2Peer(port) {
             withTimeout(20.seconds) { awaitPing() }
             assertClosesAfterPingTimeout(20.seconds)
         }

@@ -43,7 +43,7 @@ class FixtureLifecycleTest {
             }
 
             assertEquals(failure.message, actual.message)
-            assertTrue(fixture.server.isTerminated)
+            assertTrue(fixture.isServerTerminated)
         }
     }
 
@@ -72,7 +72,7 @@ class FixtureLifecycleTest {
             }
 
             assertTrue(childStopped.isCompleted)
-            assertTrue(fixture.server.isTerminated)
+            assertTrue(fixture.isServerTerminated)
         }
     }
 
@@ -88,14 +88,14 @@ class FixtureLifecycleTest {
                 coroutineScope {
                     launch {
                         testService.emptyCall(Empty {})
-                        assertFalse(server.isShutdown)
+                        assertFalse(isServerTerminated)
                         childCompleted.complete(Unit)
                     }
                 }
                 assertTrue(childCompleted.isCompleted)
             }
 
-            assertTrue(fixture.server.isTerminated)
+            assertTrue(fixture.isServerTerminated)
         }
     }
 }

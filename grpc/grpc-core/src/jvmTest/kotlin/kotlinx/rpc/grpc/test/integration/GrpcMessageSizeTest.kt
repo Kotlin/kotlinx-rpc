@@ -81,7 +81,7 @@ class GrpcMessageSizeTest : GrpcTestBase() {
     @Test
     fun `server rejects negative maximum inbound message size`() {
         assertFailsWith<IllegalArgumentException> {
-            GrpcServer(0) { maxInboundMessageSize = -1 }
+            GrpcServer { configuration { maxInboundMessageSize = -1 } }
         }
     }
 }

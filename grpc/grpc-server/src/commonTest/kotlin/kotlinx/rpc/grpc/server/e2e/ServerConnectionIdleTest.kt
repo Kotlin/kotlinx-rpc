@@ -18,9 +18,9 @@ import kotlin.time.TimeSource
 class ServerConnectionIdleTest {
     @Test
     fun idleConnectionClosesAndTheServerAcceptsANewConnection() = grpcServerTest {
-        start(serverConfig = { maxConnectionIdle = 2.seconds })
+        val port = start(serverConfig = { maxConnectionIdle = 2.seconds })
 
-        withHttp2Peer(server.port) {
+        withHttp2Peer(port) {
             val connectedAt = TimeSource.Monotonic.markNow()
             withTimeout(AWAIT_TIMEOUT) { awaitClosed() }
             assertTrue(connectedAt.elapsedNow() >= 1.seconds, "The server closed before the configured idle timeout")

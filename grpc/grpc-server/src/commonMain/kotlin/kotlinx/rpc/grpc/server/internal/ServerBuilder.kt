@@ -7,9 +7,7 @@
 package kotlinx.rpc.grpc.server.internal
 
 import kotlinx.rpc.grpc.server.GrpcHandlerRegistry
-import kotlinx.rpc.grpc.server.GrpcServerConfiguration
-import kotlinx.rpc.grpc.server.GrpcDefaultServerCredentials
-import kotlinx.rpc.grpc.server.GrpcServerCredentials
+import kotlinx.rpc.grpc.server.GrpcServerBaseConfiguration
 import kotlinx.rpc.grpc.server.GrpcServerServiceDefinition
 import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlin.time.Duration
@@ -28,14 +26,13 @@ public interface PlatformServer {
 /**
  * Platform-specific gRPC server builder.
  */
-@InternalRpcApi
-public expect abstract class ServerBuilder<T : ServerBuilder<T>> {
+internal expect abstract class ServerBuilder<T : ServerBuilder<T>> {
     /**
      * Adds a service implementation to the handler registry.
      *
      * @return `this`
      */
-    public abstract fun addService(service: GrpcServerServiceDefinition): T
+    abstract fun addService(service: GrpcServerServiceDefinition): T
 
     /**
      * Sets a fallback handler registry that will be looked up in if a method is not found in the
@@ -46,16 +43,12 @@ public expect abstract class ServerBuilder<T : ServerBuilder<T>> {
      *
      * @return `this`
      */
-    public abstract fun fallbackHandlerRegistry(registry: GrpcHandlerRegistry?): T
+    abstract fun fallbackHandlerRegistry(registry: GrpcHandlerRegistry?): T
 }
 
-@InternalRpcApi
-public expect fun ServerBuilder(
-    port: Int,
-    credentials: GrpcServerCredentials = GrpcDefaultServerCredentials,
+internal expect fun ServerBuilder(
+    config: GrpcServerBaseConfiguration
 ): ServerBuilder<*>
 
 @InternalRpcApi
-public expect fun PlatformServer(builder: ServerBuilder<*>): PlatformServer
-
-internal expect fun ServerBuilder<*>.applyConfig(config: GrpcServerConfiguration): ServerBuilder<*>
+internal expect fun PlatformServer(builder: ServerBuilder<*>): PlatformServer

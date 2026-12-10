@@ -35,6 +35,7 @@ kotlin {
 
         jvmTest {
             dependencies {
+                implementation(libs.coroutines.test)
                 implementation(libs.grpc.netty)
 
                 runtimeOnly(libs.logback.classic)

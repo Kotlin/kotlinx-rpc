@@ -4,12 +4,14 @@
 
 package kotlinx.rpc.grpc.server.e2e
 
+import com.google.protobuf.kotlinx.Empty
 import io.grpc.testing.integration.SimpleRequest
 import io.grpc.testing.integration.SimpleResponse
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeout
 import kotlinx.rpc.grpc.GrpcStatusCode
 import kotlinx.rpc.grpc.GrpcStatusException
@@ -19,16 +21,16 @@ import kotlinx.rpc.grpc.server.testing.assertGrpcStatus
 import kotlinx.rpc.grpc.server.testing.grpcServerTest
 import kotlinx.rpc.grpc.server.testing.zeros
 import kotlinx.rpc.grpc.statusCode
-import kotlin.test.Ignore
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
 
 class ServerShutdownTest {
     @Test
-    @Ignore // https://youtrack.jetbrains.com/issue/KXRPC-719
     fun shutdownLetsAnExistingCallCompleteWithOk() = grpcServerTest {
         val responseGate = registerNewGate("unary response")
         start {
@@ -42,17 +44,27 @@ class ServerShutdownTest {
             val response = async { testService.unaryCall(SimpleRequest {}) }
             responseGate.awaitReached(AWAIT_TIMEOUT)
 
-            markServerStoppedByTest()
-            server.shutdown()
-            assertTrue(server.isShutdown)
-            assertFalse(server.isTerminated)
+            shutdownServer()
+            withTimeout(AWAIT_TIMEOUT) {
+                while (true) {
+                    try {
+                        testService.emptyCall(Empty {})
+                    } catch (failure: GrpcStatusException) {
+                        assertEquals(GrpcStatusCode.UNAVAILABLE, failure.status.statusCode)
+                        break
+                    }
+                    delay(10.milliseconds)
+                }
+            }
+            assertFalse(isServerTerminated)
+            assertFalse(response.isCompleted)
             responseGate.open()
 
             assertEquals(zeros(5), withTimeout(AWAIT_TIMEOUT) { response.await() }.payload)
             val close = observer.awaitCall(TestServiceMethods.UNARY_CALL).awaitClose()
             assertEquals(GrpcStatusCode.OK, close.status.statusCode)
-            server.awaitTermination(AWAIT_TIMEOUT)
-            assertTrue(server.isTerminated)
+            awaitServerTermination()
+            assertTrue(isServerTerminated)
         }
     }
 
@@ -78,8 +90,7 @@ class ServerShutdownTest {
             }
             responseGate.awaitReached(AWAIT_TIMEOUT)
 
-            markServerStoppedByTest()
-            server.shutdownNow()
+            shutdownServer(Duration.ZERO)
 
             withTimeout(AWAIT_TIMEOUT) {
                 cancelled.await()
@@ -87,8 +98,8 @@ class ServerShutdownTest {
             }
             val close = observer.awaitCall(TestServiceMethods.UNARY_CALL).awaitClose()
             assertEquals(GrpcStatusCode.CANCELLED, close.status.statusCode)
-            server.awaitTermination(AWAIT_TIMEOUT)
-            assertTrue(server.isTerminated)
+            awaitServerTermination()
+            assertTrue(isServerTerminated)
         }
     }
 
@@ -97,12 +108,11 @@ class ServerShutdownTest {
         start()
         testService.unaryCall(SimpleRequest {})
 
-        markServerStoppedByTest()
-        server.shutdown()
-        server.awaitTermination(AWAIT_TIMEOUT)
+        shutdownServer()
+        awaitServerTermination()
 
         assertGrpcStatus(GrpcStatusCode.UNAVAILABLE) { testService.unaryCall(SimpleRequest {}) }
-        assertTrue(server.isTerminated)
+        assertTrue(isServerTerminated)
         assertEquals(1, observer.calls.size)
     }
 }

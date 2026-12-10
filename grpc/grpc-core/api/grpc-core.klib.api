@@ -28,6 +28,10 @@ open annotation class kotlinx.rpc.grpc.annotations/Grpc : kotlin/Annotation { //
     }
 }
 
+open annotation class kotlinx.rpc.grpc.annotations/GrpcDsl : kotlin/Annotation { // kotlinx.rpc.grpc.annotations/GrpcDsl|null[0]
+    constructor <init>() // kotlinx.rpc.grpc.annotations/GrpcDsl.<init>|<init>(){}[0]
+}
+
 final enum class kotlinx.rpc.grpc.descriptor/GrpcMethodType : kotlin/Enum<kotlinx.rpc.grpc.descriptor/GrpcMethodType> { // kotlinx.rpc.grpc.descriptor/GrpcMethodType|null[0]
     enum entry BIDI_STREAMING // kotlinx.rpc.grpc.descriptor/GrpcMethodType.BIDI_STREAMING|null[0]
     enum entry CLIENT_STREAMING // kotlinx.rpc.grpc.descriptor/GrpcMethodType.CLIENT_STREAMING|null[0]
@@ -114,6 +118,10 @@ final class <#A: kotlin/Any?> kotlinx.rpc.grpc/GrpcMetadataKey { // kotlinx.rpc.
         final fun <get-marshaller>(): kotlinx.rpc.grpc.marshaller/GrpcMarshaller<#A> // kotlinx.rpc.grpc/GrpcMetadataKey.marshaller.<get-marshaller>|<get-marshaller>(){}[0]
     final val name // kotlinx.rpc.grpc/GrpcMetadataKey.name|{}name[0]
         final fun <get-name>(): kotlin/String // kotlinx.rpc.grpc/GrpcMetadataKey.name.<get-name>|<get-name>(){}[0]
+}
+
+final class kotlinx.rpc.grpc/GrpcIllegalArgumentException : kotlin/IllegalArgumentException { // kotlinx.rpc.grpc/GrpcIllegalArgumentException|null[0]
+    constructor <init>(kotlin/String) // kotlinx.rpc.grpc/GrpcIllegalArgumentException.<init>|<init>(kotlin.String){}[0]
 }
 
 final class kotlinx.rpc.grpc/GrpcMetadata { // kotlinx.rpc.grpc/GrpcMetadata|null[0]

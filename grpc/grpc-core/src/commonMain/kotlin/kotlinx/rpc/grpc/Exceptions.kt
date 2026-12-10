@@ -14,3 +14,8 @@ public class GrpcUnsupportedSettingException(
     message: String,
     cause: Throwable? = null,
 ) : UnsupportedOperationException(message, cause)
+
+/**
+ * The exception thrown by gRPC API if an argument is invalid.
+ */
+public class GrpcIllegalArgumentException(message: String) : IllegalArgumentException(message)

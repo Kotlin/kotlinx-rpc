@@ -2,7 +2,7 @@
  * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
-package kotlinx.rpc.grpc.test.integration
+package kotlinx.rpc.grpc.server.e2e
 
 import io.grpc.CallCredentials
 import io.grpc.CallOptions
@@ -35,11 +35,20 @@ import io.grpc.netty.NettyChannelBuilder
 import io.grpc.netty.NettyServerBuilder
 import io.grpc.stub.ClientCalls
 import io.grpc.stub.ServerCalls
+import io.grpc.testing.integration.Payload
+import io.grpc.testing.integration.SimpleRequest
+import io.grpc.testing.integration.SimpleResponse
+import io.grpc.testing.integration.TestService
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.runInterruptible
+import kotlinx.coroutines.test.runTest
+import kotlinx.io.bytestring.ByteString
 import kotlinx.rpc.grpc.GrpcMetadata
 import kotlinx.rpc.grpc.GrpcStatusCode
 import kotlinx.rpc.grpc.GrpcUnsupportedSettingException
+import kotlinx.rpc.grpc.append
+import kotlinx.rpc.grpc.client.GrpcCallCredentials
 import kotlinx.rpc.grpc.client.GrpcClient
 import kotlinx.rpc.grpc.client.GrpcClientCallScope
 import kotlinx.rpc.grpc.client.GrpcClientChannelBuilderConfiguration
@@ -52,13 +61,17 @@ import kotlinx.rpc.grpc.server.GrpcServer
 import kotlinx.rpc.grpc.server.GrpcServerBuilderConfiguration
 import kotlinx.rpc.grpc.server.GrpcServerCallScope
 import kotlinx.rpc.grpc.server.GrpcServerInterceptor
+import kotlinx.rpc.grpc.server.RunningGrpcServer
 import kotlinx.rpc.grpc.server.listenAddresses
-import kotlinx.rpc.grpc.test.EchoRequest
-import kotlinx.rpc.grpc.test.EchoService
-import kotlinx.rpc.grpc.test.EchoServiceImpl
-import kotlinx.rpc.grpc.test.assertGrpcFailure
+import kotlinx.rpc.grpc.server.testing.ScriptedTestService
+import kotlinx.rpc.grpc.server.testing.ScriptedTestServiceBuilder
+import kotlinx.rpc.grpc.server.testing.TestServiceMethods
+import kotlinx.rpc.grpc.server.testing.assertGrpcStatus
+import kotlinx.rpc.grpc.server.testing.clientInterceptor
+import kotlinx.rpc.grpc.server.testing.useForTest
 import kotlinx.rpc.registerService
 import kotlinx.rpc.withService
+import java.io.IOException
 import java.io.InputStream
 import java.net.InetSocketAddress
 import java.net.SocketAddress
@@ -70,16 +83,114 @@ import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
+import kotlin.test.fail
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.nanoseconds
 import kotlin.time.Duration.Companion.seconds
 
 class GrpcJavaBuilderTest {
     @Test
+    fun occupiedInProcessNameFailsBeforeTheServeBlock() = runTest {
+        val name = InProcessServerBuilder.generateName()
+        val first = GrpcServer(builderFactory = { InProcessServerBuilder.forName(name) }) { }
+        val second = GrpcServer(builderFactory = { InProcessServerBuilder.forName(name) }) { }
+
+        first.serve {
+            val failure = assertFailsWith<IOException> {
+                second.serve { fail("The serve block ran after a bind failure") }
+            }
+            assertContains(failure.message.orEmpty(), name)
+        }
+    }
+
+    @Test
+    fun occupiedTcpPortFailsBeforeTheServeBlock() = runTest {
+        GrpcServer { configuration { port = null } }.serve { running ->
+            val duplicate = GrpcServer { configuration { port = running.port } }
+
+            assertFailsWith<IOException> {
+                duplicate.serve { fail("The serve block ran after a bind failure") }
+            }
+            assertFailsWith<IOException> {
+                GrpcServer.serve { configuration { port = running.port } }
+            }
+        }
+    }
+
+    @Test
+    fun inProcessBuilderCanServeTwice() = runTest {
+        val name = InProcessServerBuilder.generateName()
+        assertBuilderCanServeTwice({ InProcessServerBuilder.forName(name) }) { InProcessChannelBuilder.forName(name) }
+    }
+
+    @Test
+    fun nettyBuilderCanServeTwice() = runTest {
+        assertBuilderCanServeTwice({ NettyServerBuilder.forPort(0) }, ::nettyChannelBuilder)
+    }
+
+    @Test
+    fun secondServeDoesNotExposeAnOmittedService() = runTest {
+        val name = InProcessServerBuilder.generateName()
+        var registerEcho = true
+        val definition = GrpcServer(builderFactory = { InProcessServerBuilder.forName(name) }) {
+            services {
+                if (registerEcho) {
+                    registerService<TestService> { echoService() }
+                }
+            }
+        }
+
+        definition.serve {
+            GrpcClient(InProcessChannelBuilder.forName(name)).useForTest { client ->
+                assertEquals("Echo", client.echo("Echo"))
+            }
+        }
+
+        registerEcho = false
+        definition.serve {
+            GrpcClient(InProcessChannelBuilder.forName(name)) {
+                intercept(clientInterceptor { callOptions.timeout = 5.seconds })
+            }.useForTest { client ->
+                assertGrpcStatus(GrpcStatusCode.UNIMPLEMENTED) { client.echo("Echo") }
+            }
+        }
+    }
+
+    private suspend fun assertBuilderCanServeTwice(
+        builderFactory: () -> ServerBuilder<*>,
+        clientBuilder: (RunningGrpcServer) -> ManagedChannelBuilder<*>,
+    ) {
+        var builderFactoryCalls = 0
+        var serviceFactoryCalls = 0
+        val definition = GrpcServer(builderFactory = {
+            builderFactoryCalls++
+            builderFactory()
+        }) {
+            services {
+                registerService<TestService> {
+                    serviceFactoryCalls++
+                    echoService()
+                }
+            }
+        }
+        assertEquals(0, builderFactoryCalls)
+        repeat(2) { index ->
+            definition.serve { running ->
+                GrpcClient(clientBuilder(running)).useForTest { client ->
+                    val message = "Call ${index + 1}"
+                    assertEquals(message, client.echo(message))
+                }
+            }
+            assertEquals(index + 1, builderFactoryCalls)
+            assertEquals(index + 1, serviceFactoryCalls)
+        }
+    }
+
+    @Test
     fun `in-process builders - should complete a call without a port`() {
         val name = InProcessServerBuilder.generateName()
         runBuilderTest(
-            serverBuilder = InProcessServerBuilder.forName(name),
+            serverBuilderFactory = { InProcessServerBuilder.forName(name) },
             clientBuilder = { InProcessChannelBuilder.forName(name) },
         ) { server, client ->
             assertEquals(-1, server.port)
@@ -91,7 +202,7 @@ class GrpcJavaBuilderTest {
     fun `listenAddresses of an in-process server - should have the in-process address`() {
         val name = InProcessServerBuilder.generateName()
         runBuilderTest(
-            serverBuilder = InProcessServerBuilder.forName(name),
+            serverBuilderFactory = { InProcessServerBuilder.forName(name) },
             clientBuilder = { InProcessChannelBuilder.forName(name) },
         ) { server, _ ->
             val address = assertIs<InProcessSocketAddress>(server.listenAddresses.single())
@@ -108,23 +219,22 @@ class GrpcJavaBuilderTest {
     }
 
     @Test
-    fun `listenAddresses before start and after termination - should be empty`() = runBlocking {
-        val server = GrpcServer(InProcessServerBuilder.forName(InProcessServerBuilder.generateName()))
-        assertEquals(emptyList(), server.listenAddresses)
-
-        server.start()
-        assertEquals(1, server.listenAddresses.size)
-
-        server.shutdownNow()
-        server.awaitTermination(30.seconds)
-        assertEquals(emptyList(), server.listenAddresses)
+    fun `listenAddresses after termination - should be empty`() = runTest {
+        val name = InProcessServerBuilder.generateName()
+        val server = GrpcServer(builderFactory = { InProcessServerBuilder.forName(name) }) { }
+        lateinit var runningServer: RunningGrpcServer
+        server.serve {
+            runningServer = it
+            assertEquals(1, it.listenAddresses.size)
+        }
+        assertEquals(emptyList(), runningServer.listenAddresses)
     }
 
     @Test
     fun `listenAddresses of a server that does not report them - should be empty`() {
         val name = InProcessServerBuilder.generateName()
         runBuilderTest(
-            serverBuilder = NoListenSocketsServerBuilder(InProcessServerBuilder.forName(name)),
+            serverBuilderFactory = { NoListenSocketsServerBuilder(InProcessServerBuilder.forName(name)) },
             clientBuilder = { InProcessChannelBuilder.forName(name) },
         ) { server, client ->
             assertEquals(emptyList(), server.listenAddresses)
@@ -137,8 +247,8 @@ class GrpcJavaBuilderTest {
         runBuilderTest(
             clientBuilder = { nettyChannelBuilder(it).maxInboundMessageSize(SMALL_LIMIT) },
         ) { _, client ->
-            assertGrpcFailure(GrpcStatusCode.RESOURCE_EXHAUSTED) {
-                runBlocking { client.echo(LARGE_MESSAGE) }
+            assertGrpcStatus(GrpcStatusCode.RESOURCE_EXHAUSTED) {
+                client.echo(LARGE_MESSAGE)
             }
         }
     }
@@ -156,10 +266,10 @@ class GrpcJavaBuilderTest {
     @Test
     fun `server builder limit without a configured limit - should stay`() {
         runBuilderTest(
-            serverBuilder = NettyServerBuilder.forPort(0).maxInboundMessageSize(SMALL_LIMIT),
+            serverBuilderFactory = { NettyServerBuilder.forPort(0).maxInboundMessageSize(SMALL_LIMIT) },
         ) { _, client ->
-            assertGrpcFailure(GrpcStatusCode.RESOURCE_EXHAUSTED) {
-                runBlocking { client.echo(LARGE_MESSAGE) }
+            assertGrpcStatus(GrpcStatusCode.RESOURCE_EXHAUSTED) {
+                client.echo(LARGE_MESSAGE)
             }
         }
     }
@@ -167,7 +277,7 @@ class GrpcJavaBuilderTest {
     @Test
     fun `server builder limit with a configured limit - should be replaced`() {
         runBuilderTest(
-            serverBuilder = NettyServerBuilder.forPort(0).maxInboundMessageSize(SMALL_LIMIT),
+            serverBuilderFactory = { NettyServerBuilder.forPort(0).maxInboundMessageSize(SMALL_LIMIT) },
             serverConfiguration = { maxInboundMessageSize = 4 * 1024 * 1024 },
         ) { _, client ->
             assertEquals(LARGE_MESSAGE, client.echo(LARGE_MESSAGE))
@@ -177,14 +287,14 @@ class GrpcJavaBuilderTest {
     @Test
     fun `server builder limit with a cleared limit - should stay`() {
         runBuilderTest(
-            serverBuilder = NettyServerBuilder.forPort(0).maxInboundMessageSize(SMALL_LIMIT),
+            serverBuilderFactory = { NettyServerBuilder.forPort(0).maxInboundMessageSize(SMALL_LIMIT) },
             serverConfiguration = {
                 maxInboundMessageSize = 4 * 1024 * 1024
                 clearMaxInboundMessageSize()
             },
         ) { _, client ->
-            assertGrpcFailure(GrpcStatusCode.RESOURCE_EXHAUSTED) {
-                runBlocking { client.echo(LARGE_MESSAGE) }
+            assertGrpcStatus(GrpcStatusCode.RESOURCE_EXHAUSTED) {
+                client.echo(LARGE_MESSAGE)
             }
         }
     }
@@ -204,43 +314,37 @@ class GrpcJavaBuilderTest {
     }
 
     @Test
-    fun `server setting that the builder does not support - should fail`() {
+    fun `server setting that the builder does not support - should fail`() = runTest {
         val error = assertFailsWith<GrpcUnsupportedSettingException> {
-            GrpcServer(InProcessServerBuilder.forName("unused")) {
-                maxConnectionIdle = 10.seconds
-            }
+            GrpcServer(builderFactory = { InProcessServerBuilder.forName("unused") }) {
+                configuration { maxConnectionIdle = 10.seconds }
+            }.serve { }
         }
         assertContains(error.message.orEmpty(), "Remove `maxConnectionIdle`")
         assertIs<UnsupportedOperationException>(error.cause)
     }
 
     @Test
-    fun `port factory default that the server provider does not support - should be skipped`() = runBlocking {
+    fun `port factory default that the server provider does not support - should be skipped`() = runTest {
         val name = InProcessServerBuilder.generateName()
         // `InProcessServerBuilder` rejects `maxConnectionIdle`, and the port factory applies its default.
         withInProcessServerProvider(name) {
-            val server = GrpcServer(0) {
-                services { registerService<EchoService> { EchoServiceImpl() } }
-            }.start()
-            var client: GrpcClient? = null
-
-            try {
-                client = GrpcClient(InProcessChannelBuilder.forName(name))
-                assertEquals("Echo", client.echo("Echo"))
-            } finally {
-                client?.shutdownNow()
-                server.shutdownNow()
-                server.awaitTermination(30.seconds)
-                client?.awaitTermination(30.seconds)
+            GrpcServer {
+                configuration { defaultGracePeriod = Duration.ZERO }
+                services { registerService<TestService> { echoService() } }
+            }.serve {
+                GrpcClient(InProcessChannelBuilder.forName(name)).useForTest { client ->
+                    assertEquals("Echo", client.echo("Echo"))
+                }
             }
         }
     }
 
     @Test
-    fun `port factory setting that the server provider does not support - should fail`() {
+    fun `port factory setting that the server provider does not support - should fail`() = runTest {
         withInProcessServerProvider("unused") {
             val error = assertFailsWith<UnsupportedOperationException> {
-                GrpcServer(0) { maxConnectionIdle = 10.seconds }
+                GrpcServer { configuration { maxConnectionIdle = 10.seconds } }.serve { }
             }
             assertIs<GrpcUnsupportedSettingException>(error)
             assertContains(error.message.orEmpty(), "Remove `maxConnectionIdle`")
@@ -248,15 +352,15 @@ class GrpcJavaBuilderTest {
     }
 
     @Test
-    fun `port factory with credentials - should skip a server provider without credentials support`() = runBlocking {
+    fun `port factory with credentials - should skip a server provider without credentials support`() = runTest {
         withInProcessServerProvider("unused") {
-            val server = GrpcServer(0) { credentials = plaintext() }.start()
-
-            try {
+            GrpcServer {
+                configuration {
+                    port = null
+                    credentials = plaintext()
+                }
+            }.serve { server ->
                 assertIs<InetSocketAddress>(server.listenAddresses.single())
-            } finally {
-                server.shutdownNow()
-                server.awaitTermination(30.seconds)
             }
         }
     }
@@ -264,7 +368,7 @@ class GrpcJavaBuilderTest {
     @Test
     fun `address factory without transport credentials - should use a channel provider without credentials support`() {
         val name = InProcessServerBuilder.generateName()
-        runAddressFactoryTest(InProcessServerBuilder.forName(name), providerChannelName = name) {
+        runAddressFactoryTest({ InProcessServerBuilder.forName(name) }, providerChannelName = name) {
             GrpcClient("unused", 1)
         }
     }
@@ -272,14 +376,14 @@ class GrpcJavaBuilderTest {
     @Test
     fun `address factory with call credentials only - should use a channel provider without credentials support`() {
         val name = InProcessServerBuilder.generateName()
-        runAddressFactoryTest(InProcessServerBuilder.forName(name), providerChannelName = name) {
-            GrpcClient("unused", 1) { credentials = NoTLSBearerTokenCredentials() }
+        runAddressFactoryTest({ InProcessServerBuilder.forName(name) }, providerChannelName = name) {
+            GrpcClient("unused", 1) { credentials = bearerTokenCredentials() }
         }
     }
 
     @Test
     fun `address factory with transport credentials - should skip a channel provider without credentials support`() {
-        runAddressFactoryTest(NettyServerBuilder.forPort(0), providerChannelName = "unused") { server ->
+        runAddressFactoryTest({ NettyServerBuilder.forPort(0) }, providerChannelName = "unused") { server ->
             GrpcClient("localhost", server.port) { credentials = plaintext() }
         }
     }
@@ -287,21 +391,21 @@ class GrpcJavaBuilderTest {
     @Test
     fun `call credentials that require transport security on a plaintext channel - should fail`() {
         runBuilderTest(
-            clientConfiguration = { callCredentials = TlsBearerTokenCredentials() },
+            clientConfiguration = { callCredentials = bearerTokenCredentials(requiresTransportSecurity = true) },
         ) { _, client ->
-            assertGrpcFailure(GrpcStatusCode.UNAUTHENTICATED) {
-                runBlocking { client.echo("Echo") }
+            assertGrpcStatus(GrpcStatusCode.UNAUTHENTICATED) {
+                client.echo("Echo")
             }
         }
     }
 
     @Test
     fun `call credentials of a combined value - should reach the server`() {
-        val shared = GrpcTlsClientTransportCredentials() + NoTLSBearerTokenCredentials()
+        val shared = GrpcTlsClientTransportCredentials() + bearerTokenCredentials()
         val server = RequestHeadersInterceptor()
         val name = InProcessServerBuilder.generateName()
         runBuilderTest(
-            serverBuilder = InProcessServerBuilder.forName(name),
+            serverBuilderFactory = { InProcessServerBuilder.forName(name) },
             clientBuilder = { InProcessChannelBuilder.forName(name) },
             serverConfiguration = { intercept(server) },
             clientConfiguration = {
@@ -326,7 +430,7 @@ class GrpcJavaBuilderTest {
                 Grpc.newChannelBuilderForAddress("localhost", it.port, credentials)
             },
             serverConfiguration = { intercept(server) },
-            clientConfiguration = { callCredentials = NoTLSBearerTokenCredentials() },
+            clientConfiguration = { callCredentials = bearerTokenCredentials() },
         ) { _, client ->
             client.echo("Echo")
         }
@@ -340,7 +444,7 @@ class GrpcJavaBuilderTest {
         val interceptors = CopyOnWriteArrayList<String>()
         val name = InProcessServerBuilder.generateName()
         runBuilderTest(
-            serverBuilder = InProcessServerBuilder.forName(name),
+            serverBuilderFactory = { InProcessServerBuilder.forName(name) },
             clientBuilder = {
                 InProcessChannelBuilder.forName(name).intercept(RecordingJavaClientInterceptor(interceptors))
             },
@@ -368,13 +472,13 @@ class GrpcJavaBuilderTest {
     }
 
     @Test
-    fun `server keepAlive with one value - should replace both keepalive values of the builder`() {
+    fun `server keepAlive with one value - should replace both keepalive values of the builder`() = runTest {
         val builder = KeepAliveRecordingServerBuilder(InProcessServerBuilder.forName("unused"))
             .keepAliveTimeout(5, TimeUnit.SECONDS)
 
-        GrpcServer(builder) {
-            keepAlive { time = 30.seconds }
-        }.shutdownNow()
+        GrpcServer(builderFactory = { builder }) {
+            configuration { keepAlive { time = 30.seconds } }
+        }.serve { }
 
         assertEquals(30.seconds, builder.time)
         assertEquals(20.seconds, builder.timeout)
@@ -384,7 +488,7 @@ class GrpcJavaBuilderTest {
     fun `server builder service with configured services - should stay`() {
         val name = InProcessServerBuilder.generateName()
         runBuilderTest(
-            serverBuilder = InProcessServerBuilder.forName(name).addService(grpcJavaService(BUILDER_METHOD)),
+            serverBuilderFactory = { InProcessServerBuilder.forName(name).addService(grpcJavaService(BUILDER_METHOD)) },
             clientBuilder = { InProcessChannelBuilder.forName(name) },
         ) { _, client ->
             callGrpcJavaService(name, BUILDER_METHOD)
@@ -397,8 +501,9 @@ class GrpcJavaBuilderTest {
         var calledMethod: String? = null
         val name = InProcessServerBuilder.generateName()
         runBuilderTest(
-            serverBuilder = InProcessServerBuilder.forName(name)
-                .addService(grpcJavaService(ECHO_METHOD, Status.DATA_LOSS)),
+            serverBuilderFactory = {
+                InProcessServerBuilder.forName(name).addService(grpcJavaService(ECHO_METHOD, Status.DATA_LOSS))
+            },
             clientBuilder = { InProcessChannelBuilder.forName(name) },
             clientConfiguration = {
                 intercept(object : GrpcClientInterceptor {
@@ -422,8 +527,9 @@ class GrpcJavaBuilderTest {
         val interceptors = CopyOnWriteArrayList<String>()
         val name = InProcessServerBuilder.generateName()
         runBuilderTest(
-            serverBuilder = InProcessServerBuilder.forName(name)
-                .intercept(RecordingJavaServerInterceptor(interceptors)),
+            serverBuilderFactory = {
+                InProcessServerBuilder.forName(name).intercept(RecordingJavaServerInterceptor(interceptors))
+            },
             clientBuilder = { InProcessChannelBuilder.forName(name) },
             serverConfiguration = { intercept(RecordingServerInterceptor(interceptors)) },
         ) { _, client ->
@@ -438,9 +544,11 @@ class GrpcJavaBuilderTest {
         val interceptors = CopyOnWriteArrayList<String>()
         val name = InProcessServerBuilder.generateName()
         runBuilderTest(
-            serverBuilder = InProcessServerBuilder.forName(name)
-                .addService(grpcJavaService(BUILDER_METHOD))
-                .intercept(RecordingJavaServerInterceptor(interceptors)),
+            serverBuilderFactory = {
+                InProcessServerBuilder.forName(name)
+                    .addService(grpcJavaService(BUILDER_METHOD))
+                    .intercept(RecordingJavaServerInterceptor(interceptors))
+            },
             clientBuilder = { InProcessChannelBuilder.forName(name) },
             serverConfiguration = { intercept(RecordingServerInterceptor(interceptors)) },
         ) { _, _ ->
@@ -451,54 +559,60 @@ class GrpcJavaBuilderTest {
     }
 
     private fun runBuilderTest(
-        serverBuilder: ServerBuilder<*> = NettyServerBuilder.forPort(0),
-        clientBuilder: (GrpcServer) -> ManagedChannelBuilder<*> = ::nettyChannelBuilder,
+        serverBuilderFactory: () -> ServerBuilder<*> = { NettyServerBuilder.forPort(0) },
+        clientBuilder: (RunningGrpcServer) -> ManagedChannelBuilder<*> = ::nettyChannelBuilder,
         serverConfiguration: GrpcServerBuilderConfiguration.() -> Unit = {},
         clientConfiguration: GrpcClientChannelBuilderConfiguration.() -> Unit = {},
-        test: suspend (GrpcServer, GrpcClient) -> Unit,
-    ) = runBlocking {
-        val server = GrpcServer(serverBuilder) {
-            services { registerService<EchoService> { EchoServiceImpl() } }
-            serverConfiguration()
-        }.start()
-        var client: GrpcClient? = null
-
-        try {
-            client = GrpcClient(clientBuilder(server), clientConfiguration)
-            test(server, client)
-        } finally {
-            client?.shutdownNow()
-            server.shutdownNow()
-            server.awaitTermination(30.seconds)
-            client?.awaitTermination(30.seconds)
+        test: suspend (RunningGrpcServer, GrpcClient) -> Unit,
+    ) = runTest {
+        GrpcServer(serverBuilderFactory) {
+            configuration {
+                defaultGracePeriod = Duration.ZERO
+                serverConfiguration()
+            }
+            services { registerService<TestService> { echoService() } }
+        }.serve { server ->
+            GrpcClient(clientBuilder(server), clientConfiguration).useForTest { client ->
+                test(server, client)
+            }
         }
     }
 
     private fun runAddressFactoryTest(
-        serverBuilder: ServerBuilder<*>,
+        serverBuilderFactory: () -> ServerBuilder<*>,
         providerChannelName: String,
-        createClient: (GrpcServer) -> GrpcClient,
-    ) = runBlocking {
-        val server = GrpcServer(serverBuilder) {
-            services { registerService<EchoService> { EchoServiceImpl() } }
-        }.start()
-        var client: GrpcClient? = null
-
-        try {
-            withInProcessChannelProvider(providerChannelName) {
-                client = createClient(server)
+        createClient: (RunningGrpcServer) -> GrpcClient,
+    ) = runTest {
+        GrpcServer(serverBuilderFactory) {
+            configuration { defaultGracePeriod = Duration.ZERO }
+            services { registerService<TestService> { echoService() } }
+        }.serve { server ->
+            val client = withInProcessChannelProvider(providerChannelName) { createClient(server) }
+            client.useForTest {
+                assertEquals("Echo", it.echo("Echo"))
             }
-            assertEquals("Echo", client?.echo("Echo"))
-        } finally {
-            client?.shutdownNow()
-            server.shutdownNow()
-            server.awaitTermination(30.seconds)
-            client?.awaitTermination(30.seconds)
         }
     }
 
-    private suspend fun GrpcClient.echo(message: String): String =
-        withService<EchoService>().unaryEcho(EchoRequest { this.message = message }).message
+    private suspend fun GrpcClient.echo(message: String): String {
+        val request = SimpleRequest {
+            payload = Payload { body = ByteString(*message.encodeToByteArray()) }
+        }
+        return withService<TestService>().unaryCall(request).payload.body.toByteArray().decodeToString()
+    }
+
+    private fun echoService(): TestService = ScriptedTestService(
+        ScriptedTestServiceBuilder().apply {
+            unaryCall = { request -> SimpleResponse { payload = request.payload } }
+        },
+    )
+
+    private fun bearerTokenCredentials(requiresTransportSecurity: Boolean = false): GrpcCallCredentials =
+        object : GrpcCallCredentials {
+            override val requiresTransportSecurity: Boolean = requiresTransportSecurity
+            override suspend fun GrpcCallCredentials.Context.getRequestMetadata(): GrpcMetadata =
+                GrpcMetadata { append("Authorization", "Bearer token") }
+        }
 
     /**
      * Runs [block] while grpc-java makes an in-process builder with the name [name] for every port.
@@ -522,7 +636,7 @@ class GrpcJavaBuilderTest {
         }
     }
 
-    private inline fun withInProcessChannelProvider(name: String, block: () -> Unit) {
+    private inline fun <T> withInProcessChannelProvider(name: String, block: () -> T): T {
         val provider = object : ManagedChannelProvider() {
             override fun isAvailable(): Boolean = true
 
@@ -541,7 +655,7 @@ class GrpcJavaBuilderTest {
         val registry = ManagedChannelRegistry.getDefaultRegistry()
         registry.register(provider)
 
-        try {
+        return try {
             block()
         } finally {
             registry.deregister(provider)
@@ -679,13 +793,13 @@ class GrpcJavaBuilderTest {
         private const val BUILDER = "builder"
         private const val CONFIGURATION = "configuration"
 
-        private val BUILDER_METHOD = bytesMethod("kotlinx.rpc.grpc.test.BuilderService", "Call")
-        private val ECHO_METHOD = bytesMethod("kotlinx.rpc.grpc.test.EchoService", "UnaryEcho")
+        private val BUILDER_METHOD = bytesMethod("kotlinx.rpc.grpc.test.BuilderService/Call")
+        private val ECHO_METHOD = bytesMethod(TestServiceMethods.UNARY_CALL)
 
-        private fun bytesMethod(service: String, method: String): MethodDescriptor<ByteArray, ByteArray> =
+        private fun bytesMethod(fullMethodName: String): MethodDescriptor<ByteArray, ByteArray> =
             MethodDescriptor.newBuilder(BytesMarshaller, BytesMarshaller)
                 .setType(MethodDescriptor.MethodType.UNARY)
-                .setFullMethodName(MethodDescriptor.generateFullMethodName(service, method))
+                .setFullMethodName(fullMethodName)
                 .build()
 
         private fun grpcJavaService(
@@ -704,17 +818,19 @@ class GrpcJavaBuilderTest {
             return ServerServiceDefinition.builder(method.serviceName.orEmpty()).addMethod(method, handler).build()
         }
 
-        private fun callGrpcJavaService(serverName: String, method: MethodDescriptor<ByteArray, ByteArray>) {
+        private suspend fun callGrpcJavaService(serverName: String, method: MethodDescriptor<ByteArray, ByteArray>) {
             val channel = InProcessChannelBuilder.forName(serverName).build()
 
             try {
-                ClientCalls.blockingUnaryCall(channel, method, CallOptions.DEFAULT, ByteArray(0))
+                runInterruptible(Dispatchers.IO) {
+                    ClientCalls.blockingUnaryCall(channel, method, CallOptions.DEFAULT, ByteArray(0))
+                }
             } finally {
                 channel.shutdownNow()
             }
         }
 
-        private fun nettyChannelBuilder(server: GrpcServer): NettyChannelBuilder =
+        private fun nettyChannelBuilder(server: RunningGrpcServer): NettyChannelBuilder =
             NettyChannelBuilder.forAddress("localhost", server.port).usePlaintext()
     }
 }
