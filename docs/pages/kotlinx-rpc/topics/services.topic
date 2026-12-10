@@ -9,13 +9,13 @@
        xsi:noNamespaceSchemaLocation="https://resources.jetbrains.com/writerside/1.0/topic.v2.xsd"
        title="Services" id="services">
     <p>Services are the centerpieces of the library.
-        A service is an interface annotated with the <code>@Rpc</code> annotation,
+        A service is an interface annotated with an RPC annotation,
         and contains a set of methods that can be executed remotely.
     </p>
-    <p>A simple service can be declared as follows:</p>
+    <p>A simple kRPC service can be declared as follows:</p>
 
     <code-block lang="kotlin">
-        @Rpc
+        @Krpc
         interface MyService {
             suspend fun hello(name: String): String
         }
@@ -57,7 +57,7 @@
             For example, to declare a method that returns a stream of integers:
         </p>
         <code-block lang="kotlin">
-            @Rpc
+            @Krpc
             interface MyService {
                 fun stream(): Flow&lt;Int&gt;
             }
@@ -70,7 +70,7 @@
             For example, to declare a method that accepts a stream of integers:
         </p>
         <code-block lang="kotlin">
-            @Rpc
+            @Krpc
             interface MyService {
                 suspend fun sendStream(stream: Flow&lt;Int&gt;)
             }
@@ -79,7 +79,7 @@
             Or make streams bidirectional:
         </p>
         <code-block lang="kotlin">
-            @Rpc
+            @Krpc
             interface MyService {
                 fun bidi(stream: Flow&lt;Int&gt;): Flow&lt;Int&gt;
             }

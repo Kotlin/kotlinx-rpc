@@ -51,7 +51,7 @@ internal object RpcDeclarationScanner {
                     }
 
                     error(
-                        "Fields are not supported in @Rpc services, this error should be caught by frontend. " +
+                        "Fields are not supported in RPC services, this error should be caught by frontend. " +
                                 "Please report this issue to the kotlinx-rpc maintainers."
                     )
                 }
@@ -86,7 +86,7 @@ internal object RpcDeclarationScanner {
 private fun unsupportedDeclaration(service: IrClass, declaration: IrDeclaration, logger: MessageCollector): Nothing? {
     logger.report(
         severity = CompilerMessageSeverity.LOGGING,
-        message = "Unsupported declaration in @Rpc interface ${service.name}: ${declaration.dumpKotlinLike()}",
+        message = "Unsupported declaration in RPC service ${service.name}: ${declaration.dumpKotlinLike()}",
     )
 
     return null

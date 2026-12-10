@@ -12,7 +12,7 @@ kRPC also supports protobuf serialization, so protobuf doesn't imply gRPC.
 
 | Code uses | Scopes |
 |---|---|
-| `@Rpc`, `RpcClient`, `callServerStreaming`, kRPC config | kRPC |
+| `@Krpc`, `KrpcClient`, `KrpcServer`, kRPC config | kRPC |
 | `@Grpc`, gRPC channels, stubs from protoc | gRPC |
 
 | Scope | Use for |
@@ -24,7 +24,7 @@ kRPC also supports protobuf serialization, so protobuf doesn't imply gRPC.
 | `gRPC` | gRPC in general, when no sub-scope applies |
 | `gRPC. Client`, `gRPC. Server` | Behavior of the gRPC client or server |
 | `gRPC. Web` | gRPC-Web |
-| `Core` | Only the core abstractions: `@Rpc`, `RpcClient`, `RpcServer`, `RpcCall`, descriptors. For protocol behavior, use the protocol scope, also when core APIs are in the call chain. |
+| `Core` | Only the core abstractions: `@RpcMeta`, `RpcClient`, `RpcServer`, `RpcCall`, the callers, descriptors. For protocol behavior, use the protocol scope, also when core APIs are in the call chain. |
 | `Protoc Plugin` | Protobuf code generation (`protoc-gen/`) |
 | `Gradle Plugin` | `gradle-plugin/` |
 | `Infra` | CI, build, publication, project configuration |

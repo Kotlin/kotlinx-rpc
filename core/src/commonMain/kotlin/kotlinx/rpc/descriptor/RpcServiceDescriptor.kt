@@ -17,16 +17,38 @@ import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlin.reflect.KClass
 import kotlin.reflect.KType
 
+/**
+ * Returns the [RpcServiceDescriptor] that the compiler plugin generates for [Service].
+ *
+ * If the module of [Service] doesn't apply the `org.jetbrains.kotlinx.rpc.plugin` Gradle plugin,
+ * the function throws an exception.
+ */
 @DelicateRpcApi
 public inline fun <reified Service : RpcService<*, Service>> serviceDescriptorOf(): RpcServiceDescriptor<*, Service> {
     return serviceDescriptorOf(Service::class)
 }
 
+/**
+ * Returns the [RpcServiceDescriptor] that the compiler plugin generates for the service of [kType].
+ *
+ * If the module of the service doesn't apply the `org.jetbrains.kotlinx.rpc.plugin` Gradle plugin,
+ * the function throws an exception.
+ *
+ * @param kType the type of the service interface. Its classifier must be a class.
+ */
 @DelicateRpcApi
 public fun <Service : RpcService<*, Service>> serviceDescriptorOf(kType: KType): RpcServiceDescriptor<*, Service> {
     return serviceDescriptorOf(kType.rpcInternalKClass())
 }
 
+/**
+ * Returns the [RpcServiceDescriptor] that the compiler plugin generates for the service of [kClass].
+ *
+ * If the module of the service doesn't apply the `org.jetbrains.kotlinx.rpc.plugin` Gradle plugin,
+ * the function throws an exception.
+ *
+ * @param kClass the class of the service interface.
+ */
 @DelicateRpcApi
 public fun <Service : RpcService<*, Service>> serviceDescriptorOf(kClass: KClass<Service>): RpcServiceDescriptor<*, Service> {
     val maybeDescriptor = internalServiceDescriptorOf(kClass)
@@ -45,6 +67,15 @@ public fun <Service : RpcService<*, Service>> serviceDescriptorOf(kClass: KClass
     )
 }
 
+/**
+ * The descriptor of an RPC service interface and its functions.
+ *
+ * The compiler plugin generates one descriptor for each service interface.
+ * Get it with [serviceDescriptorOf].
+ *
+ * @param Protocol the protocol of the service.
+ * @param Service the service interface.
+ */
 @DelicateRpcApi
 @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
 public interface RpcServiceDescriptor<Protocol : RpcProtocol, Service : RpcService<Protocol, Service>> {
@@ -57,6 +88,12 @@ public interface RpcServiceDescriptor<Protocol : RpcProtocol, Service : RpcServi
     public val callables: Map<String, RpcCallable<Protocol, Service>>
 }
 
+/**
+ * The descriptor of one function of an RPC service.
+ *
+ * @param Protocol the protocol of the service.
+ * @param Service the service interface.
+ */
 @DelicateRpcApi
 @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
 public interface RpcCallable<Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> {
@@ -88,6 +125,9 @@ public sealed interface RpcInvokator<Protocol: RpcProtocol, Service : RpcService
     }
 }
 
+/**
+ * The descriptor of one parameter of an RPC service function.
+ */
 @DelicateRpcApi
 @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
 public interface RpcParameter {
@@ -103,6 +143,9 @@ public interface RpcParameter {
     public val annotations: List<Annotation>
 }
 
+/**
+ * The descriptor of a parameter type or a return type of an RPC service function.
+ */
 @DelicateRpcApi
 @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
 public interface RpcType {

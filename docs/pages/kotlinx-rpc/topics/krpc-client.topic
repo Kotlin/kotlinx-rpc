@@ -68,7 +68,7 @@
                 class MySimpleRpcClient : KrpcClient(rpcClientConfig(), MySimpleRpcTransport())
 
                 val client = MySimpleRpcClient()
-                val service: MyService = client.withService&lt;MyService&gt;()
+                val service: MyService = client.service&lt;MyService&gt;()
             </code-block>
         </chapter>
     </chapter>

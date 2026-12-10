@@ -41,6 +41,15 @@ import kotlin.reflect.KType
 @Target(AnnotationTarget.CLASS)
 public expect annotation class WithGrpcMarshaller(val marshaller: KClass<out GrpcMarshaller<*>>)
 
+/**
+ * The supertype of each message type that has a generated [GrpcMarshaller].
+ *
+ * The compiler plugin adds this supertype to each class with [WithGrpcMarshaller].
+ * Generated proto messages get it from `GeneratedProto`.
+ * Don't add it by hand.
+ *
+ * @see grpcMarshallerOf
+ */
 @DelicateRpcApi
 @SubclassOptInRequired(InternalRpcApi::class)
 public interface HasGrpcMarshaller

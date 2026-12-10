@@ -7,42 +7,38 @@ package kotlinx.rpc.krpc.annotations
 import kotlinx.rpc.annotations.RpcMeta
 import kotlinx.rpc.krpc.KrpcProtocol
 
-// TODO: Adapt KDoc
 /**
- * Every [Rpc] annotated interface will have a code generation process run on it,
- * making the interface effectively usable for RPC calls.
+ * The annotation of a kRPC service interface.
  *
  * Example usage.
  *
- * Define an interface and mark it with `@Rpc`.
- * Compiler plugin will ensure that all declarations inside the interface are valid.
+ * Define an interface and mark it with `@Krpc`.
  * ```kotlin
- * @Rpc
+ * @Krpc
  * interface MyService {
- *    suspend fun sayHello(firstName: String, lastName: String, age: Int): String
+ *     suspend fun sayHello(firstName: String, lastName: String, age: Int): String
  * }
  * ```
- * On the client side use [kotlinx.rpc.RpcClient] to get a generated instance of the service, and use it to make calls:
+ * On the client, get an instance of the service from a [kotlinx.rpc.krpc.client.KrpcClient] and call its functions:
  * ```kotlin
- * val rpcClient: RpcClient
- * val myService = rpcClient.service<MyService>()
+ * val client: KrpcClient
+ * val myService = client.service<MyService>()
  * val greetingFromServer = myService.sayHello("Alex", "Smith", 35)
  * ```
- * On the server side, define an implementation of this interface and register it on an [kotlinx.rpc.RpcServer]:
+ * On the server, implement the interface and register the implementation on a [kotlinx.rpc.krpc.server.KrpcServer]:
  * ```kotlin
  * class MyServiceImpl : MyService {
  *     override suspend fun sayHello(firstName: String, lastName: String, age: Int): String {
  *         return "Hello, $firstName $lastName, of age $age. I am your server!"
  *     }
  * }
- * val server: RpcServer
+ * val server: KrpcServer
  * server.registerService<MyService> { MyServiceImpl() }
  * ```
  *
- * @see kotlinx.rpc.RpcClient
- * @see kotlinx.rpc.RpcServer
+ * @see kotlinx.rpc.krpc.client.KrpcClient
+ * @see kotlinx.rpc.krpc.server.KrpcServer
  */
 @Target(AnnotationTarget.CLASS)
-//@Retention(AnnotationRetention.RUNTIME) // Runtime is the default retention, also see KT-41082
 @RpcMeta(KrpcProtocol::class)
 public annotation class Krpc

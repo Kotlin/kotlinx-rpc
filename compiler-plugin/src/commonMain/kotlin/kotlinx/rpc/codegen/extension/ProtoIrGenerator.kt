@@ -87,7 +87,7 @@ internal class ProtoIrGenerator(
     /**
      * Add the @WithGrpcMarshaller annotation to the message interface.
      * This is used by `grpcMarshallerOf()` to get the GrpcMarshaller object.
-     * The java implementation uses reflection to find the descriptor object.
+     * The java implementation uses reflection to find the marshaller object.
      *
      * ```
      * @WithGrpcMarshaller(MyMessageInternal.MARSHALLER::class)

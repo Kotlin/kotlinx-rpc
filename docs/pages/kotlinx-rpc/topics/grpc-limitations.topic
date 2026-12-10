@@ -110,7 +110,7 @@
             </def>
             <def title="No per-service call options">
                 <code>GrpcCallOptions</code> (such as deadlines and credentials) can only be set
-                at the client level. Per-service configuration via <code>withService</code> is not available.
+                at the client level. Per-service configuration via <code>service</code> is not available.
             </def>
             <def title="No gRPC transcoding">
                 REST-to-gRPC transcoding (as defined by <code>google.api.http</code> annotations)

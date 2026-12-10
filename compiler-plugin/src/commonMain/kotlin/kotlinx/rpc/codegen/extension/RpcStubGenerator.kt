@@ -358,7 +358,7 @@ internal open class RpcStubGenerator(
      *
      * Where:
      *  - `<method-name>` - the name of the RPC method
-     *  - `<method-args>` - array of arguments for the method
+     *  - `<method-args>` - the arguments for the method
      *  - `<return-type>` - the return type of the method
      */
     private fun IrClass.generateRpcMethod(method: ServiceDeclaration.Method) {
@@ -678,7 +678,7 @@ internal open class RpcStubGenerator(
      *
      * For suspend methods:
      * ```kotlin
-     * private val <method-name>Invokator = RpcInvokator.UnaryResponse<MyService> {
+     * private val <method-name>Invokator = RpcInvokator.UnaryResponse<MyProtocol, MyService> {
      *     service: MyService, arguments: List<Any?> ->
      *
      *     service.<method-name>(arguments[0] as<?> <argument-type-1>, ...)
@@ -687,7 +687,7 @@ internal open class RpcStubGenerator(
      *
      * For flow methods:
      * ```kotlin
-     * private val <method-name>Invokator = RpcInvokator.FlowResponse<MyService> {
+     * private val <method-name>Invokator = RpcInvokator.FlowResponse<MyProtocol, MyService> {
      *     service: MyService, arguments: List<Any?> ->
      *
      *     service.<method-name>(arguments[0] as<?> <argument-type-1>, ...)
@@ -835,14 +835,14 @@ internal open class RpcStubGenerator(
      * A map that holds an RpcCallable that describes it.
      *
      * ```kotlin
-     *  override val callables: Map<String, RpcCallable<MyService>> = mapOf(
+     *  override val callables: Map<String, RpcCallable<MyProtocol, MyService>> = mapOf(
      *      Pair("<callable-name-1>", RpcCallable(...)),
      *      ...
      *      Pair("<callable-name-n>", RpcCallable(...)),
      *  )
      *
      *  // when n=0:
-     *  override val callables: Map<String, RpcCallable<MyService>> = emptyMap()
+     *  override val callables: Map<String, RpcCallable<MyProtocol, MyService>> = emptyMap()
      * ```
      *
      * Where:
@@ -879,7 +879,7 @@ internal open class RpcStubGenerator(
      * A call to constructor of the RpcCallableDefault.
      *
      * ```kotlin
-     * RpcCallableDefault<MyService>(
+     * RpcCallableDefault<MyProtocol, MyService>(
      *     name = "<callable-name>",
      *     returnType = RpcCall(typeOf<<callable-return-type>>()),
      *     invokator = <callable-invokator>,
@@ -972,7 +972,7 @@ internal open class RpcStubGenerator(
      * Defined in `RpcServiceDescriptor`
      *
      * ```kotlin
-     *  final override fun getCallable(name: String): RpcCallable<MyService>? = callables[name]
+     *  final override fun getCallable(name: String): RpcCallable<MyProtocol, MyService>? = callables[name]
      * ```
      */
     private fun IrClass.generateGetCallableFunction() {

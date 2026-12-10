@@ -27,8 +27,6 @@
     </p>
     <code-block lang="Kotlin">
         rpc {
-            annotationTypeSafetyEnabled = true
-
             protoc {
                 // gRPC / protobuf schema-first code generation
             }
@@ -36,10 +34,6 @@
     </code-block>
     <p>Top-level capabilities:</p>
     <deflist>
-        <def title="annotationTypeSafetyEnabled" id="plugins-annotationTypeSafetyEnabled">
-            Controls annotation type-safety checks.
-            See <a href="annotation-type-safety.topic"/>.
-        </def>
         <def title="strict" id="plugins-strict">
             Configures strict-mode reporting for deprecated RPC patterns.
             See <a href="strict-mode.topic"/>.

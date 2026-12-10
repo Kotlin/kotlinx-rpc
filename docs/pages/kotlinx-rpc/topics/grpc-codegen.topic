@@ -12,7 +12,7 @@
         The gRPC toolchain in <code>kotlinx.rpc</code> is schema-first.
         <path>.proto</path> files are the source of truth, built-in protoc plugins generate Kotlin declarations from
         them, and the <code>kotlinx.rpc</code> compiler plugin synthesizes the additional declarations required to make
-        those generated files usable from Kotlin code and visible to runtime APIs such as <code>withService</code>,
+        those generated files usable from Kotlin code and visible to runtime APIs such as <code>service</code>,
         <code>registerService</code>, <code>grpcMarshallerOf</code>, and <code>serviceDescriptorOf</code>.
     </p>
     <warning>
@@ -144,7 +144,7 @@
             </def>
             <def title="Service metadata synthesis" id="grpc-codegen-service-metadata">
                 For <code>@Grpc</code> services, the compiler plugin synthesizes hidden stub metadata used by
-                <code>withService</code>, <code>registerService</code>, and <code>serviceDescriptorOf</code>.
+                <code>service</code>, <code>registerService</code>, and <code>serviceDescriptorOf</code>.
             </def>
             <def title="Declaration validation" id="grpc-codegen-validation">
                 The compiler plugin validates generated and handwritten gRPC declarations during compilation.
@@ -157,7 +157,6 @@
             import kotlinx.rpc.descriptor.serviceDescriptorOf
             import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
             import kotlinx.rpc.protobuf.ProtoConfig
-            import kotlinx.rpc.withService
             import example.hello.HelloRequest
             import example.hello.copy
 
@@ -169,7 +168,7 @@
             }
             val marshaller = grpcMarshallerOf&lt;HelloRequest&gt;(ProtoConfig { discardUnknownFields = true })
             val descriptor = serviceDescriptorOf&lt;Greeter&gt;()
-            val service = grpcClient.withService&lt;Greeter&gt;()
+            val service = grpcClient.service&lt;Greeter&gt;()
         </code-block>
         <p>
             Generated protobuf marshallers use <code>ProtoConfig</code> as their runtime configuration object.

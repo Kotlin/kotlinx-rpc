@@ -10,19 +10,18 @@
        title="Client" id="grpc-client">
 
     <p>
-        <code>GrpcClient</code> connects to a gRPC server and provides service stubs via <code>withService</code>.
+        <code>GrpcClient</code> connects to a gRPC server and provides service stubs via <code>service</code>.
     </p>
     <code-block lang="Kotlin">
         import kotlinx.io.bytestring.ByteString
         import kotlinx.rpc.grpc.client.GrpcClient
-        import kotlinx.rpc.withService
         import ImageRecognizer
 
         val client = GrpcClient("localhost", 8080) {
             credentials = plaintext()
         }
 
-        val recognizer = client.withService&lt;ImageRecognizer&gt;()
+        val recognizer = client.service&lt;ImageRecognizer&gt;()
 
         val image = Image {
             data = ByteString(0, 1, 2, 3)

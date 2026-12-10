@@ -4,7 +4,7 @@ A Kotlin Multiplatform library for RPC services. It is a protocol-agnostic RPC t
 
 | Protocol | Wire format | Service annotation |
 |---|---|---|
-| kRPC | Custom | `@Rpc` |
+| kRPC | Custom | `@Krpc` |
 | gRPC | HTTP/2 and Protocol Buffers | `@Grpc` |
 
 kRPC and gRPC are protocols. Never call them transports.
@@ -81,9 +81,9 @@ Included builds, each a separate Gradle project:
 
 The abstractions are in `core/src/commonMain/kotlin/kotlinx/rpc/`.
 
-1. The user declares an `@Rpc` interface with `suspend` functions or functions that return a `Flow`.
-2. The compiler plugin generates a stub class and an `RpcServiceDescriptor` with one `RpcCallable` for each function.
-3. A stub function makes an `RpcCall` (descriptor, function name, arguments, service ID). It passes the call to `RpcClient.call()` for a unary call or to `RpcClient.callServerStreaming()` for a stream.
+1. The user declares an interface with a protocol annotation (`@Krpc` or `@Grpc`), with `suspend` functions or functions that return a `Flow`.
+2. The compiler plugin adds the `RpcService<Protocol, Self>` supertype. It generates a stub class and a companion that is the `RpcServiceDescriptor`, with one `RpcCallable` for each function, and the `RpcServiceStubFactory`.
+3. `RpcClient.service<T>()` makes the stub through the factory and gives it the protocol client as the caller. A stub function makes an `RpcCall` (descriptor, function name, arguments, service ID). It passes the call to `RpcUnaryResponseCaller.callWithUnaryResponse()` for a `suspend` function or to `RpcFlowResponseCaller.callWithFlowResponse()` for a function that returns a `Flow`.
 4. The `RpcClient` of the protocol serializes the call and sends it.
 5. The `RpcServer` of the protocol deserializes the call, finds the `RpcCallable`, and runs `RpcInvokator.call(serviceImpl, args)`.
 

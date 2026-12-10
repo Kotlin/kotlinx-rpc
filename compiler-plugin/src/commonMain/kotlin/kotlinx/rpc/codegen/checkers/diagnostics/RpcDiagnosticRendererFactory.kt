@@ -25,19 +25,19 @@ object RpcDiagnosticRendererFactory : BaseDiagnosticRendererFactory() {
 
         map.put(
             factory = FirRpcDiagnostics.AD_HOC_POLYMORPHISM_IN_RPC_SERVICE,
-            message = "Ad-hoc polymorphism is not allowed in @Rpc services. Found {0} '{1}' functions.",
+            message = "Ad-hoc polymorphism is not allowed in RPC services. Found {0} '{1}' functions.",
             rendererA = Renderer { it.toString() },
             rendererB = Renderer { it.asString() },
         )
 
         map.put(
             factory = FirRpcDiagnostics.TYPE_PARAMETERS_IN_RPC_FUNCTION,
-            message = "Type parameters are not allowed in Rpc functions.",
+            message = "Type parameters are not allowed in RPC functions.",
         )
 
         map.put(
             factory = FirRpcDiagnostics.TYPE_PARAMETERS_IN_RPC_INTERFACE,
-            message = "Type parameters are not allowed in @Rpc interfaces.",
+            message = "Type parameters are not allowed in RPC services.",
         )
 
         map.put(
@@ -81,7 +81,7 @@ object RpcStrictModeDiagnosticRendererFactory : BaseDiagnosticRendererFactory() 
     }
 
     private fun message(entityName: String): String {
-        return "$entityName is prohibited in @Rpc services. "
+        return "$entityName is prohibited in RPC services. "
     }
 }
 

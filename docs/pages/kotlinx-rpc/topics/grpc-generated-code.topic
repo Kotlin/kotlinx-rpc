@@ -320,7 +320,7 @@
             Client usage:
         </p>
         <code-block lang="Kotlin">
-            val echo = client.withService&lt;Echo&gt;()
+            val echo = client.service&lt;Echo&gt;()
 
             // Server streaming
             echo.serverStream(EchoRequest { text = "hello" }).collect {

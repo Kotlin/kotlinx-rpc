@@ -1,16 +1,18 @@
 # gRPC codegen
 
-What the compiler plugin adds for an `@Grpc` interface to the [kRPC codegen](../krpc/codegen.md).
+What the compiler plugin adds for an `@Grpc` interface to the [core codegen](../core/codegen.md).
 The `protoc-gen` plugins generate the `@Grpc` interfaces and the message types: [protoc-gen codegen](../protoc-gen/codegen.md).
 
 ## Companion
 
+`GrpcStubGenerator` adds the supertype `GrpcServiceDescriptor<MyService>` and the `delegate` function to the companion.
+
 ```kotlin
-companion object : RpcServiceDescriptor<MyService>, GrpcServiceDescriptor<MyService>
+companion object : RpcServiceDescriptor<GrpcProtocol, MyService>, GrpcServiceDescriptor<MyService>
 ```
 
 The generated `delegate(resolver, marshallerConfig)` function returns a `GrpcServiceDelegate`.
-The delegate has the gRPC `ServiceDescriptor` and one `MethodDescriptor` for each function.
+The delegate has the gRPC `ServiceDescriptor` and one `GrpcMethodDescriptor` for each function.
 
 | Value | Source |
 |---|---|
@@ -21,7 +23,7 @@ The delegate has the gRPC `ServiceDescriptor` and one `MethodDescriptor` for eac
 | `idempotent`, `safe`, `sampledToLocalTracing` | `@Grpc.Method`. The defaults are `false`, `false`, `true`. |
 | Request and response types | The parameter type and the return type. `Flow<T>` becomes `T`. |
 
-| Parameter is a `Flow` | Return type is a `Flow` | `MethodType` |
+| Parameter is a `Flow` | Return type is a `Flow` | `GrpcMethodType` |
 |---|---|---|
 | No | No | `UNARY` |
 | No | Yes | `SERVER_STREAMING` |
@@ -40,7 +42,9 @@ When `marshallerConfig` isn't `null`, the code wraps the marshaller in `Configur
 
 ## Diagnostics
 
-`FirGrpcServiceDeclarationChecker` checks each `@Grpc` interface, in addition to the `@Rpc` diagnostics:
+gRPC adds these diagnostics to the diagnostics in [core codegen](../core/codegen.md#diagnostics).
+
+`FirGrpcServiceDeclarationChecker` checks each `@Grpc` interface:
 
 | Diagnostic | Condition |
 |---|---|

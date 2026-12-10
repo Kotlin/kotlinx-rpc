@@ -86,7 +86,7 @@
                         credentials = plaintext()
                     }
 
-                    val recognizer = client.withService&lt;ImageRecognizer&gt;()
+                    val recognizer = client.service&lt;ImageRecognizer&gt;()
 
                     val image = Image {
                         data = ByteString(0, 1, 2, 3)
@@ -199,7 +199,7 @@
                             credentials = plaintext()
                         }
 
-                        val service = client.withService&lt;EchoService&gt;()
+                        val service = client.service&lt;EchoService&gt;()
                         val result = service.echo(EchoMessage("hello"))
                     </code-block>
                 </tab>

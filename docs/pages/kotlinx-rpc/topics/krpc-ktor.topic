@@ -41,7 +41,7 @@
                 }
 
             // get an RPC service
-            val myService: MyService = rpcClient.withService&lt;MyService&gt;()
+            val myService: MyService = rpcClient.service&lt;MyService&gt;()
         </code-block>
         <note>
             Note that in this example, only the latter defined <code>KrpcConfig</code> will be used.
@@ -94,7 +94,7 @@
                 val numberOfDogs: Int
             )
 
-            @Rpc
+            @Krpc
             interface ImageService {
                 suspend fun processImage(url: String): ProcessedImage
             }
@@ -113,7 +113,7 @@
 
             val service = client
                 .rpc(&quot;/image-recognizer&quot;)
-                .withService&lt;ImageService&gt;()
+                .service&lt;ImageService&gt;()
 
             service.processImage(url = &quot;https://catsanddogs.com/cats/1&quot;)
         </code-block>
