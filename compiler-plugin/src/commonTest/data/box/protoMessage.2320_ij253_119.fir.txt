@@ -108,6 +108,29 @@ FILE: module_main_protoMessage.kt
 
         }
 
+        public final object CODEC : R|kotlinx/protobuf/internal/ProtoMessageCodec<test/my_message/MyMessage, kotlinx/protobuf/internal/InternalMessage>| {
+            private constructor(): R|test/my_message/MyMessageInternal.CODEC| {
+                super<R|kotlinx/protobuf/internal/ProtoMessageCodec<test/my_message/MyMessage, kotlinx/protobuf/internal/InternalMessage>|>()
+            }
+
+            protected open override fun asInternal(value: R|test/my_message/MyMessage|): R|kotlinx/protobuf/internal/InternalMessage| {
+                ^asInternal R|kotlin/TODO|()
+            }
+
+            protected open override fun newInternal(): R|kotlinx/protobuf/internal/InternalMessage| {
+                ^newInternal R|kotlin/TODO|()
+            }
+
+            protected open override fun encodeWith(message: R|kotlinx/protobuf/internal/InternalMessage|, encoder: R|kotlinx/protobuf/internal/WireEncoder|, config: R|kotlinx/protobuf/ProtoConfig?|): R|kotlin/Unit| {
+                ^encodeWith R|kotlin/TODO|()
+            }
+
+            protected open override fun decodeWith(message: R|kotlinx/protobuf/internal/InternalMessage|, decoder: R|kotlinx/protobuf/internal/WireDecoder|, config: R|kotlinx/protobuf/ProtoConfig?|): R|kotlin/Unit| {
+                ^decodeWith R|kotlin/TODO|()
+            }
+
+        }
+
         public final object DESCRIPTOR : R|kotlinx/protobuf/internal/ProtoDescriptor<test/my_message/MyMessage>| {
             private constructor(): R|test/my_message/MyMessageInternal.DESCRIPTOR| {
                 super<R|kotlin/Any|>()
@@ -115,6 +138,11 @@ FILE: module_main_protoMessage.kt
 
             public open override val fullName: R|kotlin/String| = String(fullName)
                 public get(): R|kotlin/String|
+
+            public open override val codec: R|kotlinx/protobuf/internal/ProtoMessageCodec<test/my_message/MyMessage, *>|
+                public get(): R|kotlinx/protobuf/internal/ProtoMessageCodec<test/my_message/MyMessage, *>| {
+                    ^ Q|test/my_message/MyMessageInternal.CODEC|
+                }
 
         }
 
