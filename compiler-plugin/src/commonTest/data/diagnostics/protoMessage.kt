@@ -58,7 +58,7 @@ class MyMessage9Internal : MyMessage9 {
 <!PROTO_MESSAGE_IS_GENERATED_ONLY!>@GeneratedProtoMessage<!>
 open class MyMessage2
 class MyMessage2Internal : MyMessage2.<!UNRESOLVED_REFERENCE!>Builder<!> {
-    object DESCRIPTOR: ProtoDescriptor<MyMessage2> {
+    object DESCRIPTOR: ProtoDescriptor<<!UPPER_BOUND_VIOLATED!>MyMessage2<!>> {
         override val fullName: String = "fullName"
     }
     object MARSHALLER: GrpcMarshaller<MyMessage2> {
