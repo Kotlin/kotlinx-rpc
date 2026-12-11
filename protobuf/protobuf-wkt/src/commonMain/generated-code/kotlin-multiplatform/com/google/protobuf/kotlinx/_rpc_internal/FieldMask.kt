@@ -11,6 +11,7 @@ import kotlinx.protobuf.internal.InternalMessage
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
 import kotlinx.protobuf.internal.ProtoGrpcMarshaller
+import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.protobuf.internal.WireDecoder
 import kotlinx.protobuf.internal.WireEncoder
 import kotlinx.protobuf.internal.WireSize
@@ -70,7 +71,7 @@ public class FieldMaskInternal: FieldMask.Builder, InternalMessage(fieldsWithPre
     }
 
     @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<FieldMask, FieldMaskInternal>() {
+    public object CODEC: ProtoMessageCodec<FieldMask, FieldMaskInternal>() {
         public override fun asInternal(value: FieldMask): FieldMaskInternal {
             return value.asInternal()
         }
@@ -97,8 +98,13 @@ public class FieldMaskInternal: FieldMask.Builder, InternalMessage(fieldsWithPre
     }
 
     @InternalRpcApi
+    public object MARSHALLER: ProtoGrpcMarshaller<FieldMask>(CODEC)
+
+    @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<FieldMask> {
         public override val fullName: String = "google.protobuf.FieldMask"
+
+        public override val codec: ProtoMessageCodec<FieldMask, *> get() = CODEC
     }
 
     @InternalRpcApi

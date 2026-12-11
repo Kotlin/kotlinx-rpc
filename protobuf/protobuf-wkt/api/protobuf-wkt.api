@@ -27,6 +27,7 @@ public final class com/google/protobuf/kotlinx/AnyKotlinKt {
 public final class com/google/protobuf/kotlinx/Any_extKt {
 	public static final fun copy (Lcom/google/protobuf/kotlinx/Any;Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/Any;
 	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/Any;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/google/protobuf/kotlinx/Any;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/Any$Companion;)Lkotlinx/protobuf/ProtoCodec;
 }
 
 public abstract interface class com/google/protobuf/kotlinx/Api {
@@ -76,6 +77,9 @@ public final class com/google/protobuf/kotlinx/Api_extKt {
 	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/Api;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/google/protobuf/kotlinx/Api;
 	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/Method;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/google/protobuf/kotlinx/Method;
 	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/Mixin;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/google/protobuf/kotlinx/Mixin;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/Api$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/Method$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/Mixin$Companion;)Lkotlinx/protobuf/ProtoCodec;
 	public static final fun getPresence (Lcom/google/protobuf/kotlinx/Api;)Lcom/google/protobuf/kotlinx/ApiPresence;
 	public static final fun getSourceContextOrNull (Lcom/google/protobuf/kotlinx/Api;)Lcom/google/protobuf/kotlinx/SourceContext;
 }
@@ -291,6 +295,41 @@ public final class com/google/protobuf/kotlinx/Descriptor_extKt {
 	public static final fun getCcEnableArenasOrNull (Lcom/google/protobuf/kotlinx/FileOptions;)Ljava/lang/Boolean;
 	public static final fun getCcGenericServicesOrNull (Lcom/google/protobuf/kotlinx/FileOptions;)Ljava/lang/Boolean;
 	public static final fun getClientStreamingOrNull (Lcom/google/protobuf/kotlinx/MethodDescriptorProto;)Ljava/lang/Boolean;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/DescriptorProto$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/DescriptorProto$ExtensionRange$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/DescriptorProto$ReservedRange$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/EnumDescriptorProto$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/EnumDescriptorProto$EnumReservedRange$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/EnumOptions$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/EnumValueDescriptorProto$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/EnumValueOptions$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/ExtensionRangeOptions$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/ExtensionRangeOptions$Declaration$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/FeatureSet$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/FeatureSet$ProtoLimitsFeature$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/FeatureSet$VisibilityFeature$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/FeatureSetDefaults$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/FeatureSetDefaults$FeatureSetEditionDefault$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/FieldDescriptorProto$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/FieldOptions$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/FieldOptions$EditionDefault$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/FieldOptions$FeatureSupport$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/FileDescriptorProto$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/FileDescriptorSet$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/FileOptions$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/GeneratedCodeInfo$Annotation$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/GeneratedCodeInfo$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/MessageOptions$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/MethodDescriptorProto$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/MethodOptions$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/OneofDescriptorProto$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/OneofOptions$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/ServiceDescriptorProto$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/ServiceOptions$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/SourceCodeInfo$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/SourceCodeInfo$Location$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/UninterpretedOption$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/UninterpretedOption$NamePart$Companion;)Lkotlinx/protobuf/ProtoCodec;
 	public static final fun getCsharpNamespaceOrNull (Lcom/google/protobuf/kotlinx/FileOptions;)Ljava/lang/String;
 	public static final fun getCtypeOrNull (Lcom/google/protobuf/kotlinx/FieldOptions;)Lcom/google/protobuf/kotlinx/FieldOptions$CType;
 	public static final fun getDebugRedactOrNull (Lcom/google/protobuf/kotlinx/EnumValueOptions;)Ljava/lang/Boolean;
@@ -492,6 +531,7 @@ public final class com/google/protobuf/kotlinx/DurationKotlinKt {
 public final class com/google/protobuf/kotlinx/Duration_extKt {
 	public static final fun copy (Lcom/google/protobuf/kotlinx/Duration;Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/Duration;
 	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/Duration;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/google/protobuf/kotlinx/Duration;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/Duration$Companion;)Lkotlinx/protobuf/ProtoCodec;
 }
 
 public abstract class com/google/protobuf/kotlinx/Edition {
@@ -627,6 +667,7 @@ public final class com/google/protobuf/kotlinx/Empty$Companion {
 public final class com/google/protobuf/kotlinx/Empty_extKt {
 	public static final fun copy (Lcom/google/protobuf/kotlinx/Empty;Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/Empty;
 	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/Empty;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/google/protobuf/kotlinx/Empty;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/Empty$Companion;)Lkotlinx/protobuf/ProtoCodec;
 }
 
 public abstract interface class com/google/protobuf/kotlinx/Enum {
@@ -2014,6 +2055,7 @@ public final class com/google/protobuf/kotlinx/FieldMask$Companion {
 public final class com/google/protobuf/kotlinx/FieldMask_extKt {
 	public static final fun copy (Lcom/google/protobuf/kotlinx/FieldMask;Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/FieldMask;
 	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/FieldMask;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/google/protobuf/kotlinx/FieldMask;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/FieldMask$Companion;)Lkotlinx/protobuf/ProtoCodec;
 }
 
 public abstract interface class com/google/protobuf/kotlinx/FieldOptions {
@@ -3204,6 +3246,7 @@ public final class com/google/protobuf/kotlinx/SourceContext$Companion {
 public final class com/google/protobuf/kotlinx/SourceContext_extKt {
 	public static final fun copy (Lcom/google/protobuf/kotlinx/SourceContext;Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/SourceContext;
 	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/SourceContext;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/google/protobuf/kotlinx/SourceContext;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/SourceContext$Companion;)Lkotlinx/protobuf/ProtoCodec;
 }
 
 public abstract interface class com/google/protobuf/kotlinx/StringValue {
@@ -3242,6 +3285,9 @@ public final class com/google/protobuf/kotlinx/Struct_extKt {
 	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/Struct;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/google/protobuf/kotlinx/Struct;
 	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/Value;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/google/protobuf/kotlinx/Value;
 	public static final fun getBoolValueOrNull (Lcom/google/protobuf/kotlinx/Value;)Ljava/lang/Boolean;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/ListValue$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/Struct$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/Value$Companion;)Lkotlinx/protobuf/ProtoCodec;
 	public static final fun getKind (Lcom/google/protobuf/kotlinx/Value;)Lcom/google/protobuf/kotlinx/ValueKindCase;
 	public static final fun getListValueOrNull (Lcom/google/protobuf/kotlinx/Value;)Lcom/google/protobuf/kotlinx/ListValue;
 	public static final fun getNullValueOrNull (Lcom/google/protobuf/kotlinx/Value;)Lcom/google/protobuf/kotlinx/NullValue;
@@ -3361,6 +3407,7 @@ public final class com/google/protobuf/kotlinx/TimestampKotlinKt {
 public final class com/google/protobuf/kotlinx/Timestamp_extKt {
 	public static final fun copy (Lcom/google/protobuf/kotlinx/Timestamp;Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/Timestamp;
 	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/Timestamp;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/google/protobuf/kotlinx/Timestamp;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/Timestamp$Companion;)Lkotlinx/protobuf/ProtoCodec;
 }
 
 public abstract interface class com/google/protobuf/kotlinx/Type {
@@ -3411,6 +3458,11 @@ public final class com/google/protobuf/kotlinx/Type_extKt {
 	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/Field;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/google/protobuf/kotlinx/Field;
 	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/Option;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/google/protobuf/kotlinx/Option;
 	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/Type;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/google/protobuf/kotlinx/Type;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/Enum$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/EnumValue$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/Field$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/Option$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/Type$Companion;)Lkotlinx/protobuf/ProtoCodec;
 	public static final fun getPresence (Lcom/google/protobuf/kotlinx/Enum;)Lcom/google/protobuf/kotlinx/EnumPresence;
 	public static final fun getPresence (Lcom/google/protobuf/kotlinx/Option;)Lcom/google/protobuf/kotlinx/OptionPresence;
 	public static final fun getPresence (Lcom/google/protobuf/kotlinx/Type;)Lcom/google/protobuf/kotlinx/TypePresence;
@@ -3595,5 +3647,14 @@ public final class com/google/protobuf/kotlinx/Wrappers_extKt {
 	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/StringValue;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/google/protobuf/kotlinx/StringValue;
 	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/UInt32Value;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/google/protobuf/kotlinx/UInt32Value;
 	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/UInt64Value;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/google/protobuf/kotlinx/UInt64Value;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/BoolValue$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/BytesValue$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/DoubleValue$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/FloatValue$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/Int32Value$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/Int64Value$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/StringValue$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/UInt32Value$Companion;)Lkotlinx/protobuf/ProtoCodec;
+	public static final fun getCodec (Lcom/google/protobuf/kotlinx/UInt64Value$Companion;)Lkotlinx/protobuf/ProtoCodec;
 }
 

@@ -6,13 +6,51 @@ package kotlinx.rpc.protoc.gen
 
 import kotlinx.rpc.protoc.gen.core.Config
 import kotlinx.rpc.protoc.gen.core.GeneratedMetadata
+import kotlinx.rpc.protoc.gen.core.NameConflictCollector
 import kotlinx.rpc.protoc.gen.core.Platform
 import kotlinx.rpc.protoc.gen.fixture.proto.protobufProto
 import kotlinx.rpc.protoc.gen.fixture.proto.toGeneratorModel
 import kotlin.test.Test
 import kotlin.test.assertContains
+import kotlin.test.assertTrue
 
 class ModelToProtobufKotlinCommonGeneratorTest {
+    @Test
+    fun `reserved nested message names stop generation`() {
+        val config = Config(
+            explicitApiModeEnabled = false,
+            generateComments = false,
+            generateFileLevelComments = false,
+            generateOptionalFieldOrNullGetters = false,
+            generateOneOfWhenFunctions = true,
+            indentSize = 4,
+            platform = Platform.Jvm,
+            protoNamesOutput = null,
+            camelCaseNames = true,
+            ignoreFiles = emptyList(),
+        )
+        val names = listOf("CODEC", "MARSHALLER")
+        val model = protobufProto {
+            message("Request") {
+                names.forEach { nested(it) {} }
+            }
+        }.toGeneratorModel(config)
+        val conflicts = NameConflictCollector()
+
+        val files = ModelToProtobufKotlinCommonGenerator(
+            config = config,
+            generatedMetadata = GeneratedMetadata(),
+            model = model,
+            conflictCollector = conflicts,
+        ).generateKotlinFiles()
+
+        assertTrue(files.isEmpty())
+        val errors = conflicts.formatErrors()
+        for (name in names) {
+            assertContains(errors, "Nested proto type '$name' conflicts with generated '$name' declaration.")
+        }
+    }
+
     @Test
     fun `camel case option converts protobuf declaration names`() {
         val config = Config(

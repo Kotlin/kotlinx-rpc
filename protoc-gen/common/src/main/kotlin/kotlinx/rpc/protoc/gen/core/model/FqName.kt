@@ -98,6 +98,8 @@ sealed interface FqName {
         val InternalMessage = fqDec("kotlinx.protobuf.internal", "InternalMessage")
         val InternalPresenceObject = fqDec("kotlinx.protobuf.internal", "InternalPresenceObject")
         val ProtoDescriptor = fqDec("kotlinx.protobuf.internal", "ProtoDescriptor")
+        val ProtoCodec = fqDec("kotlinx.protobuf", "ProtoCodec")
+        val ProtoMessageCodec = fqDec("kotlinx.protobuf.internal", "ProtoMessageCodec")
         val ProtoExtensionDescriptor = fqDec("kotlinx.protobuf", "ProtoExtensionDescriptor")
         val InternalExtensionDescriptor = fqDec("kotlinx.protobuf.internal", "InternalExtensionDescriptor")
         val ExtensionValue = fqDec("kotlinx.protobuf.internal", "ExtensionValue")

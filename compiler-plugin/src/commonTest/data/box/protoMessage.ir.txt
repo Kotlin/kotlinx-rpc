@@ -105,6 +105,144 @@ FILE fqName:test.my_message fileName:/module_main_protoMessage.kt
           SET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:code type:kotlin.Int visibility:private' type=kotlin.Unit origin=null
             receiver: GET_VAR '<this>: test.my_message.MyMessageInternal declared in test.my_message.MyMessageInternal.<set-code>' type=test.my_message.MyMessageInternal origin=null
             value: GET_VAR '<set-?>: kotlin.Int declared in test.my_message.MyMessageInternal.<set-code>' type=kotlin.Int origin=null
+    CLASS OBJECT name:CODEC modality:FINAL visibility:public superTypes:[kotlinx.protobuf.internal.ProtoMessageCodec<test.my_message.MyMessage, kotlinx.protobuf.internal.InternalMessage>]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.my_message.MyMessageInternal.CODEC
+      CONSTRUCTOR visibility:private returnType:test.my_message.MyMessageInternal.CODEC [primary]
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlinx.protobuf.internal.ProtoMessageCodec'
+            TYPE_ARG T: test.my_message.MyMessage
+            TYPE_ARG I: kotlinx.protobuf.internal.InternalMessage
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:CODEC modality:FINAL visibility:public superTypes:[kotlinx.protobuf.internal.ProtoMessageCodec<test.my_message.MyMessage, kotlinx.protobuf.internal.InternalMessage>]' type=kotlin.Unit
+      FUN FAKE_OVERRIDE name:decodeFromArray visibility:public modality:FINAL returnType:test.my_message.MyMessage [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlinx.protobuf.internal.ProtoMessageCodec<test.my_message.MyMessage, kotlinx.protobuf.internal.InternalMessage>
+        VALUE_PARAMETER kind:Regular name:array index:1 type:kotlin.ByteArray
+        VALUE_PARAMETER kind:Regular name:startIndex index:2 type:kotlin.Int
+        VALUE_PARAMETER kind:Regular name:endIndex index:3 type:kotlin.Int
+        VALUE_PARAMETER kind:Regular name:config index:4 type:kotlinx.protobuf.ProtoConfig?
+        overridden:
+          public final fun decodeFromArray (array: kotlin.ByteArray, startIndex: kotlin.Int, endIndex: kotlin.Int, config: kotlinx.protobuf.ProtoConfig?): T of kotlinx.protobuf.internal.ProtoMessageCodec declared in kotlinx.protobuf.internal.ProtoMessageCodec
+      FUN FAKE_OVERRIDE name:decodeFromBuffer visibility:public modality:FINAL returnType:test.my_message.MyMessage [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlinx.protobuf.internal.ProtoMessageCodec<test.my_message.MyMessage, kotlinx.protobuf.internal.InternalMessage>
+        VALUE_PARAMETER kind:Regular name:buffer index:1 type:kotlinx.io.Buffer
+        VALUE_PARAMETER kind:Regular name:config index:2 type:kotlinx.protobuf.ProtoConfig?
+        overridden:
+          public final fun decodeFromBuffer (buffer: kotlinx.io.Buffer, config: kotlinx.protobuf.ProtoConfig?): T of kotlinx.protobuf.internal.ProtoMessageCodec declared in kotlinx.protobuf.internal.ProtoMessageCodec
+      FUN FAKE_OVERRIDE name:decodeFromByteArray visibility:public modality:FINAL returnType:test.my_message.MyMessage [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlinx.protobuf.internal.ProtoMessageCodec<test.my_message.MyMessage, kotlinx.protobuf.internal.InternalMessage>
+        VALUE_PARAMETER kind:Regular name:bytes index:1 type:kotlin.ByteArray
+        VALUE_PARAMETER kind:Regular name:config index:2 type:kotlinx.protobuf.ProtoConfig?
+        overridden:
+          public final fun decodeFromByteArray (bytes: kotlin.ByteArray, config: kotlinx.protobuf.ProtoConfig?): T of kotlinx.protobuf.internal.ProtoMessageCodec declared in kotlinx.protobuf.internal.ProtoMessageCodec
+      FUN FAKE_OVERRIDE name:decodeFromChunks visibility:public modality:FINAL returnType:test.my_message.MyMessage [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlinx.protobuf.internal.ProtoMessageCodec<test.my_message.MyMessage, kotlinx.protobuf.internal.InternalMessage>
+        VALUE_PARAMETER kind:Regular name:source index:1 type:kotlinx.protobuf.internal.ProtoChunkSource
+        VALUE_PARAMETER kind:Regular name:config index:2 type:kotlinx.protobuf.ProtoConfig?
+        overridden:
+          public final fun decodeFromChunks (source: kotlinx.protobuf.internal.ProtoChunkSource, config: kotlinx.protobuf.ProtoConfig?): T of kotlinx.protobuf.internal.ProtoMessageCodec declared in kotlinx.protobuf.internal.ProtoMessageCodec
+      FUN FAKE_OVERRIDE name:decodeFromSource visibility:public modality:FINAL returnType:test.my_message.MyMessage [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlinx.protobuf.internal.ProtoMessageCodec<test.my_message.MyMessage, kotlinx.protobuf.internal.InternalMessage>
+        VALUE_PARAMETER kind:Regular name:source index:1 type:kotlinx.io.Source
+        VALUE_PARAMETER kind:Regular name:config index:2 type:kotlinx.protobuf.ProtoConfig?
+        overridden:
+          public final fun decodeFromSource (source: kotlinx.io.Source, config: kotlinx.protobuf.ProtoConfig?): T of kotlinx.protobuf.internal.ProtoMessageCodec declared in kotlinx.protobuf.internal.ProtoMessageCodec
+      FUN FAKE_OVERRIDE name:decodedValue visibility:public modality:FINAL returnType:test.my_message.MyMessage [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlinx.protobuf.internal.ProtoMessageCodec<test.my_message.MyMessage, kotlinx.protobuf.internal.InternalMessage>
+        VALUE_PARAMETER kind:Regular name:target index:1 type:kotlinx.protobuf.internal.InternalMessage
+        overridden:
+          public final fun decodedValue (target: kotlinx.protobuf.internal.InternalMessage): T of kotlinx.protobuf.internal.ProtoMessageCodec declared in kotlinx.protobuf.internal.ProtoMessageCodec
+      FUN FAKE_OVERRIDE name:encodeToArray visibility:public modality:FINAL returnType:kotlin.Unit [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlinx.protobuf.internal.ProtoMessageCodec<test.my_message.MyMessage, kotlinx.protobuf.internal.InternalMessage>
+        VALUE_PARAMETER kind:Regular name:value index:1 type:test.my_message.MyMessage
+        VALUE_PARAMETER kind:Regular name:array index:2 type:kotlin.ByteArray
+        VALUE_PARAMETER kind:Regular name:startIndex index:3 type:kotlin.Int
+        VALUE_PARAMETER kind:Regular name:endIndex index:4 type:kotlin.Int
+        VALUE_PARAMETER kind:Regular name:config index:5 type:kotlinx.protobuf.ProtoConfig?
+        overridden:
+          public final fun encodeToArray (value: T of kotlinx.protobuf.internal.ProtoMessageCodec, array: kotlin.ByteArray, startIndex: kotlin.Int, endIndex: kotlin.Int, config: kotlinx.protobuf.ProtoConfig?): kotlin.Unit declared in kotlinx.protobuf.internal.ProtoMessageCodec
+      FUN FAKE_OVERRIDE name:encodeToBuffer visibility:public modality:FINAL returnType:kotlin.Unit [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlinx.protobuf.internal.ProtoMessageCodec<test.my_message.MyMessage, kotlinx.protobuf.internal.InternalMessage>
+        VALUE_PARAMETER kind:Regular name:value index:1 type:test.my_message.MyMessage
+        VALUE_PARAMETER kind:Regular name:buffer index:2 type:kotlinx.io.Buffer
+        VALUE_PARAMETER kind:Regular name:config index:3 type:kotlinx.protobuf.ProtoConfig?
+        overridden:
+          public final fun encodeToBuffer (value: T of kotlinx.protobuf.internal.ProtoMessageCodec, buffer: kotlinx.io.Buffer, config: kotlinx.protobuf.ProtoConfig?): kotlin.Unit declared in kotlinx.protobuf.internal.ProtoMessageCodec
+      FUN FAKE_OVERRIDE name:encodeToByteArray visibility:public modality:FINAL returnType:kotlin.ByteArray [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlinx.protobuf.internal.ProtoMessageCodec<test.my_message.MyMessage, kotlinx.protobuf.internal.InternalMessage>
+        VALUE_PARAMETER kind:Regular name:value index:1 type:test.my_message.MyMessage
+        VALUE_PARAMETER kind:Regular name:config index:2 type:kotlinx.protobuf.ProtoConfig?
+        overridden:
+          public final fun encodeToByteArray (value: T of kotlinx.protobuf.internal.ProtoMessageCodec, config: kotlinx.protobuf.ProtoConfig?): kotlin.ByteArray declared in kotlinx.protobuf.internal.ProtoMessageCodec
+      FUN FAKE_OVERRIDE name:encodeToChunks visibility:public modality:FINAL returnType:kotlin.Unit [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlinx.protobuf.internal.ProtoMessageCodec<test.my_message.MyMessage, kotlinx.protobuf.internal.InternalMessage>
+        VALUE_PARAMETER kind:Regular name:value index:1 type:test.my_message.MyMessage
+        VALUE_PARAMETER kind:Regular name:sink index:2 type:kotlinx.protobuf.internal.ProtoChunkSink
+        VALUE_PARAMETER kind:Regular name:config index:3 type:kotlinx.protobuf.ProtoConfig?
+        overridden:
+          public final fun encodeToChunks (value: T of kotlinx.protobuf.internal.ProtoMessageCodec, sink: kotlinx.protobuf.internal.ProtoChunkSink, config: kotlinx.protobuf.ProtoConfig?): kotlin.Unit declared in kotlinx.protobuf.internal.ProtoMessageCodec
+      FUN FAKE_OVERRIDE name:encodeToSink visibility:public modality:FINAL returnType:kotlin.Unit [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlinx.protobuf.internal.ProtoMessageCodec<test.my_message.MyMessage, kotlinx.protobuf.internal.InternalMessage>
+        VALUE_PARAMETER kind:Regular name:value index:1 type:test.my_message.MyMessage
+        VALUE_PARAMETER kind:Regular name:sink index:2 type:kotlinx.io.Sink
+        VALUE_PARAMETER kind:Regular name:config index:3 type:kotlinx.protobuf.ProtoConfig?
+        overridden:
+          public final fun encodeToSink (value: T of kotlinx.protobuf.internal.ProtoMessageCodec, sink: kotlinx.io.Sink, config: kotlinx.protobuf.ProtoConfig?): kotlin.Unit declared in kotlinx.protobuf.internal.ProtoMessageCodec
+      FUN FAKE_OVERRIDE name:encodedSize visibility:public modality:FINAL returnType:kotlin.Int [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlinx.protobuf.internal.ProtoMessageCodec<test.my_message.MyMessage, kotlinx.protobuf.internal.InternalMessage>
+        VALUE_PARAMETER kind:Regular name:value index:1 type:test.my_message.MyMessage
+        overridden:
+          public final fun encodedSize (value: T of kotlinx.protobuf.internal.ProtoMessageCodec): kotlin.Int declared in kotlinx.protobuf.internal.ProtoMessageCodec
+      FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlinx.protobuf.internal.ProtoMessageCodec
+      FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in kotlinx.protobuf.internal.ProtoMessageCodec
+      FUN FAKE_OVERRIDE name:newDecodeTarget visibility:public modality:FINAL returnType:kotlinx.protobuf.internal.InternalMessage [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlinx.protobuf.internal.ProtoMessageCodec<test.my_message.MyMessage, kotlinx.protobuf.internal.InternalMessage>
+        overridden:
+          public final fun newDecodeTarget (): kotlinx.protobuf.internal.InternalMessage declared in kotlinx.protobuf.internal.ProtoMessageCodec
+      FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun toString (): kotlin.String declared in kotlinx.protobuf.internal.ProtoMessageCodec
+      FUN name:asInternal visibility:protected modality:OPEN returnType:kotlinx.protobuf.internal.InternalMessage
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.my_message.MyMessageInternal.CODEC
+        VALUE_PARAMETER kind:Regular name:value index:1 type:test.my_message.MyMessage
+        overridden:
+          protected abstract fun asInternal (value: T of kotlinx.protobuf.internal.ProtoMessageCodec): I of kotlinx.protobuf.internal.ProtoMessageCodec declared in kotlinx.protobuf.internal.ProtoMessageCodec
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='protected open fun asInternal (value: test.my_message.MyMessage): kotlinx.protobuf.internal.InternalMessage declared in test.my_message.MyMessageInternal.CODEC'
+            CALL 'public final fun TODO (): kotlin.Nothing declared in kotlin' type=kotlin.Nothing origin=null
+      FUN name:decodeWith visibility:protected modality:OPEN returnType:kotlin.Unit
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.my_message.MyMessageInternal.CODEC
+        VALUE_PARAMETER kind:Regular name:message index:1 type:kotlinx.protobuf.internal.InternalMessage
+        VALUE_PARAMETER kind:Regular name:decoder index:2 type:kotlinx.protobuf.internal.WireDecoder
+        VALUE_PARAMETER kind:Regular name:config index:3 type:kotlinx.protobuf.ProtoConfig?
+        overridden:
+          protected abstract fun decodeWith (message: I of kotlinx.protobuf.internal.ProtoMessageCodec, decoder: kotlinx.protobuf.internal.WireDecoder, config: kotlinx.protobuf.ProtoConfig?): kotlin.Unit declared in kotlinx.protobuf.internal.ProtoMessageCodec
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='protected open fun decodeWith (message: kotlinx.protobuf.internal.InternalMessage, decoder: kotlinx.protobuf.internal.WireDecoder, config: kotlinx.protobuf.ProtoConfig?): kotlin.Unit declared in test.my_message.MyMessageInternal.CODEC'
+            CALL 'public final fun TODO (): kotlin.Nothing declared in kotlin' type=kotlin.Nothing origin=null
+      FUN name:encodeWith visibility:protected modality:OPEN returnType:kotlin.Unit
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.my_message.MyMessageInternal.CODEC
+        VALUE_PARAMETER kind:Regular name:message index:1 type:kotlinx.protobuf.internal.InternalMessage
+        VALUE_PARAMETER kind:Regular name:encoder index:2 type:kotlinx.protobuf.internal.WireEncoder
+        VALUE_PARAMETER kind:Regular name:config index:3 type:kotlinx.protobuf.ProtoConfig?
+        overridden:
+          protected abstract fun encodeWith (message: I of kotlinx.protobuf.internal.ProtoMessageCodec, encoder: kotlinx.protobuf.internal.WireEncoder, config: kotlinx.protobuf.ProtoConfig?): kotlin.Unit declared in kotlinx.protobuf.internal.ProtoMessageCodec
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='protected open fun encodeWith (message: kotlinx.protobuf.internal.InternalMessage, encoder: kotlinx.protobuf.internal.WireEncoder, config: kotlinx.protobuf.ProtoConfig?): kotlin.Unit declared in test.my_message.MyMessageInternal.CODEC'
+            CALL 'public final fun TODO (): kotlin.Nothing declared in kotlin' type=kotlin.Nothing origin=null
+      FUN name:newInternal visibility:protected modality:OPEN returnType:kotlinx.protobuf.internal.InternalMessage
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.my_message.MyMessageInternal.CODEC
+        overridden:
+          protected abstract fun newInternal (): I of kotlinx.protobuf.internal.ProtoMessageCodec declared in kotlinx.protobuf.internal.ProtoMessageCodec
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='protected open fun newInternal (): kotlinx.protobuf.internal.InternalMessage declared in test.my_message.MyMessageInternal.CODEC'
+            CALL 'public final fun TODO (): kotlin.Nothing declared in kotlin' type=kotlin.Nothing origin=null
     CLASS OBJECT name:DESCRIPTOR modality:FINAL visibility:public superTypes:[kotlinx.protobuf.internal.ProtoDescriptor<test.my_message.MyMessage>]
       thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.my_message.MyMessageInternal.DESCRIPTOR
       PROPERTY name:fullName visibility:public modality:OPEN [val]
@@ -139,6 +277,17 @@ FILE fqName:test.my_message fileName:/module_main_protoMessage.kt
         VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
         overridden:
           public open fun toString (): kotlin.String declared in kotlinx.protobuf.internal.ProtoDescriptor
+      PROPERTY name:codec visibility:public modality:OPEN [val]
+        overridden:
+          public abstract codec: kotlinx.protobuf.internal.ProtoMessageCodec<Message of kotlinx.protobuf.internal.ProtoDescriptor, *> declared in kotlinx.protobuf.internal.ProtoDescriptor
+        FUN name:<get-codec> visibility:public modality:OPEN returnType:kotlinx.protobuf.internal.ProtoMessageCodec<test.my_message.MyMessage, *>
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.my_message.MyMessageInternal.DESCRIPTOR
+          correspondingProperty: PROPERTY name:codec visibility:public modality:OPEN [val]
+          overridden:
+            public abstract fun <get-codec> (): kotlinx.protobuf.internal.ProtoMessageCodec<Message of kotlinx.protobuf.internal.ProtoDescriptor, *> declared in kotlinx.protobuf.internal.ProtoDescriptor
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public open fun <get-codec> (): kotlinx.protobuf.internal.ProtoMessageCodec<test.my_message.MyMessage, *> declared in test.my_message.MyMessageInternal.DESCRIPTOR'
+              GET_OBJECT 'CLASS OBJECT name:CODEC modality:FINAL visibility:public superTypes:[kotlinx.protobuf.internal.ProtoMessageCodec<test.my_message.MyMessage, kotlinx.protobuf.internal.InternalMessage>]' type=test.my_message.MyMessageInternal.CODEC
     CLASS OBJECT name:MARSHALLER modality:FINAL visibility:public superTypes:[kotlinx.rpc.grpc.marshaller.GrpcMarshaller<test.my_message.MyMessage>]
       thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.my_message.MyMessageInternal.MARSHALLER
       CONSTRUCTOR visibility:private returnType:test.my_message.MyMessageInternal.MARSHALLER [primary]

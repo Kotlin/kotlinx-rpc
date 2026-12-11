@@ -4,6 +4,7 @@
 
 package kotlinx.protobuf.test
 
+import name_conflicts.CodecNameConflict
 import name_conflicts.FunctionParamConflicts
 import name_conflicts.MoreInternalNameConflicts
 import name_conflicts.InternalNameConflicts
@@ -18,6 +19,7 @@ import name_conflicts.KeywordOneofValueCase
 import name_conflicts.NotSetOneof
 import name_conflicts.NotSetOneofChoiceCase
 import name_conflicts.choice
+import name_conflicts.codec
 import name_conflicts.`package`
 import name_conflicts.value
 import name_conflicts.whenChoice
@@ -38,6 +40,18 @@ import kotlin.test.assertTrue
  * Proto fields named as internal generated variables must not cause code conflicts.
  */
 class NameConflictTest {
+
+    @Test
+    fun codecFieldAndNestedMessageRoundTrip() {
+        val nestedCodec = CodecNameConflict.Payload.codec
+        val nested = CodecNameConflict.Payload { number = 42 }
+        val message = CodecNameConflict { codec = nested }
+        val codec = CodecNameConflict.codec
+
+        assertEquals(42, message.codec.number)
+        assertEquals(nested, nestedCodec.decodeFromByteArray(nestedCodec.encodeToByteArray(nested)))
+        assertEquals(message, codec.decodeFromByteArray(codec.encodeToByteArray(message)))
+    }
 
     // --- Kotlin keyword fields ---
 

@@ -14,6 +14,7 @@ import kotlinx.protobuf.internal.InternalPresenceObject
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
 import kotlinx.protobuf.internal.ProtoGrpcMarshaller
+import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.protobuf.internal.WireDecoder
 import kotlinx.protobuf.internal.WireEncoder
 import kotlinx.protobuf.internal.WireSize
@@ -86,7 +87,7 @@ class TestStatusInternal: TestStatus.Builder, InternalMessage(fieldsWithPresence
     }
 
     @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<TestStatus, TestStatusInternal>() {
+    object CODEC: ProtoMessageCodec<TestStatus, TestStatusInternal>() {
         override fun asInternal(value: TestStatus): TestStatusInternal {
             return value.asInternal()
         }
@@ -113,8 +114,13 @@ class TestStatusInternal: TestStatus.Builder, InternalMessage(fieldsWithPresence
     }
 
     @InternalRpcApi
+    object MARSHALLER: ProtoGrpcMarshaller<TestStatus>(CODEC)
+
+    @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<TestStatus> {
         override val fullName: String = "conformance.TestStatus"
+
+        override val codec: ProtoMessageCodec<TestStatus, *> get() = CODEC
     }
 
     @InternalRpcApi
@@ -174,7 +180,7 @@ class FailureSetInternal: FailureSet.Builder, InternalMessage(fieldsWithPresence
     }
 
     @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<FailureSet, FailureSetInternal>() {
+    object CODEC: ProtoMessageCodec<FailureSet, FailureSetInternal>() {
         override fun asInternal(value: FailureSet): FailureSetInternal {
             return value.asInternal()
         }
@@ -201,8 +207,13 @@ class FailureSetInternal: FailureSet.Builder, InternalMessage(fieldsWithPresence
     }
 
     @InternalRpcApi
+    object MARSHALLER: ProtoGrpcMarshaller<FailureSet>(CODEC)
+
+    @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<FailureSet> {
         override val fullName: String = "conformance.FailureSet"
+
+        override val codec: ProtoMessageCodec<FailureSet, *> get() = CODEC
     }
 
     @InternalRpcApi
@@ -418,7 +429,7 @@ class ConformanceRequestInternal: ConformanceRequest.Builder, InternalMessage(fi
     }
 
     @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<ConformanceRequest, ConformanceRequestInternal>() {
+    object CODEC: ProtoMessageCodec<ConformanceRequest, ConformanceRequestInternal>() {
         override fun asInternal(value: ConformanceRequest): ConformanceRequestInternal {
             return value.asInternal()
         }
@@ -445,8 +456,13 @@ class ConformanceRequestInternal: ConformanceRequest.Builder, InternalMessage(fi
     }
 
     @InternalRpcApi
+    object MARSHALLER: ProtoGrpcMarshaller<ConformanceRequest>(CODEC)
+
+    @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<ConformanceRequest> {
         override val fullName: String = "conformance.ConformanceRequest"
+
+        override val codec: ProtoMessageCodec<ConformanceRequest, *> get() = CODEC
     }
 
     @InternalRpcApi
@@ -726,7 +742,7 @@ class ConformanceResponseInternal: ConformanceResponse.Builder, InternalMessage(
     }
 
     @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<ConformanceResponse, ConformanceResponseInternal>() {
+    object CODEC: ProtoMessageCodec<ConformanceResponse, ConformanceResponseInternal>() {
         override fun asInternal(value: ConformanceResponse): ConformanceResponseInternal {
             return value.asInternal()
         }
@@ -753,8 +769,13 @@ class ConformanceResponseInternal: ConformanceResponse.Builder, InternalMessage(
     }
 
     @InternalRpcApi
+    object MARSHALLER: ProtoGrpcMarshaller<ConformanceResponse>(CODEC)
+
+    @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<ConformanceResponse> {
         override val fullName: String = "conformance.ConformanceResponse"
+
+        override val codec: ProtoMessageCodec<ConformanceResponse, *> get() = CODEC
     }
 
     @InternalRpcApi
@@ -814,7 +835,7 @@ class JspbEncodingConfigInternal: JspbEncodingConfig.Builder, InternalMessage(fi
     }
 
     @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<JspbEncodingConfig, JspbEncodingConfigInternal>() {
+    object CODEC: ProtoMessageCodec<JspbEncodingConfig, JspbEncodingConfigInternal>() {
         override fun asInternal(value: JspbEncodingConfig): JspbEncodingConfigInternal {
             return value.asInternal()
         }
@@ -841,8 +862,13 @@ class JspbEncodingConfigInternal: JspbEncodingConfig.Builder, InternalMessage(fi
     }
 
     @InternalRpcApi
+    object MARSHALLER: ProtoGrpcMarshaller<JspbEncodingConfig>(CODEC)
+
+    @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<JspbEncodingConfig> {
         override val fullName: String = "conformance.JspbEncodingConfig"
+
+        override val codec: ProtoMessageCodec<JspbEncodingConfig, *> get() = CODEC
     }
 
     @InternalRpcApi

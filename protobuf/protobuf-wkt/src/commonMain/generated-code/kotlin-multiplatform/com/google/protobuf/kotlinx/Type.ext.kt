@@ -3,8 +3,14 @@
 
 package com.google.protobuf.kotlinx
 
+import kotlinx.protobuf.ProtoCodec
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
+
+/**
+ * Returns the codec that encodes and decodes `Type` messages.
+ */
+public val Type.Companion.codec: ProtoCodec<Type> get() = TypeInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -29,6 +35,11 @@ public val Type.presence: TypePresence get() = this.asInternal()._presence
 public val Type.sourceContextOrNull: SourceContext? get() = if (this.presence.hasSourceContext) this.sourceContext else null
 
 /**
+ * Returns the codec that encodes and decodes `Field` messages.
+ */
+public val Field.Companion.codec: ProtoCodec<Field> get() = FieldInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -39,6 +50,11 @@ public val Type.sourceContextOrNull: SourceContext? get() = if (this.presence.ha
 public fun Field.copy(body: Field.Builder.() -> Unit = {}): Field {
     return this.asInternal().copyInternal(body)
 }
+
+/**
+ * Returns the codec that encodes and decodes `Enum` messages.
+ */
+public val Enum.Companion.codec: ProtoCodec<Enum> get() = EnumInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -63,6 +79,11 @@ public val Enum.presence: EnumPresence get() = this.asInternal()._presence
 public val Enum.sourceContextOrNull: SourceContext? get() = if (this.presence.hasSourceContext) this.sourceContext else null
 
 /**
+ * Returns the codec that encodes and decodes `EnumValue` messages.
+ */
+public val EnumValue.Companion.codec: ProtoCodec<EnumValue> get() = EnumValueInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -73,6 +94,11 @@ public val Enum.sourceContextOrNull: SourceContext? get() = if (this.presence.ha
 public fun EnumValue.copy(body: EnumValue.Builder.() -> Unit = {}): EnumValue {
     return this.asInternal().copyInternal(body)
 }
+
+/**
+ * Returns the codec that encodes and decodes `Option` messages.
+ */
+public val Option.Companion.codec: ProtoCodec<Option> get() = OptionInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.

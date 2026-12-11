@@ -11,6 +11,7 @@ import kotlinx.protobuf.internal.InternalMessage
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
 import kotlinx.protobuf.internal.ProtoGrpcMarshaller
+import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.protobuf.internal.WireDecoder
 import kotlinx.protobuf.internal.WireEncoder
 import kotlinx.protobuf.internal.WireSize
@@ -76,7 +77,7 @@ public class DurationInternal: Duration.Builder, InternalMessage(fieldsWithPrese
     }
 
     @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<Duration, DurationInternal>() {
+    public object CODEC: ProtoMessageCodec<Duration, DurationInternal>() {
         public override fun asInternal(value: Duration): DurationInternal {
             return value.asInternal()
         }
@@ -103,8 +104,13 @@ public class DurationInternal: Duration.Builder, InternalMessage(fieldsWithPrese
     }
 
     @InternalRpcApi
+    public object MARSHALLER: ProtoGrpcMarshaller<Duration>(CODEC)
+
+    @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<Duration> {
         public override val fullName: String = "google.protobuf.Duration"
+
+        public override val codec: ProtoMessageCodec<Duration, *> get() = CODEC
     }
 
     @InternalRpcApi

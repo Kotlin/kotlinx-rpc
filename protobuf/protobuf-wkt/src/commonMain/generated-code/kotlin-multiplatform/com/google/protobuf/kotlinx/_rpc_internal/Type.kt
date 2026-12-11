@@ -12,6 +12,7 @@ import kotlinx.protobuf.internal.InternalPresenceObject
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
 import kotlinx.protobuf.internal.ProtoGrpcMarshaller
+import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.protobuf.internal.WireDecoder
 import kotlinx.protobuf.internal.WireEncoder
 import kotlinx.protobuf.internal.WireSize
@@ -134,7 +135,7 @@ public class TypeInternal: Type.Builder, InternalMessage(fieldsWithPresence = 1)
     }
 
     @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<Type, TypeInternal>() {
+    public object CODEC: ProtoMessageCodec<Type, TypeInternal>() {
         public override fun asInternal(value: Type): TypeInternal {
             return value.asInternal()
         }
@@ -161,8 +162,13 @@ public class TypeInternal: Type.Builder, InternalMessage(fieldsWithPresence = 1)
     }
 
     @InternalRpcApi
+    public object MARSHALLER: ProtoGrpcMarshaller<Type>(CODEC)
+
+    @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<Type> {
         public override val fullName: String = "google.protobuf.Type"
+
+        public override val codec: ProtoMessageCodec<Type, *> get() = CODEC
     }
 
     @InternalRpcApi
@@ -276,7 +282,7 @@ public class FieldInternal: Field.Builder, InternalMessage(fieldsWithPresence = 
     }
 
     @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<Field, FieldInternal>() {
+    public object CODEC: ProtoMessageCodec<Field, FieldInternal>() {
         public override fun asInternal(value: Field): FieldInternal {
             return value.asInternal()
         }
@@ -303,8 +309,13 @@ public class FieldInternal: Field.Builder, InternalMessage(fieldsWithPresence = 
     }
 
     @InternalRpcApi
+    public object MARSHALLER: ProtoGrpcMarshaller<Field>(CODEC)
+
+    @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<Field> {
         public override val fullName: String = "google.protobuf.Field"
+
+        public override val codec: ProtoMessageCodec<Field, *> get() = CODEC
     }
 
     @InternalRpcApi
@@ -421,7 +432,7 @@ public class EnumInternal: Enum.Builder, InternalMessage(fieldsWithPresence = 1)
     }
 
     @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<Enum, EnumInternal>() {
+    public object CODEC: ProtoMessageCodec<Enum, EnumInternal>() {
         public override fun asInternal(value: Enum): EnumInternal {
             return value.asInternal()
         }
@@ -448,8 +459,13 @@ public class EnumInternal: Enum.Builder, InternalMessage(fieldsWithPresence = 1)
     }
 
     @InternalRpcApi
+    public object MARSHALLER: ProtoGrpcMarshaller<Enum>(CODEC)
+
+    @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<Enum> {
         public override val fullName: String = "google.protobuf.Enum"
+
+        public override val codec: ProtoMessageCodec<Enum, *> get() = CODEC
     }
 
     @InternalRpcApi
@@ -521,7 +537,7 @@ public class EnumValueInternal: EnumValue.Builder, InternalMessage(fieldsWithPre
     }
 
     @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<EnumValue, EnumValueInternal>() {
+    public object CODEC: ProtoMessageCodec<EnumValue, EnumValueInternal>() {
         public override fun asInternal(value: EnumValue): EnumValueInternal {
             return value.asInternal()
         }
@@ -548,8 +564,13 @@ public class EnumValueInternal: EnumValue.Builder, InternalMessage(fieldsWithPre
     }
 
     @InternalRpcApi
+    public object MARSHALLER: ProtoGrpcMarshaller<EnumValue>(CODEC)
+
+    @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<EnumValue> {
         public override val fullName: String = "google.protobuf.EnumValue"
+
+        public override val codec: ProtoMessageCodec<EnumValue, *> get() = CODEC
     }
 
     @InternalRpcApi
@@ -642,7 +663,7 @@ public class OptionInternal: Option.Builder, InternalMessage(fieldsWithPresence 
     }
 
     @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<Option, OptionInternal>() {
+    public object CODEC: ProtoMessageCodec<Option, OptionInternal>() {
         public override fun asInternal(value: Option): OptionInternal {
             return value.asInternal()
         }
@@ -669,8 +690,13 @@ public class OptionInternal: Option.Builder, InternalMessage(fieldsWithPresence 
     }
 
     @InternalRpcApi
+    public object MARSHALLER: ProtoGrpcMarshaller<Option>(CODEC)
+
+    @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<Option> {
         public override val fullName: String = "google.protobuf.Option"
+
+        public override val codec: ProtoMessageCodec<Option, *> get() = CODEC
     }
 
     @InternalRpcApi

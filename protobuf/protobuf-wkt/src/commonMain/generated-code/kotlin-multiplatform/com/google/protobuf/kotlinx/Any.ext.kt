@@ -3,7 +3,13 @@
 
 package com.google.protobuf.kotlinx
 
+import kotlinx.protobuf.ProtoCodec
 import kotlinx.rpc.internal.utils.InternalRpcApi
+
+/**
+ * Returns the codec that encodes and decodes `Any` messages.
+ */
+public val Any.Companion.codec: ProtoCodec<Any> get() = AnyInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.

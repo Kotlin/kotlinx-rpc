@@ -15,6 +15,29 @@ FILE: module_main_protoMessage.kt
             super<R|kotlin/Any|>()
         }
 
+        public final object CODEC : R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage1, kotlinx/protobuf/internal/InternalMessage>| {
+            private constructor(): R|MyMessage1Internal.CODEC| {
+                super<R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage1, kotlinx/protobuf/internal/InternalMessage>|>()
+            }
+
+            protected open override fun asInternal(value: R|MyMessage1|): R|kotlinx/protobuf/internal/InternalMessage| {
+                ^asInternal R|kotlin/TODO|()
+            }
+
+            protected open override fun newInternal(): R|kotlinx/protobuf/internal/InternalMessage| {
+                ^newInternal R|kotlin/TODO|()
+            }
+
+            protected open override fun encodeWith(message: R|kotlinx/protobuf/internal/InternalMessage|, encoder: R|kotlinx/protobuf/internal/WireEncoder|, config: R|kotlinx/protobuf/ProtoConfig?|): R|kotlin/Unit| {
+                ^encodeWith R|kotlin/TODO|()
+            }
+
+            protected open override fun decodeWith(message: R|kotlinx/protobuf/internal/InternalMessage|, decoder: R|kotlinx/protobuf/internal/WireDecoder|, config: R|kotlinx/protobuf/ProtoConfig?|): R|kotlin/Unit| {
+                ^decodeWith R|kotlin/TODO|()
+            }
+
+        }
+
         public final object DESCRIPTOR : R|kotlinx/protobuf/internal/ProtoDescriptor<MyMessage1>| {
             private constructor(): R|MyMessage1Internal.DESCRIPTOR| {
                 super<R|kotlin/Any|>()
@@ -22,6 +45,11 @@ FILE: module_main_protoMessage.kt
 
             public open override val fullName: R|kotlin/String| = String(fullName)
                 public get(): R|kotlin/String|
+
+            public open override val codec: R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage1, *>|
+                public get(): R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage1, *>| {
+                    ^ Q|MyMessage1Internal.CODEC|
+                }
 
         }
 
@@ -56,6 +84,29 @@ FILE: module_main_protoMessage.kt
             super<R|kotlin/Any|>()
         }
 
+        public final object CODEC : R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage9, kotlinx/protobuf/internal/InternalMessage>| {
+            private constructor(): R|MyMessage9Internal.CODEC| {
+                super<R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage9, kotlinx/protobuf/internal/InternalMessage>|>()
+            }
+
+            protected open override fun asInternal(value: R|MyMessage9|): R|kotlinx/protobuf/internal/InternalMessage| {
+                ^asInternal R|kotlin/TODO|()
+            }
+
+            protected open override fun newInternal(): R|kotlinx/protobuf/internal/InternalMessage| {
+                ^newInternal R|kotlin/TODO|()
+            }
+
+            protected open override fun encodeWith(message: R|kotlinx/protobuf/internal/InternalMessage|, encoder: R|kotlinx/protobuf/internal/WireEncoder|, config: R|kotlinx/protobuf/ProtoConfig?|): R|kotlin/Unit| {
+                ^encodeWith R|kotlin/TODO|()
+            }
+
+            protected open override fun decodeWith(message: R|kotlinx/protobuf/internal/InternalMessage|, decoder: R|kotlinx/protobuf/internal/WireDecoder|, config: R|kotlinx/protobuf/ProtoConfig?|): R|kotlin/Unit| {
+                ^decodeWith R|kotlin/TODO|()
+            }
+
+        }
+
         public final object DESCRIPTOR : R|kotlinx/protobuf/internal/ProtoDescriptor<MyMessage9>| {
             private constructor(): R|MyMessage9Internal.DESCRIPTOR| {
                 super<R|kotlin/Any|>()
@@ -63,6 +114,11 @@ FILE: module_main_protoMessage.kt
 
             public open override val fullName: R|kotlin/String| = String(fullName)
                 public get(): R|kotlin/String|
+
+            public open override val codec: R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage9, *>|
+                public get(): R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage9, *>| {
+                    ^ Q|MyMessage9Internal.CODEC|
+                }
 
         }
 
@@ -93,6 +149,29 @@ FILE: module_main_protoMessage.kt
             super<R|kotlin/Any|>()
         }
 
+        public final object CODEC : R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage2, kotlinx/protobuf/internal/InternalMessage>| {
+            private constructor(): R|MyMessage2Internal.CODEC| {
+                super<R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage2, kotlinx/protobuf/internal/InternalMessage>|>()
+            }
+
+            protected open override fun asInternal(value: R|MyMessage2|): R|kotlinx/protobuf/internal/InternalMessage| {
+                ^asInternal R|kotlin/TODO|()
+            }
+
+            protected open override fun newInternal(): R|kotlinx/protobuf/internal/InternalMessage| {
+                ^newInternal R|kotlin/TODO|()
+            }
+
+            protected open override fun encodeWith(message: R|kotlinx/protobuf/internal/InternalMessage|, encoder: R|kotlinx/protobuf/internal/WireEncoder|, config: R|kotlinx/protobuf/ProtoConfig?|): R|kotlin/Unit| {
+                ^encodeWith R|kotlin/TODO|()
+            }
+
+            protected open override fun decodeWith(message: R|kotlinx/protobuf/internal/InternalMessage|, decoder: R|kotlinx/protobuf/internal/WireDecoder|, config: R|kotlinx/protobuf/ProtoConfig?|): R|kotlin/Unit| {
+                ^decodeWith R|kotlin/TODO|()
+            }
+
+        }
+
         public final object DESCRIPTOR : R|kotlinx/protobuf/internal/ProtoDescriptor<MyMessage2>| {
             private constructor(): R|MyMessage2Internal.DESCRIPTOR| {
                 super<R|kotlin/Any|>()
@@ -100,6 +179,11 @@ FILE: module_main_protoMessage.kt
 
             public open override val fullName: R|kotlin/String| = String(fullName)
                 public get(): R|kotlin/String|
+
+            public open override val codec: R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage2, *>|
+                public get(): R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage2, *>| {
+                    ^ Q|MyMessage2Internal.CODEC|
+                }
 
         }
 
@@ -175,6 +259,29 @@ FILE: module_main_protoMessage.kt
             super<R|kotlin/Any|>()
         }
 
+        public final object CODEC : R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage5, kotlinx/protobuf/internal/InternalMessage>| {
+            private constructor(): R|MyMessage5Internal.CODEC| {
+                super<R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage5, kotlinx/protobuf/internal/InternalMessage>|>()
+            }
+
+            protected open override fun asInternal(value: R|MyMessage5|): R|kotlinx/protobuf/internal/InternalMessage| {
+                ^asInternal R|kotlin/TODO|()
+            }
+
+            protected open override fun newInternal(): R|kotlinx/protobuf/internal/InternalMessage| {
+                ^newInternal R|kotlin/TODO|()
+            }
+
+            protected open override fun encodeWith(message: R|kotlinx/protobuf/internal/InternalMessage|, encoder: R|kotlinx/protobuf/internal/WireEncoder|, config: R|kotlinx/protobuf/ProtoConfig?|): R|kotlin/Unit| {
+                ^encodeWith R|kotlin/TODO|()
+            }
+
+            protected open override fun decodeWith(message: R|kotlinx/protobuf/internal/InternalMessage|, decoder: R|kotlinx/protobuf/internal/WireDecoder|, config: R|kotlinx/protobuf/ProtoConfig?|): R|kotlin/Unit| {
+                ^decodeWith R|kotlin/TODO|()
+            }
+
+        }
+
         public final object DESCRIPTOR : R|kotlinx/protobuf/internal/ProtoDescriptor<MyMessage5>| {
             private constructor(): R|MyMessage5Internal.DESCRIPTOR| {
                 super<R|kotlin/Any|>()
@@ -182,6 +289,11 @@ FILE: module_main_protoMessage.kt
 
             public open override val fullName: R|kotlin/String| = String(fullName)
                 public get(): R|kotlin/String|
+
+            public open override val codec: R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage5, *>|
+                public get(): R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage5, *>| {
+                    ^ Q|MyMessage5Internal.CODEC|
+                }
 
         }
 
@@ -254,6 +366,29 @@ FILE: module_main_protoMessage.kt
             super<R|kotlin/Any|>()
         }
 
+        public final object CODEC : R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage7, kotlinx/protobuf/internal/InternalMessage>| {
+            private constructor(): R|MyMessage7Internal.CODEC| {
+                super<R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage7, kotlinx/protobuf/internal/InternalMessage>|>()
+            }
+
+            protected open override fun asInternal(value: R|MyMessage7|): R|kotlinx/protobuf/internal/InternalMessage| {
+                ^asInternal R|kotlin/TODO|()
+            }
+
+            protected open override fun newInternal(): R|kotlinx/protobuf/internal/InternalMessage| {
+                ^newInternal R|kotlin/TODO|()
+            }
+
+            protected open override fun encodeWith(message: R|kotlinx/protobuf/internal/InternalMessage|, encoder: R|kotlinx/protobuf/internal/WireEncoder|, config: R|kotlinx/protobuf/ProtoConfig?|): R|kotlin/Unit| {
+                ^encodeWith R|kotlin/TODO|()
+            }
+
+            protected open override fun decodeWith(message: R|kotlinx/protobuf/internal/InternalMessage|, decoder: R|kotlinx/protobuf/internal/WireDecoder|, config: R|kotlinx/protobuf/ProtoConfig?|): R|kotlin/Unit| {
+                ^decodeWith R|kotlin/TODO|()
+            }
+
+        }
+
         public final object DESCRIPTOR : R|kotlinx/protobuf/internal/ProtoDescriptor<MyMessage7>| {
             private constructor(): R|MyMessage7Internal.DESCRIPTOR| {
                 super<R|kotlin/Any|>()
@@ -261,6 +396,11 @@ FILE: module_main_protoMessage.kt
 
             public open override val fullName: R|kotlin/String| = String(fullName)
                 public get(): R|kotlin/String|
+
+            public open override val codec: R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage7, *>|
+                public get(): R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage7, *>| {
+                    ^ Q|MyMessage7Internal.CODEC|
+                }
 
         }
 
@@ -287,6 +427,29 @@ FILE: module_main_protoMessage.kt
             super<R|kotlin/Any|>()
         }
 
+        public final object CODEC : R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage8, kotlinx/protobuf/internal/InternalMessage>| {
+            private constructor(): R|MyMessage8Internal.CODEC| {
+                super<R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage8, kotlinx/protobuf/internal/InternalMessage>|>()
+            }
+
+            protected open override fun asInternal(value: R|MyMessage8|): R|kotlinx/protobuf/internal/InternalMessage| {
+                ^asInternal R|kotlin/TODO|()
+            }
+
+            protected open override fun newInternal(): R|kotlinx/protobuf/internal/InternalMessage| {
+                ^newInternal R|kotlin/TODO|()
+            }
+
+            protected open override fun encodeWith(message: R|kotlinx/protobuf/internal/InternalMessage|, encoder: R|kotlinx/protobuf/internal/WireEncoder|, config: R|kotlinx/protobuf/ProtoConfig?|): R|kotlin/Unit| {
+                ^encodeWith R|kotlin/TODO|()
+            }
+
+            protected open override fun decodeWith(message: R|kotlinx/protobuf/internal/InternalMessage|, decoder: R|kotlinx/protobuf/internal/WireDecoder|, config: R|kotlinx/protobuf/ProtoConfig?|): R|kotlin/Unit| {
+                ^decodeWith R|kotlin/TODO|()
+            }
+
+        }
+
         public final object DESCRIPTOR : R|kotlinx/protobuf/internal/ProtoDescriptor<MyMessage8>| {
             private constructor(): R|MyMessage8Internal.DESCRIPTOR| {
                 super<R|kotlin/Any|>()
@@ -294,6 +457,11 @@ FILE: module_main_protoMessage.kt
 
             public open override val fullName: R|kotlin/String| = String(fullName)
                 public get(): R|kotlin/String|
+
+            public open override val codec: R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage8, *>|
+                public get(): R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage8, *>| {
+                    ^ Q|MyMessage8Internal.CODEC|
+                }
 
         }
 

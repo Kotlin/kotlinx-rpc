@@ -4,13 +4,14 @@
 
 package kotlinx.protobuf.internal
 
+import kotlinx.protobuf.ProtoConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
 import kotlinx.rpc.grpc.marshaller.GrpcMessageWriter
 
-internal actual fun encodeTo(writer: GrpcMessageWriter, block: (WireEncoder) -> Unit) {
-    encodeToCommon(writer, block)
-}
+internal actual fun <T : Any> ProtoEncodedMessage<T>.encodeTo(writer: GrpcMessageWriter): Unit = encodeToCommon(writer)
 
-internal actual fun decodeFrom(reader: GrpcMessageReader, recursionLimit: Int, block: (WireDecoder) -> Unit) {
-    decodeFromCommon(reader, recursionLimit, block)
-}
+internal actual fun <T : Any> decodeFrom(
+    codec: ProtoMessageCodec<T, *>,
+    reader: GrpcMessageReader,
+    config: ProtoConfig?,
+): T = decodeFromCommon(codec, reader, config)

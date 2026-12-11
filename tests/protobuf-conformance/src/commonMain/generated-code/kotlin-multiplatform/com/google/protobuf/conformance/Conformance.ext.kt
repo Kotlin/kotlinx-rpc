@@ -4,9 +4,15 @@
 package com.google.protobuf.conformance
 
 import kotlinx.io.bytestring.ByteString
+import kotlinx.protobuf.ProtoCodec
 import kotlinx.protobuf.internal.GeneratedProtoDeclaration
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
+
+/**
+ * Returns the codec that encodes and decodes `TestStatus` messages.
+ */
+val TestStatus.Companion.codec: ProtoCodec<TestStatus> get() = TestStatusInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -21,6 +27,11 @@ fun TestStatus.copy(body: TestStatus.Builder.() -> Unit = {}): TestStatus {
 }
 
 /**
+ * Returns the codec that encodes and decodes `FailureSet` messages.
+ */
+val FailureSet.Companion.codec: ProtoCodec<FailureSet> get() = FailureSetInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -31,6 +42,11 @@ fun TestStatus.copy(body: TestStatus.Builder.() -> Unit = {}): TestStatus {
 fun FailureSet.copy(body: FailureSet.Builder.() -> Unit = {}): FailureSet {
     return this.asInternal().copyInternal(body)
 }
+
+/**
+ * Returns the codec that encodes and decodes `ConformanceRequest` messages.
+ */
+val ConformanceRequest.Companion.codec: ProtoCodec<ConformanceRequest> get() = ConformanceRequestInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -98,6 +114,11 @@ inline fun <R> ConformanceRequest.whenPayload(
         ConformanceRequestPayloadCase.NOT_SET -> notSet()
     }
 }
+
+/**
+ * Returns the codec that encodes and decodes `ConformanceResponse` messages.
+ */
+val ConformanceResponse.Companion.codec: ProtoCodec<ConformanceResponse> get() = ConformanceResponseInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -197,6 +218,11 @@ inline fun <R> ConformanceResponse.whenResult(
         ConformanceResponseResultCase.NOT_SET -> notSet()
     }
 }
+
+/**
+ * Returns the codec that encodes and decodes `JspbEncodingConfig` messages.
+ */
+val JspbEncodingConfig.Companion.codec: ProtoCodec<JspbEncodingConfig> get() = JspbEncodingConfigInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.

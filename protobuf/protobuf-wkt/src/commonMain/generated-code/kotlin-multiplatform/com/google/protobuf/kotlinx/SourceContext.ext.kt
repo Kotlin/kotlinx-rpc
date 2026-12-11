@@ -3,7 +3,13 @@
 
 package com.google.protobuf.kotlinx
 
+import kotlinx.protobuf.ProtoCodec
 import kotlinx.rpc.internal.utils.InternalRpcApi
+
+/**
+ * Returns the codec that encodes and decodes `SourceContext` messages.
+ */
+public val SourceContext.Companion.codec: ProtoCodec<SourceContext> get() = SourceContextInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.

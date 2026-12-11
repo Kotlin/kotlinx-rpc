@@ -19,6 +19,7 @@ import kotlinx.rpc.protoc.gen.core.ScopedFormattedString
 import kotlinx.rpc.protoc.gen.core.fqName
 import kotlinx.rpc.protoc.gen.core.joinToScopedString
 import kotlinx.rpc.protoc.gen.core.merge
+import kotlinx.rpc.protoc.gen.core.model.CODEC_OBJECT_NAME
 import kotlinx.rpc.protoc.gen.core.model.EnumDeclaration
 import kotlinx.rpc.protoc.gen.core.model.FieldDeclaration
 import kotlinx.rpc.protoc.gen.core.model.FieldType
@@ -31,12 +32,15 @@ import kotlinx.rpc.protoc.gen.core.model.WireType
 import kotlinx.rpc.protoc.gen.core.model.hasRequiredFields
 import kotlinx.rpc.protoc.gen.core.model.isOneOfReferenceType
 import kotlinx.rpc.protoc.gen.core.model.nested
+import kotlinx.rpc.protoc.gen.core.model.packageName
 import kotlinx.rpc.protoc.gen.core.model.scalarDefaultSuffix
 import kotlinx.rpc.protoc.gen.core.model.suffixed
 import kotlinx.rpc.protoc.gen.core.model.topLevelFP
 import kotlinx.rpc.protoc.gen.core.scoped
 import kotlinx.rpc.protoc.gen.core.scopedAnnotation
 import kotlinx.rpc.protoc.gen.core.wrapIn
+
+private const val CODEC_PROPERTY_NAME = "codec"
 
 class ModelToProtobufKotlinCommonGenerator(
     config: Config,
@@ -52,7 +56,7 @@ class ModelToProtobufKotlinCommonGenerator(
 
     override val publicGeneratedNames: Set<String> = setOf(
         // Nested types generated per message
-        "Builder", "Companion", "MARSHALLER", "DESCRIPTOR", "PresenceIndices", "BytesDefaults",
+        "Builder", "Companion", "MARSHALLER", CODEC_OBJECT_NAME, "DESCRIPTOR", "PresenceIndices", "BytesDefaults",
         // Internal properties that cannot be mangled (referenced by fixed names across generated files)
         "_size", "_unknownFields", "_presence", "presenceMask", "_extensions", "_owner",
         // Public extension functions
@@ -126,6 +130,7 @@ class ModelToProtobufKotlinCommonGenerator(
     private fun CodeGenerator.generateExtensionMessageEntities(messages: List<MessageDeclaration>) {
         val allMessages = messages + messages.flatMap(MessageDeclaration::allNestedRecursively)
         allMessages.forEach {
+            generatePublicCodec(it)
             generatePublicCopy(it)
             generatePublicPresenceGetter(it)
             if (config.generateOptionalFieldOrNullGetters) {
@@ -143,6 +148,19 @@ class ModelToProtobufKotlinCommonGenerator(
         allMessages.forEach { message ->
             message.oneOfDeclarations.forEach { oneOf -> generateOneOfCaseEnum(message, oneOf) }
         }
+    }
+
+    private fun CodeGenerator.generatePublicCodec(declaration: MessageDeclaration) {
+        if (!declaration.isUserFacing) return
+
+        property(
+            name = CODEC_PROPERTY_NAME,
+            contextReceiver = "%T.Companion".scoped(declaration.name),
+            type = "%T<%T>".scoped(FqName.RpcClasses.ProtoCodec, declaration.name),
+            propertyInitializer = CodeGenerator.PropertyInitializer.GETTER,
+            value = "%T.$CODEC_OBJECT_NAME".scoped(declaration.internalClassName),
+            comment = Comment.leading("Returns the codec that encodes and decodes `${declaration.name.simpleName}` messages.".scoped()),
+        )
     }
 
     private fun CodeGenerator.generatePublicMessage(declaration: MessageDeclaration) {
@@ -260,6 +278,7 @@ class ModelToProtobufKotlinCommonGenerator(
                 generateInternalMessage(nested)
             }
 
+            generateCodecObject(declaration)
             generateMarshallerObject(declaration)
             generateDescriptorObject(declaration)
             generateCompanionObject(declaration)
@@ -1092,7 +1111,7 @@ class ModelToProtobufKotlinCommonGenerator(
         // val MyMessage.Companion.myExtensionField: ProtoExtensionDescriptor<MyMessage, FieldType> get() =
         //  MyProtoFileKtExtensions.myExtensionField
         property(
-            name = name,
+            name = companionExtensionName(declaration, extendee),
             contextReceiver = "%T.Companion".scoped(extendee.name),
             type = "%T<%T".scoped(
                 FqName.RpcClasses.ProtoExtensionDescriptor,
@@ -1138,6 +1157,22 @@ class ModelToProtobufKotlinCommonGenerator(
         ) {
             code("%F().setExtensionValue(%T, null)".scoped(asInternal, descriptorRef))
         }
+    }
+
+    private fun companionExtensionName(declaration: FieldDeclaration, extendee: MessageDeclaration): String {
+        if (declaration.name != CODEC_PROPERTY_NAME || declaration.dec.extensionScope != null ||
+            currentPackage != extendee.name.packageName()
+        ) {
+            return declaration.name
+        }
+
+        val extensionNames = model.files.asSequence()
+            .filter { it.packageName == currentPackage }
+            .flatMap { it.extensions.asSequence() }
+            .filter { it.dec.containingType == extendee.dec }
+            .map { it.name }
+            .toSet()
+        return generateSequence("${CODEC_PROPERTY_NAME}_") { "${it}_" }.first { it !in extensionNames }
     }
 
     private fun CodeGenerator.generateMessageExtensionNamespace(
@@ -1282,16 +1317,16 @@ class ModelToProtobufKotlinCommonGenerator(
         )
     }
 
-    private fun CodeGenerator.generateMarshallerObject(declaration: MessageDeclaration) {
+    private fun CodeGenerator.generateCodecObject(declaration: MessageDeclaration) {
         if (!declaration.isUserFacing) return
 
         clazz(
-            name = declaration.marshallerObjectName.simpleName,
+            name = declaration.codecObjectName.simpleName,
             annotations = listOf(FqName.Annotations.InternalRpcApi.scopedAnnotation()),
             declarationType = CodeGenerator.DeclarationType.Object,
             superTypes = listOf(
                 "%T<%T, %T>()".scoped(
-                    FqName.RpcClasses.ProtoGrpcMarshaller,
+                    FqName.RpcClasses.ProtoMessageCodec,
                     declaration.name,
                     declaration.internalClassName,
                 ),
@@ -1354,6 +1389,22 @@ class ModelToProtobufKotlinCommonGenerator(
         }
     }
 
+    private fun CodeGenerator.generateMarshallerObject(declaration: MessageDeclaration) {
+        if (!declaration.isUserFacing) return
+
+        clazz(
+            name = declaration.marshallerObjectName.simpleName,
+            annotations = listOf(FqName.Annotations.InternalRpcApi.scopedAnnotation()),
+            declarationType = CodeGenerator.DeclarationType.Object,
+            superTypes = listOf(
+                "%T<%T>(${declaration.codecObjectName.simpleName})".scoped(
+                    FqName.RpcClasses.ProtoGrpcMarshaller,
+                    declaration.name,
+                ),
+            ),
+        )
+    }
+
     private fun CodeGenerator.generateDescriptorObject(declaration: MessageDeclaration) {
         if (!declaration.isUserFacing) return
 
@@ -1368,6 +1419,13 @@ class ModelToProtobufKotlinCommonGenerator(
                 modifiers = "override",
                 type = FqName.Implicits.String.scoped(),
                 value = "\"${declaration.dec.fullName}\"".scoped()
+            )
+            property(
+                name = "codec",
+                modifiers = "override",
+                type = "%T<%T, *>".scoped(FqName.RpcClasses.ProtoMessageCodec, declaration.name),
+                propertyInitializer = CodeGenerator.PropertyInitializer.GETTER,
+                value = declaration.codecObjectName.simpleName.scoped(),
             )
         }
     }

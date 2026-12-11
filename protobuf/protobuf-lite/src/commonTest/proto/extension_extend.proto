@@ -46,6 +46,7 @@ extend ExtensionBase {
 
 extend ExtensionBase {
   optional string conflicting = 20;
+  optional int32 codec = 24;
 }
 
 message MessageScoped {
