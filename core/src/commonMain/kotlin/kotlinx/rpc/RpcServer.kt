@@ -58,3 +58,22 @@ public abstract class RpcServer<Protocol : RpcProtocol> {
         serviceKClass: KClass<Service>,
     )
 }
+
+/**
+ * Registers new service to the server. Server will route all designated messages to it.
+ * Service of any type should be unique on the server, but RpcServer doesn't specify the actual retention policy.
+ *
+ * @param Service the exact type of the server to be registered.
+ * For example, for a service with `MyService` interface and `MyServiceImpl` implementation
+ * the type `MyService` should be specified explicitly.
+ * @param serviceFactory function that produces the actual implementation of the service that will handle the calls.
+ */
+@Deprecated(
+    "Use the member function RpcServer.registerService.",
+    ReplaceWith("registerService<Service>(serviceFactory)"),
+)
+public inline fun <reified Service : RpcService<Protocol, Service>, Protocol : RpcProtocol> RpcServer<Protocol>.registerService(
+    noinline serviceFactory: () -> Service,
+) {
+    registerService(Service::class, serviceFactory)
+}

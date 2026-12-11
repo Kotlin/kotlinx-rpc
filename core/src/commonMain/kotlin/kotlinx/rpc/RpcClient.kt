@@ -62,7 +62,13 @@ public abstract class RpcClient<Protocol : RpcProtocol> {
         return createStub(serviceKClass.factory, serviceIdCounter.incrementAndFetch())
     }
 
-    @InternalRpcApi
+    /**
+     * Creates a stub of [T] with [factory].
+     *
+     * [service] calls this function with a new [serviceId] for each stub.
+     * Check the subtype of [factory] and call its `create` function
+     * with a caller that sends the calls of the stub.
+     */
     protected abstract fun <T : RpcService<Protocol, T>> createStub(
         factory: RpcServiceStubFactory<Protocol, T>,
         serviceId: Long,

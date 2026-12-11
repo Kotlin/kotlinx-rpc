@@ -11,6 +11,7 @@ public final class kotlinx/rpc/RpcCall {
 
 public abstract class kotlinx/rpc/RpcClient {
 	public fun <init> ()V
+	protected abstract fun createStub (Lkotlinx/rpc/RpcServiceStubFactory;J)Lkotlinx/rpc/RpcService;
 	public final fun service (Lkotlin/reflect/KClass;)Lkotlinx/rpc/RpcService;
 	public final fun service (Lkotlin/reflect/KType;)Lkotlinx/rpc/RpcService;
 }
@@ -33,6 +34,9 @@ public abstract interface class kotlinx/rpc/RpcService {
 	public abstract fun getFactory ()Lkotlinx/rpc/RpcServiceStubFactory;
 }
 
+public abstract interface class kotlinx/rpc/RpcServiceStubFactory {
+}
+
 public abstract interface class kotlinx/rpc/RpcServiceStubFactory$EitherResponse : kotlinx/rpc/RpcServiceStubFactory {
 	public abstract fun create (JLkotlinx/rpc/RpcFlowResponseCaller;)Lkotlinx/rpc/RpcService;
 }
@@ -47,6 +51,14 @@ public abstract interface class kotlinx/rpc/RpcServiceStubFactory$UnaryResponse 
 
 public abstract interface class kotlinx/rpc/RpcUnaryResponseCaller {
 	public abstract fun callWithUnaryResponse (Lkotlinx/rpc/RpcCall;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class kotlinx/rpc/WithServiceKt {
+	public static final fun withService (Lkotlinx/rpc/RpcClient;Lkotlin/reflect/KClass;)Lkotlinx/rpc/RpcService;
+	public static final fun withService (Lkotlinx/rpc/RpcClient;Lkotlin/reflect/KType;)Lkotlinx/rpc/RpcService;
+}
+
+public abstract interface annotation class kotlinx/rpc/annotations/Rpc : java/lang/annotation/Annotation {
 }
 
 public abstract interface annotation class kotlinx/rpc/annotations/RpcMeta : java/lang/annotation/Annotation {
