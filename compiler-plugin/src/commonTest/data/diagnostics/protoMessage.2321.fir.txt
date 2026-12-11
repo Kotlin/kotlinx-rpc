@@ -82,7 +82,7 @@ FILE: module_main_protoMessage.kt
         }
 
     }
-    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public open class MyMessage2 : R|kotlin/Any|, R|kotlinx/rpc/protobuf/GeneratedProto| {
+    @R|kotlinx/rpc/protobuf/internal/GeneratedProtoMessage|() public open class MyMessage2 : R|kotlin/Any| {
         public constructor(): R|MyMessage2| {
             super<R|kotlin/Any|>()
         }
