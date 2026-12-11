@@ -3,8 +3,14 @@
 
 package com.google.protobuf.kotlinx
 
+import kotlinx.protobuf.ProtoCodec
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
+
+/**
+ * Returns the codec that encodes and decodes `Api` messages.
+ */
+public val Api.Companion.codec: ProtoCodec<Api> get() = ApiInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -29,6 +35,11 @@ public val Api.presence: ApiPresence get() = this.asInternal()._presence
 public val Api.sourceContextOrNull: SourceContext? get() = if (this.presence.hasSourceContext) this.sourceContext else null
 
 /**
+ * Returns the codec that encodes and decodes `Method` messages.
+ */
+public val Method.Companion.codec: ProtoCodec<Method> get() = MethodInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -39,6 +50,11 @@ public val Api.sourceContextOrNull: SourceContext? get() = if (this.presence.has
 public fun Method.copy(body: Method.Builder.() -> Unit = {}): Method {
     return this.asInternal().copyInternal(body)
 }
+
+/**
+ * Returns the codec that encodes and decodes `Mixin` messages.
+ */
+public val Mixin.Companion.codec: ProtoCodec<Mixin> get() = MixinInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.

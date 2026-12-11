@@ -3,9 +3,15 @@
 
 package com.google.protobuf.kotlinx
 
+import kotlinx.protobuf.ProtoCodec
 import kotlinx.protobuf.internal.GeneratedProtoDeclaration
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
+
+/**
+ * Returns the codec that encodes and decodes `Struct` messages.
+ */
+public val Struct.Companion.codec: ProtoCodec<Struct> get() = StructInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -18,6 +24,11 @@ import kotlinx.rpc.internal.utils.InternalRpcApi
 public fun Struct.copy(body: Struct.Builder.() -> Unit = {}): Struct {
     return this.asInternal().copyInternal(body)
 }
+
+/**
+ * Returns the codec that encodes and decodes `Value` messages.
+ */
+public val Value.Companion.codec: ProtoCodec<Value> get() = ValueInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -94,6 +105,11 @@ public inline fun <R> Value.whenKind(
         ValueKindCase.NOT_SET -> notSet()
     }
 }
+
+/**
+ * Returns the codec that encodes and decodes `ListValue` messages.
+ */
+public val ListValue.Companion.codec: ProtoCodec<ListValue> get() = ListValueInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
