@@ -8,6 +8,7 @@ import kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate
 import kotlinx.rpc.grpc.marshaller.internal.resolveMarshaller
 import kotlinx.rpc.internal.utils.DelicateRpcApi
 import kotlinx.rpc.internal.utils.ExperimentalRpcApi
+import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlin.reflect.KClass
 import kotlin.reflect.KType
@@ -51,7 +52,7 @@ public expect annotation class WithGrpcMarshaller(val marshaller: KClass<out Grp
  * @see grpcMarshallerOf
  */
 @DelicateRpcApi
-@SubclassOptInRequired(InternalRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
 public interface HasGrpcMarshaller
 
 /**

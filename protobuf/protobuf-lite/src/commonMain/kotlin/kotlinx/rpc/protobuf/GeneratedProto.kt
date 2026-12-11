@@ -6,6 +6,7 @@ package kotlinx.rpc.protobuf
 
 import kotlinx.rpc.grpc.marshaller.HasGrpcMarshaller
 import kotlinx.rpc.internal.utils.DelicateRpcApi
+import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
 
 /**
@@ -14,5 +15,5 @@ import kotlinx.rpc.internal.utils.InternalRpcApi
  * Don't implement it by hand.
  */
 @DelicateRpcApi
-@SubclassOptInRequired(InternalRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
 public interface GeneratedProto : HasGrpcMarshaller
