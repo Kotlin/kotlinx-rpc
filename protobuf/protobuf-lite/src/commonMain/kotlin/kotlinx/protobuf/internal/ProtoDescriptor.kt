@@ -22,6 +22,7 @@ public expect annotation class WithProtoDescriptor(
 @InternalRpcApi
 public interface ProtoDescriptor<@GeneratedProtoMessage Message: Any> {
     public val fullName: String
+    public val codec: ProtoMessageCodec<Message, *>
 }
 
 @InternalRpcApi

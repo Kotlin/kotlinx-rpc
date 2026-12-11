@@ -6,7 +6,7 @@ What the two `protoc` plugins generate from `.proto` files. The compiler plugin 
 | Plugin | Module | Input | Output files for `<File>.proto`, in the proto package |
 |---|---|---|---|
 | Protobuf | `protoc-gen/protobuf` | Messages, enums, oneofs, extensions | `<File>.kt`: public message interfaces and enums |
-| | | | `<File>.ext.kt`: extensions (constructors, `copy`, `presence`, oneof accessors) |
+| | | | `<File>.ext.kt`: extensions (constructors, `codec`, `copy`, `presence`, oneof accessors) |
 | | | | `_rpc_internal/<File>.kt`: internal classes with the codec, `DESCRIPTOR`, and `MARSHALLER` |
 | gRPC | `protoc-gen/grpc` | Services | `<File>.kt`: `@Grpc` interfaces |
 
@@ -31,6 +31,7 @@ interface HelloRequest {
 
 // Helloworld.ext.kt
 operator fun HelloRequest.Companion.invoke(body: HelloRequest.Builder.() -> Unit): HelloRequest
+val HelloRequest.Companion.codec: ProtoCodec<HelloRequest>
 fun HelloRequest.copy(body: HelloRequest.Builder.() -> Unit = {}): HelloRequest
 val HelloRequest.presence: HelloRequestPresence
 
@@ -42,11 +43,14 @@ interface HelloRequestPresence {
 val request = HelloRequest { name = "world"; timeout = 5000u }
 val copy = request.copy { timeout = 3000u }
 request.presence.hasTimeout  // true
+val bytes = HelloRequest.codec.encodeToByteArray(request)
+val decoded = HelloRequest.codec.decodeFromByteArray(bytes)
 ```
 
 - Proto comments become KDoc.
 - The compiler plugin declares `HelloRequest.Builder` and the companion.
 - A nested message is a nested interface: `Outer.Inner`.
+- Import `codec` from the generated message's package to encode or decode that message type.
 - `MARSHALLER` extends `ProtoGrpcMarshaller`. It computes the exact encoded size before it writes, and reads
   through a bounded `AbstractGrpcMessageReader`.
 

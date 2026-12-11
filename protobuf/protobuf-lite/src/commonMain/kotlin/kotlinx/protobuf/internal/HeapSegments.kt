@@ -13,8 +13,6 @@ import kotlinx.io.unsafe.UnsafeBufferOperations
 import kotlinx.io.unsafe.withData
 import kotlinx.protobuf.ProtobufDecodingException
 import kotlinx.protobuf.ProtobufEncodingException
-import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
-import kotlinx.rpc.grpc.marshaller.GrpcMessageWriter
 
 private const val CHUNK_SIZE: Int = 8192
 
@@ -71,12 +69,9 @@ internal class BufferInputSegments(
 }
 
 /**
- * The input over a [GrpcMessageReader] that gives no direct memory access, through one scratch array.
- *
- * The reader can come from outside the gRPC runtime, so each call checks `remaining`. If the reader breaks its
- * contract, the call throws [ProtobufDecodingException].
+ * The source can come from outside the runtime, so each read checks that `remaining` decreases by the byte count.
  */
-internal class ReaderInputSegments(private val reader: GrpcMessageReader) : InputSegments {
+internal class ChunkInputSegments(private val source: ProtoChunkSource) : InputSegments {
     private val scratch = ByteArray(minOf(checkedRemaining(), CHUNK_SIZE))
 
     override fun next(window: ByteWindow): Int {
@@ -85,11 +80,12 @@ internal class ReaderInputSegments(private val reader: GrpcMessageReader) : Inpu
         if (count == 0) {
             return -1
         }
-        reader.readTo(scratch, 0, count)
-        val after = reader.remaining
+        source.readTo(scratch, 0, count)
+        val after = source.remaining
         if (after != remaining - count) {
             throw ProtobufDecodingException(
-                "${reader.typeName} reports $after remaining bytes after readTo read $count of $remaining bytes. " +
+                "${source.chunkSourceName} reports $after remaining bytes " +
+                    "after readTo read $count of $remaining bytes. " +
                     "Make readTo reduce remaining by the number of bytes that it reads."
             )
         }
@@ -98,10 +94,10 @@ internal class ReaderInputSegments(private val reader: GrpcMessageReader) : Inpu
     }
 
     private fun checkedRemaining(): Int {
-        val remaining = reader.remaining
+        val remaining = source.remaining
         if (remaining < 0) {
             throw ProtobufDecodingException(
-                "${reader.typeName} reports $remaining remaining bytes. Make remaining return 0 or more."
+                "${source.chunkSourceName} reports $remaining remaining bytes. Make remaining return 0 or more."
             )
         }
         return remaining
@@ -164,18 +160,16 @@ internal class BufferOutputSegments(
 }
 
 /**
- * The output over a [GrpcMessageWriter] that takes no direct memory access, through one scratch array.
- *
- * The writer can come from outside the gRPC runtime, so each call checks `remaining`. If the writer breaks its
- * contract, the call throws [ProtobufEncodingException].
+ * The sink can come from outside the runtime, so each write checks that `remaining` decreases by the byte count.
  */
-internal class WriterOutputSegments(private val writer: GrpcMessageWriter) : OutputSegments {
-    private val scratch = ByteArray(minOf(checkedRemaining(), CHUNK_SIZE))
+internal class ChunkOutputSegments(private val sink: ProtoChunkSink) : OutputSegments {
+    private val size = checkedRemaining()
+    private val scratch = ByteArray(minOf(size, CHUNK_SIZE))
 
     override fun next(window: ByteWindow): Int {
         val remaining = checkedRemaining()
         if (remaining == 0) {
-            throw destinationFull(writer.size)
+            throw destinationFull(size)
         }
         window.attach(scratch, 0)
         return minOf(scratch.size, remaining)
@@ -184,11 +178,12 @@ internal class WriterOutputSegments(private val writer: GrpcMessageWriter) : Out
     override fun commit(count: Int) {
         if (count > 0) {
             val remaining = checkedRemaining()
-            writer.write(scratch, 0, count)
-            val after = writer.remaining
+            sink.write(scratch, 0, count)
+            val after = sink.remaining
             if (after != remaining - count) {
                 throw ProtobufEncodingException(
-                    "${writer.typeName} reports $after remaining bytes after write took $count of $remaining bytes. " +
+                    "${sink.chunkSinkName} reports $after remaining bytes " +
+                        "after write took $count of $remaining bytes. " +
                         "Make write reduce remaining by the number of bytes that it writes."
                 )
             }
@@ -196,18 +191,12 @@ internal class WriterOutputSegments(private val writer: GrpcMessageWriter) : Out
     }
 
     private fun checkedRemaining(): Int {
-        val remaining = writer.remaining
+        val remaining = sink.remaining
         if (remaining < 0) {
             throw ProtobufEncodingException(
-                "${writer.typeName} reports $remaining remaining bytes. Make remaining return 0 or more."
+                "${sink.chunkSinkName} reports $remaining remaining bytes. Make remaining return 0 or more."
             )
         }
         return remaining
     }
 }
-
-private val GrpcMessageReader.typeName: String
-    get() = this::class.simpleName ?: "GrpcMessageReader"
-
-private val GrpcMessageWriter.typeName: String
-    get() = this::class.simpleName ?: "GrpcMessageWriter"

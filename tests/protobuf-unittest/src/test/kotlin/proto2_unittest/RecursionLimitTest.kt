@@ -6,15 +6,12 @@ package proto2_unittest
 
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtobufDecodingException
-import kotlinx.rpc.grpc.marshaller.decodeFromByteArray
-import kotlinx.rpc.grpc.marshaller.encodeToByteArray
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 
 class RecursionLimitTest {
-    private val marshaller = grpcMarshallerOf<TestRecursiveMessage>()
+    private val codec = TestRecursiveMessage.codec
 
     private fun nestedBytes(depth: Int): ByteArray {
         var message = TestRecursiveMessage { i = 42 }
@@ -22,12 +19,12 @@ class RecursionLimitTest {
             val inner = message
             message = TestRecursiveMessage { a = inner }
         }
-        return marshaller.encodeToByteArray(message)
+        return codec.encodeToByteArray(message)
     }
 
     private fun decodeNested(bytes: ByteArray, recursionLimit: Int? = null): TestRecursiveMessage {
         val config = recursionLimit?.let { limit -> ProtoConfig { this.recursionLimit = limit } }
-        return marshaller.decodeFromByteArray(bytes, config)
+        return codec.decodeFromByteArray(bytes, config)
     }
 
     private fun TestRecursiveMessage.innermostValue(depth: Int): Int {
