@@ -12,7 +12,6 @@ import kotlinx.protobuf.ProtobufDecodingException
 import kotlinx.protobuf.internal.InternalMessage
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
-import kotlinx.protobuf.internal.ProtoGrpcMarshaller
 import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.protobuf.internal.WireDecoder
 import kotlinx.protobuf.internal.WireEncoder
@@ -105,9 +104,6 @@ public class AnyInternal: Any.Builder, InternalMessage(fieldsWithPresence = 0) {
             AnyInternal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<Any>(CODEC)
 
     @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<Any> {

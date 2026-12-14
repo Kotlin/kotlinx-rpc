@@ -11,7 +11,6 @@ import kotlinx.protobuf.internal.InternalMessage
 import kotlinx.protobuf.internal.InternalPresenceObject
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
-import kotlinx.protobuf.internal.ProtoGrpcMarshaller
 import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.protobuf.internal.WireDecoder
 import kotlinx.protobuf.internal.WireEncoder
@@ -162,9 +161,6 @@ public class TypeInternal: Type.Builder, InternalMessage(fieldsWithPresence = 1)
     }
 
     @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<Type>(CODEC)
-
-    @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<Type> {
         public override val fullName: String = "google.protobuf.Type"
 
@@ -307,9 +303,6 @@ public class FieldInternal: Field.Builder, InternalMessage(fieldsWithPresence = 
             FieldInternal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<Field>(CODEC)
 
     @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<Field> {
@@ -459,9 +452,6 @@ public class EnumInternal: Enum.Builder, InternalMessage(fieldsWithPresence = 1)
     }
 
     @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<Enum>(CODEC)
-
-    @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<Enum> {
         public override val fullName: String = "google.protobuf.Enum"
 
@@ -562,9 +552,6 @@ public class EnumValueInternal: EnumValue.Builder, InternalMessage(fieldsWithPre
             EnumValueInternal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<EnumValue>(CODEC)
 
     @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<EnumValue> {
@@ -688,9 +675,6 @@ public class OptionInternal: Option.Builder, InternalMessage(fieldsWithPresence 
             OptionInternal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<Option>(CODEC)
 
     @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<Option> {

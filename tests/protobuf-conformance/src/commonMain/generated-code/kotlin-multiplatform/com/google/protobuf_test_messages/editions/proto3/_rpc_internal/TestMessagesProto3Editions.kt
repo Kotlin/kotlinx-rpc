@@ -58,7 +58,6 @@ import kotlinx.protobuf.internal.InternalPresenceObject
 import kotlinx.protobuf.internal.LongArrayList
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
-import kotlinx.protobuf.internal.ProtoGrpcMarshaller
 import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.protobuf.internal.UIntArrayList
 import kotlinx.protobuf.internal.ULongArrayList
@@ -1755,9 +1754,6 @@ class TestAllTypesProto3Internal: TestAllTypesProto3.Builder, InternalMessage(fi
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto3.NestedMessage>(CODEC)
-
-        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto3.NestedMessage> {
             override val fullName: String = "protobuf_test_messages.editions.proto3.TestAllTypesProto3.NestedMessage"
 
@@ -2770,9 +2766,6 @@ class TestAllTypesProto3Internal: TestAllTypesProto3.Builder, InternalMessage(fi
     }
 
     @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto3>(CODEC)
-
-    @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto3> {
         override val fullName: String = "protobuf_test_messages.editions.proto3.TestAllTypesProto3"
 
@@ -2863,9 +2856,6 @@ class ForeignMessageInternal: ForeignMessage.Builder, InternalMessage(fieldsWith
     }
 
     @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<ForeignMessage>(CODEC)
-
-    @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<ForeignMessage> {
         override val fullName: String = "protobuf_test_messages.editions.proto3.ForeignMessage"
 
@@ -2950,9 +2940,6 @@ class NullHypothesisProto3Internal: NullHypothesisProto3.Builder, InternalMessag
     }
 
     @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<NullHypothesisProto3>(CODEC)
-
-    @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<NullHypothesisProto3> {
         override val fullName: String = "protobuf_test_messages.editions.proto3.NullHypothesisProto3"
 
@@ -3035,9 +3022,6 @@ class EnumOnlyProto3Internal: EnumOnlyProto3.Builder, InternalMessage(fieldsWith
             EnumOnlyProto3Internal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<EnumOnlyProto3>(CODEC)
 
     @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<EnumOnlyProto3> {
