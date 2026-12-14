@@ -8,7 +8,18 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import util.withKotlinJvmExtension
 import util.withKotlinKmpExtension
 
+val protobufOnlyTestProjects = setOf(
+    ":tests:compiler-plugin-test-libs:compiler-plugin-protos",
+    ":tests:protobuf-conformance",
+    ":tests:protobuf-unittest",
+    ":tests:test-protos",
+)
+
 fun KotlinProjectExtension.optInForRpcApi() {
+    if (project.path.startsWith(":protobuf:") || project.path in protobufOnlyTestProjects) {
+        return
+    }
+
     // The opt-in markers are declared in the `:utils` project. Included builds, such as gradle-plugin,
     // don't have this project.
     if (rootProject.findProject(":utils") == null) {

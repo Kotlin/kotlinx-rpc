@@ -6,8 +6,8 @@
 
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import util.grpc.withGrpcClientTestServer
+import util.optInForInternalProtobufApi
 import util.other.localProperties
-import util.targets.configureSwiftPMXcodeBuildConfiguration
 
 plugins {
     alias(libs.plugins.conventions.kmp)
@@ -36,6 +36,7 @@ kotlin {
         }
 
         jvmTest {
+            optInForInternalProtobufApi()
             dependencies {
                 implementation(libs.grpc.netty)
             }

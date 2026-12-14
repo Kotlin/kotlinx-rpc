@@ -4,17 +4,15 @@
 
 package kotlinx.protobuf.internal
 
-import kotlinx.rpc.internal.utils.InternalRpcApi
-
-@InternalRpcApi
+@InternalProtobufApi
 @Target(AnnotationTarget.CLASS, AnnotationTarget.TYPE_PARAMETER)
 public annotation class GeneratedProtoMessage
 
-@InternalRpcApi
+@InternalProtobufApi
 @Target(AnnotationTarget.CLASS)
 public annotation class GeneratedProtoEnum
 
-@InternalRpcApi
+@InternalProtobufApi
 @Target(
     AnnotationTarget.CLASS,
     AnnotationTarget.FIELD,

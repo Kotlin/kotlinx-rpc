@@ -19,12 +19,15 @@ class HideInternalRpcApiTransformer(context: DokkaContext) : SuppressedByConditi
                 ?.flatMap { it.directAnnotations.values.flatten() }
                 ?: emptyList()
 
-        return annotations.any { isInternalRpcAnnotation(it) }
+        return annotations.any { isInternalApiAnnotation(it) }
     }
 
-    private fun isInternalRpcAnnotation(annotation: Annotations.Annotation): Boolean {
-        return annotation.dri.classNames == "InternalRpcApi"
-                && (annotation.dri.packageName == "kotlinx.rpc.internal.utils"
-                || annotation.dri.packageName == "kotlinx.rpc.internal")
+    private fun isInternalApiAnnotation(annotation: Annotations.Annotation): Boolean {
+        val dri = annotation.dri
+        return when (dri.classNames) {
+            "InternalRpcApi" -> dri.packageName == "kotlinx.rpc.internal.utils" || dri.packageName == "kotlinx.rpc.internal"
+            "InternalProtobufApi" -> dri.packageName == "kotlinx.protobuf.internal"
+            else -> false
+        }
     }
 }

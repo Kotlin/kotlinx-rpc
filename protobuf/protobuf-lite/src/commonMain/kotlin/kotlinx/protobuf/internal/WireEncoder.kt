@@ -8,14 +8,13 @@ import kotlinx.io.Buffer
 import kotlinx.io.bytestring.ByteString
 import kotlinx.io.bytestring.unsafe.UnsafeByteStringApi
 import kotlinx.io.bytestring.unsafe.UnsafeByteStringOperations
-import kotlinx.rpc.internal.utils.InternalRpcApi
 
 /**
  * Encodes protobuf fields in wire format.
  *
  * An encoder is valid only inside [encodeWire] or a marshaller encode.
  */
-@InternalRpcApi
+@InternalProtobufApi
 public class WireEncoder internal constructor(private val output: WireOutput) {
     public fun flush() {
         output.flush()

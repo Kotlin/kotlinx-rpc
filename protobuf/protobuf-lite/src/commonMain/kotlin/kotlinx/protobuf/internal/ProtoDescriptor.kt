@@ -5,31 +5,30 @@
 package kotlinx.protobuf.internal
 
 import kotlinx.protobuf.ProtobufException
-import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlin.reflect.KClass
 import kotlin.reflect.KType
 
 /**
  * Added by the compiler plugin to proto message classes to associate them with their descriptor.
  */
-@InternalRpcApi
+@InternalProtobufApi
 @Target(AnnotationTarget.CLASS)
 public expect annotation class WithProtoDescriptor(
     @Suppress("unused")
     val descriptor: KClass<out ProtoDescriptor<*>>,
 )
 
-@InternalRpcApi
+@InternalProtobufApi
 public interface ProtoDescriptor<@GeneratedProtoMessage Message: Any> {
     public val fullName: String
     public val codec: ProtoMessageCodec<Message, *>
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public inline fun <@GeneratedProtoMessage reified T : Any> protoDescriptorOf(): ProtoDescriptor<T> =
     protoDescriptorOf(T::class)
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun <@GeneratedProtoMessage T: Any> protoDescriptorOf(kType: KType): ProtoDescriptor<T> {
     val classifier = kType.classifier
         ?: throw ProtobufException.invalidDescriptor("Expected denotable type, found $kType")
@@ -40,7 +39,7 @@ public fun <@GeneratedProtoMessage T: Any> protoDescriptorOf(kType: KType): Prot
     return protoDescriptorOf(classifierClass as KClass<T>)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun <@GeneratedProtoMessage T: Any> protoDescriptorOf(clazz: KClass<T>): ProtoDescriptor<T> {
     val maybeDescriptor = findProtoDescriptorOf(clazz)
         ?: throw ProtobufException.invalidDescriptor(
@@ -58,7 +57,7 @@ public fun <@GeneratedProtoMessage T: Any> protoDescriptorOf(clazz: KClass<T>): 
     )
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun protoCodecOrNull(kClass: KClass<*>): ProtoMessageCodec<*, *>? =
     (findProtoDescriptorOf(kClass) as? ProtoDescriptor<*>)?.codec
 

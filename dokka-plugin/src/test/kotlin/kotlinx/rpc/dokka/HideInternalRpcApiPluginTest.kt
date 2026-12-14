@@ -80,4 +80,38 @@ class HideInternalRpcApiPluginTest : BaseAbstractTest() {
             }
         }
     }
+
+    @Test
+    fun `should hide annotated functions from protobuf internal package`() {
+        val configuration = dokkaConfiguration {
+            sourceSets {
+                sourceSet {
+                    sourceRoots = listOf("src/main/kotlin/basic/Test.kt")
+                }
+            }
+        }
+
+        testInline(
+            """
+            |/src/main/kotlin/basic/Test.kt
+            |package kotlinx.protobuf.internal
+            |
+            |annotation class InternalProtobufApi
+            |
+            |fun shouldBeVisible() {}
+            |
+            |@InternalProtobufApi
+            |fun shouldBeExcludedFromDocumentation() {}
+        """.trimMargin(),
+            configuration = configuration,
+            pluginOverrides = listOf(RpcDokkaPlugin())
+        ) {
+            preMergeDocumentablesTransformationStage = { modules ->
+                val testModule = modules.single { it.name == "root" }
+                val testPackage = testModule.packages.single { it.name == "kotlinx.protobuf.internal" }
+
+                assertEquals("shouldBeVisible", testPackage.functions.single().name)
+            }
+        }
+    }
 }
