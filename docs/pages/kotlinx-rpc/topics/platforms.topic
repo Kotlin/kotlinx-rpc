@@ -137,6 +137,22 @@
 </tr>
 
 <tr>
+<td>grpc-server-spring-boot4-starter</td>
+<td>Jvm Only</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+
+<tr>
+<td>grpc-server-spring7</td>
+<td>Jvm Only</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+
+<tr>
 <td>krpc-client</td>
 <td>jvm</td>
 <td><list><li>browser</li><li>node</li></list></td>
