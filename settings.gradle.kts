@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
 rootProject.name = "kotlinx-rpc"
@@ -46,6 +46,7 @@ includePublic(":grpc:grpc-server")
 includePublic(":grpc:grpc-ktor-server")
 includePublic(":grpc:grpc-marshaller")
 includePublic(":grpc:grpc-marshaller-kotlinx-serialization")
+includePublic(":grpc:grpc-marshaller-protobuf")
 
 includePublic(":bom")
 

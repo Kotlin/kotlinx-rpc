@@ -17,6 +17,7 @@ grpc-ktor-server --> grpc-server --\
                      grpc-client --/
 
 grpc-marshaller-kotlinx-serialization --> grpc-marshaller
+grpc-marshaller-protobuf --> grpc-marshaller, protobuf-lite
 
 grpc-client (appleMain) --> kotlinx-rpc-grpc-swift (SwiftPM) --> grpc-swift-2, grpc-swift-nio-transport
 ```

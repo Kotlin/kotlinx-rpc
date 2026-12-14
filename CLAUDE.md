@@ -64,7 +64,7 @@ Read the `README.md` of a module before you work in it.
 | `:krpc:krpc-{core,client,server,logging,test}` | kRPC protocol, client, server, logging, test utilities |
 | `:krpc:krpc-serialization:krpc-serialization-{core,json,cbor,protobuf}` | kRPC serialization formats |
 | `:krpc:krpc-ktor:krpc-ktor-{core,server,client}` | kRPC with Ktor |
-| `:grpc:grpc-{core,client,server,ktor-server,marshaller,marshaller-kotlinx-serialization}` | gRPC (experimental) |
+| `:grpc:grpc-{core,client,server,ktor-server,marshaller,marshaller-kotlinx-serialization,marshaller-protobuf}` | gRPC (experimental) |
 | `:protobuf:protobuf-lite`, `:protobuf:protobuf-wkt`, `:protobuf:protobuf` | Protobuf runtime, mainly for gRPC |
 | `native-deps/kotlinx-rpc-grpc-swift/` | Git submodule with the Swift bridge for gRPC on Apple platforms. CI checks that it matches the published tag. |
 | `tests/` | Test modules, not published. `tests/README.md` lists them. |
