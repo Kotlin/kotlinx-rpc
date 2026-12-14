@@ -4,6 +4,7 @@
 
 package kotlinx.protobuf.test
 
+import codec
 import OneOfNumeric32
 import OneOfNumeric32Internal
 import OneOfNumeric64
@@ -13,8 +14,6 @@ import PlainNumericInternal
 import decodeWith
 import kotlinx.io.Buffer
 import kotlinx.protobuf.internal.decodeWire
-import kotlinx.rpc.grpc.marshaller.encodeToByteArray
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import java.lang.management.ManagementFactory
 import kotlin.test.Test
 import kotlin.test.assertTrue
@@ -74,8 +73,8 @@ class OneOfAllocationTest {
         }
 
         // both messages have the same wire shape: field 1, varint 123456
-        val oneOfBytes = grpcMarshallerOf<OneOfNumeric32>().encodeToByteArray(OneOfNumeric32 { i32 = 123_456 })
-        val plainBytes = grpcMarshallerOf<PlainNumeric>().encodeToByteArray(PlainNumeric { i32 = 123_456 })
+        val oneOfBytes = OneOfNumeric32.codec.encodeToByteArray(OneOfNumeric32 { i32 = 123_456 })
+        val plainBytes = PlainNumeric.codec.encodeToByteArray(PlainNumeric { i32 = 123_456 })
         assertTrue(oneOfBytes.contentEquals(plainBytes))
 
         val iterations = 200_000

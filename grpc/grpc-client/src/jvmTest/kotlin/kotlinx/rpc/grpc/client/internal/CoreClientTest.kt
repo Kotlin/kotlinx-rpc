@@ -3,6 +3,7 @@
  */
 package kotlinx.rpc.grpc.client.internal
 
+import kotlinx.rpc.grpc.marshaller.protobuf.ProtobufGrpcMarshaller
 import io.grpc.ClientCall
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -38,8 +39,8 @@ class GrpcCoreClientTest {
         fullName: String = "kotlinx.rpc.grpc.test.GreeterService/SayHello",
     ): GrpcMethodDescriptor<HelloRequest, HelloReply> = methodDescriptor(
             fullMethodName = fullName,
-            requestMarshaller = HelloRequestInternal.MARSHALLER,
-            responseMarshaller = HelloReplyInternal.MARSHALLER,
+            requestMarshaller = ProtobufGrpcMarshaller(HelloRequestInternal.CODEC),
+            responseMarshaller = ProtobufGrpcMarshaller(HelloReplyInternal.CODEC),
             type = GrpcMethodType.UNARY,
             schemaDescriptor = Unit,
             idempotent = true,

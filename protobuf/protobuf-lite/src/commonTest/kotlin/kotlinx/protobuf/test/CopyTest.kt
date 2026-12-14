@@ -4,6 +4,7 @@
 
 package kotlinx.protobuf.test
 
+import codec
 import Equals
 import OneOfMsg
 import OneOfMsgFieldCase
@@ -11,7 +12,6 @@ import field
 import bytes2OrNull
 import copy
 import kotlinx.io.bytestring.ByteString
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import nestedOrNull
 import presence
 import str2OrNull
@@ -182,7 +182,7 @@ class CopyTest {
         assertEquals(0f, cleared.optionalPresence)
         assertNull(cleared.optionalPresenceOrNull)
 
-        val decoded = cleared.encodeDecode(grpcMarshallerOf<PresenceCheck>())
+        val decoded = cleared.encodeDecode(PresenceCheck.codec)
         assertEquals(1, decoded.requiredPresence)
         assertFalse(decoded.presence.hasOptionalPresence)
         assertEquals(0f, decoded.optionalPresence)
@@ -226,7 +226,7 @@ class CopyTest {
         assertNull(cleared.bytes2OrNull)
         assertNull(cleared.nestedOrNull)
 
-        val decoded = cleared.encodeDecode(grpcMarshallerOf<Equals>())
+        val decoded = cleared.encodeDecode(Equals.codec)
         assertFalse(decoded.presence.hasStr2)
         assertFalse(decoded.presence.hasBytes2)
         assertFalse(decoded.presence.hasNested)

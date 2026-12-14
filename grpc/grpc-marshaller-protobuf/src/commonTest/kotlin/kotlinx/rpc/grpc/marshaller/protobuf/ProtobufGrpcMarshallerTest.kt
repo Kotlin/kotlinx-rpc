@@ -172,6 +172,7 @@ class ProtobufGrpcMarshallerTest {
     }
 }
 
+/** A reader that isn't a reader type of the gRPC runtime, so the adapter reads it through its public API. */
 private class ChunkReader(private val bytes: ByteArray) : AbstractGrpcMessageReader(bytes.size) {
     override fun readByte(): Byte = recordRead(1) { bytes[size - remaining] }
 
@@ -189,6 +190,7 @@ private class ChunkReader(private val bytes: ByteArray) : AbstractGrpcMessageRea
     }
 }
 
+/** A writer that isn't a writer type of the gRPC runtime, so the adapter writes to it through its public API. */
 private open class ChunkWriter(private val bytes: ByteArray) : AbstractGrpcMessageWriter(bytes.size) {
     override fun writeByte(byte: Byte) {
         recordWrite(1) { bytes[written] = byte }

@@ -18,7 +18,6 @@ kotlin {
             dependencies {
                 api(projects.protobuf.protobufLite)
                 api(projects.protobuf.protobufWkt)
-                api(projects.grpc.grpcMarshaller)
             }
         }
         commonTest {

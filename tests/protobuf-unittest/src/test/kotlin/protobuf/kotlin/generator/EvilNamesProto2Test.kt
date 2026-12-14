@@ -16,9 +16,7 @@
 
 package protobuf.kotlin.generator
 
-import kotlinx.rpc.grpc.marshaller.encodeToBuffer
-import kotlinx.rpc.grpc.marshaller.decodeFromSource
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
+import proto2_unittest.encodeToBuffer
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -267,7 +265,7 @@ class EvilNamesProto2Test {
     // https://github.com/protocolbuffers/protobuf/blob/main/java/kotlin/src/test/kotlin/com/google/protobuf/Proto2Test.kt#testEvilNames
     @Test
     fun testEvilNamesRoundTrip() {
-        val marshaller = grpcMarshallerOf<EvilNamesProto2>()
+        val marshaller = EvilNamesProto2.codec
         val msg = EvilNamesProto2 {
             hasFoo = true
             bar = "test"
@@ -304,7 +302,7 @@ class EvilNamesProto2Test {
     // https://github.com/protocolbuffers/protobuf/blob/main/java/kotlin/src/test/kotlin/com/google/protobuf/Proto2Test.kt#testHardKeywordGettersAndSetters
     @Test
     fun testHardKeywordsRoundTrip() {
-        val marshaller = grpcMarshallerOf<HardKeywordsAllTypesProto2>()
+        val marshaller = HardKeywordsAllTypesProto2.codec
         val msg = HardKeywordsAllTypesProto2 {
             `as` = 42
             `break` = HardKeywordsAllTypesProto2.NestedEnum.FOO
@@ -346,7 +344,7 @@ class EvilNamesProto2Test {
     // https://github.com/protocolbuffers/protobuf/blob/main/java/kotlin/src/test/kotlin/com/google/protobuf/Proto2Test.kt#testEvilNames
     @Test
     fun testEmptyEvilNamesMessageRoundTrip() {
-        val marshaller = grpcMarshallerOf<EvilNamesProto2>()
+        val marshaller = EvilNamesProto2.codec
         val msg = EvilNamesProto2 {}
         val encoded = marshaller.encodeToBuffer(msg)
         val decoded = marshaller.decodeFromSource(encoded)

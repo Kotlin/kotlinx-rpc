@@ -18,11 +18,8 @@
 
 package proto2_unittest
 
-import kotlinx.rpc.grpc.marshaller.encodeToBuffer
-import kotlinx.rpc.grpc.marshaller.decodeFromSource
 import com.google.protobuf.test.ImportEnum
 import com.google.protobuf.test.ImportMessage
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import proto2_unittest.TestAllTypes.NestedEnum
 import kotlinx.protobuf.ProtoConfig
 import kotlin.test.Test
@@ -260,7 +257,7 @@ class GeneratedMessageTest {
     // https://github.com/protocolbuffers/protobuf/blob/main/java/core/src/test/java/com/google/protobuf/GeneratedMessageTest.java#testOneofSerialization
     @Test
     fun testOneofSerialization() {
-        val marshaller = grpcMarshallerOf<TestAllTypes>()
+        val marshaller = TestAllTypes.codec
 
         // Test round-trip for each oneof variant
         val withUint32 = TestAllTypes {
@@ -305,8 +302,8 @@ class GeneratedMessageTest {
     fun testParsePackedToUnpacked() {
         // Encode packed, decode as unpacked
         val packed = TestUtil.getPackedSet()
-        val packedMarshaller = grpcMarshallerOf<TestPackedTypes>()
-        val unpackedMarshaller = grpcMarshallerOf<TestUnpackedTypes>()
+        val packedMarshaller = TestPackedTypes.codec
+        val unpackedMarshaller = TestUnpackedTypes.codec
 
         val encoded = packedMarshaller.encodeToBuffer(packed)
         val unpacked = unpackedMarshaller.decodeFromSource(encoded)
@@ -318,8 +315,8 @@ class GeneratedMessageTest {
     fun testParseUnpackedToPacked() {
         // Encode unpacked, decode as packed
         val unpacked = TestUtil.getUnpackedSet()
-        val unpackedMarshaller = grpcMarshallerOf<TestUnpackedTypes>()
-        val packedMarshaller = grpcMarshallerOf<TestPackedTypes>()
+        val unpackedMarshaller = TestUnpackedTypes.codec
+        val packedMarshaller = TestPackedTypes.codec
 
         val encoded = unpackedMarshaller.encodeToBuffer(unpacked)
         val packed = packedMarshaller.decodeFromSource(encoded)
@@ -374,7 +371,7 @@ class GeneratedMessageTest {
     @Test
     fun testSerializeRoundTrip() {
         val message = TestUtil.getAllSet()
-        val marshaller = grpcMarshallerOf<TestAllTypes>()
+        val marshaller = TestAllTypes.codec
         val decoded = TestUtil.encodeDecode(message, marshaller)
         TestUtil.assertAllFieldsSet(decoded)
     }
@@ -534,8 +531,8 @@ class GeneratedMessageTest {
     fun testExtensionSerializeRoundTrip() {
         val message = TestUtil.getAllExtensionsSet()
         val config = ProtoConfig { extensionRegistry = TestUtil.getExtensionRegistry() }
-        val marshaller = grpcMarshallerOf<TestAllExtensions>(config)
-        val decoded = TestUtil.encodeDecode(message, marshaller)
+        val marshaller = TestAllExtensions.codec
+        val decoded = TestUtil.encodeDecode(message, marshaller, config)
         TestUtil.assertAllExtensionsSet(decoded)
     }
 }

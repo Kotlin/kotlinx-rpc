@@ -16,6 +16,8 @@ public open class ProtobufException : RuntimeException {
     protected constructor(message: String, cause: Throwable? = null) : super(message, cause)
 
     public companion object {
+        internal fun invalidDescriptor(message: String): ProtobufException = ProtobufException(message)
+
         @InternalRpcApi
         public fun missingRequiredField(messageName: String, fieldName: String): ProtobufException =
             ProtobufException("Message '$messageName' is missing a required field: $fieldName")

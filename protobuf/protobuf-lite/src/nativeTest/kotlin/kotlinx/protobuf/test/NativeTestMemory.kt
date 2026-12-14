@@ -10,79 +10,41 @@ import kotlinx.cinterop.ByteVar
 import kotlinx.cinterop.CPointer
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.allocArray
-import kotlinx.cinterop.free
 import kotlinx.cinterop.get
-import kotlinx.cinterop.nativeHeap
+import kotlinx.cinterop.memScoped
 import kotlinx.cinterop.plus
 import kotlinx.cinterop.set
-import kotlinx.rpc.grpc.marshaller.internal.NativeBufferMessageReader
-import kotlinx.rpc.grpc.marshaller.internal.NativeBufferMessageWriter
+import kotlinx.protobuf.ProtoConfig
+import kotlinx.protobuf.internal.ProtoMessageCodec
+import kotlinx.protobuf.internal.decodeNativeMemoryInto
+import kotlinx.protobuf.internal.encodeToNativeMemory
 import kotlin.test.assertEquals
 
-/** A [NativeBufferMessageReader] over a native copy of [bytes]. Call [release] after use. */
-internal class HeapReader(bytes: ByteArray) : NativeBufferMessageReader(bytes.size) {
-    private val storage = nativeHeap.allocArray<ByteVar>(maxOf(size, 1))
+internal fun <R> withNativeBytes(bytes: ByteArray, action: (CPointer<ByteVar>) -> R): R = memScoped {
+    val pointer = allocArray<ByteVar>(maxOf(bytes.size, 1))
+    bytes.forEachIndexed { index, byte -> pointer[index] = byte }
+    action(pointer)
+}
 
-    init {
-        for (index in bytes.indices) {
-            storage[index] = bytes[index]
-        }
-    }
-
-    override fun accessBuffer(block: (CPointer<ByteVar>?) -> Unit) {
-        block(if (size == 0) { null } else { storage })
-    }
-
-    fun overwrite() {
-        for (index in 0 until size) {
-            storage[index] = 0
-        }
-    }
-
-    fun release() {
-        nativeHeap.free(storage)
+internal fun <T : Any> ProtoMessageCodec<T, *>.encodeToNativeArray(value: T): ByteArray {
+    val size = encodedSize(value)
+    val guarded = ByteArray(size + 2) { GUARD }
+    return withNativeBytes(guarded) { pointer ->
+        encodeToNativeMemory(value, (pointer + 1)!!, size, null)
+        assertEquals(GUARD, pointer[0])
+        assertEquals(GUARD, pointer[size + 1])
+        ByteArray(size) { pointer[it + 1] }
     }
 }
 
-/**
- * A [NativeBufferMessageWriter] over native memory of [size] bytes. Call [release] after use.
- *
- * The memory has a guard byte before and after it. [release] checks that the guard bytes didn't change.
- */
-internal class HeapMessageWriter(size: Int) : NativeBufferMessageWriter(size) {
-    private val allocation = nativeHeap.allocArray<ByteVar>(size + 2)
-    private var released = false
-
-    /** The number of [accessBuffer] calls. */
-    var scopes = 0
-        private set
-
-    init {
-        allocation[0] = GUARD
-        allocation[size + 1] = GUARD
-    }
-
-    override fun accessBuffer(block: (CPointer<ByteVar>?) -> Unit) {
-        scopes++
-        block(allocation + 1)
-    }
-
-    fun release() {
-        if (!released) {
-            assertGuardsIntact()
-            released = true
-            nativeHeap.free(allocation)
-        }
-    }
-
-    fun snapshot(): ByteArray = ByteArray(size) { allocation[it + 1] }
-
-    fun assertGuardsIntact() {
-        assertEquals(GUARD, allocation[0])
-        assertEquals(GUARD, allocation[size + 1])
-    }
-
-    private companion object {
-        const val GUARD: Byte = 0x5a
-    }
+internal fun <T : Any> ProtoMessageCodec<T, *>.decodeFromNativeMemory(
+    pointer: CPointer<ByteVar>,
+    size: Int,
+    config: ProtoConfig? = null,
+): T {
+    val target = newDecodeTarget()
+    decodeNativeMemoryInto(target, pointer, size, config)
+    return decodedValue(target)
 }
+
+private const val GUARD: Byte = 0x5a

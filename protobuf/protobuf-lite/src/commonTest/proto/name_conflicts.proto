@@ -127,7 +127,7 @@ message CodecNameConflict {
 // Tests: hashCode's "other"/"result", asString's "indent"/"indentString"/"nextIndentString",
 // copyInternal's "body", encodeWith's "config", decodeWith's "decoder"/"tag",
 // computeSize's "result", map decode's "elem"/"entry"/"kEntry",
-// fromNumber's "number", MARSHALLER's "internalMsg",
+// fromNumber's "number",
 // and the internal property "unknownFieldsEncoder"
 message MoreInternalNameConflicts {
     int32 other = 1;

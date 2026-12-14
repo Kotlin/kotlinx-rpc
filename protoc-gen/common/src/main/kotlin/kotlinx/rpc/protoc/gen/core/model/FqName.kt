@@ -106,8 +106,6 @@ sealed interface FqName {
         val WireEncoder = fqDec("kotlinx.protobuf.internal", "WireEncoder")
         val WireDecoder = fqDec("kotlinx.protobuf.internal", "WireDecoder")
         val MsgFieldDelegate = fqDec("kotlinx.protobuf.internal", "MsgFieldDelegate")
-        val GrpcMarshaller = fqDec("kotlinx.rpc.grpc.marshaller", "GrpcMarshaller")
-        val ProtoGrpcMarshaller = fqDec("kotlinx.protobuf.internal", "ProtoGrpcMarshaller")
         val WireTag = fqDec("kotlinx.protobuf.internal", "WireTag")
         val ProtobufException = fqDec("kotlinx.protobuf", "ProtobufException")
         val ProtobufDecodingException = fqDec("kotlinx.protobuf", "ProtobufDecodingException")

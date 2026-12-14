@@ -4,14 +4,12 @@
 
 package kotlinx.rpc.grpc.test.integration
 
-import kotlinx.rpc.grpc.marshaller.encodeToBuffer
-import kotlinx.rpc.grpc.marshaller.decodeFromSource
+import kotlinx.rpc.grpc.marshaller.protobuf.ProtobufGrpcMarshaller
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.test.runTest
 import kotlinx.io.Buffer
 import kotlinx.io.Source
 import kotlinx.io.bytestring.ByteString
-import kotlinx.io.readByteArray
 import kotlinx.io.readString
 import kotlinx.io.writeString
 import kotlinx.rpc.RpcServer
@@ -52,6 +50,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class MetadataTest : GrpcTestBase() {
+    private val allPrimitivesMarshaller = ProtobufGrpcMarshaller(AllPrimitivesInternal.CODEC)
 
     override fun RpcServer.registerServices() {
         registerService<EchoService> { EchoServiceImpl() }
@@ -70,7 +69,7 @@ class MetadataTest : GrpcTestBase() {
             appendBinary("my-key-bin", byteArrayOf(4, 5, 6))
             append("my-multi-key", "my-value1")
             val protoMsg = EchoRequest { message = "My Proto Header" }
-            appendBinary("my-proto-bin", EchoRequestInternal.MARSHALLER.encodeToBuffer(protoMsg).readByteArray())
+            appendBinary("my-proto-bin", EchoRequestInternal.CODEC.encodeToByteArray(protoMsg))
             append("my-multi-key", "my-value2")
             append("my-multi-key", "my-value3")
         }
@@ -120,7 +119,7 @@ class MetadataTest : GrpcTestBase() {
             val proto = Buffer().apply {
                 write(getBinary("my-proto-bin")!!)
             }
-            val decodedProto = EchoRequestInternal.MARSHALLER.decodeFromSource(proto)
+            val decodedProto = EchoRequestInternal.CODEC.decodeFromSource(proto)
             assertEquals("My Proto Header", decodedProto.message)
         }
 
@@ -634,7 +633,7 @@ class MetadataTest : GrpcTestBase() {
 
     @Test
     fun `test typed binary key getBinary returns last value`() {
-        val key = GrpcMetadataKey("my-key-bin", AllPrimitivesInternal.MARSHALLER)
+        val key = GrpcMetadataKey("my-key-bin", allPrimitivesMarshaller)
         val metadata = GrpcMetadata().apply {
             appendBinary(key, AllPrimitives { int32 = 1; string = "first" })
             appendBinary(key, AllPrimitives { int32 = 2; string = "second" })
@@ -648,7 +647,7 @@ class MetadataTest : GrpcTestBase() {
 
     @Test
     fun `test typed binary key getBinary returns null for non-existent key`() {
-        val key = GrpcMetadataKey("my-key-bin", AllPrimitivesInternal.MARSHALLER)
+        val key = GrpcMetadataKey("my-key-bin", allPrimitivesMarshaller)
         val metadata = GrpcMetadata()
 
         assertEquals(null, metadata.getBinary(key))
@@ -656,7 +655,7 @@ class MetadataTest : GrpcTestBase() {
 
     @Test
     fun `test typed binary key getBinary works with different data`() {
-        val key = GrpcMetadataKey("data-bin", AllPrimitivesInternal.MARSHALLER)
+        val key = GrpcMetadataKey("data-bin", allPrimitivesMarshaller)
         val metadata = GrpcMetadata().apply {
             appendBinary(key, AllPrimitives {
                 int32 = 42
@@ -677,7 +676,7 @@ class MetadataTest : GrpcTestBase() {
 
     @Test
     fun `test typed binary key getAllBinary returns all values in order`() {
-        val key = GrpcMetadataKey("my-key-bin", AllPrimitivesInternal.MARSHALLER)
+        val key = GrpcMetadataKey("my-key-bin", allPrimitivesMarshaller)
         val metadata = GrpcMetadata().apply {
             appendBinary(key, AllPrimitives { int32 = 1 })
             appendBinary(key, AllPrimitives { int32 = 2 })
@@ -693,7 +692,7 @@ class MetadataTest : GrpcTestBase() {
 
     @Test
     fun `test typed binary key getAllBinary returns empty list for non-existent key`() {
-        val key = GrpcMetadataKey("my-key-bin", AllPrimitivesInternal.MARSHALLER)
+        val key = GrpcMetadataKey("my-key-bin", allPrimitivesMarshaller)
         val metadata = GrpcMetadata()
 
         assertEquals(emptyList(), metadata.getAllBinary(key))
@@ -701,7 +700,7 @@ class MetadataTest : GrpcTestBase() {
 
     @Test
     fun `test typed binary key appendBinary adds value`() {
-        val key = GrpcMetadataKey("my-key-bin", AllPrimitivesInternal.MARSHALLER)
+        val key = GrpcMetadataKey("my-key-bin", allPrimitivesMarshaller)
         val metadata = GrpcMetadata()
         val value = AllPrimitives { int32 = 42; string = "test" }
 
@@ -714,7 +713,7 @@ class MetadataTest : GrpcTestBase() {
 
     @Test
     fun `test typed binary key appendBinary adds multiple values in order`() {
-        val key = GrpcMetadataKey("my-key-bin", AllPrimitivesInternal.MARSHALLER)
+        val key = GrpcMetadataKey("my-key-bin", allPrimitivesMarshaller)
         val metadata = GrpcMetadata()
 
         metadata.appendBinary(key, AllPrimitives { int32 = 1 })
@@ -727,7 +726,7 @@ class MetadataTest : GrpcTestBase() {
 
     @Test
     fun `test typed binary key appendBinary with complex data`() {
-        val key = GrpcMetadataKey("complex-bin", AllPrimitivesInternal.MARSHALLER)
+        val key = GrpcMetadataKey("complex-bin", allPrimitivesMarshaller)
         val metadata = GrpcMetadata()
 
         val complexValue = AllPrimitives {
@@ -758,7 +757,7 @@ class MetadataTest : GrpcTestBase() {
 
     @Test
     fun `test typed binary key removeBinary removes first occurrence`() {
-        val key = GrpcMetadataKey("my-key-bin", AllPrimitivesInternal.MARSHALLER)
+        val key = GrpcMetadataKey("my-key-bin", allPrimitivesMarshaller)
         val value1 = AllPrimitives { int32 = 1 }
         val value2 = AllPrimitives { int32 = 2 }
         val metadata = GrpcMetadata().apply {
@@ -778,7 +777,7 @@ class MetadataTest : GrpcTestBase() {
 
     @Test
     fun `test typed binary key removeBinary returns false for non-existent value`() {
-        val key = GrpcMetadataKey("my-key-bin", AllPrimitivesInternal.MARSHALLER)
+        val key = GrpcMetadataKey("my-key-bin", allPrimitivesMarshaller)
         val metadata = GrpcMetadata().apply {
             appendBinary(key, AllPrimitives { int32 = 1 })
         }
@@ -790,7 +789,7 @@ class MetadataTest : GrpcTestBase() {
 
     @Test
     fun `test typed binary key removeBinary returns false for non-existent key`() {
-        val key = GrpcMetadataKey("my-key-bin", AllPrimitivesInternal.MARSHALLER)
+        val key = GrpcMetadataKey("my-key-bin", allPrimitivesMarshaller)
         val metadata = GrpcMetadata()
 
         val result = metadata.removeBinary(key, AllPrimitives { int32 = 1 })
@@ -800,7 +799,7 @@ class MetadataTest : GrpcTestBase() {
 
     @Test
     fun `test typed binary key removeAllBinary removes all values and returns them`() {
-        val key = GrpcMetadataKey("my-key-bin", AllPrimitivesInternal.MARSHALLER)
+        val key = GrpcMetadataKey("my-key-bin", allPrimitivesMarshaller)
         val metadata = GrpcMetadata().apply {
             appendBinary(key, AllPrimitives { int32 = 1 })
             appendBinary(key, AllPrimitives { int32 = 2 })
@@ -817,7 +816,7 @@ class MetadataTest : GrpcTestBase() {
 
     @Test
     fun `test typed binary key removeAllBinary returns empty list for non-existent key`() {
-        val key = GrpcMetadataKey("my-key-bin", AllPrimitivesInternal.MARSHALLER)
+        val key = GrpcMetadataKey("my-key-bin", allPrimitivesMarshaller)
         val metadata = GrpcMetadata()
 
         val removed = metadata.removeAllBinary(key)
@@ -847,9 +846,9 @@ class MetadataTest : GrpcTestBase() {
 
     @Test
     fun `test typed binary key case insensitivity`() {
-        val key1 = GrpcMetadataKey("My-Key-bin", AllPrimitivesInternal.MARSHALLER)
-        val key2 = GrpcMetadataKey("my-key-bin", AllPrimitivesInternal.MARSHALLER)
-        val key3 = GrpcMetadataKey("MY-KEY-bin", AllPrimitivesInternal.MARSHALLER)
+        val key1 = GrpcMetadataKey("My-Key-bin", allPrimitivesMarshaller)
+        val key2 = GrpcMetadataKey("my-key-bin", allPrimitivesMarshaller)
+        val key3 = GrpcMetadataKey("MY-KEY-bin", allPrimitivesMarshaller)
         val metadata = GrpcMetadata()
         val value = AllPrimitives { int32 = 42 }
 
@@ -883,7 +882,7 @@ class MetadataTest : GrpcTestBase() {
 
     @Test
     fun `test typed binary key with copy operation`() {
-        val key = GrpcMetadataKey("my-key-bin", AllPrimitivesInternal.MARSHALLER)
+        val key = GrpcMetadataKey("my-key-bin", allPrimitivesMarshaller)
         val original = GrpcMetadata().apply {
             appendBinary(key, AllPrimitives { int32 = 1 })
             appendBinary(key, AllPrimitives { int32 = 2 })
@@ -921,7 +920,7 @@ class MetadataTest : GrpcTestBase() {
 
     @Test
     fun `test typed binary key with merge operation`() {
-        val key = GrpcMetadataKey("my-key-bin", AllPrimitivesInternal.MARSHALLER)
+        val key = GrpcMetadataKey("my-key-bin", allPrimitivesMarshaller)
         val md1 = GrpcMetadata().apply {
             appendBinary(key, AllPrimitives { int32 = 1 })
         }
@@ -967,7 +966,7 @@ class MetadataTest : GrpcTestBase() {
 
     @Test
     fun `test typed binary key preserves value order across operations`() {
-        val key = GrpcMetadataKey("my-key-bin", AllPrimitivesInternal.MARSHALLER)
+        val key = GrpcMetadataKey("my-key-bin", allPrimitivesMarshaller)
         val metadata = GrpcMetadata()
 
         // Add values in specific order
@@ -997,8 +996,8 @@ class MetadataTest : GrpcTestBase() {
         val multiUserKey = GrpcMetadataKey("multi-user-metadata", TestUserAsciiMarshaller)
 
         // Define typed keys for binary metadata
-        val dataBinKey = GrpcMetadataKey("data-metadata-bin", AllPrimitivesInternal.MARSHALLER)
-        val multiDataBinKey = GrpcMetadataKey("multi-data-metadata-bin", AllPrimitivesInternal.MARSHALLER)
+        val dataBinKey = GrpcMetadataKey("data-metadata-bin", allPrimitivesMarshaller)
+        val multiDataBinKey = GrpcMetadataKey("multi-data-metadata-bin", allPrimitivesMarshaller)
 
         var clientHeaders: GrpcMetadata? = null
         val responseHeadersDef = CompletableDeferred<GrpcMetadata>()

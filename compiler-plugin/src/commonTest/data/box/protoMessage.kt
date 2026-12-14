@@ -22,9 +22,6 @@ import kotlinx.protobuf.internal.WireDecoder
 import kotlinx.protobuf.internal.WireEncoder
 import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlinx.rpc.internal.utils.ExperimentalRpcApi
-import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
-import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
-import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
 
 // `text` and `code` are the members of the `oneof payload`
 @GeneratedProtoMessage
@@ -75,16 +72,6 @@ class MyMessageInternal : MyMessage.Builder {
     object DESCRIPTOR : ProtoDescriptor<MyMessage> {
         override val fullName: String = "fullName"
         override val codec: ProtoMessageCodec<MyMessage, *> get() = CODEC
-    }
-
-    object MARSHALLER: GrpcMarshaller<MyMessage> {
-        override fun prepare(value: MyMessage, config: Any?): GrpcEncodedMessage {
-            TODO()
-        }
-
-        override fun decode(reader: GrpcMessageReader, config: Any?): MyMessage {
-            TODO()
-        }
     }
 }
 

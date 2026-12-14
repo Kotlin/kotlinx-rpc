@@ -85,8 +85,6 @@ private fun initNameTable(nameTable: FqNameTable) {
         FqName.RpcClasses.WireEncoder,
         FqName.RpcClasses.WireDecoder,
         FqName.RpcClasses.MsgFieldDelegate,
-        FqName.RpcClasses.GrpcMarshaller,
-        FqName.RpcClasses.ProtoGrpcMarshaller,
         FqName.RpcClasses.WireTag,
         FqName.RpcClasses.ProtobufException,
         FqName.RpcClasses.ProtobufDecodingException,
@@ -400,7 +398,6 @@ private fun Descriptors.Descriptor.toModel(comments: Comments?, nameTable: FqNam
         }
 
         if (declaration.isUserFacing && !declaration.isGroup) {
-            nameTable.register { declaration.marshallerObjectName }
             nameTable.register { declaration.codecObjectName }
         }
 

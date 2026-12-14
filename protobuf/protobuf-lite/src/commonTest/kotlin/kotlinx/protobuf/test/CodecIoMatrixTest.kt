@@ -5,93 +5,115 @@
 package kotlinx.protobuf.test
 
 import kotlinx.io.Buffer
-import kotlinx.io.Source
 import kotlinx.io.readByteArray
-import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
-import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
-import kotlinx.rpc.grpc.marshaller.GrpcMessageWriter
-import kotlinx.rpc.grpc.marshaller.decodeFromByteArray
-import kotlinx.rpc.grpc.marshaller.encodeToByteArray
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
-import kotlinx.rpc.grpc.marshaller.internal.AbstractGrpcMessageReader
-import kotlinx.rpc.grpc.marshaller.internal.AbstractGrpcMessageWriter
-import kotlinx.rpc.grpc.marshaller.internal.BufferMessageReader
-import kotlinx.rpc.grpc.marshaller.internal.BufferMessageWriter
-import kotlinx.rpc.grpc.marshaller.internal.ByteArrayMessageReader
-import kotlinx.rpc.grpc.marshaller.internal.ByteArrayMessageWriter
+import kotlinx.protobuf.ProtoConfig
+import kotlinx.protobuf.internal.ProtoMessageCodec
 import test.groups.WithGroups
+import test.groups.WithGroupsInternal
 import test.nested.NestedOuter
+import test.nested.NestedOuterInternal
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 
 class CodecIoMatrixTest {
     @Test
-    fun encodesToEachWriterKind() {
+    fun encodesToEachOutput() {
         for (case in codecCases()) {
-            val array = ByteArrayMessageWriter(ByteArray(case.bytes.size))
-            case.checkEncode(array, "ByteArrayMessageWriter") { array.array }
-
-            val buffer = BufferMessageWriter(Buffer(), case.bytes.size)
-            case.checkEncode(buffer, "BufferMessageWriter") { buffer.buffer.readByteArray() }
-
-            val thirdParty = ThirdPartyWriter(case.bytes.size)
-            case.checkEncode(thirdParty, "ThirdPartyWriter") { thirdParty.bytes() }
+            case.checkEncode()
         }
     }
 
     @Test
-    fun decodesFromEachReaderKind() {
+    fun decodesFromEachInput() {
         for (case in codecCases()) {
-            for (kind in readerKinds) {
-                case.checkDecode(kind.create(case.bytes), kind.name)
+            for (kind in ReaderKind.entries) {
+                case.checkDecode(kind)
             }
         }
     }
 
     @Test
     fun unknownFieldsStayAfterDecoding() {
-        val all = grpcMarshallerOf<UnknownFieldsAll>().encodeToByteArray(unknownFieldsAll())
+        val all = UnknownFieldsAllInternal.CODEC.encodeToByteArray(unknownFieldsAll())
         val subset = codecCases().single { it.message is UnknownFieldsSubset }
         assertContentEquals(all, subset.bytes)
     }
 }
 
 internal class CodecCase<M : Any>(
-    private val marshaller: GrpcMarshaller<M>,
+    private val codec: ProtoMessageCodec<M, *>,
     val message: M,
 ) {
-    val bytes: ByteArray = marshaller.encodeToByteArray(message)
+    val bytes: ByteArray = codec.encodeToByteArray(message)
 
-    fun checkEncode(writer: GrpcMessageWriter, kind: String, written: () -> ByteArray) {
-        marshaller.prepare(message).writeTo(writer)
-        assertEquals(0, writer.remaining, "$kind, $message")
-        assertContentEquals(bytes, written(), "$kind, $message")
+    fun checkEncode() {
+        val array = ByteArray(bytes.size)
+        codec.encodeToArray(message, array, 0, array.size, null)
+        assertContentEquals(bytes, array, "array, $message")
+
+        val buffer = Buffer()
+        codec.encodeToBuffer(message, buffer, null)
+        assertContentEquals(bytes, buffer.readByteArray(), "buffer, $message")
+
+        val chunks = ByteArrayChunkSink(ByteArray(bytes.size))
+        codec.encodeToChunks(message, chunks, null)
+        assertEquals(0, chunks.remaining, "chunks, $message")
+        assertContentEquals(bytes, chunks.array, "chunks, $message")
     }
 
-    fun checkDecode(reader: GrpcMessageReader, kind: String) {
-        val decoded = marshaller.decode(reader)
-        assertEquals(message, decoded, kind)
-        assertEquals(0, reader.remaining, "$kind, $message")
-        assertContentEquals(bytes, marshaller.encodeToByteArray(decoded), "$kind, $message")
+    fun checkDecode(kind: ReaderKind) {
+        val decoded = kind.decode(codec, bytes)
+        assertEquals(message, decoded, kind.name)
+        assertContentEquals(bytes, codec.encodeToByteArray(decoded), kind.name)
+    }
+
+    fun checkNativeEncode(encode: (ProtoMessageCodec<M, *>, M) -> ByteArray) {
+        assertContentEquals(bytes, encode(codec, message))
+    }
+
+    fun checkNativeDecode(decode: (ProtoMessageCodec<M, *>) -> M) {
+        val decoded = decode(codec)
+        assertEquals(message, decoded)
+        assertContentEquals(bytes, codec.encodeToByteArray(decoded))
     }
 }
 
-internal class ReaderKind(val name: String, val create: (ByteArray) -> GrpcMessageReader)
+internal enum class ReaderKind(private val segmentSize: Int? = null) {
+    ARRAY,
+    BUFFER,
+    BUFFER_1(1),
+    BUFFER_3(3),
+    BUFFER_7(7),
+    BUFFER_1000(1000),
+    CHUNKS;
 
-internal val readerKinds: List<ReaderKind> = buildList {
-    add(ReaderKind("ByteArrayMessageReader") { ByteArrayMessageReader(it) })
-    add(ReaderKind("BufferMessageReader") { BufferMessageReader(Buffer().apply { write(it) }, it.size) })
-    for (chunkSize in listOf(1, 3, 7, 1000)) {
-        add(ReaderKind("BufferMessageReader, segments of $chunkSize bytes") {
-            BufferMessageReader(bufferOf(it, chunkSize), it.size)
-        })
+    fun <T : Any> decode(
+        codec: ProtoMessageCodec<T, *>,
+        bytes: ByteArray,
+        config: ProtoConfig? = null,
+    ): T = when (this) {
+        ARRAY -> {
+            codec.decodeFromArray(bytes, 0, bytes.size, config)
+        }
+
+        CHUNKS -> {
+            val source = ByteArrayChunkSource(bytes)
+            val decoded = codec.decodeFromChunks(source, config)
+            assertEquals(0, source.remaining, name)
+            decoded
+        }
+        else -> {
+            val buffer = segmentSize?.let { bufferOf(bytes, it) } ?: Buffer().apply { write(bytes) }
+            val decoded = codec.decodeFromBuffer(buffer, config)
+            assertEquals(0L, buffer.size, name)
+            decoded
+        }
     }
-    add(ReaderKind("ThirdPartyReader") { ThirdPartyReader(it) })
 }
 
 internal fun codecCases(): List<CodecCase<*>> = listOf(
-    CodecCase(grpcMarshallerOf<AllPrimitives>(), AllPrimitives {
+    CodecCase(AllPrimitivesInternal.CODEC, AllPrimitives {
         int32 = -123
         int64 = Long.MAX_VALUE
         uint32 = UInt.MAX_VALUE
@@ -110,10 +132,10 @@ internal fun codecCases(): List<CodecCase<*>> = listOf(
         requiredString = "required"
         requiredBytes = byteArrayOf(7).asByteString()
     }),
-    CodecCase(grpcMarshallerOf<AllPrimitives>(), AllPrimitives {
+    CodecCase(AllPrimitivesInternal.CODEC, AllPrimitives {
         bytes = ByteArray(1024 * 1024) { it.toByte() }.asByteString()
     }),
-    CodecCase(grpcMarshallerOf<Repeated>(), Repeated {
+    CodecCase(RepeatedInternal.CODEC, Repeated {
         listInt32 = listOf(-1, 0, 127, Int.MAX_VALUE)
         listInt32Packed = listOf(-1, 0, 128)
         listFixed32 = listOf(1u, UInt.MAX_VALUE)
@@ -121,21 +143,21 @@ internal fun codecCases(): List<CodecCase<*>> = listOf(
         listString = listOf("one", "two")
         listMessage = listOf(Repeated.Other { a = 3 }, Repeated.Other { a = -4 })
     }),
-    CodecCase(grpcMarshallerOf<TestMap>(), TestMap {
+    CodecCase(TestMapInternal.CODEC, TestMap {
         primitives = mapOf("one" to 1, "two" to 2)
         messages = mapOf(1 to PresenceCheck { requiredPresence = 7 })
     }),
-    CodecCase(grpcMarshallerOf<NestedOuter>(), NestedOuter {
+    CodecCase(NestedOuterInternal.CODEC, NestedOuter {
         deep = NestedOuter.Inner.SuperInner.DuperInner.EvenMoreInner.CantBelieveItsSoInner { num = 42 }
     }),
-    CodecCase(grpcMarshallerOf<WithGroups>(), WithGroups {
+    CodecCase(WithGroupsInternal.CODEC, WithGroups {
         firstgroup = WithGroups.FirstGroup { value = 23u }
         secondgroup = listOf(WithGroups.SecondGroup { value = "second" })
     }),
     CodecCase(
-        grpcMarshallerOf<UnknownFieldsSubset>(),
-        grpcMarshallerOf<UnknownFieldsSubset>().decodeFromByteArray(
-            grpcMarshallerOf<UnknownFieldsAll>().encodeToByteArray(unknownFieldsAll()),
+        UnknownFieldsSubsetInternal.CODEC,
+        UnknownFieldsSubsetInternal.CODEC.decodeFromByteArray(
+            UnknownFieldsAllInternal.CODEC.encodeToByteArray(unknownFieldsAll()),
         ),
     ),
 )
@@ -151,42 +173,4 @@ private fun unknownFieldsAll(): UnknownFieldsAll = UnknownFieldsAll {
     bytesMissing = byteArrayOf(1, 2, 3).asByteString()
     repeatedIntMissing = listOf(1, -2, 300)
     allPrimitivesMissing = AllPrimitives { int32 = 5 }
-}
-
-/** A reader that isn't a reader type of the gRPC runtime, so the codec reads it through its public API. */
-internal class ThirdPartyReader(private val bytes: ByteArray) : AbstractGrpcMessageReader(bytes.size) {
-    private var position = 0
-
-    override fun readByte(): Byte = recordRead(1) { bytes[position++] }
-
-    override fun readTo(bytes: ByteArray, startIndex: Int, endIndex: Int) {
-        val count = endIndex - startIndex
-        recordRead(count) {
-            this.bytes.copyInto(bytes, startIndex, position, position + count)
-            position += count
-        }
-    }
-
-    override fun asSource(): Source = recordRead(remaining) {
-        Buffer().apply {
-            write(bytes, position, bytes.size)
-            position = bytes.size
-        }
-    }
-}
-
-/** A writer that isn't a writer type of the gRPC runtime, so the codec writes to it through its public API. */
-internal class ThirdPartyWriter(size: Int) : AbstractGrpcMessageWriter(size) {
-    private val storage = ByteArray(size)
-
-    override fun writeByte(byte: Byte) {
-        recordWrite(1) { storage[written] = byte }
-    }
-
-    override fun write(bytes: ByteArray, startIndex: Int, endIndex: Int) {
-        val count = checkedWriteRangeSize(bytes, startIndex, endIndex)
-        recordWrite(count) { bytes.copyInto(storage, written, startIndex, endIndex) }
-    }
-
-    fun bytes(): ByteArray = storage.copyOf(written)
 }

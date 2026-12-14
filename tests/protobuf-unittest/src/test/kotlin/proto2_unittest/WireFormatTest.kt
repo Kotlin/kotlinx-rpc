@@ -12,10 +12,7 @@
 
 package proto2_unittest
 
-import kotlinx.rpc.grpc.marshaller.encodeToBuffer
-import kotlinx.rpc.grpc.marshaller.decodeFromSource
 import kotlinx.io.Buffer
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtoExtensionRegistry
 import kotlin.test.Test
@@ -29,7 +26,7 @@ class WireFormatTest {
     @Test
     fun testSerialization() {
         val message = TestUtil.getAllSet()
-        val marshaller = grpcMarshallerOf<TestAllTypes>()
+        val marshaller = TestAllTypes.codec
         val decoded = TestUtil.encodeDecode(message, marshaller)
         TestUtil.assertAllFieldsSet(decoded)
     }
@@ -38,7 +35,7 @@ class WireFormatTest {
     @Test
     fun testSerializationPacked() {
         val message = TestUtil.getPackedSet()
-        val marshaller = grpcMarshallerOf<TestPackedTypes>()
+        val marshaller = TestPackedTypes.codec
         val decoded = TestUtil.encodeDecode(message, marshaller)
         TestUtil.assertPackedFieldsSet(decoded)
     }
@@ -46,7 +43,7 @@ class WireFormatTest {
     // https://github.com/protocolbuffers/protobuf/blob/main/java/core/src/test/java/com/google/protobuf/WireFormatTest.java#testOneofWireFormat
     @Test
     fun testOneofWireFormat() {
-        val marshaller = grpcMarshallerOf<TestAllTypes>()
+        val marshaller = TestAllTypes.codec
 
         val withUint32 = TestAllTypes {
             oneofUint32 = 42u
@@ -66,7 +63,7 @@ class WireFormatTest {
     // https://github.com/protocolbuffers/protobuf/blob/main/java/core/src/test/java/com/google/protobuf/WireFormatTest.java#testOneofOnlyLastSet
     @Test
     fun testOneofOnlyLastSet() {
-        val marshaller = grpcMarshallerOf<TestAllTypes>()
+        val marshaller = TestAllTypes.codec
 
         val withUint32 = TestAllTypes {
             oneofUint32 = 42u
@@ -100,8 +97,8 @@ class WireFormatTest {
         // Packed and unpacked have the same field numbers but different wire formats.
         // A conformant parser should accept both.
         val packed = TestUtil.getPackedSet()
-        val packedMarshaller = grpcMarshallerOf<TestPackedTypes>()
-        val unpackedMarshaller = grpcMarshallerOf<TestUnpackedTypes>()
+        val packedMarshaller = TestPackedTypes.codec
+        val unpackedMarshaller = TestUnpackedTypes.codec
 
         val encoded = packedMarshaller.encodeToBuffer(packed)
         val decoded = unpackedMarshaller.decodeFromSource(encoded)
@@ -111,8 +108,8 @@ class WireFormatTest {
     @Test
     fun testUnpackedToPackedWireCompat() {
         val unpacked = TestUtil.getUnpackedSet()
-        val unpackedMarshaller = grpcMarshallerOf<TestUnpackedTypes>()
-        val packedMarshaller = grpcMarshallerOf<TestPackedTypes>()
+        val unpackedMarshaller = TestUnpackedTypes.codec
+        val packedMarshaller = TestPackedTypes.codec
 
         val encoded = unpackedMarshaller.encodeToBuffer(unpacked)
         val decoded = packedMarshaller.decodeFromSource(encoded)
@@ -122,7 +119,7 @@ class WireFormatTest {
     @Test
     fun testEmptyMessageSerialization() {
         val msg = TestAllTypes {}
-        val marshaller = grpcMarshallerOf<TestAllTypes>()
+        val marshaller = TestAllTypes.codec
         val decoded = TestUtil.encodeDecode(msg, marshaller)
         assertNull(decoded.optionalInt32OrNull)
         assertEquals(0, decoded.optionalInt32)
@@ -139,8 +136,8 @@ class WireFormatTest {
         // Extension round-trip: encode with extensions, decode with extension registry
         val message = TestUtil.getAllExtensionsSet()
         val config = ProtoConfig { extensionRegistry = TestUtil.getExtensionRegistry() }
-        val marshaller = grpcMarshallerOf<TestAllExtensions>(config)
-        val decoded = TestUtil.encodeDecode(message, marshaller)
+        val marshaller = TestAllExtensions.codec
+        val decoded = TestUtil.encodeDecode(message, marshaller, config)
         TestUtil.assertAllExtensionsSet(decoded)
     }
 
@@ -148,8 +145,8 @@ class WireFormatTest {
     @Test
     fun testSerializePackedExtensions() {
         val message = TestUtil.getPackedExtensionsSet()
-        val packedExtMarshaller = grpcMarshallerOf<TestPackedExtensions>()
-        val packedMarshaller = grpcMarshallerOf<TestPackedTypes>()
+        val packedExtMarshaller = TestPackedExtensions.codec
+        val packedMarshaller = TestPackedTypes.codec
         // Packed extension wire format should be identical to regular packed types
         // (no groups involved in packed fields).
         val encoded = packedExtMarshaller.encodeToBuffer(message)
@@ -162,11 +159,11 @@ class WireFormatTest {
     fun testParseExtensions() {
         // Cross-format: encode packed types, decode as packed extensions
         val message = TestUtil.getPackedSet()
-        val packedMarshaller = grpcMarshallerOf<TestPackedTypes>()
+        val packedMarshaller = TestPackedTypes.codec
         val encoded = packedMarshaller.encodeToBuffer(message)
         val config = ProtoConfig { extensionRegistry = TestUtil.getPackedExtensionRegistry() }
-        val packedExtMarshaller = grpcMarshallerOf<TestPackedExtensions>(config)
-        val decoded = packedExtMarshaller.decodeFromSource(encoded)
+        val packedExtMarshaller = TestPackedExtensions.codec
+        val decoded = packedExtMarshaller.decodeFromSource(encoded, config)
         TestUtil.assertPackedExtensionsSet(decoded)
     }
 
@@ -175,8 +172,8 @@ class WireFormatTest {
     fun testParsePackedExtensions() {
         val message = TestUtil.getPackedExtensionsSet()
         val config = ProtoConfig { extensionRegistry = TestUtil.getPackedExtensionRegistry() }
-        val marshaller = grpcMarshallerOf<TestPackedExtensions>(config)
-        val decoded = TestUtil.encodeDecode(message, marshaller)
+        val marshaller = TestPackedExtensions.codec
+        val decoded = TestUtil.encodeDecode(message, marshaller, config)
         TestUtil.assertPackedExtensionsSet(decoded)
     }
 
@@ -195,8 +192,8 @@ class WireFormatTest {
             +TestFieldOrderings.myExtensionString
         }
         val config = ProtoConfig { extensionRegistry = registry }
-        val marshaller = grpcMarshallerOf<TestFieldOrderings>(config)
-        val dest = TestUtil.encodeDecode(source, marshaller)
+        val marshaller = TestFieldOrderings.codec
+        val dest = TestUtil.encodeDecode(source, marshaller, config)
         assertEquals(source, dest)
     }
 
@@ -211,8 +208,8 @@ class WireFormatTest {
             +TestExtensionInsideTable.testExtensionInsideTableExtension
         }
         val config = ProtoConfig { extensionRegistry = registry }
-        val marshaller = grpcMarshallerOf<TestExtensionInsideTable>(config)
-        val dest = TestUtil.encodeDecode(source, marshaller)
+        val marshaller = TestExtensionInsideTable.codec
+        val dest = TestUtil.encodeDecode(source, marshaller, config)
         assertEquals(source, dest)
     }
 }

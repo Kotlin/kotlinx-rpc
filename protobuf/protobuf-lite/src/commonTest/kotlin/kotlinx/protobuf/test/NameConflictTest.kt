@@ -27,7 +27,6 @@ import name_conflicts.whenValue
 import name_conflicts.NestedWithKeywords
 import name_conflicts.copy
 import name_conflicts.presence
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
@@ -149,7 +148,7 @@ class NameConflictTest {
             `return` = 999
         }
 
-        val decoded = msg.encodeDecode(grpcMarshallerOf<KeywordFields>())
+        val decoded = msg.encodeDecode(KeywordFields.codec)
 
         assertEquals(42, decoded.`for`)
         assertEquals(100, decoded.`when`)
@@ -183,7 +182,7 @@ class NameConflictTest {
             value = 70
         }
 
-        val decoded = msg.encodeDecode(grpcMarshallerOf<InternalNameConflicts>())
+        val decoded = msg.encodeDecode(InternalNameConflicts.codec)
 
         assertEquals(10, decoded.copy)
         assertEquals(50, decoded.result)
@@ -225,7 +224,7 @@ class NameConflictTest {
             encoder = 30
         }
 
-        val decoded = msg.encodeDecode(grpcMarshallerOf<FunctionParamConflicts>())
+        val decoded = msg.encodeDecode(FunctionParamConflicts.codec)
 
         assertEquals(10, decoded.msg)
         assertEquals(20, decoded.buffer)
@@ -269,7 +268,7 @@ class NameConflictTest {
             `if` = true
         }
 
-        val decoded = msg.encodeDecode(grpcMarshallerOf<KeywordFieldsWithPresence>())
+        val decoded = msg.encodeDecode(KeywordFieldsWithPresence.codec)
 
         assertEquals(42, decoded.`for`)
         assertEquals(100, decoded.`when`)
@@ -297,7 +296,7 @@ class NameConflictTest {
             `while` = mapOf("key" to 42)
         }
 
-        val decoded = msg.encodeDecode(grpcMarshallerOf<KeywordCollections>())
+        val decoded = msg.encodeDecode(KeywordCollections.codec)
 
         assertEquals(listOf(10, 20, 30), decoded.`for`)
         assertEquals(mapOf("key" to 42), decoded.`while`)
@@ -359,7 +358,7 @@ class NameConflictTest {
     @Test
     fun keywordOneofEncodeDecode() {
         val msg = KeywordOneof { `for` = 99 }
-        val decoded = msg.encodeDecode(grpcMarshallerOf<KeywordOneof>())
+        val decoded = msg.encodeDecode(KeywordOneof.codec)
 
         assertEquals(KeywordOneofValueCase.FOR, decoded.value)
         assertEquals(99, decoded.`for`)
@@ -410,7 +409,7 @@ class NameConflictTest {
             `return` = 99
         }
 
-        val decoded = msg.encodeDecode(grpcMarshallerOf<NestedWithKeywords>())
+        val decoded = msg.encodeDecode(NestedWithKeywords.codec)
 
         assertEquals(10, decoded.`while`.`for`)
         assertEquals(20, decoded.`while`.copy)
@@ -512,7 +511,7 @@ class NameConflictTest {
             startGroup = 170
         }
 
-        val decoded = msg.encodeDecode(grpcMarshallerOf<MoreInternalNameConflicts>())
+        val decoded = msg.encodeDecode(MoreInternalNameConflicts.codec)
 
         assertEquals(10, decoded.other)
         assertEquals(20, decoded.indent)

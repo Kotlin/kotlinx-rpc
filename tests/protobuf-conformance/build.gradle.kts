@@ -39,7 +39,6 @@ kotlin {
         commonMain {
             dependencies {
                 implementation(libs.coroutines.core)
-                implementation(projects.grpc.grpcMarshaller)
                 implementation(projects.protobuf.protobuf)
             }
 

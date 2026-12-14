@@ -4,8 +4,7 @@
 
 package kotlinx.protobuf.test
 
-import kotlinx.rpc.grpc.marshaller.encodeToBuffer
-import kotlinx.rpc.grpc.marshaller.decodeFromSource
+import codec
 import OneOfMsg
 import OneOfMsgFieldCase
 import OneOfWithRequired
@@ -16,25 +15,25 @@ import field
 import presence
 import kotlinx.io.Buffer
 import kotlinx.io.readByteArray
-import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
-import kotlinx.rpc.grpc.marshaller.internal.BufferMessageWriter
-import kotlinx.rpc.grpc.marshaller.internal.ByteArrayMessageReader
-import kotlinx.rpc.grpc.marshaller.internal.ByteArrayMessageWriter
+import kotlinx.protobuf.ProtoCodec
 import kotlinx.protobuf.ProtobufException
 import kotlinx.protobuf.internal.IntArrayList
 import kotlinx.protobuf.internal.WireEncoder
 import kotlinx.protobuf.internal.encodeWire
 import test.groups.WithGroups
+import test.groups.codec
 import test.groups.WithGroupsOneOfWithGroupCase
 import test.groups.oneOfWithGroup
 import test.nested.NestedOuter
+import test.nested.codec
 import test.nested.NotInside
 import test.recursive.Recursive
+import test.recursive.codec
 import test.recursive.RecursiveReq
 import test.submsg.Other
 import test.submsg.OtherInternal
 import test.submsg.Reference
+import test.submsg.codec
 import test.submsg.encodeWith
 import test.submsg.presence
 import kotlin.test.Test
@@ -46,9 +45,9 @@ import kotlin.test.assertTrue
 
 class ProtosTest {
 
-    private fun <M> encodeDecode(
+    private fun <M : Any> encodeDecode(
         msg: M,
-        marshaller: GrpcMarshaller<M>,
+        marshaller: ProtoCodec<M>,
     ): M {
         val source = marshaller.encodeToBuffer(msg)
         return marshaller.decodeFromSource(source)
@@ -78,7 +77,7 @@ class ProtosTest {
             encoder.writeFixed32(9, 1234u)
         }
 
-        val decoded = grpcMarshallerOf<AllPrimitives>().decodeFromSource(buffer)
+        val decoded = AllPrimitives.codec.decodeFromSource(buffer)
         assertEquals(12, decoded.sint32)
         assertFalse(decoded.presence.hasSint64)
         assertEquals(0, decoded.sint64)
@@ -105,13 +104,13 @@ class ProtosTest {
             bytes = byteArrayOf(1, 2, 3).asByteString()
         }
 
-        val decoded = encodeDecode(msg, grpcMarshallerOf<AllPrimitives>())
+        val decoded = encodeDecode(msg, AllPrimitives.codec)
 
         assertEquals(msg.double, decoded.double)
     }
 
     @Test
-    fun sizeFirstMarshallerProducesIdenticalBytesForBufferAndByteArray() {
+    fun codecProducesIdenticalBytesForBufferAndByteArray() {
         val message = AllPrimitives {
             int32 = -123
             uint64 = 123456789uL
@@ -121,16 +120,16 @@ class ProtosTest {
         val expected = encodeToBytes { encoder ->
             message.asInternal().encodeWith(encoder, null)
         }
-        val marshaller = grpcMarshallerOf<AllPrimitives>()
+        val marshaller = AllPrimitives.codec
 
         val buffer = Buffer()
-        marshaller.prepare(message).writeTo(BufferMessageWriter(buffer, expected.size))
+        marshaller.encodeToSink(message, buffer)
         assertContentEquals(expected, buffer.readByteArray())
 
         val bytes = ByteArray(expected.size)
-        marshaller.prepare(message).writeTo(ByteArrayMessageWriter(bytes))
+        AllPrimitivesInternal.CODEC.encodeToArray(message, bytes, 0, bytes.size, null)
         assertContentEquals(expected, bytes)
-        assertEquals(message, marshaller.decode(ByteArrayMessageReader(bytes)))
+        assertEquals(message, marshaller.decodeFromByteArray(bytes))
     }
 
     @Test
@@ -145,7 +144,7 @@ class ProtosTest {
             listMessage = listOf(elem(1), elem(2), elem(3))
         }
 
-        val decoded = encodeDecode(msg, grpcMarshallerOf<Repeated>())
+        val decoded = encodeDecode(msg, Repeated.codec)
 
         assertEquals(msg.listInt32, decoded.listInt32)
         assertEquals(msg.listFixed32, decoded.listFixed32)
@@ -165,7 +164,7 @@ class ProtosTest {
             encoder.writePackedInt32(fieldNr = 4, value = IntArrayList.copyOf(listOf(4, 5)), fieldSize = 2)
             encoder.writePackedInt32(fieldNr = 4, value = IntArrayList(), fieldSize = 0)
         }
-        val decoded = grpcMarshallerOf<Repeated>().decode(ByteArrayMessageReader(bytes))
+        val decoded = Repeated.codec.decodeFromByteArray(bytes)
 
         assertEquals(listOf(1, 2, 3, 4, 5), decoded.listInt32Packed)
     }
@@ -178,7 +177,7 @@ class ProtosTest {
             listFixed32Packed = listOf(4u, 5u)
         }
         val bytes = encodeToBytes { encoder -> msg.asInternal().encodeWith(encoder, null) }
-        val decoded = grpcMarshallerOf<Repeated>().decode(ByteArrayMessageReader(bytes))
+        val decoded = Repeated.codec.decodeFromByteArray(bytes)
 
         assertEquals(listOf(1, 2, 3), decoded.listInt32Packed)
         assertEquals(listOf(4u, 5u), decoded.listFixed32Packed)
@@ -209,7 +208,7 @@ class ProtosTest {
         }
 
         assertFailsWith<ProtobufException> {
-            grpcMarshallerOf<RepeatedWithRequired>().decodeFromSource(buffer)
+            RepeatedWithRequired.codec.decodeFromSource(buffer)
         }
     }
 
@@ -227,7 +226,7 @@ class ProtosTest {
         }
 
         assertFailsWith<ProtobufException> {
-            grpcMarshallerOf<PresenceCheck>().decodeFromSource(buffer)
+            PresenceCheck.codec.decodeFromSource(buffer)
         }
     }
 
@@ -239,7 +238,7 @@ class ProtosTest {
             encoder.writeEnum(1, 50)
         }
 
-        val decodedMsg = grpcMarshallerOf<UsingEnum>().decodeFromSource(buffer)
+        val decodedMsg = UsingEnum.codec.decodeFromSource(buffer)
         assertEquals(MyEnum.UNRECOGNIZED(50), decodedMsg.enum)
     }
 
@@ -249,7 +248,7 @@ class ProtosTest {
             enum = MyEnum.ONE_SECOND
         }
 
-        val decodedMsg = encodeDecode(msg, grpcMarshallerOf<UsingEnum>())
+        val decodedMsg = encodeDecode(msg, UsingEnum.codec)
         assertEquals(MyEnum.ONE, decodedMsg.enum)
         assertEquals(MyEnum.ONE_SECOND, decodedMsg.enum)
     }
@@ -259,11 +258,11 @@ class ProtosTest {
         // create message without enum field set
         val msg = UsingEnum {}
 
-        val buffer = grpcMarshallerOf<UsingEnum>().encodeToBuffer(msg)
+        val buffer = UsingEnum.codec.encodeToBuffer(msg)
         // buffer should be empty (default is not in wire)
         assertTrue(buffer.exhausted())
 
-        val decoded = grpcMarshallerOf<UsingEnum>().decodeFromSource(buffer)
+        val decoded = UsingEnum.codec.decodeFromSource(buffer)
         assertEquals(MyEnum.ZERO, decoded.enum)
     }
 
@@ -273,7 +272,7 @@ class ProtosTest {
             val msg = OneOfMsg {
                 sint = 23
             }
-            val decoded = encodeDecode(msg, grpcMarshallerOf<OneOfMsg>())
+            val decoded = encodeDecode(msg, OneOfMsg.codec)
             assertEquals(OneOfMsgFieldCase.SINT, decoded.field)
             assertEquals(23, decoded.sint)
         }
@@ -282,7 +281,7 @@ class ProtosTest {
             val msg = OneOfMsg {
                 fixed = 21u
             }
-            val decoded = encodeDecode(msg, grpcMarshallerOf<OneOfMsg>())
+            val decoded = encodeDecode(msg, OneOfMsg.codec)
             assertEquals(OneOfMsgFieldCase.FIXED, decoded.field)
             assertEquals(21u, decoded.fixed)
         }
@@ -291,7 +290,7 @@ class ProtosTest {
             val msg = OneOfMsg {
                 other = Other { arg2 = "test" }
             }
-            val decoded = encodeDecode(msg, grpcMarshallerOf<OneOfMsg>())
+            val decoded = encodeDecode(msg, OneOfMsg.codec)
             assertEquals(OneOfMsgFieldCase.OTHER, decoded.field)
             val decodedOtherField = decoded.other
             assertFalse(decodedOtherField.presence.hasArg1)
@@ -305,7 +304,7 @@ class ProtosTest {
             val msg = OneOfMsg {
                 enum = MyEnum.ONE_SECOND
             }
-            val decoded = encodeDecode(msg, grpcMarshallerOf<OneOfMsg>())
+            val decoded = encodeDecode(msg, OneOfMsg.codec)
             assertEquals(OneOfMsgFieldCase.ENUM, decoded.field)
             assertEquals(MyEnum.ONE, decoded.enum)
         }
@@ -327,7 +326,7 @@ class ProtosTest {
         }
 
 
-        val decoded = grpcMarshallerOf<OneOfMsg>().decodeFromSource(buffer)
+        val decoded = OneOfMsg.codec.decodeFromSource(buffer)
         assertEquals(OneOfMsgFieldCase.OTHER, decoded.field)
         val decodedOther = decoded.other
         assertEquals("arg2", decodedOther.arg2)
@@ -345,7 +344,7 @@ class ProtosTest {
             encoder.writeFixed64(3, 123u)
         }
 
-        val decoded = grpcMarshallerOf<OneOfMsg>().decodeFromSource(buffer)
+        val decoded = OneOfMsg.codec.decodeFromSource(buffer)
         assertEquals(OneOfMsgFieldCase.FIXED, decoded.field)
         assertEquals(123u, decoded.fixed)
         assertFalse(decoded.presence.hasSint)
@@ -371,7 +370,7 @@ class ProtosTest {
         }
 
         assertFailsWith<ProtobufException> {
-            grpcMarshallerOf<OneOfWithRequired>().decodeFromSource(buffer)
+            OneOfWithRequired.codec.decodeFromSource(buffer)
         }
     }
 
@@ -379,7 +378,7 @@ class ProtosTest {
     fun testOneOfNotSet() {
         // an empty message has no active case
         val buffer = Buffer()
-        val decoded = grpcMarshallerOf<OneOfMsg>().decodeFromSource(buffer)
+        val decoded = OneOfMsg.codec.decodeFromSource(buffer)
         assertEquals(OneOfMsgFieldCase.NOT_SET, decoded.field)
         assertFalse(decoded.presence.hasSint)
         assertFalse(decoded.presence.hasOther)
@@ -392,7 +391,7 @@ class ProtosTest {
                 field = 12345678
             }
         }
-        val decoded = encodeDecode(msg, grpcMarshallerOf<Outer>())
+        val decoded = encodeDecode(msg, Outer.codec)
         assertEquals(msg.inner.field, decoded.inner.field)
     }
 
@@ -406,7 +405,7 @@ class ProtosTest {
         }
 
         assertFailsWith<ProtobufException> {
-            grpcMarshallerOf<Outer>().decodeFromSource(buffer)
+            Outer.codec.decodeFromSource(buffer)
         }
     }
 
@@ -436,7 +435,7 @@ class ProtosTest {
         assertEquals(0, msg.rec.rec.rec.rec.num)
         assertEquals(3, msg.rec.num)
 
-        val decoded = encodeDecode(msg, grpcMarshallerOf<Recursive>())
+        val decoded = encodeDecode(msg, Recursive.codec)
 
         assertEquals(3, decoded.rec.num)
         assertEquals(0, decoded.rec.rec.rec.rec.num)
@@ -464,7 +463,7 @@ class ProtosTest {
         )
         assertEquals(-12, notInside.num)
 
-        val decodedOuter = encodeDecode(outer, grpcMarshallerOf<NestedOuter>())
+        val decodedOuter = encodeDecode(outer, NestedOuter.codec)
         assertEquals(123456789, decodedOuter.deep.num)
         assertEquals(
             NestedOuter.Inner.SuperInner.DuperInner.EvenMoreInner.JustWayTooInner.UNSPECIFIED,
@@ -472,12 +471,12 @@ class ProtosTest {
         )
         assertEquals(-12, notInside.num)
 
-        val decodedNotInside = encodeDecode(notInside, grpcMarshallerOf<NotInside>())
+        val decodedNotInside = encodeDecode(notInside, NotInside.codec)
         assertEquals(-12, decodedNotInside.num)
 
         val decodedInner = encodeDecode(
             inner,
-            grpcMarshallerOf<NestedOuter.Inner.SuperInner.DuperInner.EvenMoreInner.CantBelieveItsSoInner>()
+            NestedOuter.Inner.SuperInner.DuperInner.EvenMoreInner.CantBelieveItsSoInner.codec
         )
         assertEquals(123456789, decodedInner.num)
     }
@@ -502,7 +501,7 @@ class ProtosTest {
             encoder.writeMessage(1, secondPart as OtherInternal) { encodeWith(encoder, null) }
         }
 
-        val decoded = grpcMarshallerOf<Reference>().decodeFromSource(buffer)
+        val decoded = Reference.codec.decodeFromSource(buffer)
         assertEquals("first", decoded.other.arg1)
         assertEquals("third", decoded.other.arg2)
         assertEquals("fourth", decoded.other.arg3)
@@ -510,7 +509,7 @@ class ProtosTest {
 
     @Test
     fun testSharedDefaultsAreNotMutatedDuringDecoding() {
-        val referenceMarshaller = grpcMarshallerOf<Reference>()
+        val referenceMarshaller = Reference.codec
         val populatedReference = Reference {
             other = Other {
                 arg1 = "first"
@@ -527,7 +526,7 @@ class ProtosTest {
         assertEquals("", emptyReference.other.arg2)
         assertEquals("", emptyReference.other.arg3)
 
-        val repeatedMarshaller = grpcMarshallerOf<Repeated>()
+        val repeatedMarshaller = Repeated.codec
         val populatedRepeated = Repeated {
             listInt32 = listOf(1, 2, 3)
             listMessage = listOf(Repeated.Other { a = 7 })
@@ -542,7 +541,7 @@ class ProtosTest {
         assertTrue(emptyRepeated.listInt32.isEmpty())
         assertTrue(emptyRepeated.listMessage.isEmpty())
 
-        val mapMarshaller = grpcMarshallerOf<TestMap>()
+        val mapMarshaller = TestMap.codec
         val populatedMap = TestMap {
             primitives = mapOf("one" to 1L)
             messages = mapOf(1 to PresenceCheck { requiredPresence = 7 })
@@ -568,7 +567,7 @@ class ProtosTest {
             )
         }
 
-        val decoded = encodeDecode(msg, grpcMarshallerOf<TestMap>())
+        val decoded = encodeDecode(msg, TestMap.codec)
         assertEquals(msg.primitives, decoded.primitives)
         assertEquals(msg.messages.size, decoded.messages.size)
         for ((key, value) in msg.messages) {
@@ -604,7 +603,7 @@ class ProtosTest {
         }
 
         assertFailsWith<ProtobufException> {
-            grpcMarshallerOf<TestMap>().decodeFromSource(buffer)
+            TestMap.codec.decodeFromSource(buffer)
         }
     }
 
@@ -626,7 +625,7 @@ class ProtosTest {
             }
         }
 
-        val decoded = encodeDecode(msg, grpcMarshallerOf<WithGroups>())
+        val decoded = encodeDecode(msg, WithGroups.codec)
         assertEquals(msg.firstgroup.value, decoded.firstgroup.value)
         for ((i, group) in msg.secondgroup.withIndex()) {
             assertEquals(group.value, decoded.secondgroup[i].value)
@@ -641,7 +640,7 @@ class ProtosTest {
             value = 42u
         }
 
-        val decoded = encodeDecode(standaloneGroup, grpcMarshallerOf<WithGroups.FirstGroup>())
+        val decoded = encodeDecode(standaloneGroup, WithGroups.FirstGroup.codec)
         assertEquals(standaloneGroup.value, decoded.value)
     }
 }

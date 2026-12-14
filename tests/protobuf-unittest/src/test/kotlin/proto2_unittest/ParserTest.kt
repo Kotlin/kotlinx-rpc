@@ -13,9 +13,6 @@
 
 package proto2_unittest
 
-import kotlinx.rpc.grpc.marshaller.encodeToBuffer
-import kotlinx.rpc.grpc.marshaller.decodeFromSource
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import kotlinx.protobuf.ProtoConfig
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -27,7 +24,7 @@ class ParserTest {
     @Test
     fun testNormalMessage() {
         val message = TestUtil.getAllSet()
-        val marshaller = grpcMarshallerOf<TestAllTypes>()
+        val marshaller = TestAllTypes.codec
         val decoded = TestUtil.encodeDecode(message, marshaller)
         TestUtil.assertAllFieldsSet(decoded)
     }
@@ -36,7 +33,7 @@ class ParserTest {
     @Test
     fun testParsePacked() {
         val packed = TestUtil.getPackedSet()
-        val marshaller = grpcMarshallerOf<TestPackedTypes>()
+        val marshaller = TestPackedTypes.codec
         val decoded = TestUtil.encodeDecode(packed, marshaller)
         TestUtil.assertPackedFieldsSet(decoded)
     }
@@ -47,8 +44,8 @@ class ParserTest {
         // Encode a full message, then decode as an empty message type.
         // All fields should be treated as unknown and the bytes should round-trip.
         val message = TestUtil.getAllSet()
-        val marshaller = grpcMarshallerOf<TestAllTypes>()
-        val emptyMarshaller = grpcMarshallerOf<TestEmptyMessage>()
+        val marshaller = TestAllTypes.codec
+        val emptyMarshaller = TestEmptyMessage.codec
 
         val encoded = marshaller.encodeToBuffer(message)
         val empty = emptyMarshaller.decodeFromSource(encoded)
@@ -63,7 +60,7 @@ class ParserTest {
 
     @Test
     fun testParseEmptyMessage() {
-        val marshaller = grpcMarshallerOf<TestAllTypes>()
+        val marshaller = TestAllTypes.codec
         val msg = TestAllTypes {}
         val decoded = TestUtil.encodeDecode(msg, marshaller)
         assertNull(decoded.optionalInt32OrNull)
@@ -73,7 +70,7 @@ class ParserTest {
 
     @Test
     fun testParsePartialMessage() {
-        val marshaller = grpcMarshallerOf<TestAllTypes>()
+        val marshaller = TestAllTypes.codec
         val msg = TestAllTypes {
             optionalInt32 = 42
             optionalString = "hello"
@@ -87,7 +84,7 @@ class ParserTest {
 
     @Test
     fun testParsePackedRoundTrip() {
-        val marshaller = grpcMarshallerOf<TestPackedTypes>()
+        val marshaller = TestPackedTypes.codec
 
         val packed = TestPackedTypes {
             packedInt32 = listOf(1, 2, 3)
@@ -102,7 +99,7 @@ class ParserTest {
 
     @Test
     fun testNestedMessageParsing() {
-        val marshaller = grpcMarshallerOf<TestAllTypes>()
+        val marshaller = TestAllTypes.codec
 
         val msg = TestAllTypes {
             optionalNestedMessage = TestAllTypes.NestedMessage { bb = 42 }
@@ -126,9 +123,9 @@ class ParserTest {
     @Test
     fun testParseExtensions() {
         val config = ProtoConfig { extensionRegistry = TestUtil.getExtensionRegistry() }
-        val marshaller = grpcMarshallerOf<TestAllExtensions>(config)
+        val marshaller = TestAllExtensions.codec
         val message = TestUtil.getAllExtensionsSet()
-        val decoded = TestUtil.encodeDecode(message, marshaller)
+        val decoded = TestUtil.encodeDecode(message, marshaller, config)
         TestUtil.assertAllExtensionsSet(decoded)
     }
 }

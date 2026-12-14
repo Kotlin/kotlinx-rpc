@@ -4,7 +4,7 @@
 
 package kotlinx.protobuf.internal
 
-import kotlinx.rpc.internal.internalRpcError
+import kotlinx.protobuf.ProtobufException
 import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlin.reflect.KClass
 import kotlin.reflect.KType
@@ -31,8 +31,10 @@ public inline fun <@GeneratedProtoMessage reified T : Any> protoDescriptorOf(): 
 
 @InternalRpcApi
 public fun <@GeneratedProtoMessage T: Any> protoDescriptorOf(kType: KType): ProtoDescriptor<T> {
-    val classifier = kType.classifier ?: error("Expected denotable type, found $kType")
-    val classifierClass = classifier as? KClass<*> ?: error("Expected class type, found $kType")
+    val classifier = kType.classifier
+        ?: throw ProtobufException.invalidDescriptor("Expected denotable type, found $kType")
+    val classifierClass = classifier as? KClass<*>
+        ?: throw ProtobufException.invalidDescriptor("Expected class type, found $kType")
 
     @Suppress("UNCHECKED_CAST")
     return protoDescriptorOf(classifierClass as KClass<T>)
@@ -41,15 +43,19 @@ public fun <@GeneratedProtoMessage T: Any> protoDescriptorOf(kType: KType): Prot
 @InternalRpcApi
 public fun <@GeneratedProtoMessage T: Any> protoDescriptorOf(clazz: KClass<T>): ProtoDescriptor<T> {
     val maybeDescriptor = findProtoDescriptorOf(clazz)
-        ?: internalRpcError("Unable to find a proto descriptor of the $clazz. " +
-            "Check that you have applied the “kotlinx.rpc” plugin to your build module.")
+        ?: throw ProtobufException.invalidDescriptor(
+            "Unable to find a proto descriptor of the $clazz. " +
+                "Check that you have applied the “kotlinx.rpc” plugin to your build module.",
+        )
     if (maybeDescriptor is ProtoDescriptor<*>) {
         @Suppress("UNCHECKED_CAST")
         return maybeDescriptor as ProtoDescriptor<T>
     }
 
-    internalRpcError("Located descriptor object is not of a desired type ${ProtoDescriptor::class}, " +
-                "instead found $maybeDescriptor of the class ${maybeDescriptor::class}")
+    throw ProtobufException.invalidDescriptor(
+        "Located descriptor object is not of a desired type ${ProtoDescriptor::class}, " +
+            "instead found $maybeDescriptor of the class ${maybeDescriptor::class}",
+    )
 }
 
 @InternalRpcApi
