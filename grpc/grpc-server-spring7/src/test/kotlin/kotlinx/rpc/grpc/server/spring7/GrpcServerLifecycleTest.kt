@@ -1,0 +1,207 @@
+/*
+ * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ */
+
+package kotlinx.rpc.grpc.server.spring7
+
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.runBlocking
+import kotlinx.rpc.grpc.client.GrpcClient
+import kotlinx.rpc.grpc.test.GreeterService
+import kotlinx.rpc.grpc.test.HelloReply
+import kotlinx.rpc.grpc.test.HelloRequest
+import kotlinx.rpc.internal.WithServiceDescriptor
+import kotlinx.rpc.withService
+import org.springframework.aot.hint.RuntimeHints
+import org.springframework.aot.hint.predicate.RuntimeHintsPredicates
+import org.springframework.beans.factory.support.DefaultListableBeanFactory
+import org.springframework.beans.factory.support.RootBeanDefinition
+import org.springframework.context.ApplicationContextException
+import org.springframework.context.annotation.AnnotationConfigApplicationContext
+import org.springframework.context.annotation.Bean
+import org.springframework.context.annotation.Configuration
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.seconds
+
+class GrpcServerLifecycleTest {
+    @Test
+    fun discoversServiceBeansAndIgnoresUnannotatedBeans(): Unit = runBlocking {
+        val context = createContext(GreeterConfiguration::class.java, 0)
+        try {
+            assertTrue(context.getBean(GrpcServerLifecycle::class.java).isRunning)
+            assertEquals("Hello, Junie", callGreeter(context.getBean(GrpcServerLifecycle::class.java).port))
+        } finally {
+            context.close()
+        }
+    }
+
+    @Test
+    fun discoversLazyServicesWithoutInstantiatingThem(): Unit {
+        greeterInstances.set(0)
+        val beanFactory = DefaultListableBeanFactory()
+        beanFactory.registerBeanDefinition(
+            "greeter",
+            RootBeanDefinition(LazyGreeterService::class.java).apply { isLazyInit = true },
+        )
+        beanFactory.registerBeanDefinition("unrelated", RootBeanDefinition(Any::class.java))
+
+        val services = discoverGrpcServices(beanFactory)
+
+        assertEquals(listOf(GreeterService::class.java), services.map { it.serviceType })
+        assertEquals(0, greeterInstances.get())
+    }
+
+    @Test
+    fun discoversRegisteredSingletonServices(): Unit = runBlocking {
+        val context = AnnotationConfigApplicationContext()
+        context.beanFactory.registerSingleton("greeter", TestGreeterService())
+        context.register(SingletonGreeterConfiguration::class.java)
+        context.refresh()
+        try {
+            val lifecycle = context.getBean(GrpcServerLifecycle::class.java)
+            assertEquals("Hello, Junie", callGreeter(lifecycle.port))
+        } finally {
+            context.close()
+        }
+    }
+
+    @Test
+    fun duplicateServiceBeansFailStartup(): Unit {
+        val context = createUnrefreshedContext(DuplicateGreeterConfiguration::class.java, 0)
+        try {
+            val exception = assertFailsWith<ApplicationContextException> { context.refresh() }
+            assertTrue(exception.causes().any { it is GrpcServerDiscoveryException })
+        } finally {
+            context.close()
+        }
+    }
+
+    @Test
+    fun lifecycleStopsAndRestartsTheServer(): Unit = runBlocking {
+        val context = createContext(GreeterConfiguration::class.java, 0)
+        try {
+            val lifecycle = context.getBean(GrpcServerLifecycle::class.java)
+            val firstPort = lifecycle.port
+            lifecycle.stop()
+            assertFalse(lifecycle.isRunning)
+            lifecycle.start()
+            assertTrue(lifecycle.isRunning)
+            assertTrue(lifecycle.port in 1..65535)
+            assertEquals("Hello, Junie", callGreeter(lifecycle.port))
+            assertTrue(firstPort in 1..65535)
+        } finally {
+            context.close()
+        }
+    }
+
+    @Test
+    fun stopCallbackRunsAfterServerTermination(): Unit {
+        val context = createContext(GreeterConfiguration::class.java, 0)
+        try {
+            val lifecycle = context.getBean(GrpcServerLifecycle::class.java)
+            val stopped = CountDownLatch(1)
+
+            lifecycle.stop(Runnable { stopped.countDown() })
+
+            assertTrue(stopped.await(5, TimeUnit.SECONDS))
+            assertFalse(lifecycle.isRunning)
+        } finally {
+            context.close()
+        }
+    }
+
+    @Test
+    fun bindFailureFailsContextStartup(): Unit {
+        val firstContext = createContext(GreeterConfiguration::class.java, 0)
+        val port = firstContext.getBean(GrpcServerLifecycle::class.java).port
+        val secondContext = createUnrefreshedContext(GreeterConfiguration::class.java, port)
+        try {
+            val exception = assertFailsWith<ApplicationContextException> { secondContext.refresh() }
+            assertTrue(exception.causes().any { it is java.io.IOException })
+        } finally {
+            secondContext.close()
+            firstContext.close()
+        }
+    }
+
+    @Test
+    fun registersReflectionHintsForServiceAndDescriptor(): Unit {
+        val hints = RuntimeHints()
+        hints.registerGrpcServiceHints(GreeterService::class.java)
+
+        assertTrue(RuntimeHintsPredicates.reflection().onType(GreeterService::class.java).test(hints))
+        assertTrue(RuntimeHintsPredicates.reflection().onType(WithServiceDescriptor::class.java).test(hints))
+        val descriptorType = GreeterService::class.java.getAnnotation(WithServiceDescriptor::class.java).stub.java
+        assertTrue(RuntimeHintsPredicates.reflection().onType(descriptorType).test(hints))
+    }
+
+    private fun createContext(configuration: Class<*>, port: Int): AnnotationConfigApplicationContext =
+        createUnrefreshedContext(configuration, port).also { it.refresh() }
+
+    private fun createUnrefreshedContext(configuration: Class<*>, port: Int): AnnotationConfigApplicationContext =
+        AnnotationConfigApplicationContext().apply {
+            beanFactory.registerSingleton(
+                "grpcServerCustomizer",
+                GrpcServerCustomizer { builder -> builder.configuration { this.port = port } },
+            )
+            register(configuration)
+        }
+
+    private suspend fun callGreeter(port: Int): String {
+        val client = GrpcClient("127.0.0.1", port) { credentials = plaintext() }
+        try {
+            val service = client.withService<GreeterService>()
+            return service.sayHello(HelloRequest { name = "Junie" }).message
+        } finally {
+            client.shutdownNow()
+            client.awaitTermination(15.seconds)
+        }
+    }
+}
+
+@Configuration(proxyBeanMethods = false)
+@EnableGrpcServer
+class GreeterConfiguration {
+    @Bean
+    fun greeter(): GreeterService = TestGreeterService()
+
+    @Bean
+    fun unrelatedBean(): Any = Any()
+}
+
+@Configuration(proxyBeanMethods = false)
+@EnableGrpcServer
+class SingletonGreeterConfiguration
+
+@Configuration(proxyBeanMethods = false)
+@EnableGrpcServer
+class DuplicateGreeterConfiguration {
+    @Bean
+    fun firstGreeter(): GreeterService = TestGreeterService()
+
+    @Bean
+    fun secondGreeter(): GreeterService = TestGreeterService()
+}
+
+private class TestGreeterService : GreeterService {
+    override suspend fun sayHello(message: HelloRequest): HelloReply =
+        HelloReply { this.message = "Hello, ${message.name}" }
+}
+
+private fun Throwable.causes(): Sequence<Throwable> = generateSequence(this) { it.cause }
+
+private val greeterInstances = java.util.concurrent.atomic.AtomicInteger()
+
+private class LazyGreeterService : GreeterService {
+    init {
+        greeterInstances.incrementAndGet()
+    }
+
+    override suspend fun sayHello(message: HelloRequest): HelloReply =
+        HelloReply { this.message = "Hello, ${message.name}" }
+}

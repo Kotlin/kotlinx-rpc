@@ -1,0 +1,33 @@
+{
+  "groups": [
+    {
+      "name": "kotlinx.rpc.grpc.server",
+      "type": "kotlinx.rpc.grpc.server.spring.boot4.GrpcServerProperties",
+      "sourceType": "kotlinx.rpc.grpc.server.spring.boot4.GrpcServerProperties"
+    },
+    {
+      "name": "kotlinx.rpc.grpc.server.keep-alive",
+      "type": "kotlinx.rpc.grpc.server.spring.boot4.GrpcServerProperties$KeepAlive",
+      "sourceType": "kotlinx.rpc.grpc.server.spring.boot4.GrpcServerProperties"
+    },
+    {
+      "name": "kotlinx.rpc.grpc.server.ssl",
+      "type": "kotlinx.rpc.grpc.server.spring.boot4.GrpcServerProperties$Ssl",
+      "sourceType": "kotlinx.rpc.grpc.server.spring.boot4.GrpcServerProperties"
+    }
+  ],
+  "properties": [
+    { "name": "kotlinx.rpc.grpc.server.enabled", "type": "java.lang.Boolean", "defaultValue": true, "description": "Enables the gRPC server auto-configuration." },
+    { "name": "kotlinx.rpc.grpc.server.port", "type": "java.lang.Integer", "defaultValue": 50051, "description": "The listening port. Set this value to 0 to select an available port." },
+    { "name": "kotlinx.rpc.grpc.server.shutdown-grace-period", "type": "java.time.Duration", "defaultValue": "30s", "description": "The time that active calls can finish after shutdown starts." },
+    { "name": "kotlinx.rpc.grpc.server.max-inbound-message-size", "type": "java.lang.Integer", "defaultValue": 4194304, "description": "The maximum size of an inbound message, in bytes." },
+    { "name": "kotlinx.rpc.grpc.server.max-inbound-metadata-size", "type": "java.lang.Integer", "defaultValue": 8192, "description": "The maximum size of inbound metadata, in bytes." },
+    { "name": "kotlinx.rpc.grpc.server.max-connection-idle", "type": "java.time.Duration", "description": "The maximum idle time for a connection." },
+    { "name": "kotlinx.rpc.grpc.server.max-connection-age", "type": "java.time.Duration", "description": "The maximum age of a connection." },
+    { "name": "kotlinx.rpc.grpc.server.max-connection-age-grace", "type": "java.time.Duration", "description": "The grace time for a connection that reaches its maximum age." },
+    { "name": "kotlinx.rpc.grpc.server.keep-alive.time", "type": "java.time.Duration", "description": "The time between server keepalive pings." },
+    { "name": "kotlinx.rpc.grpc.server.keep-alive.timeout", "type": "java.time.Duration", "description": "The time that the server waits for activity after a keepalive ping." },
+    { "name": "kotlinx.rpc.grpc.server.ssl.bundle", "type": "java.lang.String", "description": "The name of a Spring Boot SSL bundle." },
+    { "name": "kotlinx.rpc.grpc.server.ssl.client-auth", "type": "kotlinx.rpc.grpc.server.GrpcTlsClientAuth", "defaultValue": "NONE", "description": "The client certificate policy for TLS connections." }
+  ]
+}

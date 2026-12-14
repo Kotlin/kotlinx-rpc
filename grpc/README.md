@@ -16,12 +16,21 @@ grpc-ktor-server --> grpc-server --\
                                     --> grpc-core --> grpc-marshaller --> :core
                      grpc-client --/
 
+grpc-server-spring7 --> grpc-server
+grpc-server-spring-boot4-starter --> grpc-server-spring7
+
 grpc-marshaller-kotlinx-serialization --> grpc-marshaller
 
 grpc-client (appleMain) --> kotlinx-rpc-grpc-swift (SwiftPM) --> grpc-swift-2, grpc-swift-nio-transport
 ```
 
 Generated code: [gRPC codegen](codegen.md) and [protoc-gen codegen](../protoc-gen/codegen.md).
+
+## Spring server integration
+
+`grpc-server-spring7` integrates a gRPC server with Spring Framework 7 and finds `@Grpc` service beans in the
+application context. `grpc-server-spring-boot4-starter` adds Spring Boot 4 auto-configuration for server properties,
+interceptors, and SSL bundles. See the [standalone sample](../samples/grpc-spring-boot-app/README.md).
 
 ## Tests
 

@@ -241,6 +241,7 @@ gradle.rootProject {
 
                 maven("https://www.jetbrains.com/intellij-repository/releases")
             }
+            mavenCentral()
             maven("$globalRootDir/lib-kotlin/")
         }
     }
