@@ -21,7 +21,7 @@ abstract interface <#A: kotlin/Any> kotlinx.protobuf/ProtoCodec { // kotlinx.pro
     abstract fun encodedSize(#A): kotlin/Int // kotlinx.protobuf/ProtoCodec.encodedSize|encodedSize(1:0){}[0]
 }
 
-final class kotlinx.protobuf/ProtoConfig : kotlinx.rpc.grpc.marshaller/GrpcMarshallerConfig { // kotlinx.protobuf/ProtoConfig|null[0]
+final class kotlinx.protobuf/ProtoConfig { // kotlinx.protobuf/ProtoConfig|null[0]
     final val discardUnknownFields // kotlinx.protobuf/ProtoConfig.discardUnknownFields|{}discardUnknownFields[0]
         final fun <get-discardUnknownFields>(): kotlin/Boolean // kotlinx.protobuf/ProtoConfig.discardUnknownFields.<get-discardUnknownFields>|<get-discardUnknownFields>(){}[0]
     final val extensionRegistry // kotlinx.protobuf/ProtoConfig.extensionRegistry|{}extensionRegistry[0]

@@ -52,7 +52,7 @@ public class kotlinx/rpc/grpc/client/GrpcClientBaseConfiguration {
 	public final fun clearMaxInboundMessageSize ()V
 	public final fun clearMaxInboundMetadataSize ()V
 	public final fun getIdleTimeout-UwyO8pc ()J
-	public final fun getMarshallerConfig ()Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;
+	public final fun getMarshallerConfig ()Ljava/lang/Object;
 	public final fun getMaxInboundMessageSize ()I
 	public final fun getMaxInboundMetadataSize ()I
 	public final fun getMessageMarshallerResolver ()Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerResolver;
@@ -61,7 +61,7 @@ public class kotlinx/rpc/grpc/client/GrpcClientBaseConfiguration {
 	public final fun intercept ([Lkotlinx/rpc/grpc/client/GrpcClientInterceptor;)V
 	public final fun keepAlive (Lkotlin/jvm/functions/Function1;)V
 	public final fun setIdleTimeout-LRDsOJo (J)V
-	public final fun setMarshallerConfig (Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;)V
+	public final fun setMarshallerConfig (Ljava/lang/Object;)V
 	public final fun setMaxInboundMessageSize (I)V
 	public final fun setMaxInboundMetadataSize (I)V
 	public final fun setMessageMarshallerResolver (Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerResolver;)V
