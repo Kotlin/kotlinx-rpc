@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalRpcApi::class, InternalRpcApi::class)
+@file:OptIn(InternalProtobufApi::class, InternalForSubclassingProtobufApi::class)
 @file:Suppress("PropertyName", "CanBeVal", "ConstPropertyName", "LocalVariableName", "DuplicatedCode")
 
 package com.google.protobuf.conformance
@@ -9,8 +9,10 @@ import kotlinx.io.bytestring.ByteString
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtobufDecodingException
 import kotlinx.protobuf.internal.GeneratedProtoOneOfs
+import kotlinx.protobuf.internal.InternalForSubclassingProtobufApi
 import kotlinx.protobuf.internal.InternalMessage
 import kotlinx.protobuf.internal.InternalPresenceObject
+import kotlinx.protobuf.internal.InternalProtobufApi
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
 import kotlinx.protobuf.internal.ProtoMessageCodec
@@ -20,15 +22,11 @@ import kotlinx.protobuf.internal.WireSize
 import kotlinx.protobuf.internal.WireTag
 import kotlinx.protobuf.internal.WireType
 import kotlinx.protobuf.internal.protoToString
-import kotlinx.rpc.internal.utils.ExperimentalRpcApi
-import kotlinx.rpc.internal.utils.InternalRpcApi
 
-@InternalRpcApi
+@InternalProtobufApi
 class TestStatusInternal: TestStatus.Builder, InternalMessage(fieldsWithPresence = 0) {
-    @InternalRpcApi
     override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     override val _unknownFields: Buffer = Buffer()
 
     internal val __nameDelegate: MsgFieldDelegate<String> = MsgFieldDelegate { "" }
@@ -74,7 +72,6 @@ class TestStatusInternal: TestStatus.Builder, InternalMessage(fieldsWithPresence
         return copyInternal { }
     }
 
-    @InternalRpcApi
     fun copyInternal(body: TestStatusInternal.() -> Unit): TestStatusInternal {
         val copy = TestStatusInternal()
         copy.name = this.name
@@ -85,7 +82,7 @@ class TestStatusInternal: TestStatus.Builder, InternalMessage(fieldsWithPresence
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object CODEC: ProtoMessageCodec<TestStatus, TestStatusInternal>() {
         override fun asInternal(value: TestStatus): TestStatusInternal {
             return value.asInternal()
@@ -112,25 +109,23 @@ class TestStatusInternal: TestStatus.Builder, InternalMessage(fieldsWithPresence
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object DESCRIPTOR: ProtoDescriptor<TestStatus> {
         override val fullName: String = "conformance.TestStatus"
 
         override val codec: ProtoMessageCodec<TestStatus, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     companion object {
         val DEFAULT: TestStatus by lazy { TestStatusInternal() }
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 class FailureSetInternal: FailureSet.Builder, InternalMessage(fieldsWithPresence = 0) {
-    @InternalRpcApi
     override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     override val _unknownFields: Buffer = Buffer()
 
     internal val __testDelegate: MsgFieldDelegate<List<TestStatus>> = MsgFieldDelegate { emptyList() }
@@ -166,7 +161,6 @@ class FailureSetInternal: FailureSet.Builder, InternalMessage(fieldsWithPresence
         return copyInternal { }
     }
 
-    @InternalRpcApi
     fun copyInternal(body: FailureSetInternal.() -> Unit): FailureSetInternal {
         val copy = FailureSetInternal()
         copy.test = this.test.map { it.copy() }
@@ -175,7 +169,7 @@ class FailureSetInternal: FailureSet.Builder, InternalMessage(fieldsWithPresence
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object CODEC: ProtoMessageCodec<FailureSet, FailureSetInternal>() {
         override fun asInternal(value: FailureSet): FailureSetInternal {
             return value.asInternal()
@@ -202,23 +196,22 @@ class FailureSetInternal: FailureSet.Builder, InternalMessage(fieldsWithPresence
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object DESCRIPTOR: ProtoDescriptor<FailureSet> {
         override val fullName: String = "conformance.FailureSet"
 
         override val codec: ProtoMessageCodec<FailureSet, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     companion object {
         val DEFAULT: FailureSet by lazy { FailureSetInternal() }
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 @GeneratedProtoOneOfs(names = ["payload"])
 class ConformanceRequestInternal: ConformanceRequest.Builder, InternalMessage(fieldsWithPresence = 5) {
-    @InternalRpcApi
     internal object PresenceIndices {
         const val protobufPayload: Int = 0
         const val jsonPayload: Int = 1
@@ -227,15 +220,12 @@ class ConformanceRequestInternal: ConformanceRequest.Builder, InternalMessage(fi
         const val jspbEncodingOptions: Int = 4
     }
 
-    @InternalRpcApi
     override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     override val _unknownFields: Buffer = Buffer()
 
     private var _payloadRef: Any? = null
 
-    @InternalRpcApi
     val _payloadCase: ConformanceRequestPayloadCase get() = when {
         presenceMask[PresenceIndices.protobufPayload] -> ConformanceRequestPayloadCase.PROTOBUF_PAYLOAD
         presenceMask[PresenceIndices.jsonPayload] -> ConformanceRequestPayloadCase.JSON_PAYLOAD
@@ -298,7 +288,6 @@ class ConformanceRequestInternal: ConformanceRequest.Builder, InternalMessage(fi
 
     private val _owner: ConformanceRequestInternal = this
 
-    @InternalRpcApi
     val _presence: ConformanceRequestPresence = object : ConformanceRequestPresence, InternalPresenceObject {
         override val _message: ConformanceRequestInternal get() = _owner
 
@@ -389,7 +378,6 @@ class ConformanceRequestInternal: ConformanceRequest.Builder, InternalMessage(fi
         return copyInternal { }
     }
 
-    @InternalRpcApi
     fun copyInternal(body: ConformanceRequestInternal.() -> Unit): ConformanceRequestInternal {
         val copy = ConformanceRequestInternal()
         if (presenceMask[PresenceIndices.protobufPayload]) {
@@ -421,7 +409,7 @@ class ConformanceRequestInternal: ConformanceRequest.Builder, InternalMessage(fi
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object CODEC: ProtoMessageCodec<ConformanceRequest, ConformanceRequestInternal>() {
         override fun asInternal(value: ConformanceRequest): ConformanceRequestInternal {
             return value.asInternal()
@@ -448,23 +436,22 @@ class ConformanceRequestInternal: ConformanceRequest.Builder, InternalMessage(fi
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object DESCRIPTOR: ProtoDescriptor<ConformanceRequest> {
         override val fullName: String = "conformance.ConformanceRequest"
 
         override val codec: ProtoMessageCodec<ConformanceRequest, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     companion object {
         val DEFAULT: ConformanceRequest by lazy { ConformanceRequestInternal() }
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 @GeneratedProtoOneOfs(names = ["result"])
 class ConformanceResponseInternal: ConformanceResponse.Builder, InternalMessage(fieldsWithPresence = 9) {
-    @InternalRpcApi
     internal object PresenceIndices {
         const val parseError: Int = 0
         const val serializeError: Int = 1
@@ -477,15 +464,12 @@ class ConformanceResponseInternal: ConformanceResponse.Builder, InternalMessage(
         const val textPayload: Int = 8
     }
 
-    @InternalRpcApi
     override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     override val _unknownFields: Buffer = Buffer()
 
     private var _resultRef: Any? = null
 
-    @InternalRpcApi
     val _resultCase: ConformanceResponseResultCase get() = when {
         presenceMask[PresenceIndices.parseError] -> ConformanceResponseResultCase.PARSE_ERROR
         presenceMask[PresenceIndices.serializeError] -> ConformanceResponseResultCase.SERIALIZE_ERROR
@@ -578,7 +562,6 @@ class ConformanceResponseInternal: ConformanceResponse.Builder, InternalMessage(
 
     private val _owner: ConformanceResponseInternal = this
 
-    @InternalRpcApi
     val _presence: ConformanceResponsePresence = object : ConformanceResponsePresence, InternalPresenceObject {
         override val _message: ConformanceResponseInternal get() = _owner
 
@@ -687,7 +670,6 @@ class ConformanceResponseInternal: ConformanceResponse.Builder, InternalMessage(
         return copyInternal { }
     }
 
-    @InternalRpcApi
     fun copyInternal(body: ConformanceResponseInternal.() -> Unit): ConformanceResponseInternal {
         val copy = ConformanceResponseInternal()
         if (presenceMask[PresenceIndices.parseError]) {
@@ -731,7 +713,7 @@ class ConformanceResponseInternal: ConformanceResponse.Builder, InternalMessage(
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object CODEC: ProtoMessageCodec<ConformanceResponse, ConformanceResponseInternal>() {
         override fun asInternal(value: ConformanceResponse): ConformanceResponseInternal {
             return value.asInternal()
@@ -758,25 +740,23 @@ class ConformanceResponseInternal: ConformanceResponse.Builder, InternalMessage(
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object DESCRIPTOR: ProtoDescriptor<ConformanceResponse> {
         override val fullName: String = "conformance.ConformanceResponse"
 
         override val codec: ProtoMessageCodec<ConformanceResponse, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     companion object {
         val DEFAULT: ConformanceResponse by lazy { ConformanceResponseInternal() }
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 class JspbEncodingConfigInternal: JspbEncodingConfig.Builder, InternalMessage(fieldsWithPresence = 0) {
-    @InternalRpcApi
     override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     override val _unknownFields: Buffer = Buffer()
 
     internal val __useJspbArrayAnyFormatDelegate: MsgFieldDelegate<Boolean> = MsgFieldDelegate { false }
@@ -812,7 +792,6 @@ class JspbEncodingConfigInternal: JspbEncodingConfig.Builder, InternalMessage(fi
         return copyInternal { }
     }
 
-    @InternalRpcApi
     fun copyInternal(body: JspbEncodingConfigInternal.() -> Unit): JspbEncodingConfigInternal {
         val copy = JspbEncodingConfigInternal()
         copy.useJspbArrayAnyFormat = this.useJspbArrayAnyFormat
@@ -821,7 +800,7 @@ class JspbEncodingConfigInternal: JspbEncodingConfig.Builder, InternalMessage(fi
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object CODEC: ProtoMessageCodec<JspbEncodingConfig, JspbEncodingConfigInternal>() {
         override fun asInternal(value: JspbEncodingConfig): JspbEncodingConfigInternal {
             return value.asInternal()
@@ -848,14 +827,14 @@ class JspbEncodingConfigInternal: JspbEncodingConfig.Builder, InternalMessage(fi
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object DESCRIPTOR: ProtoDescriptor<JspbEncodingConfig> {
         override val fullName: String = "conformance.JspbEncodingConfig"
 
         override val codec: ProtoMessageCodec<JspbEncodingConfig, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     companion object {
         val DEFAULT: JspbEncodingConfig by lazy { JspbEncodingConfigInternal() }
     }
@@ -899,7 +878,7 @@ private object JspbEncodingConfigInternalTags {
     const val USE_JSPB_ARRAY_ANY_FORMAT: Int = (1 shl WireTag.TYPE_BITS) or WireType.VARINT
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestStatusInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (this.name.isNotEmpty()) {
         encoder.writeString(fieldNr = 1, value = this.name)
@@ -922,7 +901,7 @@ fun TestStatusInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestStatusInternal.Companion.decodeWith(
     msg: TestStatusInternal,
     decoder: WireDecoder,
@@ -977,12 +956,12 @@ private fun TestStatusInternal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestStatus.asInternal(): TestStatusInternal {
     return this as? TestStatusInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun FailureSetInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (this.test.isNotEmpty()) {
         this.test.forEach {
@@ -999,7 +978,7 @@ fun FailureSetInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun FailureSetInternal.Companion.decodeWith(
     msg: FailureSetInternal,
     decoder: WireDecoder,
@@ -1043,12 +1022,12 @@ private fun FailureSetInternal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun FailureSet.asInternal(): FailureSetInternal {
     return this as? FailureSetInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun ConformanceRequestInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (presenceMask[ConformanceRequestInternal.PresenceIndices.protobufPayload]) {
         encoder.writeBytes(fieldNr = 1, value = this.protobufPayload)
@@ -1095,7 +1074,7 @@ fun ConformanceRequestInternal.encodeWith(encoder: WireEncoder, config: ProtoCon
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun ConformanceRequestInternal.Companion.decodeWith(
     msg: ConformanceRequestInternal,
     decoder: WireDecoder,
@@ -1193,12 +1172,12 @@ private fun ConformanceRequestInternal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun ConformanceRequest.asInternal(): ConformanceRequestInternal {
     return this as? ConformanceRequestInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun ConformanceResponseInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (presenceMask[ConformanceResponseInternal.PresenceIndices.parseError]) {
         encoder.writeString(fieldNr = 1, value = this.parseError)
@@ -1245,7 +1224,7 @@ fun ConformanceResponseInternal.encodeWith(encoder: WireEncoder, config: ProtoCo
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun ConformanceResponseInternal.Companion.decodeWith(
     msg: ConformanceResponseInternal,
     decoder: WireDecoder,
@@ -1342,12 +1321,12 @@ private fun ConformanceResponseInternal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun ConformanceResponse.asInternal(): ConformanceResponseInternal {
     return this as? ConformanceResponseInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun JspbEncodingConfigInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (this.useJspbArrayAnyFormat) {
         encoder.writeBool(fieldNr = 1, value = this.useJspbArrayAnyFormat)
@@ -1362,7 +1341,7 @@ fun JspbEncodingConfigInternal.encodeWith(encoder: WireEncoder, config: ProtoCon
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun JspbEncodingConfigInternal.Companion.decodeWith(
     msg: JspbEncodingConfigInternal,
     decoder: WireDecoder,
@@ -1403,12 +1382,12 @@ private fun JspbEncodingConfigInternal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun JspbEncodingConfig.asInternal(): JspbEncodingConfigInternal {
     return this as? JspbEncodingConfigInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun WireFormat.Companion.fromNumber(number: Int): WireFormat {
     return when (number) {
         0 -> {
@@ -1432,7 +1411,7 @@ fun WireFormat.Companion.fromNumber(number: Int): WireFormat {
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestCategory.Companion.fromNumber(number: Int): TestCategory {
     return when (number) {
         0 -> {

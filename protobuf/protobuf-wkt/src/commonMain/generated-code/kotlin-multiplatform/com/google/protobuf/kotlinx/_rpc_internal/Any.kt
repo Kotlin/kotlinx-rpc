@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalRpcApi::class, InternalRpcApi::class)
+@file:OptIn(InternalProtobufApi::class, InternalForSubclassingProtobufApi::class)
 @file:Suppress("PropertyName", "CanBeVal", "ConstPropertyName", "LocalVariableName", "DuplicatedCode")
 
 package com.google.protobuf.kotlinx
@@ -9,7 +9,9 @@ import kotlinx.io.bytestring.ByteString
 import kotlinx.io.bytestring.isNotEmpty
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtobufDecodingException
+import kotlinx.protobuf.internal.InternalForSubclassingProtobufApi
 import kotlinx.protobuf.internal.InternalMessage
+import kotlinx.protobuf.internal.InternalProtobufApi
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
 import kotlinx.protobuf.internal.ProtoMessageCodec
@@ -19,15 +21,11 @@ import kotlinx.protobuf.internal.WireSize
 import kotlinx.protobuf.internal.WireTag
 import kotlinx.protobuf.internal.WireType
 import kotlinx.protobuf.internal.protoToString
-import kotlinx.rpc.internal.utils.ExperimentalRpcApi
-import kotlinx.rpc.internal.utils.InternalRpcApi
 
-@InternalRpcApi
+@InternalProtobufApi
 public class AnyInternal: Any.Builder, InternalMessage(fieldsWithPresence = 0) {
-    @InternalRpcApi
     public override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     public override val _unknownFields: Buffer = Buffer()
 
     internal val __typeUrlDelegate: MsgFieldDelegate<String> = MsgFieldDelegate { "" }
@@ -68,7 +66,6 @@ public class AnyInternal: Any.Builder, InternalMessage(fieldsWithPresence = 0) {
         return copyInternal { }
     }
 
-    @InternalRpcApi
     public fun copyInternal(body: AnyInternal.() -> Unit): AnyInternal {
         val copy = AnyInternal()
         copy.typeUrl = this.typeUrl
@@ -78,7 +75,7 @@ public class AnyInternal: Any.Builder, InternalMessage(fieldsWithPresence = 0) {
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public object CODEC: ProtoMessageCodec<Any, AnyInternal>() {
         public override fun asInternal(value: Any): AnyInternal {
             return value.asInternal()
@@ -105,14 +102,14 @@ public class AnyInternal: Any.Builder, InternalMessage(fieldsWithPresence = 0) {
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public object DESCRIPTOR: ProtoDescriptor<Any> {
         public override val fullName: String = "google.protobuf.Any"
 
         public override val codec: ProtoMessageCodec<Any, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public companion object {
         public val DEFAULT: Any by lazy { AnyInternal() }
     }
@@ -123,7 +120,7 @@ private object AnyInternalTags {
     const val VALUE: Int = (2 shl WireTag.TYPE_BITS) or WireType.LENGTH_DELIMITED
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun AnyInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (this.typeUrl.isNotEmpty()) {
         encoder.writeString(fieldNr = 1, value = this.typeUrl)
@@ -142,7 +139,7 @@ public fun AnyInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun AnyInternal.Companion.decodeWith(
     msg: AnyInternal,
     decoder: WireDecoder,
@@ -190,7 +187,7 @@ private fun AnyInternal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun Any.asInternal(): AnyInternal {
     return this as? AnyInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }

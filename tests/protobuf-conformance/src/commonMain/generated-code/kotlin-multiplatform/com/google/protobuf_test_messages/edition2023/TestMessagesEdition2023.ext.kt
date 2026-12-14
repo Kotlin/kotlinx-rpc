@@ -1,4 +1,4 @@
-@file:OptIn(InternalRpcApi::class)
+@file:OptIn(InternalProtobufApi::class)
 @file:Suppress("unused")
 
 package com.google.protobuf_test_messages.edition2023
@@ -7,9 +7,9 @@ import kotlinx.io.bytestring.ByteString
 import kotlinx.protobuf.ProtoCodec
 import kotlinx.protobuf.ProtoExtensionDescriptor
 import kotlinx.protobuf.internal.GeneratedProtoDeclaration
+import kotlinx.protobuf.internal.InternalForSubclassingProtobufApi
 import kotlinx.protobuf.internal.InternalPresenceObject
-import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
-import kotlinx.rpc.internal.utils.InternalRpcApi
+import kotlinx.protobuf.internal.InternalProtobufApi
 
 /**
  * Returns the codec that encodes and decodes `ComplexMessage` messages.
@@ -390,7 +390,7 @@ val TestAllTypesEdition2023.GroupLikeType.groupUint32OrNull: UInt? get() = if (t
  * Interface providing field-presence information for [ComplexMessage] messages.
  * Retrieve it via the [ComplexMessage.presence] extension property.
  */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
 interface ComplexMessagePresence {
     val hasD: Boolean
 }
@@ -399,7 +399,7 @@ interface ComplexMessagePresence {
  * Interface providing field-presence information for [TestAllTypesEdition2023] messages.
  * Retrieve it via the [TestAllTypesEdition2023.presence] extension property.
  */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
 interface TestAllTypesEdition2023Presence {
     val hasOptionalInt32: Boolean
 
@@ -471,7 +471,7 @@ interface TestAllTypesEdition2023Presence {
      * Interface providing field-presence information for [TestAllTypesEdition2023.NestedMessage] messages.
      * Retrieve it via the [TestAllTypesEdition2023.NestedMessage.presence] extension property.
      */
-    @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+    @SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
     interface NestedMessage {
         val hasA: Boolean
 
@@ -482,7 +482,7 @@ interface TestAllTypesEdition2023Presence {
      * Interface providing field-presence information for [TestAllTypesEdition2023.GroupLikeType] messages.
      * Retrieve it via the [TestAllTypesEdition2023.GroupLikeType.presence] extension property.
      */
-    @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+    @SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
     interface GroupLikeType {
         val hasGroupInt32: Boolean
 
@@ -494,7 +494,7 @@ interface TestAllTypesEdition2023Presence {
  * Interface providing field-presence information for [ForeignMessageEdition2023] messages.
  * Retrieve it via the [ForeignMessageEdition2023.presence] extension property.
  */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
 interface ForeignMessageEdition2023Presence {
     val hasC: Boolean
 }
@@ -503,7 +503,7 @@ interface ForeignMessageEdition2023Presence {
  * Interface providing field-presence information for [GroupLikeType] messages.
  * Retrieve it via the [GroupLikeType.presence] extension property.
  */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
 interface GroupLikeTypePresence {
     val hasC: Boolean
 }

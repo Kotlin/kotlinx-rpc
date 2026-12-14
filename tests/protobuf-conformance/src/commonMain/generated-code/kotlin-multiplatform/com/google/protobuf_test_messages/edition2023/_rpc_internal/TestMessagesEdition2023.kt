@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalRpcApi::class, InternalRpcApi::class)
+@file:OptIn(InternalProtobufApi::class, InternalForSubclassingProtobufApi::class)
 @file:Suppress("PropertyName", "CanBeVal", "ConstPropertyName", "LocalVariableName", "DuplicatedCode")
 
 package com.google.protobuf_test_messages.edition2023
@@ -15,8 +15,10 @@ import kotlinx.protobuf.internal.FloatArrayList
 import kotlinx.protobuf.internal.GeneratedProtoOneOfs
 import kotlinx.protobuf.internal.IntArrayList
 import kotlinx.protobuf.internal.InternalExtensionDescriptor
+import kotlinx.protobuf.internal.InternalForSubclassingProtobufApi
 import kotlinx.protobuf.internal.InternalMessage
 import kotlinx.protobuf.internal.InternalPresenceObject
+import kotlinx.protobuf.internal.InternalProtobufApi
 import kotlinx.protobuf.internal.LongArrayList
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
@@ -30,20 +32,15 @@ import kotlinx.protobuf.internal.WireTag
 import kotlinx.protobuf.internal.WireType
 import kotlinx.protobuf.internal.mapToIntArrayList
 import kotlinx.protobuf.internal.protoToString
-import kotlinx.rpc.internal.utils.ExperimentalRpcApi
-import kotlinx.rpc.internal.utils.InternalRpcApi
 
-@InternalRpcApi
+@InternalProtobufApi
 class ComplexMessageInternal: ComplexMessage.Builder, InternalMessage(fieldsWithPresence = 1) {
-    @InternalRpcApi
     internal object PresenceIndices {
         const val d: Int = 0
     }
 
-    @InternalRpcApi
     override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     override val _unknownFields: Buffer = Buffer()
 
     internal val __dDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.d) { 0 }
@@ -55,7 +52,6 @@ class ComplexMessageInternal: ComplexMessage.Builder, InternalMessage(fieldsWith
 
     private val _owner: ComplexMessageInternal = this
 
-    @InternalRpcApi
     val _presence: ComplexMessagePresence = object : ComplexMessagePresence, InternalPresenceObject {
         override val _message: ComplexMessageInternal get() = _owner
 
@@ -98,7 +94,6 @@ class ComplexMessageInternal: ComplexMessage.Builder, InternalMessage(fieldsWith
         return copyInternal { }
     }
 
-    @InternalRpcApi
     fun copyInternal(body: ComplexMessageInternal.() -> Unit): ComplexMessageInternal {
         val copy = ComplexMessageInternal()
         if (presenceMask[PresenceIndices.d]) {
@@ -110,7 +105,7 @@ class ComplexMessageInternal: ComplexMessage.Builder, InternalMessage(fieldsWith
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object CODEC: ProtoMessageCodec<ComplexMessage, ComplexMessageInternal>() {
         override fun asInternal(value: ComplexMessage): ComplexMessageInternal {
             return value.asInternal()
@@ -137,23 +132,22 @@ class ComplexMessageInternal: ComplexMessage.Builder, InternalMessage(fieldsWith
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object DESCRIPTOR: ProtoDescriptor<ComplexMessage> {
         override val fullName: String = "protobuf_test_messages.editions.ComplexMessage"
 
         override val codec: ProtoMessageCodec<ComplexMessage, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     companion object {
         val DEFAULT: ComplexMessage by lazy { ComplexMessageInternal() }
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 @GeneratedProtoOneOfs(names = ["oneofField"])
 class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, InternalMessage(fieldsWithPresence = 33) {
-    @InternalRpcApi
     internal object PresenceIndices {
         const val optionalInt32: Int = 0
         const val optionalInt64: Int = 1
@@ -190,16 +184,13 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
         const val delimitedField: Int = 32
     }
 
-    @InternalRpcApi
     override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     override val _unknownFields: Buffer = Buffer()
 
     private var _oneofFieldRef: Any? = null
     private var _oneofFieldNum: Long = 0L
 
-    @InternalRpcApi
     val _oneofFieldCase: TestAllTypesEdition2023OneofFieldCase get() = when {
         presenceMask[PresenceIndices.oneofUint32] -> TestAllTypesEdition2023OneofFieldCase.ONEOF_UINT32
         presenceMask[PresenceIndices.oneofNestedMessage] -> TestAllTypesEdition2023OneofFieldCase.ONEOF_NESTED_MESSAGE
@@ -708,7 +699,6 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
 
     private val _owner: TestAllTypesEdition2023Internal = this
 
-    @InternalRpcApi
     val _presence: TestAllTypesEdition2023Presence = object : TestAllTypesEdition2023Presence, InternalPresenceObject {
         override val _message: TestAllTypesEdition2023Internal get() = _owner
 
@@ -1267,7 +1257,6 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
         return copyInternal { }
     }
 
-    @InternalRpcApi
     fun copyInternal(
         body: TestAllTypesEdition2023Internal.() -> Unit,
     ): TestAllTypesEdition2023Internal {
@@ -1479,18 +1468,15 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class NestedMessageInternal: TestAllTypesEdition2023.NestedMessage.Builder, InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val a: Int = 0
             const val corecursive: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __aDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.a) { 0 }
@@ -1508,7 +1494,6 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
 
         private val _owner: NestedMessageInternal = this
 
-        @InternalRpcApi
         val _presence: TestAllTypesEdition2023Presence.NestedMessage = object : TestAllTypesEdition2023Presence.NestedMessage, InternalPresenceObject {
             override val _message: NestedMessageInternal get() = _owner
 
@@ -1561,7 +1546,6 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return copyInternal { }
         }
 
-        @InternalRpcApi
         fun copyInternal(body: NestedMessageInternal.() -> Unit): NestedMessageInternal {
             val copy = NestedMessageInternal()
             if (presenceMask[PresenceIndices.a]) {
@@ -1577,7 +1561,7 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return copy
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object CODEC: ProtoMessageCodec<TestAllTypesEdition2023.NestedMessage, NestedMessageInternal>() {
             override fun asInternal(
                 value: TestAllTypesEdition2023.NestedMessage,
@@ -1606,31 +1590,28 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesEdition2023.NestedMessage> {
             override val fullName: String = "protobuf_test_messages.editions.TestAllTypesEdition2023.NestedMessage"
 
             override val codec: ProtoMessageCodec<TestAllTypesEdition2023.NestedMessage, *> get() = CODEC
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object {
             val DEFAULT: TestAllTypesEdition2023.NestedMessage by lazy { NestedMessageInternal() }
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapInt32Int32EntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.key) { 0 }
@@ -1682,22 +1663,19 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapInt64Int64EntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<Long> = MsgFieldDelegate(PresenceIndices.key) { 0L }
@@ -1749,22 +1727,19 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapUint32Uint32EntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<UInt> = MsgFieldDelegate(PresenceIndices.key) { 0u }
@@ -1816,22 +1791,19 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapUint64Uint64EntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<ULong> = MsgFieldDelegate(PresenceIndices.key) { 0uL }
@@ -1883,22 +1855,19 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapSint32Sint32EntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.key) { 0 }
@@ -1950,22 +1919,19 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapSint64Sint64EntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<Long> = MsgFieldDelegate(PresenceIndices.key) { 0L }
@@ -2017,22 +1983,19 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapFixed32Fixed32EntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<UInt> = MsgFieldDelegate(PresenceIndices.key) { 0u }
@@ -2084,22 +2047,19 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapFixed64Fixed64EntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<ULong> = MsgFieldDelegate(PresenceIndices.key) { 0uL }
@@ -2151,22 +2111,19 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapSfixed32Sfixed32EntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.key) { 0 }
@@ -2218,22 +2175,19 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapSfixed64Sfixed64EntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<Long> = MsgFieldDelegate(PresenceIndices.key) { 0L }
@@ -2285,22 +2239,19 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapInt32FloatEntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.key) { 0 }
@@ -2352,22 +2303,19 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapInt32DoubleEntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.key) { 0 }
@@ -2419,22 +2367,19 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapBoolBoolEntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<Boolean> = MsgFieldDelegate(PresenceIndices.key) { false }
@@ -2486,22 +2431,19 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapStringStringEntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<String> = MsgFieldDelegate(PresenceIndices.key) { "" }
@@ -2553,22 +2495,19 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapStringBytesEntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<String> = MsgFieldDelegate(PresenceIndices.key) { "" }
@@ -2620,22 +2559,19 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapStringNestedMessageEntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<String> = MsgFieldDelegate(PresenceIndices.key) { "" }
@@ -2687,22 +2623,19 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapStringForeignMessageEntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<String> = MsgFieldDelegate(PresenceIndices.key) { "" }
@@ -2754,22 +2687,19 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapStringNestedEnumEntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<String> = MsgFieldDelegate(PresenceIndices.key) { "" }
@@ -2821,22 +2751,19 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapStringForeignEnumEntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<String> = MsgFieldDelegate(PresenceIndices.key) { "" }
@@ -2888,22 +2815,19 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class GroupLikeTypeInternal: TestAllTypesEdition2023.GroupLikeType.Builder, InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val groupInt32: Int = 0
             const val groupUint32: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __groupInt32Delegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.groupInt32) { 0 }
@@ -2921,7 +2845,6 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
 
         private val _owner: GroupLikeTypeInternal = this
 
-        @InternalRpcApi
         val _presence: TestAllTypesEdition2023Presence.GroupLikeType = object : TestAllTypesEdition2023Presence.GroupLikeType, InternalPresenceObject {
             override val _message: GroupLikeTypeInternal get() = _owner
 
@@ -2974,7 +2897,6 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return copyInternal { }
         }
 
-        @InternalRpcApi
         fun copyInternal(body: GroupLikeTypeInternal.() -> Unit): GroupLikeTypeInternal {
             val copy = GroupLikeTypeInternal()
             if (presenceMask[PresenceIndices.groupInt32]) {
@@ -2990,7 +2912,7 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return copy
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object CODEC: ProtoMessageCodec<TestAllTypesEdition2023.GroupLikeType, GroupLikeTypeInternal>() {
             override fun asInternal(
                 value: TestAllTypesEdition2023.GroupLikeType,
@@ -3019,31 +2941,28 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesEdition2023.GroupLikeType> {
             override val fullName: String = "protobuf_test_messages.editions.TestAllTypesEdition2023.GroupLikeType"
 
             override val codec: ProtoMessageCodec<TestAllTypesEdition2023.GroupLikeType, *> get() = CODEC
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object {
             val DEFAULT: TestAllTypesEdition2023.GroupLikeType by lazy { GroupLikeTypeInternal() }
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapRecursiveEntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.key) { 0 }
@@ -3095,11 +3014,11 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object CODEC: ProtoMessageCodec<TestAllTypesEdition2023, TestAllTypesEdition2023Internal>() {
         override fun asInternal(value: TestAllTypesEdition2023): TestAllTypesEdition2023Internal {
             return value.asInternal()
@@ -3126,30 +3045,27 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object DESCRIPTOR: ProtoDescriptor<TestAllTypesEdition2023> {
         override val fullName: String = "protobuf_test_messages.editions.TestAllTypesEdition2023"
 
         override val codec: ProtoMessageCodec<TestAllTypesEdition2023, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     companion object {
         val DEFAULT: TestAllTypesEdition2023 by lazy { TestAllTypesEdition2023Internal() }
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 class ForeignMessageEdition2023Internal: ForeignMessageEdition2023.Builder, InternalMessage(fieldsWithPresence = 1) {
-    @InternalRpcApi
     internal object PresenceIndices {
         const val c: Int = 0
     }
 
-    @InternalRpcApi
     override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     override val _unknownFields: Buffer = Buffer()
 
     internal val __cDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.c) { 0 }
@@ -3161,7 +3077,6 @@ class ForeignMessageEdition2023Internal: ForeignMessageEdition2023.Builder, Inte
 
     private val _owner: ForeignMessageEdition2023Internal = this
 
-    @InternalRpcApi
     val _presence: ForeignMessageEdition2023Presence = object : ForeignMessageEdition2023Presence, InternalPresenceObject {
         override val _message: ForeignMessageEdition2023Internal get() = _owner
 
@@ -3204,7 +3119,6 @@ class ForeignMessageEdition2023Internal: ForeignMessageEdition2023.Builder, Inte
         return copyInternal { }
     }
 
-    @InternalRpcApi
     fun copyInternal(
         body: ForeignMessageEdition2023Internal.() -> Unit,
     ): ForeignMessageEdition2023Internal {
@@ -3218,7 +3132,7 @@ class ForeignMessageEdition2023Internal: ForeignMessageEdition2023.Builder, Inte
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object CODEC: ProtoMessageCodec<ForeignMessageEdition2023, ForeignMessageEdition2023Internal>() {
         override fun asInternal(
             value: ForeignMessageEdition2023,
@@ -3247,30 +3161,27 @@ class ForeignMessageEdition2023Internal: ForeignMessageEdition2023.Builder, Inte
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object DESCRIPTOR: ProtoDescriptor<ForeignMessageEdition2023> {
         override val fullName: String = "protobuf_test_messages.editions.ForeignMessageEdition2023"
 
         override val codec: ProtoMessageCodec<ForeignMessageEdition2023, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     companion object {
         val DEFAULT: ForeignMessageEdition2023 by lazy { ForeignMessageEdition2023Internal() }
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 class GroupLikeTypeInternal: GroupLikeType.Builder, InternalMessage(fieldsWithPresence = 1) {
-    @InternalRpcApi
     internal object PresenceIndices {
         const val c: Int = 0
     }
 
-    @InternalRpcApi
     override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     override val _unknownFields: Buffer = Buffer()
 
     internal val __cDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.c) { 0 }
@@ -3282,7 +3193,6 @@ class GroupLikeTypeInternal: GroupLikeType.Builder, InternalMessage(fieldsWithPr
 
     private val _owner: GroupLikeTypeInternal = this
 
-    @InternalRpcApi
     val _presence: GroupLikeTypePresence = object : GroupLikeTypePresence, InternalPresenceObject {
         override val _message: GroupLikeTypeInternal get() = _owner
 
@@ -3325,7 +3235,6 @@ class GroupLikeTypeInternal: GroupLikeType.Builder, InternalMessage(fieldsWithPr
         return copyInternal { }
     }
 
-    @InternalRpcApi
     fun copyInternal(body: GroupLikeTypeInternal.() -> Unit): GroupLikeTypeInternal {
         val copy = GroupLikeTypeInternal()
         if (presenceMask[PresenceIndices.c]) {
@@ -3337,7 +3246,7 @@ class GroupLikeTypeInternal: GroupLikeType.Builder, InternalMessage(fieldsWithPr
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object CODEC: ProtoMessageCodec<GroupLikeType, GroupLikeTypeInternal>() {
         override fun asInternal(value: GroupLikeType): GroupLikeTypeInternal {
             return value.asInternal()
@@ -3364,14 +3273,14 @@ class GroupLikeTypeInternal: GroupLikeType.Builder, InternalMessage(fieldsWithPr
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object DESCRIPTOR: ProtoDescriptor<GroupLikeType> {
         override val fullName: String = "protobuf_test_messages.editions.GroupLikeType"
 
         override val codec: ProtoMessageCodec<GroupLikeType, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     companion object {
         val DEFAULT: GroupLikeType by lazy { GroupLikeTypeInternal() }
     }
@@ -3646,7 +3555,7 @@ private object GroupLikeTypeInternalTags {
     const val C: Int = (1 shl WireTag.TYPE_BITS) or WireType.VARINT
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun ComplexMessageInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (presenceMask[ComplexMessageInternal.PresenceIndices.d]) {
         encoder.writeInt32(fieldNr = 1, value = this.d)
@@ -3661,7 +3570,7 @@ fun ComplexMessageInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun ComplexMessageInternal.Companion.decodeWith(
     msg: ComplexMessageInternal,
     decoder: WireDecoder,
@@ -3702,12 +3611,12 @@ private fun ComplexMessageInternal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun ComplexMessage.asInternal(): ComplexMessageInternal {
     return this as? ComplexMessageInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (presenceMask[TestAllTypesEdition2023Internal.PresenceIndices.optionalInt32]) {
         encoder.writeInt32(fieldNr = 1, value = this.optionalInt32)
@@ -4341,7 +4250,7 @@ fun TestAllTypesEdition2023Internal.encodeWith(encoder: WireEncoder, config: Pro
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal,
     decoder: WireDecoder,
@@ -5592,12 +5501,12 @@ private fun TestAllTypesEdition2023Internal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023.asInternal(): TestAllTypesEdition2023Internal {
     return this as? TestAllTypesEdition2023Internal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun ForeignMessageEdition2023Internal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (presenceMask[ForeignMessageEdition2023Internal.PresenceIndices.c]) {
         encoder.writeInt32(fieldNr = 1, value = this.c)
@@ -5612,7 +5521,7 @@ fun ForeignMessageEdition2023Internal.encodeWith(encoder: WireEncoder, config: P
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun ForeignMessageEdition2023Internal.Companion.decodeWith(
     msg: ForeignMessageEdition2023Internal,
     decoder: WireDecoder,
@@ -5653,12 +5562,12 @@ private fun ForeignMessageEdition2023Internal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun ForeignMessageEdition2023.asInternal(): ForeignMessageEdition2023Internal {
     return this as? ForeignMessageEdition2023Internal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun GroupLikeTypeInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (presenceMask[GroupLikeTypeInternal.PresenceIndices.c]) {
         encoder.writeInt32(fieldNr = 1, value = this.c)
@@ -5673,7 +5582,7 @@ fun GroupLikeTypeInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?)
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun GroupLikeTypeInternal.Companion.decodeWith(
     msg: GroupLikeTypeInternal,
     decoder: WireDecoder,
@@ -5714,12 +5623,12 @@ private fun GroupLikeTypeInternal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun GroupLikeType.asInternal(): GroupLikeTypeInternal {
     return this as? GroupLikeTypeInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.NestedMessageInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -5741,7 +5650,7 @@ fun TestAllTypesEdition2023Internal.NestedMessageInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.NestedMessageInternal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal.NestedMessageInternal,
     decoder: WireDecoder,
@@ -5790,12 +5699,12 @@ private fun TestAllTypesEdition2023Internal.NestedMessageInternal.computeSize():
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023.NestedMessage.asInternal(): TestAllTypesEdition2023Internal.NestedMessageInternal {
     return this as? TestAllTypesEdition2023Internal.NestedMessageInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapInt32Int32EntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -5817,7 +5726,7 @@ fun TestAllTypesEdition2023Internal.MapInt32Int32EntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapInt32Int32EntryInternal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal.MapInt32Int32EntryInternal,
     decoder: WireDecoder,
@@ -5865,12 +5774,12 @@ private fun TestAllTypesEdition2023Internal.MapInt32Int32EntryInternal.computeSi
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapInt32Int32EntryInternal.asInternal(): TestAllTypesEdition2023Internal.MapInt32Int32EntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapInt64Int64EntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -5892,7 +5801,7 @@ fun TestAllTypesEdition2023Internal.MapInt64Int64EntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapInt64Int64EntryInternal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal.MapInt64Int64EntryInternal,
     decoder: WireDecoder,
@@ -5940,12 +5849,12 @@ private fun TestAllTypesEdition2023Internal.MapInt64Int64EntryInternal.computeSi
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapInt64Int64EntryInternal.asInternal(): TestAllTypesEdition2023Internal.MapInt64Int64EntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapUint32Uint32EntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -5967,7 +5876,7 @@ fun TestAllTypesEdition2023Internal.MapUint32Uint32EntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapUint32Uint32EntryInternal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal.MapUint32Uint32EntryInternal,
     decoder: WireDecoder,
@@ -6015,12 +5924,12 @@ private fun TestAllTypesEdition2023Internal.MapUint32Uint32EntryInternal.compute
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapUint32Uint32EntryInternal.asInternal(): TestAllTypesEdition2023Internal.MapUint32Uint32EntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapUint64Uint64EntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -6042,7 +5951,7 @@ fun TestAllTypesEdition2023Internal.MapUint64Uint64EntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapUint64Uint64EntryInternal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal.MapUint64Uint64EntryInternal,
     decoder: WireDecoder,
@@ -6090,12 +5999,12 @@ private fun TestAllTypesEdition2023Internal.MapUint64Uint64EntryInternal.compute
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapUint64Uint64EntryInternal.asInternal(): TestAllTypesEdition2023Internal.MapUint64Uint64EntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapSint32Sint32EntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -6117,7 +6026,7 @@ fun TestAllTypesEdition2023Internal.MapSint32Sint32EntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapSint32Sint32EntryInternal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal.MapSint32Sint32EntryInternal,
     decoder: WireDecoder,
@@ -6165,12 +6074,12 @@ private fun TestAllTypesEdition2023Internal.MapSint32Sint32EntryInternal.compute
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapSint32Sint32EntryInternal.asInternal(): TestAllTypesEdition2023Internal.MapSint32Sint32EntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapSint64Sint64EntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -6192,7 +6101,7 @@ fun TestAllTypesEdition2023Internal.MapSint64Sint64EntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapSint64Sint64EntryInternal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal.MapSint64Sint64EntryInternal,
     decoder: WireDecoder,
@@ -6240,12 +6149,12 @@ private fun TestAllTypesEdition2023Internal.MapSint64Sint64EntryInternal.compute
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapSint64Sint64EntryInternal.asInternal(): TestAllTypesEdition2023Internal.MapSint64Sint64EntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapFixed32Fixed32EntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -6267,7 +6176,7 @@ fun TestAllTypesEdition2023Internal.MapFixed32Fixed32EntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapFixed32Fixed32EntryInternal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal.MapFixed32Fixed32EntryInternal,
     decoder: WireDecoder,
@@ -6315,12 +6224,12 @@ private fun TestAllTypesEdition2023Internal.MapFixed32Fixed32EntryInternal.compu
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapFixed32Fixed32EntryInternal.asInternal(): TestAllTypesEdition2023Internal.MapFixed32Fixed32EntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapFixed64Fixed64EntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -6342,7 +6251,7 @@ fun TestAllTypesEdition2023Internal.MapFixed64Fixed64EntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapFixed64Fixed64EntryInternal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal.MapFixed64Fixed64EntryInternal,
     decoder: WireDecoder,
@@ -6390,12 +6299,12 @@ private fun TestAllTypesEdition2023Internal.MapFixed64Fixed64EntryInternal.compu
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapFixed64Fixed64EntryInternal.asInternal(): TestAllTypesEdition2023Internal.MapFixed64Fixed64EntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapSfixed32Sfixed32EntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -6417,7 +6326,7 @@ fun TestAllTypesEdition2023Internal.MapSfixed32Sfixed32EntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapSfixed32Sfixed32EntryInternal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal.MapSfixed32Sfixed32EntryInternal,
     decoder: WireDecoder,
@@ -6465,12 +6374,12 @@ private fun TestAllTypesEdition2023Internal.MapSfixed32Sfixed32EntryInternal.com
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapSfixed32Sfixed32EntryInternal.asInternal(): TestAllTypesEdition2023Internal.MapSfixed32Sfixed32EntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapSfixed64Sfixed64EntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -6492,7 +6401,7 @@ fun TestAllTypesEdition2023Internal.MapSfixed64Sfixed64EntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapSfixed64Sfixed64EntryInternal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal.MapSfixed64Sfixed64EntryInternal,
     decoder: WireDecoder,
@@ -6540,12 +6449,12 @@ private fun TestAllTypesEdition2023Internal.MapSfixed64Sfixed64EntryInternal.com
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapSfixed64Sfixed64EntryInternal.asInternal(): TestAllTypesEdition2023Internal.MapSfixed64Sfixed64EntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapInt32FloatEntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -6567,7 +6476,7 @@ fun TestAllTypesEdition2023Internal.MapInt32FloatEntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapInt32FloatEntryInternal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal.MapInt32FloatEntryInternal,
     decoder: WireDecoder,
@@ -6615,12 +6524,12 @@ private fun TestAllTypesEdition2023Internal.MapInt32FloatEntryInternal.computeSi
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapInt32FloatEntryInternal.asInternal(): TestAllTypesEdition2023Internal.MapInt32FloatEntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapInt32DoubleEntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -6642,7 +6551,7 @@ fun TestAllTypesEdition2023Internal.MapInt32DoubleEntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapInt32DoubleEntryInternal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal.MapInt32DoubleEntryInternal,
     decoder: WireDecoder,
@@ -6690,12 +6599,12 @@ private fun TestAllTypesEdition2023Internal.MapInt32DoubleEntryInternal.computeS
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapInt32DoubleEntryInternal.asInternal(): TestAllTypesEdition2023Internal.MapInt32DoubleEntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapBoolBoolEntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -6717,7 +6626,7 @@ fun TestAllTypesEdition2023Internal.MapBoolBoolEntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapBoolBoolEntryInternal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal.MapBoolBoolEntryInternal,
     decoder: WireDecoder,
@@ -6765,12 +6674,12 @@ private fun TestAllTypesEdition2023Internal.MapBoolBoolEntryInternal.computeSize
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapBoolBoolEntryInternal.asInternal(): TestAllTypesEdition2023Internal.MapBoolBoolEntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapStringStringEntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -6792,7 +6701,7 @@ fun TestAllTypesEdition2023Internal.MapStringStringEntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapStringStringEntryInternal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal.MapStringStringEntryInternal,
     decoder: WireDecoder,
@@ -6840,12 +6749,12 @@ private fun TestAllTypesEdition2023Internal.MapStringStringEntryInternal.compute
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapStringStringEntryInternal.asInternal(): TestAllTypesEdition2023Internal.MapStringStringEntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapStringBytesEntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -6867,7 +6776,7 @@ fun TestAllTypesEdition2023Internal.MapStringBytesEntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapStringBytesEntryInternal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal.MapStringBytesEntryInternal,
     decoder: WireDecoder,
@@ -6915,12 +6824,12 @@ private fun TestAllTypesEdition2023Internal.MapStringBytesEntryInternal.computeS
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapStringBytesEntryInternal.asInternal(): TestAllTypesEdition2023Internal.MapStringBytesEntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapStringNestedMessageEntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -6942,7 +6851,7 @@ fun TestAllTypesEdition2023Internal.MapStringNestedMessageEntryInternal.encodeWi
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapStringNestedMessageEntryInternal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal.MapStringNestedMessageEntryInternal,
     decoder: WireDecoder,
@@ -6991,12 +6900,12 @@ private fun TestAllTypesEdition2023Internal.MapStringNestedMessageEntryInternal.
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapStringNestedMessageEntryInternal.asInternal(): TestAllTypesEdition2023Internal.MapStringNestedMessageEntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapStringForeignMessageEntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -7018,7 +6927,7 @@ fun TestAllTypesEdition2023Internal.MapStringForeignMessageEntryInternal.encodeW
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapStringForeignMessageEntryInternal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal.MapStringForeignMessageEntryInternal,
     decoder: WireDecoder,
@@ -7067,12 +6976,12 @@ private fun TestAllTypesEdition2023Internal.MapStringForeignMessageEntryInternal
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapStringForeignMessageEntryInternal.asInternal(): TestAllTypesEdition2023Internal.MapStringForeignMessageEntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapStringNestedEnumEntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -7094,7 +7003,7 @@ fun TestAllTypesEdition2023Internal.MapStringNestedEnumEntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapStringNestedEnumEntryInternal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal.MapStringNestedEnumEntryInternal,
     decoder: WireDecoder,
@@ -7142,12 +7051,12 @@ private fun TestAllTypesEdition2023Internal.MapStringNestedEnumEntryInternal.com
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapStringNestedEnumEntryInternal.asInternal(): TestAllTypesEdition2023Internal.MapStringNestedEnumEntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapStringForeignEnumEntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -7169,7 +7078,7 @@ fun TestAllTypesEdition2023Internal.MapStringForeignEnumEntryInternal.encodeWith
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapStringForeignEnumEntryInternal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal.MapStringForeignEnumEntryInternal,
     decoder: WireDecoder,
@@ -7217,12 +7126,12 @@ private fun TestAllTypesEdition2023Internal.MapStringForeignEnumEntryInternal.co
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapStringForeignEnumEntryInternal.asInternal(): TestAllTypesEdition2023Internal.MapStringForeignEnumEntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.GroupLikeTypeInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -7244,7 +7153,7 @@ fun TestAllTypesEdition2023Internal.GroupLikeTypeInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.GroupLikeTypeInternal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal.GroupLikeTypeInternal,
     decoder: WireDecoder,
@@ -7301,12 +7210,12 @@ private fun TestAllTypesEdition2023Internal.GroupLikeTypeInternal.computeSize():
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023.GroupLikeType.asInternal(): TestAllTypesEdition2023Internal.GroupLikeTypeInternal {
     return this as? TestAllTypesEdition2023Internal.GroupLikeTypeInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapRecursiveEntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -7328,7 +7237,7 @@ fun TestAllTypesEdition2023Internal.MapRecursiveEntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapRecursiveEntryInternal.Companion.decodeWith(
     msg: TestAllTypesEdition2023Internal.MapRecursiveEntryInternal,
     decoder: WireDecoder,
@@ -7377,12 +7286,12 @@ private fun TestAllTypesEdition2023Internal.MapRecursiveEntryInternal.computeSiz
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023Internal.MapRecursiveEntryInternal.asInternal(): TestAllTypesEdition2023Internal.MapRecursiveEntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun ForeignEnumEdition2023.Companion.fromNumber(number: Int): ForeignEnumEdition2023 {
     return when (number) {
         0 -> {
@@ -7400,7 +7309,7 @@ fun ForeignEnumEdition2023.Companion.fromNumber(number: Int): ForeignEnumEdition
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesEdition2023.NestedEnum.Companion.fromNumber(
     number: Int,
 ): TestAllTypesEdition2023.NestedEnum {
@@ -7423,7 +7332,7 @@ fun TestAllTypesEdition2023.NestedEnum.Companion.fromNumber(
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 object TestMessagesEdition2023KtExtensions {
     val extensionInt32: InternalExtensionDescriptor<TestAllTypesEdition2023, Int> = 
         InternalExtensionDescriptor.int32(

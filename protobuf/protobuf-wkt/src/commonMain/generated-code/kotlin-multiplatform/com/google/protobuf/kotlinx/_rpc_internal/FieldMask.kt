@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalRpcApi::class, InternalRpcApi::class)
+@file:OptIn(InternalProtobufApi::class, InternalForSubclassingProtobufApi::class)
 @file:Suppress("PropertyName", "CanBeVal", "ConstPropertyName", "LocalVariableName", "DuplicatedCode")
 
 package com.google.protobuf.kotlinx
@@ -7,7 +7,9 @@ import kotlin.reflect.cast
 import kotlinx.io.Buffer
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtobufDecodingException
+import kotlinx.protobuf.internal.InternalForSubclassingProtobufApi
 import kotlinx.protobuf.internal.InternalMessage
+import kotlinx.protobuf.internal.InternalProtobufApi
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
 import kotlinx.protobuf.internal.ProtoMessageCodec
@@ -16,15 +18,11 @@ import kotlinx.protobuf.internal.WireEncoder
 import kotlinx.protobuf.internal.WireSize
 import kotlinx.protobuf.internal.WireTag
 import kotlinx.protobuf.internal.WireType
-import kotlinx.rpc.internal.utils.ExperimentalRpcApi
-import kotlinx.rpc.internal.utils.InternalRpcApi
 
-@InternalRpcApi
+@InternalProtobufApi
 public class FieldMaskInternal: FieldMask.Builder, InternalMessage(fieldsWithPresence = 0) {
-    @InternalRpcApi
     public override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     public override val _unknownFields: Buffer = Buffer()
 
     internal val __pathsDelegate: MsgFieldDelegate<List<String>> = MsgFieldDelegate { emptyList() }
@@ -60,7 +58,6 @@ public class FieldMaskInternal: FieldMask.Builder, InternalMessage(fieldsWithPre
         return copyInternal { }
     }
 
-    @InternalRpcApi
     public fun copyInternal(body: FieldMaskInternal.() -> Unit): FieldMaskInternal {
         val copy = FieldMaskInternal()
         copy.paths = this.paths.map { it }
@@ -69,7 +66,7 @@ public class FieldMaskInternal: FieldMask.Builder, InternalMessage(fieldsWithPre
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public object CODEC: ProtoMessageCodec<FieldMask, FieldMaskInternal>() {
         public override fun asInternal(value: FieldMask): FieldMaskInternal {
             return value.asInternal()
@@ -96,14 +93,14 @@ public class FieldMaskInternal: FieldMask.Builder, InternalMessage(fieldsWithPre
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public object DESCRIPTOR: ProtoDescriptor<FieldMask> {
         public override val fullName: String = "google.protobuf.FieldMask"
 
         public override val codec: ProtoMessageCodec<FieldMask, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public companion object {
         public val DEFAULT: FieldMask by lazy { FieldMaskInternal() }
     }
@@ -113,7 +110,7 @@ private object FieldMaskInternalTags {
     const val PATHS: Int = (1 shl WireTag.TYPE_BITS) or WireType.LENGTH_DELIMITED
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun FieldMaskInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (this.paths.isNotEmpty()) {
         this.paths.forEach {
@@ -130,7 +127,7 @@ public fun FieldMaskInternal.encodeWith(encoder: WireEncoder, config: ProtoConfi
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun FieldMaskInternal.Companion.decodeWith(
     msg: FieldMaskInternal,
     decoder: WireDecoder,
@@ -173,7 +170,7 @@ private fun FieldMaskInternal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun FieldMask.asInternal(): FieldMaskInternal {
     return this as? FieldMaskInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
