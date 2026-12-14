@@ -9,5 +9,3 @@
 final object kotlinx.rpc.grpc.marshaller.protobuf/ProtobufGrpcMarshallerResolver : kotlinx.rpc.grpc.marshaller/GrpcMarshallerResolver { // kotlinx.rpc.grpc.marshaller.protobuf/ProtobufGrpcMarshallerResolver|null[0]
     final fun resolveOrNull(kotlin.reflect/KType): kotlinx.rpc.grpc.marshaller/GrpcMarshaller<*>? // kotlinx.rpc.grpc.marshaller.protobuf/ProtobufGrpcMarshallerResolver.resolveOrNull|resolveOrNull(kotlin.reflect.KType){}[0]
 }
-
-final fun (kotlinx.protobuf/ProtoConfig).kotlinx.rpc.grpc.marshaller.protobuf/asGrpcMarshallerConfig(): kotlinx.rpc.grpc.marshaller/GrpcMarshallerConfig // kotlinx.rpc.grpc.marshaller.protobuf/asGrpcMarshallerConfig|asGrpcMarshallerConfig@kotlinx.protobuf.ProtoConfig(){}[0]
