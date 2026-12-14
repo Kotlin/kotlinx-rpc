@@ -108,11 +108,11 @@ FILE: proto2RequiredFields.kt
                 super<R|kotlin/Any|>()
             }
 
-            public open override fun prepare(value: R|test/proto2_required_fields/RequiredMessage|, config: R|kotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig?|): R|kotlinx/rpc/grpc/marshaller/GrpcEncodedMessage| {
+            public open override fun prepare(value: R|test/proto2_required_fields/RequiredMessage|, config: R|kotlin/Any?|): R|kotlinx/rpc/grpc/marshaller/GrpcEncodedMessage| {
                 R|kotlin/TODO|()
             }
 
-            public open override fun decode(reader: R|kotlinx/rpc/grpc/marshaller/GrpcMessageReader|, config: R|kotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig?|): R|test/proto2_required_fields/RequiredMessage| {
+            public open override fun decode(reader: R|kotlinx/rpc/grpc/marshaller/GrpcMessageReader|, config: R|kotlin/Any?|): R|test/proto2_required_fields/RequiredMessage| {
                 R|kotlin/TODO|()
             }
 
