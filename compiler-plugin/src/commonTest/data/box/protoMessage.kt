@@ -25,7 +25,6 @@ import kotlinx.rpc.internal.utils.ExperimentalRpcApi
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 
 // `text` and `code` are the members of the `oneof payload`
 @GeneratedProtoMessage
@@ -79,11 +78,11 @@ class MyMessageInternal : MyMessage.Builder {
     }
 
     object MARSHALLER: GrpcMarshaller<MyMessage> {
-        override fun prepare(value: MyMessage, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
+        override fun prepare(value: MyMessage, config: Any?): GrpcEncodedMessage {
             TODO()
         }
 
-        override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): MyMessage {
+        override fun decode(reader: GrpcMessageReader, config: Any?): MyMessage {
             TODO()
         }
     }

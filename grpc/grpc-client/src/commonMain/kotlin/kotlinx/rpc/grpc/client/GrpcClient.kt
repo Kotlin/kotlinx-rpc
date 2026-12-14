@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
 
@@ -19,7 +19,6 @@ import kotlinx.rpc.grpc.client.internal.buildChannel
 import kotlinx.rpc.grpc.client.internal.clientStreamingRpc
 import kotlinx.rpc.grpc.client.internal.serverStreamingRpc
 import kotlinx.rpc.grpc.client.internal.unaryRpc
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcEmptyMarshallerResolver
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver
 import kotlinx.rpc.grpc.marshaller.ThrowingGrpcMarshallerResolver
@@ -48,7 +47,7 @@ public class GrpcClient internal constructor(
     internal val interceptors: List<GrpcClientInterceptor>,
     // the default call credentials that are automatically attached to all calls made with this client
     internal val callCredentials: GrpcCallCredentials,
-    internal val marshallerConfig: GrpcMarshallerConfig?,
+    internal val marshallerConfig: Any?,
 ) : RpcClient {
     private val delegates = RpcInternalConcurrentHashMap<String, GrpcServiceDelegate>()
     private val messageMarshallerResolver = messageMarshallerResolver + ThrowingGrpcMarshallerResolver
@@ -208,7 +207,8 @@ public open class GrpcClientBaseConfiguration internal constructor() {
      */
     public var messageMarshallerResolver: GrpcMarshallerResolver = GrpcEmptyMarshallerResolver
 
-    public var marshallerConfig: GrpcMarshallerConfig? = null
+    /** The configuration that the client passes to the message marshallers. */
+    public var marshallerConfig: Any? = null
 
     /**
      * Overrides the authority used with TLS and HTTP virtual hosting.

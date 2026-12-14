@@ -8,7 +8,6 @@ import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtobufEncodingException
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
 import kotlinx.rpc.grpc.marshaller.GrpcMessageWriter
 import kotlinx.rpc.internal.utils.InternalRpcApi
@@ -16,10 +15,10 @@ import kotlinx.rpc.internal.utils.InternalRpcApi
 @InternalRpcApi
 // TODO: Turn it into a final class after MARSHALLER object in messages got removed.
 public open class ProtoGrpcMarshaller<T : Any>(private val codec: ProtoMessageCodec<T, *>) : GrpcMarshaller<T> {
-    public final override fun prepare(value: T, config: GrpcMarshallerConfig?): GrpcEncodedMessage =
+    public final override fun prepare(value: T, config: Any?): GrpcEncodedMessage =
         ProtoEncodedMessage(codec, value, codec.encodedSize(value), config as? ProtoConfig)
 
-    public final override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): T =
+    public final override fun decode(reader: GrpcMessageReader, config: Any?): T =
         decodeFrom(codec, reader, config as? ProtoConfig)
 }
 

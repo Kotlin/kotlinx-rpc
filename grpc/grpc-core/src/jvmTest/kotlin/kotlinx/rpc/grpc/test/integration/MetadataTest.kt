@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
 package kotlinx.rpc.grpc.test.integration
@@ -22,7 +22,6 @@ import kotlinx.rpc.grpc.appendBinary
 import kotlinx.rpc.grpc.client.GrpcClient
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
 import kotlinx.rpc.grpc.contains
 import kotlinx.rpc.grpc.copy
@@ -448,7 +447,7 @@ class MetadataTest : GrpcTestBase() {
     // ASCII marshaller - encodes to/from ASCII string (for non-binary methods)
     @OptIn(ExperimentalRpcApi::class)
     private object TestUserAsciiMarshaller : GrpcMarshaller<TestUser> {
-        override fun prepare(value: TestUser, config: GrpcMarshallerConfig?): GrpcEncodedMessage =
+        override fun prepare(value: TestUser, config: Any?): GrpcEncodedMessage =
             GrpcEncodedMessage.of(encodeBuffer(value))
 
         private fun encodeBuffer(value: TestUser): Buffer {
@@ -457,7 +456,7 @@ class MetadataTest : GrpcTestBase() {
             return Buffer().apply { writeString(asciiString) }
         }
 
-        override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): TestUser =
+        override fun decode(reader: GrpcMessageReader, config: Any?): TestUser =
             decodeSource(reader.asSource())
 
         private fun decodeSource(source: Source): TestUser {

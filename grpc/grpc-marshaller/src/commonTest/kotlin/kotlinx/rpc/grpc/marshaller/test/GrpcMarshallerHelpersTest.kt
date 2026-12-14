@@ -6,7 +6,6 @@ package kotlinx.rpc.grpc.marshaller.test
 
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
 import kotlinx.rpc.grpc.marshaller.GrpcMessageWriter
 import kotlinx.rpc.grpc.marshaller.encodeToByteArray
@@ -22,13 +21,13 @@ class GrpcMarshallerHelpersTest {
     @Test
     fun encodeToByteArrayWritesIntoTheReturnedArray() {
         val value = byteArrayOf(1, 2, 3)
-        val expectedConfig = object : GrpcMarshallerConfig {}
+        val expectedConfig = Any()
         var prepareCalls = 0
         var sizeReads = 0
         var writeCalls = 0
         var destination: ByteArray? = null
         val marshaller = object : GrpcMarshaller<ByteArray> {
-            override fun prepare(value: ByteArray, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
+            override fun prepare(value: ByteArray, config: Any?): GrpcEncodedMessage {
                 prepareCalls++
                 assertSame(expectedConfig, config)
                 return object : GrpcEncodedMessage {
@@ -50,7 +49,7 @@ class GrpcMarshallerHelpersTest {
                 }
             }
 
-            override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): ByteArray =
+            override fun decode(reader: GrpcMessageReader, config: Any?): ByteArray =
                 reader.readByteArray()
         }
 
@@ -108,12 +107,12 @@ private class WritingMarshaller(
     private val messageSize: Int,
     private val write: (GrpcMessageWriter) -> Unit,
 ) : GrpcMarshaller<Unit> {
-    override fun prepare(value: Unit, config: GrpcMarshallerConfig?): GrpcEncodedMessage =
+    override fun prepare(value: Unit, config: Any?): GrpcEncodedMessage =
         object : GrpcEncodedMessage {
             override val size: Int = messageSize
 
             override fun writeTo(writer: GrpcMessageWriter) = write(writer)
         }
 
-    override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): Unit = Unit
+    override fun decode(reader: GrpcMessageReader, config: Any?): Unit = Unit
 }

@@ -18,7 +18,6 @@ import kotlinx.protobuf.internal.WireDecoder
 import kotlinx.protobuf.internal.WireEncoder
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
 import kotlinx.rpc.internal.utils.InternalRpcApi
 
@@ -66,11 +65,11 @@ class RequiredMessageInternal : RequiredMessage.Builder {
     }
 
     object MARSHALLER : GrpcMarshaller<RequiredMessage> {
-        override fun prepare(value: RequiredMessage, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
+        override fun prepare(value: RequiredMessage, config: Any?): GrpcEncodedMessage {
             TODO()
         }
 
-        override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): RequiredMessage {
+        override fun decode(reader: GrpcMessageReader, config: Any?): RequiredMessage {
             TODO()
         }
     }

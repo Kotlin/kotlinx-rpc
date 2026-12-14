@@ -19,7 +19,6 @@ import kotlinx.rpc.internal.utils.ExperimentalRpcApi
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 
 // valid, because there is a corresponding builder interface and internal class with DESCRIPTOR and MARSHALLER objects
 @GeneratedProtoMessage
@@ -38,11 +37,11 @@ class MyMessage1Internal : MyMessage1.Builder {
     }
 
     object MARSHALLER: GrpcMarshaller<MyMessage1> {
-        override fun prepare(value: MyMessage1, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
+        override fun prepare(value: MyMessage1, config: Any?): GrpcEncodedMessage {
             TODO()
         }
 
-        override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): MyMessage1 {
+        override fun decode(reader: GrpcMessageReader, config: Any?): MyMessage1 {
             TODO()
         }
     }
@@ -65,11 +64,11 @@ class MyMessage9Internal : MyMessage9 {
     }
 
     object MARSHALLER: GrpcMarshaller<MyMessage9> {
-        override fun prepare(value: MyMessage9, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
+        override fun prepare(value: MyMessage9, config: Any?): GrpcEncodedMessage {
             TODO()
         }
 
-        override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): MyMessage9 {
+        override fun decode(reader: GrpcMessageReader, config: Any?): MyMessage9 {
             TODO()
         }
     }
@@ -91,11 +90,11 @@ class MyMessage2Internal : MyMessage2.<!UNRESOLVED_REFERENCE!>Builder<!> {
         override val codec: ProtoMessageCodec<MyMessage2, *> get() = CODEC
     }
     object MARSHALLER: GrpcMarshaller<MyMessage2> {
-        override fun prepare(value: MyMessage2, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
+        override fun prepare(value: MyMessage2, config: Any?): GrpcEncodedMessage {
             TODO()
         }
 
-        override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): MyMessage2 {
+        override fun decode(reader: GrpcMessageReader, config: Any?): MyMessage2 {
             TODO()
         }
     }
@@ -110,11 +109,11 @@ interface MyMessage3
 interface MyMessage4
 class MyMessage4Internal : MyMessage4.Builder {
     object MARSHALLER: GrpcMarshaller<MyMessage4> {
-        override fun prepare(value: MyMessage4, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
+        override fun prepare(value: MyMessage4, config: Any?): GrpcEncodedMessage {
             TODO()
         }
 
-        override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): MyMessage4 {
+        override fun decode(reader: GrpcMessageReader, config: Any?): MyMessage4 {
             TODO()
         }
     }
@@ -137,11 +136,11 @@ class MyMessage5Internal: MyMessage5 {
     }
 
     object MARSHALLER: GrpcMarshaller<MyMessage5> {
-        override fun prepare(value: MyMessage5, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
+        override fun prepare(value: MyMessage5, config: Any?): GrpcEncodedMessage {
             TODO()
         }
 
-        override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): MyMessage5 {
+        override fun decode(reader: GrpcMessageReader, config: Any?): MyMessage5 {
             TODO()
         }
     }
@@ -154,11 +153,11 @@ class MyMessage6Internal: MyMessage6.Builder {
     object DESCRIPTOR {}
 
     object MARSHALLER: GrpcMarshaller<MyMessage6> {
-        override fun prepare(value: MyMessage6, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
+        override fun prepare(value: MyMessage6, config: Any?): GrpcEncodedMessage {
             TODO()
         }
 
-        override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): MyMessage6 {
+        override fun decode(reader: GrpcMessageReader, config: Any?): MyMessage6 {
             TODO()
         }
     }

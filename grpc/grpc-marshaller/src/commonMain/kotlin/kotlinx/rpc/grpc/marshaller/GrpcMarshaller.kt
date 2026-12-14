@@ -31,11 +31,10 @@ public operator fun GrpcMarshallerResolver.plus(other: GrpcMarshallerResolver): 
 }
 
 /**
- * A marker interface for configurations passed to [GrpcMarshaller]s during encoding and decoding operations.
+ * Encodes and decodes messages for a gRPC method.
  *
- * Implementations of this interface can provide marshaller-specific configuration options that control
- * the behavior of message serialization and deserialization. Each marshaller implementation may support
- * different configuration options by defining its own [GrpcMarshallerConfig] subtype.
+ * Marshaller-specific configuration options control the behavior of message serialization and deserialization.
+ * Each marshaller implementation can support different configuration options by defining its own configuration type.
  *
  * Configuration can be passed to marshallers in two ways:
  * - Per-operation: directly to [GrpcMarshaller.prepare] and [GrpcMarshaller.decode] methods
@@ -45,23 +44,17 @@ public operator fun GrpcMarshallerResolver.plus(other: GrpcMarshallerResolver): 
  * Example:
  * ```kotlin
  * // Per-operation config
- * val marshaller = grpcMarshallerOf<MyProtoMessage>()
- * val config = ProtoConfig { discardUnknownFields = true }
- * val encoded = marshaller.encodeToByteArray(message, config)
+ * val marshaller = grpcMarshallerOf<ChatEntry>()
+ * val config = ChatConfig()
+ * val encoded = marshaller.encodeToByteArray(chatEntry, config)
  *
  * // Default config
- * val marshallerWithConfig = grpcMarshallerOf<MyProtoMessage>(ProtoConfig { discardUnknownFields = true })
- * val encoded = marshallerWithConfig.encodeToByteArray(message) // uses the default config
+ * val marshallerWithConfig = grpcMarshallerOf<ChatEntry>(config)
+ * val encodedWithDefault = marshallerWithConfig.encodeToByteArray(chatEntry) // uses the default config
  * ```
  *
- *
- * @see GrpcMarshaller
  * @see grpcMarshallerOf
  */
-@IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
-@ExperimentalRpcApi
-public interface GrpcMarshallerConfig
-
 @IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
 @ExperimentalRpcApi
 public interface GrpcMarshaller<T> {
@@ -69,15 +62,19 @@ public interface GrpcMarshaller<T> {
      * Prepares [value] for encoding and returns a message whose exact size is known.
      *
      * This method may run on a different thread from [GrpcEncodedMessage.writeTo].
+     *
+     * @param config Options specific to this marshaller. Pass `null` to use its defaults.
      */
-    public fun prepare(value: T, config: GrpcMarshallerConfig? = null): GrpcEncodedMessage
+    public fun prepare(value: T, config: Any? = null): GrpcEncodedMessage
 
     /**
      * Decodes one message from [reader].
      *
      * The reader is valid only for the duration of this call.
+     *
+     * @param config Options specific to this marshaller. Pass `null` to use its defaults.
      */
-    public fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig? = null): T
+    public fun decode(reader: GrpcMessageReader, config: Any? = null): T
 }
 
 @InternalRpcApi

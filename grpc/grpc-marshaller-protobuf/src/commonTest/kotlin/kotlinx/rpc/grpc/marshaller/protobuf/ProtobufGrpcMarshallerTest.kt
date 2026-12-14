@@ -10,7 +10,6 @@ import kotlinx.io.readByteArray
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtobufDecodingException
 import kotlinx.protobuf.ProtobufEncodingException
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
 import kotlinx.rpc.grpc.marshaller.GrpcMessageWriter
 import kotlinx.rpc.grpc.marshaller.decodeFromByteArray
@@ -133,7 +132,7 @@ class ProtobufGrpcMarshallerTest {
     fun unrelatedConfigUsesCodecDefaults() {
         val bytes = unknownFieldsBytes()
         val subset = ProtobufGrpcMarshaller(UnknownFieldsSubsetInternal.CODEC)
-        val unrelated = object : GrpcMarshallerConfig {}
+        val unrelated = Any()
 
         assertContentEquals(bytes, subset.encodeToByteArray(subset.decodeFromByteArray(bytes, unrelated)))
     }

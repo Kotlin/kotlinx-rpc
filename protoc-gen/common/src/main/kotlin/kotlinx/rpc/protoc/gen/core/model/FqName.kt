@@ -111,7 +111,6 @@ sealed interface FqName {
         val WireTag = fqDec("kotlinx.protobuf.internal", "WireTag")
         val ProtobufException = fqDec("kotlinx.protobuf", "ProtobufException")
         val ProtobufDecodingException = fqDec("kotlinx.protobuf", "ProtobufDecodingException")
-        val GrpcMarshallerConfig = fqDec("kotlinx.rpc.grpc.marshaller", "GrpcMarshallerConfig")
         val ProtoConfig = fqDec("kotlinx.protobuf", "ProtoConfig")
         val WireSize = fqDec("kotlinx.protobuf.internal", "WireSize")
         val WireType = fqDec("kotlinx.protobuf.internal", "WireType")

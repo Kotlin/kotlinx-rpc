@@ -91,7 +91,6 @@ private fun initNameTable(nameTable: FqNameTable) {
         FqName.RpcClasses.ProtobufException,
         FqName.RpcClasses.ProtobufDecodingException,
         FqName.RpcClasses.ProtoConfig,
-        FqName.RpcClasses.GrpcMarshallerConfig,
         FqName.RpcClasses.WireSize,
         FqName.RpcClasses.WireType,
         FqName.RpcClasses.WireType_END_GROUP,

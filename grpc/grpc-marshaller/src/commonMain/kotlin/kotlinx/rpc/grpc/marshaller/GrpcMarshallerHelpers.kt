@@ -20,7 +20,7 @@ import kotlinx.rpc.internal.utils.ExperimentalRpcApi
 @ExperimentalRpcApi
 public fun <T> GrpcMarshaller<T>.encodeToByteArray(
     value: T,
-    config: GrpcMarshallerConfig? = null,
+    config: Any? = null,
 ): ByteArray {
     val message = prepare(value, config)
     val size = message.size
@@ -38,7 +38,7 @@ public fun <T> GrpcMarshaller<T>.encodeToByteArray(
 @ExperimentalRpcApi
 public fun <T> GrpcMarshaller<T>.encodeToBuffer(
     value: T,
-    config: GrpcMarshallerConfig? = null,
+    config: Any? = null,
 ): Buffer {
     val message = prepare(value, config)
     val buffer = Buffer()
@@ -62,7 +62,7 @@ private fun GrpcMarshaller<*>.checkMessageWritten(writer: AbstractGrpcMessageWri
 @ExperimentalRpcApi
 public fun <T> GrpcMarshaller<T>.decodeFromByteArray(
     bytes: ByteArray,
-    config: GrpcMarshallerConfig? = null,
+    config: Any? = null,
 ): T = decode(ByteArrayMessageReader(bytes), config)
 
 /**
@@ -73,7 +73,7 @@ public fun <T> GrpcMarshaller<T>.decodeFromByteArray(
 @ExperimentalRpcApi
 public fun <T> GrpcMarshaller<T>.decodeFromSource(
     source: Source,
-    config: GrpcMarshallerConfig? = null,
+    config: Any? = null,
 ): T {
     val buffer = source as? Buffer ?: Buffer().also { source.transferTo(it) }
     require(buffer.size <= Int.MAX_VALUE) {

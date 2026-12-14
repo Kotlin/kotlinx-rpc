@@ -14,7 +14,6 @@ import io.grpc.internal.WritableBufferAllocator
 import io.grpc.internal.WritableBuffer
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
 import kotlinx.rpc.grpc.marshaller.GrpcMessageWriter
 import java.io.ByteArrayInputStream
@@ -176,7 +175,7 @@ class EncodedMessageInputStreamTest {
     ) : GrpcMarshaller<ByteArray> {
         var writes: Int = 0
 
-        override fun prepare(value: ByteArray, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
+        override fun prepare(value: ByteArray, config: Any?): GrpcEncodedMessage {
             return object : GrpcEncodedMessage {
                 override val size: Int = value.size
 
@@ -187,7 +186,7 @@ class EncodedMessageInputStreamTest {
             }
         }
 
-        override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): ByteArray =
+        override fun decode(reader: GrpcMessageReader, config: Any?): ByteArray =
             reader.readByteArray()
     }
 

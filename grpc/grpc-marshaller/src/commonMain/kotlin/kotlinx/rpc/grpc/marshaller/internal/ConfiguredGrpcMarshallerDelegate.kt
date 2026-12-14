@@ -6,13 +6,12 @@ package kotlinx.rpc.grpc.marshaller.internal
 
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
 import kotlinx.rpc.internal.utils.InternalRpcApi
 
 /**
  * A [GrpcMarshaller] that delegates encoding and decoding to another marshaller,
- * but with a configured default [GrpcMarshallerConfig].
+ * but with a default configuration.
  *
  * Used in the compiler plugin when creating/resolving the message marshaller in the methodDescriptor, to
  * return construct a message marshaller that wraps the actual message marshaller but applies the default config
@@ -20,17 +19,17 @@ import kotlinx.rpc.internal.utils.InternalRpcApi
  */
 @InternalRpcApi
 public class ConfiguredGrpcMarshallerDelegate<T: Any>(
-    private val config: GrpcMarshallerConfig,
+    private val config: Any,
     private val delegate: GrpcMarshaller<T>
 ): GrpcMarshaller<T> {
     override fun prepare(
         value: T,
-        config: GrpcMarshallerConfig?,
+        config: Any?,
     ): GrpcEncodedMessage = delegate.prepare(value, config ?: this.config)
 
     override fun decode(
         reader: GrpcMessageReader,
-        config: GrpcMarshallerConfig?,
+        config: Any?,
     ): T = delegate.decode(reader, config ?: this.config)
 
 }

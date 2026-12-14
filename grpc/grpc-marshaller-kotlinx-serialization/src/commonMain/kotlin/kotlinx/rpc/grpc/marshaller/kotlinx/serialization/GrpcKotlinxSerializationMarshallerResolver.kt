@@ -7,7 +7,6 @@ package kotlinx.rpc.grpc.marshaller.kotlinx.serialization
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
@@ -39,7 +38,7 @@ private class KotlinxSerializationMarshaller<T>(
     private val serializer: KSerializer<T>,
     private val serialFormat: SerialFormat,
 ) : GrpcMarshaller<T> {
-    override fun prepare(value: T, config: GrpcMarshallerConfig?): GrpcEncodedMessage =
+    override fun prepare(value: T, config: Any?): GrpcEncodedMessage =
         GrpcEncodedMessage.of(
             when (serialFormat) {
                 is StringFormat -> serialFormat.encodeToString(serializer, value).encodeToByteArray()
@@ -48,7 +47,7 @@ private class KotlinxSerializationMarshaller<T>(
             },
         )
 
-    override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): T {
+    override fun decode(reader: GrpcMessageReader, config: Any?): T {
         val bytes = reader.readByteArray()
         return when (serialFormat) {
             is StringFormat -> serialFormat.decodeFromString(serializer, bytes.decodeToString())

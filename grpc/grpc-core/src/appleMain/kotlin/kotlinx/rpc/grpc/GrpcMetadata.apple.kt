@@ -13,7 +13,6 @@ import kotlinx.library.watchdog.IntentionallyWithoutHashCode
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.decodeFromByteArray
 import kotlinx.rpc.grpc.marshaller.encodeToByteArray
 import kotlinx.rpc.internal.utils.InternalRpcApi
@@ -194,18 +193,18 @@ private fun <T> GrpcMetadataKey<T>.validateName() {
 }
 
 private val AsciiMarshaller = object : GrpcMarshaller<String> {
-    override fun prepare(value: String, config: GrpcMarshallerConfig?): GrpcEncodedMessage =
+    override fun prepare(value: String, config: Any?): GrpcEncodedMessage =
         GrpcEncodedMessage.of(value.toAsciiBytes())
 
-    override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): String =
+    override fun decode(reader: GrpcMessageReader, config: Any?): String =
         reader.readByteArray().toAsciiString()
 }
 
 private val BinaryMarshaller = object : GrpcMarshaller<ByteArray> {
-    override fun prepare(value: ByteArray, config: GrpcMarshallerConfig?): GrpcEncodedMessage =
+    override fun prepare(value: ByteArray, config: Any?): GrpcEncodedMessage =
         GrpcEncodedMessage.of(value)
 
-    override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): ByteArray =
+    override fun decode(reader: GrpcMessageReader, config: Any?): ByteArray =
         reader.readByteArray()
 }
 
