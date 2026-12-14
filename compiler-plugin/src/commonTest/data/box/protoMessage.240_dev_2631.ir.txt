@@ -1,6 +1,6 @@
 FILE fqName:test.my_message fileName:/module_main_protoMessage.kt
   annotations:
-    OptIn(markerClass = [CLASS_REFERENCE 'CLASS IR_EXTERNAL_DECLARATION_STUB ANNOTATION_CLASS name:InternalRpcApi modality:OPEN visibility:public superTypes:[kotlin.Annotation]' type=kotlin.reflect.KClass<kotlinx.rpc.internal.utils.InternalRpcApi>, CLASS_REFERENCE 'CLASS IR_EXTERNAL_DECLARATION_STUB ANNOTATION_CLASS name:ExperimentalRpcApi modality:OPEN visibility:public superTypes:[kotlin.Annotation]' type=kotlin.reflect.KClass<kotlinx.rpc.internal.utils.ExperimentalRpcApi>] type=kotlin.Array<out kotlin.reflect.KClass<out kotlin.Annotation>> varargElementType=kotlin.reflect.KClass<out kotlin.Annotation>)
+    OptIn(markerClass = [CLASS_REFERENCE 'CLASS IR_EXTERNAL_DECLARATION_STUB ANNOTATION_CLASS name:InternalProtobufApi modality:OPEN visibility:public superTypes:[kotlin.Annotation]' type=kotlin.reflect.KClass<kotlinx.protobuf.internal.InternalProtobufApi>] type=kotlin.Array<out kotlin.reflect.KClass<out kotlin.Annotation>> varargElementType=kotlin.reflect.KClass<out kotlin.Annotation>)
   CLASS CLASS name:MyMessageInternal modality:FINAL visibility:public superTypes:[test.my_message.MyMessage.Builder]
     annotations:
       GeneratedProtoOneOfs(names = ["payload"] type=kotlin.Array<kotlin.String> varargElementType=kotlin.String)
