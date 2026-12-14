@@ -21,6 +21,7 @@ kotlin {
                 api(projects.tests.testProtos)
                 api(projects.protobuf.protobuf)
                 api(projects.grpc.grpcCore)
+                api(projects.grpc.grpcMarshallerProtobuf)
                 protoImport(project(path = projects.tests.testProtos.path, configuration = "protoElements"))
             }
         }

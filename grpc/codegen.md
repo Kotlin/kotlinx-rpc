@@ -32,7 +32,8 @@ The delegate has the gRPC `ServiceDescriptor` and one `MethodDescriptor` for eac
 
 The generated code gets the marshaller of a request or response type from the first source that has one:
 
-1. The `MARSHALLER` object of the internal class, for a type with `@GeneratedProtoMessage`.
+1. For a type with `@GeneratedProtoMessage`, the stub creates `ProtobufGrpcMarshaller(<Msg>Internal.CODEC)` from
+   `kotlinx-rpc-grpc-marshaller-protobuf`.
 2. The object that `@WithGrpcMarshaller` on the type names.
 3. `resolver.resolveOrNull(typeOf<T>())`. If the result is `null`, the code throws `IllegalArgumentException`.
 
@@ -48,6 +49,7 @@ When `marshallerConfig` isn't `null`, the code wraps the marshaller in `Configur
 | `NULLABLE_PARAMETER_IN_GRPC_SERVICE` | The parameter type is nullable |
 | `NULLABLE_RETURN_TYPE_IN_GRPC_SERVICE` | The return type is nullable |
 | `NON_TOP_LEVEL_CLIENT_STREAMING_IN_RPC_SERVICE` | A `Flow` is inside the parameter type, not the parameter type itself |
+| `MISSING_PROTOBUF_GRPC_MARSHALLER` | A function uses a generated Protobuf message and the classpath lacks `kotlinx-rpc-grpc-marshaller-protobuf` |
 | `WRONG_PROTO_PACKAGE_VALUE` | `protoPackage` doesn't match `[a-zA-Z_][a-zA-Z0-9_]*(\.[a-zA-Z_][a-zA-Z0-9_]*)*` |
 | `WRONG_PROTO_METHOD_NAME_VALUE` | `@Grpc.Method(name)` doesn't match `[a-zA-Z_][a-zA-Z0-9_]*` |
 | `WRONG_SAFE_IDEMPOTENT_COMBINATION` | `safe = true` with `idempotent = false` |

@@ -1284,56 +1284,86 @@ internal class RpcStubGenerator(
     }
 
     /**
-     * If [messageType] is annotated with [RpcIrContext.withGrpcMarshallerAnnotation],
-     * we use its marshaller object
+     * Constructs the GrpcMarshaller expression of the given [messageType].
      *
-     * If not, use [resolver].resolveOrNull()
+     * If the [messageType] is a protobuf message, we construct a protobuf marshaller from its codec.
+     * ```kotlin
+     * ProtobufMarshaller<MessageType>(MessageType.CODEC)
+     * ```
+     *
+     * If the [messageType] is annotated with `@WithGrpcMarshaller`, we return its extracted marshaller reference.
+     * E.g. for `@WithGrpcMarshaller(Custom.Companion::class)` it would be
+     * ```kotlin
+     * Custom.Companion
+     * ```
+     *
+     * Otherwise, we construct the marshaller from a call to the `GrpcMarshallerResolver`.
+     * ```kotlin
+     * resolver.resolveOrNull(typeOf<MessageType>()) as GrpcMarshaller<String>?)
+     *     ?: throw IllegalArgumentException("No marshaller found for MessageType")
+     * ```
      */
     private fun IrBlockBodyBuilder.irMarshaller(messageType: IrType, resolver: IrValueParameter): IrExpression {
         val owner = messageType.classOrFail.owner
-        val marshallerClassSymbol = computeProtoDeclarationIfNeeded(owner, ctx)
-            ?.marshaller?.symbol
-            ?: owner.extractMarshallerReference()
 
-        return if (marshallerClassSymbol != null) {
-            IrGetObjectValueImpl(
+        // Handle generated protobuf messageType
+        val codec = computeProtoDeclarationIfNeeded(owner, ctx)?.codec?.symbol
+        if (codec != null) {
+            return irCallConstructor(
+                callee = ctx.protobufGrpcMarshaller.constructors.single(),
+                typeArguments = listOf(messageType),
+            ).apply {
+                type = ctx.protobufGrpcMarshaller.typeWith(messageType)
+                arguments {
+                    values {
+                        +IrGetObjectValueImpl(UNDEFINED_OFFSET, UNDEFINED_OFFSET, codec.defaultType, codec)
+                    }
+                }
+            }
+        }
+
+        // Handle @WithGrpcMarshaller annotated messageType
+        val marshallerClassSymbol = owner.extractMarshallerReference()
+        if (marshallerClassSymbol != null) {
+            return IrGetObjectValueImpl(
                 startOffset = UNDEFINED_OFFSET,
                 endOffset = UNDEFINED_OFFSET,
                 type = marshallerClassSymbol.defaultType,
                 symbol = marshallerClassSymbol,
             )
-        } else {
-            val marshallerType = ctx.grpcMarshaller.typeWith(messageType)
-            val marshallerCall = irCall(
-                type = marshallerType.makeNullable(),
-                callee = ctx.functions.grpcMarshallerResolverResolveOrNull.symbol,
-                typeArgumentsCount = 0,
-            ).apply {
-                arguments {
-                    dispatchReceiver = IrGetValueImpl(
-                        startOffset = UNDEFINED_OFFSET,
-                        endOffset = UNDEFINED_OFFSET,
-                        type = resolver.type,
-                        symbol = resolver.symbol,
-                    )
+        }
 
-                    values {
-                        +irTypeOfCall(messageType)
-                    }
+        // Handle messageTypes resolved using the GrpcMarshallerResolver
+        val marshallerType = ctx.grpcMarshaller.typeWith(messageType)
+        val marshallerCall = irCall(
+            type = marshallerType.makeNullable(),
+            callee = ctx.functions.grpcMarshallerResolverResolveOrNull.symbol,
+            typeArgumentsCount = 0,
+        ).apply {
+            arguments {
+                dispatchReceiver = IrGetValueImpl(
+                    startOffset = UNDEFINED_OFFSET,
+                    endOffset = UNDEFINED_OFFSET,
+                    type = resolver.type,
+                    symbol = resolver.symbol,
+                )
+
+                values {
+                    +irTypeOfCall(messageType)
                 }
             }
-
-            irElvis(
-                expression = marshallerCall,
-                ifNull = irCall(ctx.irBuiltIns.illegalArgumentExceptionSymbol).apply {
-                    arguments {
-                        values {
-                            +stringConst("No marshaller found for ${messageType.classFqName}")
-                        }
-                    }
-                },
-            )
         }
+
+        return irElvis(
+            expression = marshallerCall,
+            ifNull = irCall(ctx.irBuiltIns.illegalArgumentExceptionSymbol).apply {
+                arguments {
+                    values {
+                        +stringConst("No marshaller found for ${messageType.classFqName}")
+                    }
+                }
+            },
+        )
     }
 
     private fun IrClass.extractMarshallerReference(): IrClassSymbol? {

@@ -34,6 +34,7 @@ internal class ProtoDeclaration(
     val messageInternal: IrClass,
     val descriptor: IrClass,
     val marshaller: IrClass,
+    val codec: IrClass,
 )
 
 /**
