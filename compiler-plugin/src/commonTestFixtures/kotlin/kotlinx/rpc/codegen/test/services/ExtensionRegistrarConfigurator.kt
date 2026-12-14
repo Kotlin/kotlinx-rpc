@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
 package kotlinx.rpc.codegen.test.services
@@ -36,4 +36,8 @@ class ExtensionRegistrarConfigurator(testServices: TestServices) : EnvironmentCo
 
 object RpcDirectives : SimpleDirectivesContainer() {
     val ANNOTATION_TYPE_SAFETY by stringDirective("true or false", DirectiveApplicability.Module)
+    val WITHOUT_PROTOBUF_GRPC_MARSHALLER by directive(
+        "Omit the Protobuf gRPC marshaller from the compiler classpath.",
+        DirectiveApplicability.Module,
+    )
 }

@@ -20,7 +20,6 @@ dependencies {
     api(projects.krpc.krpcCore)
     api(projects.grpc.grpcCore)
     api(projects.grpc.grpcMarshaller)
-    api(projects.grpc.grpcMarshallerProtobuf)
     api(projects.protobuf.protobufLite)
     api(projects.tests.compilerPluginTestLibs.compilerPluginProtos)
     api(libs.kotlinx.io.core)
