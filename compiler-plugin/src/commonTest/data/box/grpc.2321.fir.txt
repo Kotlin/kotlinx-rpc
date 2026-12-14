@@ -37,6 +37,8 @@ FILE: grpc.kt
 
         public abstract suspend fun custom(): R|Custom|
 
+        public abstract suspend fun protobuf(value: R|test/compiler/plugin/SimpleMessage|): R|test/compiler/plugin/SimpleMessage|
+
         @R|kotlin/Deprecated|(message = String(This synthesized declaration should not be used directly), level = Q|kotlin/DeprecationLevel|.R|kotlin/DeprecationLevel.HIDDEN|) public final class $rpcServiceStub : R|kotlin/Any| {
             public final companion object Companion : R|kotlin/Any| {
             }
@@ -86,6 +88,22 @@ FILE: grpc.kt
             ^box <strcat>(String(Fail: ), R|<local>/it|)
         }
         ) }
+        @R|kotlin/Suppress|(names = vararg(String(UNCHECKED_CAST))) lval protobuf: R|io/grpc/MethodDescriptor<test/compiler/plugin/SimpleMessage, test/compiler/plugin/SimpleMessage>| = (R|<local>/delegate|.R|kotlinx/rpc/grpc/descriptor/GrpcServiceDelegate.getMethodDescriptor|(String(protobuf))!! as R|io/grpc/MethodDescriptor<test/compiler/plugin/SimpleMessage, test/compiler/plugin/SimpleMessage>|)
+        lval message: R|test/compiler/plugin/SimpleMessage| = Q|test/compiler/plugin/SimpleMessage|.R|test/compiler/plugin/SimpleMessage.Companion.invoke|(<L> = SimpleMessage@fun R|test/compiler/plugin/SimpleMessage.Builder|.<anonymous>(): R|kotlin/Unit| <inline=NoInline>  {
+            this@R|special/anonymous|.R|test/compiler/plugin/SimpleMessage.Builder.name| = String(request)
+            this@R|special/anonymous|.R|test/compiler/plugin/SimpleMessage.Builder.value| = Int(42)
+        }
+        )
+        lval decoded: R|test/compiler/plugin/SimpleMessage!| = R|<local>/protobuf|.R|SubstitutionOverride<io/grpc/MethodDescriptor.streamRequest: R|java/io/InputStream!|>|(R|<local>/message|).R|kotlin/io/use|<R|java/io/InputStream!|, R|test/compiler/plugin/SimpleMessage!|>(<L> = use@fun <anonymous>(it: R|java/io/InputStream!|): R|test/compiler/plugin/SimpleMessage!| <inline=Inline, kind=EXACTLY_ONCE>  {
+            ^ R|<local>/protobuf|.R|SubstitutionOverride<io/grpc/MethodDescriptor.parseResponse: R|test/compiler/plugin/SimpleMessage!|>|(R|<local>/it|)
+        }
+        )
+        when () {
+            !=(R|<local>/decoded|, R|<local>/message|) ->  {
+                ^box String(Fail: The Protobuf response differs from the request.)
+            }
+        }
+
         lval protoPkgDelegate: R|kotlinx/rpc/grpc/descriptor/GrpcServiceDelegate| = R|kotlinx/rpc/codegen/test/grpcDelegate|<R|ProtoPkgService|>()
         when () {
             !=(R|<local>/protoPkgDelegate|.R|kotlinx/rpc/grpc/descriptor/GrpcServiceDelegate.serviceDescriptor|.R|io/grpc/ServiceDescriptor.name|, String(my.proto.package.ProtoPkgService)) ->  {
