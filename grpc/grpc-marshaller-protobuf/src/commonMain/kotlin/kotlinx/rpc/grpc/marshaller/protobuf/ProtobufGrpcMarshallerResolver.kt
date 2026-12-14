@@ -7,12 +7,12 @@ package kotlinx.rpc.grpc.marshaller.protobuf
 import kotlinx.protobuf.internal.protoCodecOrNull
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver
-import kotlinx.rpc.internal.utils.ExperimentalRpcApi
+import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlin.reflect.KClass
 import kotlin.reflect.KType
 
 /** Resolves gRPC marshallers for generated Protobuf messages. */
-@ExperimentalRpcApi
+@InternalRpcApi
 public object ProtobufGrpcMarshallerResolver : GrpcMarshallerResolver {
     /** Returns a marshaller for [kType], or `null` if the type has no Protobuf codec. */
     public override fun resolveOrNull(kType: KType): GrpcMarshaller<*>? {
