@@ -112,7 +112,7 @@ class ProtobufGrpcMarshallerTest {
     fun operationConfigDiscardsUnknownFields() {
         val bytes = unknownFieldsBytes()
         val subset = ProtobufGrpcMarshaller(UnknownFieldsSubsetInternal.CODEC)
-        val discard = ProtoConfig { discardUnknownFields = true }.asGrpcMarshallerConfig()
+        val discard = ProtoConfig { discardUnknownFields = true }
 
         assertContentEquals(bytes, subset.encodeToByteArray(subset.decodeFromByteArray(bytes)))
         val decoded = subset.decodeFromByteArray(bytes, discard)
@@ -123,7 +123,7 @@ class ProtobufGrpcMarshallerTest {
     fun operationConfigLimitsRecursion() {
         val nested = ProtobufGrpcMarshaller(Inner12Internal.CODEC)
         val bytes = byteArrayOf(0x0a, 2, 0x0a, 0)
-        val limit = ProtoConfig { recursionLimit = 1 }.asGrpcMarshallerConfig()
+        val limit = ProtoConfig { recursionLimit = 1 }
 
         assertContentEquals(bytes, nested.encodeToByteArray(nested.decodeFromByteArray(bytes)))
         assertFailsWith<ProtobufDecodingException> { nested.decodeFromByteArray(bytes, limit) }

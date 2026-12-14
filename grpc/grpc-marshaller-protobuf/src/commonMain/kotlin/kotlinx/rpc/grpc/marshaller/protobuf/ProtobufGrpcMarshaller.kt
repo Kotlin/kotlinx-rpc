@@ -22,10 +22,10 @@ public class ProtobufGrpcMarshaller<T : Any>(
     private val codec: ProtoMessageCodec<T, *>,
 ) : GrpcMarshaller<T> {
     public override fun prepare(value: T, config: GrpcMarshallerConfig?): GrpcEncodedMessage =
-        ProtobufEncodedMessage(codec, value, codec.encodedSize(value), config.asProtoConfig())
+        ProtobufEncodedMessage(codec, value, codec.encodedSize(value), config as? ProtoConfig)
 
     public override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): T =
-        decodeMessage(codec, reader, config.asProtoConfig())
+        decodeMessage(codec, reader, config as? ProtoConfig)
 }
 
 internal class ProtobufEncodedMessage<T : Any>(
