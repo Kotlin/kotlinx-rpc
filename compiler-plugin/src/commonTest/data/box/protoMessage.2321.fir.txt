@@ -146,21 +146,6 @@ FILE: module_main_protoMessage.kt
 
         }
 
-        public final object MARSHALLER : R|kotlinx/rpc/grpc/marshaller/GrpcMarshaller<test/my_message/MyMessage>| {
-            private constructor(): R|test/my_message/MyMessageInternal.MARSHALLER| {
-                super<R|kotlin/Any|>()
-            }
-
-            public open override fun prepare(value: R|test/my_message/MyMessage|, config: R|kotlin/Any?|): R|kotlinx/rpc/grpc/marshaller/GrpcEncodedMessage| {
-                R|kotlin/TODO|()
-            }
-
-            public open override fun decode(reader: R|kotlinx/rpc/grpc/marshaller/GrpcMessageReader|, config: R|kotlin/Any?|): R|test/my_message/MyMessage| {
-                R|kotlin/TODO|()
-            }
-
-        }
-
     }
     public final fun box(): R|kotlin/String| {
         lval builder: R|test/my_message/MyMessage.Builder| = R|test/my_message/MyMessageInternal.MyMessageInternal|()

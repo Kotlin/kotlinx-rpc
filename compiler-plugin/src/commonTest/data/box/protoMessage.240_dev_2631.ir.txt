@@ -288,41 +288,6 @@ FILE fqName:test.my_message fileName:/module_main_protoMessage.kt
           BLOCK_BODY
             RETURN type=kotlin.Nothing from='public open fun <get-codec> (): kotlinx.protobuf.internal.ProtoMessageCodec<test.my_message.MyMessage, *> declared in test.my_message.MyMessageInternal.DESCRIPTOR'
               GET_OBJECT 'CLASS OBJECT name:CODEC modality:FINAL visibility:public superTypes:[kotlinx.protobuf.internal.ProtoMessageCodec<test.my_message.MyMessage, kotlinx.protobuf.internal.InternalMessage>]' type=test.my_message.MyMessageInternal.CODEC
-    CLASS OBJECT name:MARSHALLER modality:FINAL visibility:public superTypes:[kotlinx.rpc.grpc.marshaller.GrpcMarshaller<test.my_message.MyMessage>]
-      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.my_message.MyMessageInternal.MARSHALLER
-      CONSTRUCTOR visibility:private returnType:test.my_message.MyMessageInternal.MARSHALLER [primary]
-        BLOCK_BODY
-          DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
-          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:MARSHALLER modality:FINAL visibility:public superTypes:[kotlinx.rpc.grpc.marshaller.GrpcMarshaller<test.my_message.MyMessage>]' type=kotlin.Unit
-      FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
-        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
-        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
-        overridden:
-          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlinx.rpc.grpc.marshaller.GrpcMarshaller
-      FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
-        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
-        overridden:
-          public open fun hashCode (): kotlin.Int declared in kotlinx.rpc.grpc.marshaller.GrpcMarshaller
-      FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
-        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
-        overridden:
-          public open fun toString (): kotlin.String declared in kotlinx.rpc.grpc.marshaller.GrpcMarshaller
-      FUN name:decode visibility:public modality:OPEN returnType:test.my_message.MyMessage
-        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.my_message.MyMessageInternal.MARSHALLER
-        VALUE_PARAMETER kind:Regular name:reader index:1 type:kotlinx.rpc.grpc.marshaller.GrpcMessageReader
-        VALUE_PARAMETER kind:Regular name:config index:2 type:kotlin.Any?
-        overridden:
-          public abstract fun decode (reader: kotlinx.rpc.grpc.marshaller.GrpcMessageReader, config: kotlin.Any?): T of kotlinx.rpc.grpc.marshaller.GrpcMarshaller declared in kotlinx.rpc.grpc.marshaller.GrpcMarshaller
-        BLOCK_BODY
-          CALL 'public final fun TODO (): kotlin.Nothing declared in kotlin' type=kotlin.Nothing origin=null
-      FUN name:prepare visibility:public modality:OPEN returnType:kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
-        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.my_message.MyMessageInternal.MARSHALLER
-        VALUE_PARAMETER kind:Regular name:value index:1 type:test.my_message.MyMessage
-        VALUE_PARAMETER kind:Regular name:config index:2 type:kotlin.Any?
-        overridden:
-          public abstract fun prepare (value: T of kotlinx.rpc.grpc.marshaller.GrpcMarshaller, config: kotlin.Any?): kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage declared in kotlinx.rpc.grpc.marshaller.GrpcMarshaller
-        BLOCK_BODY
-          CALL 'public final fun TODO (): kotlin.Nothing declared in kotlin' type=kotlin.Nothing origin=null
     CLASS OBJECT name:PresenceIndices modality:FINAL visibility:private superTypes:[kotlin.Any]
       thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.my_message.MyMessageInternal.PresenceIndices
       CONSTRUCTOR visibility:private returnType:test.my_message.MyMessageInternal.PresenceIndices [primary]
@@ -416,7 +381,6 @@ FILE fqName:test.my_message fileName:/module_main_protoMessage.kt
     annotations:
       GeneratedProtoMessage
       WithProtoDescriptor(descriptor = CLASS_REFERENCE 'CLASS OBJECT name:DESCRIPTOR modality:FINAL visibility:public superTypes:[kotlinx.protobuf.internal.ProtoDescriptor<test.my_message.MyMessage>]' type=kotlin.reflect.KClass<test.my_message.MyMessageInternal.DESCRIPTOR>)
-      WithGrpcMarshaller(marshaller = CLASS_REFERENCE 'CLASS OBJECT name:MARSHALLER modality:FINAL visibility:public superTypes:[kotlinx.rpc.grpc.marshaller.GrpcMarshaller<test.my_message.MyMessage>]' type=kotlin.reflect.KClass<test.my_message.MyMessageInternal.MARSHALLER>)
       SubclassOptInRequired(markerClass = [CLASS_REFERENCE 'CLASS IR_EXTERNAL_DECLARATION_STUB ANNOTATION_CLASS name:ProtobufMessagesInheritance modality:OPEN visibility:public superTypes:[kotlin.Annotation]' type=kotlin.reflect.KClass<kotlinx.protobuf.internal.ProtobufMessagesInheritance>] type=kotlin.Array<kotlin.reflect.KClass<kotlin.Annotation>> varargElementType=kotlin.reflect.KClass<kotlin.Annotation>)
     thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.my_message.MyMessage
     CLASS GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoMessageBuilderKey] INTERFACE name:Builder modality:ABSTRACT visibility:public superTypes:[test.my_message.MyMessage]

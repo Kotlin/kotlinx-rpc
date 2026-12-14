@@ -53,21 +53,6 @@ FILE: module_main_protoMessage.kt
 
         }
 
-        public final object MARSHALLER : R|kotlinx/rpc/grpc/marshaller/GrpcMarshaller<MyMessage1>| {
-            private constructor(): R|MyMessage1Internal.MARSHALLER| {
-                super<R|kotlin/Any|>()
-            }
-
-            public open override fun prepare(value: R|MyMessage1|, config: R|kotlin/Any?|): R|kotlinx/rpc/grpc/marshaller/GrpcEncodedMessage| {
-                R|kotlin/TODO|()
-            }
-
-            public open override fun decode(reader: R|kotlinx/rpc/grpc/marshaller/GrpcMessageReader|, config: R|kotlin/Any?|): R|MyMessage1| {
-                R|kotlin/TODO|()
-            }
-
-        }
-
     }
     @R|kotlinx/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage9 : R|kotlin/Any| {
         public final companion object Companion : R|kotlin/Any| {
@@ -122,21 +107,6 @@ FILE: module_main_protoMessage.kt
 
         }
 
-        public final object MARSHALLER : R|kotlinx/rpc/grpc/marshaller/GrpcMarshaller<MyMessage9>| {
-            private constructor(): R|MyMessage9Internal.MARSHALLER| {
-                super<R|kotlin/Any|>()
-            }
-
-            public open override fun prepare(value: R|MyMessage9|, config: R|kotlin/Any?|): R|kotlinx/rpc/grpc/marshaller/GrpcEncodedMessage| {
-                R|kotlin/TODO|()
-            }
-
-            public open override fun decode(reader: R|kotlinx/rpc/grpc/marshaller/GrpcMessageReader|, config: R|kotlin/Any?|): R|MyMessage9| {
-                R|kotlin/TODO|()
-            }
-
-        }
-
     }
     @R|kotlinx/protobuf/internal/GeneratedProtoMessage|() public open class MyMessage2 : R|kotlin/Any| {
         public constructor(): R|MyMessage2| {
@@ -187,21 +157,6 @@ FILE: module_main_protoMessage.kt
 
         }
 
-        public final object MARSHALLER : R|kotlinx/rpc/grpc/marshaller/GrpcMarshaller<MyMessage2>| {
-            private constructor(): R|MyMessage2Internal.MARSHALLER| {
-                super<R|kotlin/Any|>()
-            }
-
-            public open override fun prepare(value: R|MyMessage2|, config: R|kotlin/Any?|): R|kotlinx/rpc/grpc/marshaller/GrpcEncodedMessage| {
-                R|kotlin/TODO|()
-            }
-
-            public open override fun decode(reader: R|kotlinx/rpc/grpc/marshaller/GrpcMessageReader|, config: R|kotlin/Any?|): R|MyMessage2| {
-                R|kotlin/TODO|()
-            }
-
-        }
-
     }
     @R|kotlinx/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage3 : R|kotlin/Any| {
         public final companion object Companion : R|kotlin/Any| {
@@ -228,17 +183,25 @@ FILE: module_main_protoMessage.kt
             super<R|kotlin/Any|>()
         }
 
-        public final object MARSHALLER : R|kotlinx/rpc/grpc/marshaller/GrpcMarshaller<MyMessage4>| {
-            private constructor(): R|MyMessage4Internal.MARSHALLER| {
-                super<R|kotlin/Any|>()
+        public final object CODEC : R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage4, kotlinx/protobuf/internal/InternalMessage>| {
+            private constructor(): R|MyMessage4Internal.CODEC| {
+                super<R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage4, kotlinx/protobuf/internal/InternalMessage>|>()
             }
 
-            public open override fun prepare(value: R|MyMessage4|, config: R|kotlin/Any?|): R|kotlinx/rpc/grpc/marshaller/GrpcEncodedMessage| {
-                R|kotlin/TODO|()
+            protected open override fun asInternal(value: R|MyMessage4|): R|kotlinx/protobuf/internal/InternalMessage| {
+                ^asInternal R|kotlin/TODO|()
             }
 
-            public open override fun decode(reader: R|kotlinx/rpc/grpc/marshaller/GrpcMessageReader|, config: R|kotlin/Any?|): R|MyMessage4| {
-                R|kotlin/TODO|()
+            protected open override fun newInternal(): R|kotlinx/protobuf/internal/InternalMessage| {
+                ^newInternal R|kotlin/TODO|()
+            }
+
+            protected open override fun encodeWith(message: R|kotlinx/protobuf/internal/InternalMessage|, encoder: R|kotlinx/protobuf/internal/WireEncoder|, config: R|kotlinx/protobuf/ProtoConfig?|): R|kotlin/Unit| {
+                ^encodeWith R|kotlin/TODO|()
+            }
+
+            protected open override fun decodeWith(message: R|kotlinx/protobuf/internal/InternalMessage|, decoder: R|kotlinx/protobuf/internal/WireDecoder|, config: R|kotlinx/protobuf/ProtoConfig?|): R|kotlin/Unit| {
+                ^decodeWith R|kotlin/TODO|()
             }
 
         }
@@ -297,21 +260,6 @@ FILE: module_main_protoMessage.kt
 
         }
 
-        public final object MARSHALLER : R|kotlinx/rpc/grpc/marshaller/GrpcMarshaller<MyMessage5>| {
-            private constructor(): R|MyMessage5Internal.MARSHALLER| {
-                super<R|kotlin/Any|>()
-            }
-
-            public open override fun prepare(value: R|MyMessage5|, config: R|kotlin/Any?|): R|kotlinx/rpc/grpc/marshaller/GrpcEncodedMessage| {
-                R|kotlin/TODO|()
-            }
-
-            public open override fun decode(reader: R|kotlinx/rpc/grpc/marshaller/GrpcMessageReader|, config: R|kotlin/Any?|): R|MyMessage5| {
-                R|kotlin/TODO|()
-            }
-
-        }
-
     }
     @R|kotlinx/protobuf/internal/GeneratedProtoMessage|() public abstract interface MyMessage6 : R|kotlin/Any| {
         public final companion object Companion : R|kotlin/Any| {
@@ -335,17 +283,25 @@ FILE: module_main_protoMessage.kt
 
         }
 
-        public final object MARSHALLER : R|kotlinx/rpc/grpc/marshaller/GrpcMarshaller<MyMessage6>| {
-            private constructor(): R|MyMessage6Internal.MARSHALLER| {
-                super<R|kotlin/Any|>()
+        public final object CODEC : R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage6, kotlinx/protobuf/internal/InternalMessage>| {
+            private constructor(): R|MyMessage6Internal.CODEC| {
+                super<R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage6, kotlinx/protobuf/internal/InternalMessage>|>()
             }
 
-            public open override fun prepare(value: R|MyMessage6|, config: R|kotlin/Any?|): R|kotlinx/rpc/grpc/marshaller/GrpcEncodedMessage| {
-                R|kotlin/TODO|()
+            protected open override fun asInternal(value: R|MyMessage6|): R|kotlinx/protobuf/internal/InternalMessage| {
+                ^asInternal R|kotlin/TODO|()
             }
 
-            public open override fun decode(reader: R|kotlinx/rpc/grpc/marshaller/GrpcMessageReader|, config: R|kotlin/Any?|): R|MyMessage6| {
-                R|kotlin/TODO|()
+            protected open override fun newInternal(): R|kotlinx/protobuf/internal/InternalMessage| {
+                ^newInternal R|kotlin/TODO|()
+            }
+
+            protected open override fun encodeWith(message: R|kotlinx/protobuf/internal/InternalMessage|, encoder: R|kotlinx/protobuf/internal/WireEncoder|, config: R|kotlinx/protobuf/ProtoConfig?|): R|kotlin/Unit| {
+                ^encodeWith R|kotlin/TODO|()
+            }
+
+            protected open override fun decodeWith(message: R|kotlinx/protobuf/internal/InternalMessage|, decoder: R|kotlinx/protobuf/internal/WireDecoder|, config: R|kotlinx/protobuf/ProtoConfig?|): R|kotlin/Unit| {
+                ^decodeWith R|kotlin/TODO|()
             }
 
         }
@@ -366,25 +322,9 @@ FILE: module_main_protoMessage.kt
             super<R|kotlin/Any|>()
         }
 
-        public final object CODEC : R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage7, kotlinx/protobuf/internal/InternalMessage>| {
+        public final object CODEC : R|kotlin/Any| {
             private constructor(): R|MyMessage7Internal.CODEC| {
-                super<R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage7, kotlinx/protobuf/internal/InternalMessage>|>()
-            }
-
-            protected open override fun asInternal(value: R|MyMessage7|): R|kotlinx/protobuf/internal/InternalMessage| {
-                ^asInternal R|kotlin/TODO|()
-            }
-
-            protected open override fun newInternal(): R|kotlinx/protobuf/internal/InternalMessage| {
-                ^newInternal R|kotlin/TODO|()
-            }
-
-            protected open override fun encodeWith(message: R|kotlinx/protobuf/internal/InternalMessage|, encoder: R|kotlinx/protobuf/internal/WireEncoder|, config: R|kotlinx/protobuf/ProtoConfig?|): R|kotlin/Unit| {
-                ^encodeWith R|kotlin/TODO|()
-            }
-
-            protected open override fun decodeWith(message: R|kotlinx/protobuf/internal/InternalMessage|, decoder: R|kotlinx/protobuf/internal/WireDecoder|, config: R|kotlinx/protobuf/ProtoConfig?|): R|kotlin/Unit| {
-                ^decodeWith R|kotlin/TODO|()
+                super<R|kotlin/Any|>()
             }
 
         }
@@ -399,15 +339,8 @@ FILE: module_main_protoMessage.kt
 
             public open override val codec: R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage7, *>|
                 public get(): R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage7, *>| {
-                    ^ Q|MyMessage7Internal.CODEC|
+                    ^ R|kotlin/TODO|()
                 }
-
-        }
-
-        public final object MARSHALLER : R|kotlin/Any| {
-            private constructor(): R|MyMessage7Internal.MARSHALLER| {
-                super<R|kotlin/Any|>()
-            }
 
         }
 
@@ -427,29 +360,6 @@ FILE: module_main_protoMessage.kt
             super<R|kotlin/Any|>()
         }
 
-        public final object CODEC : R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage8, kotlinx/protobuf/internal/InternalMessage>| {
-            private constructor(): R|MyMessage8Internal.CODEC| {
-                super<R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage8, kotlinx/protobuf/internal/InternalMessage>|>()
-            }
-
-            protected open override fun asInternal(value: R|MyMessage8|): R|kotlinx/protobuf/internal/InternalMessage| {
-                ^asInternal R|kotlin/TODO|()
-            }
-
-            protected open override fun newInternal(): R|kotlinx/protobuf/internal/InternalMessage| {
-                ^newInternal R|kotlin/TODO|()
-            }
-
-            protected open override fun encodeWith(message: R|kotlinx/protobuf/internal/InternalMessage|, encoder: R|kotlinx/protobuf/internal/WireEncoder|, config: R|kotlinx/protobuf/ProtoConfig?|): R|kotlin/Unit| {
-                ^encodeWith R|kotlin/TODO|()
-            }
-
-            protected open override fun decodeWith(message: R|kotlinx/protobuf/internal/InternalMessage|, decoder: R|kotlinx/protobuf/internal/WireDecoder|, config: R|kotlinx/protobuf/ProtoConfig?|): R|kotlin/Unit| {
-                ^decodeWith R|kotlin/TODO|()
-            }
-
-        }
-
         public final object DESCRIPTOR : R|kotlinx/protobuf/internal/ProtoDescriptor<MyMessage8>| {
             private constructor(): R|MyMessage8Internal.DESCRIPTOR| {
                 super<R|kotlin/Any|>()
@@ -460,7 +370,7 @@ FILE: module_main_protoMessage.kt
 
             public open override val codec: R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage8, *>|
                 public get(): R|kotlinx/protobuf/internal/ProtoMessageCodec<MyMessage8, *>| {
-                    ^ Q|MyMessage8Internal.CODEC|
+                    ^ R|kotlin/TODO|()
                 }
 
         }
