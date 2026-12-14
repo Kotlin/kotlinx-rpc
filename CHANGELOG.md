@@ -7,10 +7,17 @@
 * The gRPC server supports the JVM only. This release removes Linux support from the gRPC client.
 * The gRPC client on Apple platforms has new OS and build requirements.
 * The Protobuf generator creates non-nullable message properties for `oneof` members.
-* Custom gRPC marshallers use a new encoding and decoding API.
+* Custom gRPC marshallers use a new encoding and decoding API with `Any?` for configuration.
 * Protobuf Gradle generation tasks and runtime packages have new names.
 
 [Migration guide for 0.11.0](https://kotlin.github.io/kotlinx-rpc/0-11-0.html)
+
+### Protobuf codec without gRPC
+
+* Each generated message has a `Message.codec` property for encoding and decoding without gRPC.
+* `kotlinx-rpc-protobuf` and `kotlinx-rpc-protobuf-lite` no longer depend on `kotlinx-rpc-grpc-marshaller`.
+* Add `kotlinx-rpc-grpc-marshaller-protobuf` to modules that declare gRPC services with Protobuf messages.
+  The compiler reports an error if the adapter is missing.
 
 ## Features
 

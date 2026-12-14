@@ -12,7 +12,7 @@ protobuf-lite  -- Wire encoders and decoders, base message class, descriptors, e
     |
 protobuf-wkt   -- Google well-known types (Any, Duration, Timestamp, Struct, Descriptor)
     |
-protobuf       -- Aggregator: lite, wkt, and grpc-marshaller
+protobuf       -- Aggregator: lite and wkt
 ```
 
 ## Well-known types

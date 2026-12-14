@@ -91,6 +91,7 @@
                     dependencies {
                         implementation("org.jetbrains.kotlinx:kotlinx-rpc-grpc-core:&lt;version&gt;")
                         implementation("org.jetbrains.kotlinx:kotlinx-rpc-protobuf:&lt;version&gt;")
+                        implementation("org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-protobuf:&lt;version&gt;")
                         implementation("org.jetbrains.kotlinx:kotlinx-rpc-grpc-client:&lt;version&gt;")
                         implementation("org.jetbrains.kotlinx:kotlinx-rpc-grpc-server:&lt;version&gt;")
                         implementation("io.grpc:grpc-netty:&lt;grpc-java-version&gt;")
@@ -126,6 +127,7 @@
                             commonMain.dependencies {
                                 api("org.jetbrains.kotlinx:kotlinx-rpc-grpc-core:&lt;version&gt;")
                                 api("org.jetbrains.kotlinx:kotlinx-rpc-protobuf:&lt;version&gt;")
+                                api("org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-protobuf:&lt;version&gt;")
                             }
 
                             jvmMain.dependencies {
@@ -169,6 +171,7 @@
                     dependencies {
                         implementation("org.jetbrains.kotlinx:kotlinx-rpc-grpc-core:&lt;version&gt;")
                         implementation("org.jetbrains.kotlinx:kotlinx-rpc-protobuf:&lt;version&gt;")
+                        implementation("org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-protobuf:&lt;version&gt;")
                     }
 
                     rpc {
@@ -268,10 +271,8 @@
         </p>
         <deflist>
             <def title="kotlinx-rpc-protobuf" id="grpc-protobuf-artifact-full">
-                The full runtime, used in the setups above. It aggregates the lite runtime, the generated
-                Well-Known Types, and the gRPC marshaller. This is the recommended default — use it unless you
-                have a specific reason not to, since most schemas (and the gRPC integration itself) rely on the
-                Well-Known Types.
+                The full runtime, used in the setups above. It aggregates the lite runtime and the generated
+                Well-Known Types. This is the recommended default, since most schemas rely on the Well-Known Types.
             </def>
             <def title="kotlinx-rpc-protobuf-lite" id="grpc-protobuf-artifact-lite">
                 The bare runtime: wire encoders/decoders, the base message type, and the descriptor system,
@@ -279,6 +280,10 @@
                 use any Well-Known Type and you want to keep the dependency footprint minimal.
             </def>
         </deflist>
+        <p>
+            If a gRPC service uses generated Protobuf messages, add <code>kotlinx-rpc-grpc-marshaller-protobuf</code>
+            to the module that declares the service.
+        </p>
         <note>
             If you choose <code>kotlinx-rpc-protobuf-lite</code> but your schemas import a Well-Known Type
             (for example <path>google/protobuf/timestamp.proto</path>), the generated code will not resolve those
