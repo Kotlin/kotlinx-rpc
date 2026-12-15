@@ -1,0 +1,19 @@
+{
+  "groups": [
+    {
+      "name": "kotlinx.rpc.grpc.server.security",
+      "type": "kotlinx.rpc.grpc.server.spring.boot4.security.GrpcServerSecurityProperties",
+      "sourceType": "kotlinx.rpc.grpc.server.spring.boot4.security.GrpcServerSecurityProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "kotlinx.rpc.grpc.server.security.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Whether to authenticate the calls of the gRPC server with Spring Security.",
+      "defaultValue": true,
+      "sourceType": "kotlinx.rpc.grpc.server.spring.boot4.security.GrpcServerSecurityProperties"
+    }
+  ],
+  "hints": []
+}

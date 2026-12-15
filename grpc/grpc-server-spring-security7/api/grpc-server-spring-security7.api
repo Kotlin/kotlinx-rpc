@@ -1,0 +1,40 @@
+public abstract interface class kotlinx/rpc/grpc/server/spring/security7/GrpcAuthenticationExtractor {
+	public abstract fun extract (Lkotlinx/rpc/grpc/server/spring/security7/GrpcSecuredCall;)Lorg/springframework/security/core/Authentication;
+}
+
+public final class kotlinx/rpc/grpc/server/spring/security7/GrpcCallAuthorizationDsl {
+	public final fun authorize (Ljava/lang/String;Lorg/springframework/security/authorization/AuthorizationManager;)V
+	public final fun getAnyCall ()Ljava/lang/String;
+	public final fun getAuthenticated ()Lorg/springframework/security/authorization/AuthorizationManager;
+	public final fun getDenyAll ()Lorg/springframework/security/authorization/AuthorizationManager;
+	public final fun getPermitAll ()Lorg/springframework/security/authorization/AuthorizationManager;
+	public final fun hasAnyAuthority ([Ljava/lang/String;)Lorg/springframework/security/authorization/AuthorizationManager;
+	public final fun hasAnyRole ([Ljava/lang/String;)Lorg/springframework/security/authorization/AuthorizationManager;
+	public final fun hasAuthority (Ljava/lang/String;)Lorg/springframework/security/authorization/AuthorizationManager;
+	public final fun hasRole (Ljava/lang/String;)Lorg/springframework/security/authorization/AuthorizationManager;
+	public final fun service (Lkotlin/reflect/KClass;)Ljava/lang/String;
+}
+
+public final class kotlinx/rpc/grpc/server/spring/security7/GrpcSecuredCall {
+	public fun <init> (Ljava/lang/String;Lio/grpc/Metadata;)V
+	public final fun getFullMethodName ()Ljava/lang/String;
+	public final fun getRequestHeaders ()Lio/grpc/Metadata;
+	public final fun getServiceName ()Ljava/lang/String;
+}
+
+public abstract interface annotation class kotlinx/rpc/grpc/server/spring/security7/GrpcSecurityDsl : java/lang/annotation/Annotation {
+}
+
+public final class kotlinx/rpc/grpc/server/spring/security7/GrpcServerSecurityDsl {
+	public final fun authenticationExtractor (Lkotlinx/rpc/grpc/server/spring/security7/GrpcAuthenticationExtractor;)V
+	public final fun authorizeCalls (Lkotlin/jvm/functions/Function1;)V
+	public final fun bearerToken ()V
+	public final fun httpBasic ()V
+}
+
+public final class kotlinx/rpc/grpc/server/spring/security7/GrpcServerSecurityInterceptor : kotlinx/rpc/grpc/server/GrpcServerInterceptor, org/springframework/core/Ordered {
+	public fun <init> (Lorg/springframework/security/authentication/AuthenticationManager;Lkotlin/jvm/functions/Function1;)V
+	public fun getOrder ()I
+	public fun intercept (Lkotlinx/rpc/grpc/server/GrpcServerCallScope;Lkotlinx/coroutines/flow/Flow;)Lkotlinx/coroutines/flow/Flow;
+}
+
