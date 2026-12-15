@@ -60,7 +60,10 @@ public class GrpcServerProperties {
     /** Certificate bundle and client authentication settings. */
     @IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.API_DESIGN)
     public class Ssl {
-        /** The name of a Spring Boot SSL bundle. The default is null, so the server uses plaintext. */
+        /**
+         * The name of a Spring Boot SSL bundle. The default is null, so the server uses plaintext.
+         * The server rejects a bundle that sets `options.ciphers` or `options.enabled-protocols`.
+         */
         public var bundle: String? = null
 
         /** The client certificate policy for TLS connections. The default is `NONE`. */

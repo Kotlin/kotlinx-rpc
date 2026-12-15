@@ -20,7 +20,10 @@ import kotlinx.rpc.grpc.server.GrpcServer
 import kotlinx.rpc.grpc.server.GrpcServerShutdownSignal
 import kotlinx.rpc.internal.WithServiceDescriptor
 import kotlinx.rpc.internal.utils.InternalRpcApi
+import org.apache.commons.logging.Log
+import org.apache.commons.logging.LogFactory
 import org.springframework.aop.framework.AopProxyUtils
+import org.springframework.aop.scope.ScopedProxyUtils
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory
 import org.springframework.context.ApplicationEventPublisher
 import org.springframework.context.SmartLifecycle
@@ -36,6 +39,7 @@ public class GrpcServerLifecycle(
     private val customizers: List<GrpcServerCustomizer>,
     private val eventPublisher: ApplicationEventPublisher,
 ) : SmartLifecycle {
+    private val logger: Log = LogFactory.getLog(GrpcServerLifecycle::class.java)
     private val lock: Any = Any()
 
     @Volatile
@@ -46,6 +50,7 @@ public class GrpcServerLifecycle(
 
     private var serverThread: Thread? = null
     private var shutdownSignal: GrpcServerShutdownSignal? = null
+    private var stopRequested: Boolean = false
     private val stopCallbacks: MutableList<Runnable> = mutableListOf()
 
     /** The TCP port of the server. It is `-1` when the server doesn't run. */
@@ -61,30 +66,31 @@ public class GrpcServerLifecycle(
                 try {
                     withContext(Dispatchers.Default) {
                         serverDefinition().serve(signal) { server ->
-                            withContext(serverContext.minusKey(Job)) {
-                                synchronized(lock) {
-                                    boundPort = server.port
-                                    running = true
-                                }
-                                eventPublisher.publishEvent(
-                                    GrpcServerStartedEvent(this@GrpcServerLifecycle, server.port)
-                                )
-                                started.complete(Unit)
+                            val startupFinished = withContext(serverContext.minusKey(Job)) {
+                                finishStartupUnlessStopRequested(server.port, started)
                             }
-                            awaitCancellation()
+                            if (startupFinished) {
+                                awaitCancellation()
+                            }
                         }
+                    }
+                    if (!started.isCompleted) {
+                        started.completeExceptionally(
+                            GrpcServerStartupException(
+                                "The gRPC server received a stop request before its startup finished, " +
+                                    "so it didn't start."
+                            )
+                        )
                     }
                 } catch (cause: Throwable) {
                     val starting = started.completeExceptionally(cause)
                     if (!starting && cause !is CancellationException) {
-                        System.getLogger(GrpcServerLifecycle::class.java.name).log(
-                            System.Logger.Level.ERROR,
-                            "The gRPC server stopped unexpectedly after startup.",
-                            cause,
-                        )
+                        logger.error("The gRPC server stopped unexpectedly after startup.", cause)
                     }
                 } finally {
+                    val wasRunning: Boolean
                     val callbacks = synchronized(lock) {
+                        wasRunning = running
                         running = false
                         boundPort = -1
                         if (shutdownSignal === signal) {
@@ -92,6 +98,9 @@ public class GrpcServerLifecycle(
                             serverThread = null
                         }
                         stopCallbacks.toList().also { stopCallbacks.clear() }
+                    }
+                    if (wasRunning) {
+                        logger.info("The gRPC server stopped.")
                     }
                     callbacks.forEach { it.run() }
                 }
@@ -106,6 +115,7 @@ public class GrpcServerLifecycle(
             }
             shutdownSignal = signal
             serverThread = thread
+            stopRequested = false
         }
 
         try {
@@ -127,7 +137,7 @@ public class GrpcServerLifecycle(
 
     override fun stop(): Unit {
         val thread = synchronized(lock) {
-            shutdownSignal?.shutdown()
+            requestStop()
             serverThread
         }
         if (thread != null && thread !== Thread.currentThread()) {
@@ -141,7 +151,7 @@ public class GrpcServerLifecycle(
                 true
             } else {
                 stopCallbacks.add(callback)
-                shutdownSignal?.shutdown()
+                requestStop()
                 false
             }
         }
@@ -155,6 +165,29 @@ public class GrpcServerLifecycle(
     override fun isAutoStartup(): Boolean = true
 
     override fun getPhase(): Int = SmartLifecycle.DEFAULT_PHASE
+
+    private fun requestStop(): Unit {
+        stopRequested = true
+        shutdownSignal?.shutdown()
+    }
+
+    private fun finishStartupUnlessStopRequested(port: Int, started: CompletableDeferred<Unit>): Boolean {
+        val startupFinished = synchronized(lock) {
+            if (stopRequested) {
+                false
+            } else {
+                boundPort = port
+                running = true
+                true
+            }
+        }
+        if (startupFinished) {
+            logger.info("The gRPC server started on port $port.")
+            eventPublisher.publishEvent(GrpcServerStartedEvent(this, port))
+            started.complete(Unit)
+        }
+        return startupFinished
+    }
 
     private fun serverDefinition() = GrpcServer {
         customizers.forEach { it.customize(this) }
@@ -193,6 +226,9 @@ internal fun discoverGrpcServices(beanFactory: ConfigurableListableBeanFactory):
         addAll(beanFactory.singletonNames)
     }
     for (beanName in beanNames) {
+        if (ScopedProxyUtils.isScopedTarget(beanName)) {
+            continue
+        }
         val beanType = beanFactory.getType(beanName, false) ?: continue
         val userType = ClassUtils.getUserClass(beanType)
         for (serviceType in ClassUtils.getAllInterfacesForClassAsSet(userType)) {

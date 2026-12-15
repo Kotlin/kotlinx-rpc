@@ -46,4 +46,8 @@ internal fun RuntimeHints.registerGrpcServiceHints(serviceType: Class<*>): Unit 
         MemberCategory.INVOKE_DECLARED_CONSTRUCTORS,
         MemberCategory.INVOKE_PUBLIC_METHODS,
     )
+    val stubType = descriptorType.enclosingClass ?: return
+    reflection.registerType(TypeReference.of(stubType)) { stubHint ->
+        stubHint.withField(descriptorType.simpleName)
+    }
 }

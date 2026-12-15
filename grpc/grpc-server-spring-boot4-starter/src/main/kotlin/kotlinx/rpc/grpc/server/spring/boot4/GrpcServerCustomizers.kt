@@ -84,6 +84,12 @@ internal class GrpcServerSslCustomizer(
                 cause,
             )
         }
+        if (bundle.options.isSpecified) {
+            throw GrpcServerConfigurationException(
+                "SSL bundle '$bundleName' sets `options.ciphers` or `options.enabled-protocols`, " +
+                    "but the gRPC server can't apply them. Remove these options from the bundle."
+            )
+        }
         builder.configuration {
             credentials = bundle.toGrpcCredentials(properties.ssl.clientAuth)
         }

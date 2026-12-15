@@ -5,6 +5,7 @@
 package kotlinx.rpc.grpc.server.spring.boot4
 
 import kotlinx.rpc.grpc.client.GrpcClient
+import kotlinx.rpc.grpc.server.spring7.GrpcServerConfigurationException
 import kotlinx.rpc.grpc.server.spring7.GrpcServerLifecycle
 import kotlinx.rpc.grpc.test.GreeterService
 import kotlinx.rpc.grpc.test.HelloReply
@@ -56,6 +57,19 @@ class GrpcServerSslCustomizerTest {
             listOf("kotlinx.rpc.grpc.server.port=0", "kotlinx.rpc.grpc.server.shutdown-grace-period=-1s"),
         ).forEach { properties ->
             assertFailsWith<Exception> { startContext(properties) }
+        }
+    }
+
+    @Test
+    fun bundleWithCiphersOrEnabledProtocolsFailsStartup(): Unit {
+        listOf(
+            "spring.ssl.bundle.pem.grpc-server.options.ciphers=TLS_AES_256_GCM_SHA384",
+            "spring.ssl.bundle.pem.grpc-server.options.enabled-protocols=TLSv1.3",
+        ).forEach { option ->
+            val exception = assertFailsWith<Exception> {
+                startContext(pemBundleProperties() + option).close()
+            }
+            assertTrue(exception.causes().any { it is GrpcServerConfigurationException }, option)
         }
     }
 
@@ -155,6 +169,8 @@ class GrpcServerSslCustomizerTest {
         }
     }
 }
+
+private fun Throwable.causes(): Sequence<Throwable> = generateSequence(this) { it.cause }
 
 @Configuration(proxyBeanMethods = false)
 @ImportAutoConfiguration(SslAutoConfiguration::class, GrpcServerAutoConfiguration::class)

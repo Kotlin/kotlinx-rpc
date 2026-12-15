@@ -11,22 +11,33 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.toList
 import kotlinx.rpc.grpc.GrpcStatusException
 import kotlinx.rpc.grpc.client.GrpcClient
+import kotlinx.rpc.grpc.test.EchoRequest
+import kotlinx.rpc.grpc.test.EchoResponse
+import kotlinx.rpc.grpc.test.EchoService
 import kotlinx.rpc.grpc.test.GreeterService
 import kotlinx.rpc.grpc.test.HelloReply
 import kotlinx.rpc.grpc.test.HelloRequest
 import kotlinx.rpc.internal.WithServiceDescriptor
 import kotlinx.rpc.withService
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.Timeout
 import org.springframework.aot.hint.RuntimeHints
 import org.springframework.aot.hint.predicate.RuntimeHintsPredicates
 import org.springframework.beans.factory.support.DefaultListableBeanFactory
 import org.springframework.beans.factory.support.RootBeanDefinition
 import org.springframework.context.ApplicationContextException
+import org.springframework.context.ApplicationEventPublisher
 import org.springframework.context.annotation.AnnotationConfigApplicationContext
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
+import org.springframework.context.annotation.Scope
+import org.springframework.context.annotation.ScopedProxyMode
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
@@ -39,6 +50,40 @@ class GrpcServerLifecycleTest {
         val context = createContext(GreeterConfiguration::class.java, 0)
         try {
             assertTrue(context.getBean(GrpcServerLifecycle::class.java).isRunning)
+            assertEquals("Hello, Junie", callGreeter(context.getBean(GrpcServerLifecycle::class.java).port))
+        } finally {
+            context.close()
+        }
+    }
+
+    @Test
+    suspend fun servesAllDiscoveredServices(): Unit {
+        val context = createContext(GreeterAndEchoConfiguration::class.java, 0)
+        try {
+            val port = context.getBean(GrpcServerLifecycle::class.java).port
+            assertEquals("Hello, Junie", callGreeter(port))
+
+            val client = GrpcClient("127.0.0.1", port) { credentials = plaintext() }
+            try {
+                val echo = client.withService<EchoService>()
+                assertEquals("Junie", echo.unaryEcho(EchoRequest { message = "Junie" }).message)
+                assertEquals(
+                    listOf("Junie", "Junie"),
+                    echo.serverStreamingEcho(EchoRequest { message = "Junie" }).toList().map { it.message },
+                )
+            } finally {
+                client.shutdownNow()
+                client.awaitTermination(15.seconds)
+            }
+        } finally {
+            context.close()
+        }
+    }
+
+    @Test
+    suspend fun scopedProxyServiceIsServed(): Unit {
+        val context = createContext(ScopedProxyGreeterConfiguration::class.java, 0)
+        try {
             assertEquals("Hello, Junie", callGreeter(context.getBean(GrpcServerLifecycle::class.java).port))
         } finally {
             context.close()
@@ -198,6 +243,29 @@ class GrpcServerLifecycleTest {
     }
 
     @Test
+    @Timeout(30)
+    fun stopRequestDuringStartupFailsStartup(): Unit {
+        val stopped = CountDownLatch(1)
+        lateinit var lifecycle: GrpcServerLifecycle
+        lifecycle = GrpcServerLifecycle(
+            DefaultListableBeanFactory(),
+            listOf(
+                GrpcServerCustomizer { builder ->
+                    builder.configuration { port = 0 }
+                    lifecycle.stop(Runnable { stopped.countDown() })
+                },
+            ),
+            ApplicationEventPublisher { },
+        )
+
+        assertFailsWith<GrpcServerStartupException> { lifecycle.start() }
+
+        assertTrue(stopped.await(5, TimeUnit.SECONDS))
+        assertFalse(lifecycle.isRunning)
+        assertEquals(-1, lifecycle.port)
+    }
+
+    @Test
     fun bindFailureFailsContextStartup(): Unit {
         val firstContext = createContext(GreeterConfiguration::class.java, 0)
         val port = firstContext.getBean(GrpcServerLifecycle::class.java).port
@@ -220,6 +288,11 @@ class GrpcServerLifecycleTest {
         assertTrue(RuntimeHintsPredicates.reflection().onType(WithServiceDescriptor::class.java).test(hints))
         val descriptorType = GreeterService::class.java.getAnnotation(WithServiceDescriptor::class.java).stub.java
         assertTrue(RuntimeHintsPredicates.reflection().onType(descriptorType).test(hints))
+        assertTrue(
+            RuntimeHintsPredicates.reflection()
+                .onFieldAccess(descriptorType.enclosingClass, descriptorType.simpleName)
+                .test(hints)
+        )
     }
 
     private fun createContext(configuration: Class<*>, port: Int): AnnotationConfigApplicationContext =
@@ -289,6 +362,24 @@ class SingletonGreeterConfiguration
 
 @Configuration(proxyBeanMethods = false)
 @EnableGrpcServer
+class GreeterAndEchoConfiguration {
+    @Bean
+    fun greeter(): GreeterService = TestGreeterService()
+
+    @Bean
+    fun echo(): EchoService = TestEchoService()
+}
+
+@Configuration(proxyBeanMethods = false)
+@EnableGrpcServer
+class ScopedProxyGreeterConfiguration {
+    @Bean
+    @Scope(value = "prototype", proxyMode = ScopedProxyMode.TARGET_CLASS)
+    fun greeter(): ScopedGreeterService = ScopedGreeterService()
+}
+
+@Configuration(proxyBeanMethods = false)
+@EnableGrpcServer
 class DuplicateGreeterConfiguration {
     @Bean
     fun firstGreeter(): GreeterService = TestGreeterService()
@@ -300,6 +391,26 @@ class DuplicateGreeterConfiguration {
 private class TestGreeterService : GreeterService {
     override suspend fun sayHello(message: HelloRequest): HelloReply =
         HelloReply { this.message = "Hello, ${message.name}" }
+}
+
+open class ScopedGreeterService : GreeterService {
+    override suspend fun sayHello(message: HelloRequest): HelloReply =
+        HelloReply { this.message = "Hello, ${message.name}" }
+}
+
+private class TestEchoService : EchoService {
+    override suspend fun unaryEcho(message: EchoRequest): EchoResponse = EchoResponse { this.message = message.message }
+
+    override fun serverStreamingEcho(message: EchoRequest): Flow<EchoResponse> =
+        flowOf(EchoResponse { this.message = message.message }, EchoResponse { this.message = message.message })
+
+    override suspend fun clientStreamingEcho(message: Flow<EchoRequest>): EchoResponse {
+        val messages = message.toList().joinToString { it.message }
+        return EchoResponse { this.message = messages }
+    }
+
+    override fun bidirectionalStreamingEcho(message: Flow<EchoRequest>): Flow<EchoResponse> =
+        message.map { request -> EchoResponse { this.message = request.message } }
 }
 
 private val activeHandlerCount = java.util.concurrent.atomic.AtomicInteger()

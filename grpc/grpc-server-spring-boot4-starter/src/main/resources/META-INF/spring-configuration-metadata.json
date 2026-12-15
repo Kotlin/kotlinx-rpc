@@ -27,7 +27,7 @@
     { "name": "kotlinx.rpc.grpc.server.max-connection-age-grace", "type": "java.time.Duration", "description": "The grace time for a connection that reaches its maximum age." },
     { "name": "kotlinx.rpc.grpc.server.keep-alive.time", "type": "java.time.Duration", "description": "The time between server keepalive pings." },
     { "name": "kotlinx.rpc.grpc.server.keep-alive.timeout", "type": "java.time.Duration", "description": "The time that the server waits for activity after a keepalive ping." },
-    { "name": "kotlinx.rpc.grpc.server.ssl.bundle", "type": "java.lang.String", "description": "The name of a Spring Boot SSL bundle." },
+    { "name": "kotlinx.rpc.grpc.server.ssl.bundle", "type": "java.lang.String", "description": "The name of a Spring Boot SSL bundle. The server rejects a bundle that sets ciphers or enabled protocols." },
     { "name": "kotlinx.rpc.grpc.server.ssl.client-auth", "type": "kotlinx.rpc.grpc.server.GrpcTlsClientAuth", "defaultValue": "NONE", "description": "The client certificate policy for TLS connections." }
   ]
 }
