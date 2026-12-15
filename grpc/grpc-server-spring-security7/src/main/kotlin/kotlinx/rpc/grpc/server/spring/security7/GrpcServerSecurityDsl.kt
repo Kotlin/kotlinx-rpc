@@ -34,11 +34,14 @@ public class GrpcServerSecurityDsl internal constructor() {
     /**
      * Reads the `authorization: Bearer` header of a call as a bearer token.
      *
+     * The application must add `spring-security-oauth2-resource-server` to its runtime classpath.
      * The `AuthenticationManager` of the interceptor must have a provider for `BearerTokenAuthenticationToken`,
      * for example `JwtAuthenticationProvider`.
+     *
+     * @throws GrpcServerConfigurationException if the resource server library isn't on the classpath
      */
     public fun bearerToken(): Unit {
-        extractors += BearerTokenAuthenticationExtractor
+        extractors += bearerTokenAuthenticationExtractor()
     }
 
     /**
@@ -203,8 +206,4 @@ internal fun GrpcCallRule.matches(call: GrpcSecuredCall): Boolean =
 
 private object HttpBasicAuthenticationExtractor : GrpcAuthenticationExtractor {
     override fun extract(call: GrpcSecuredCall): Authentication? = extractBasicAuthentication(call)
-}
-
-private object BearerTokenAuthenticationExtractor : GrpcAuthenticationExtractor {
-    override fun extract(call: GrpcSecuredCall): Authentication? = extractBearerAuthentication(call)
 }

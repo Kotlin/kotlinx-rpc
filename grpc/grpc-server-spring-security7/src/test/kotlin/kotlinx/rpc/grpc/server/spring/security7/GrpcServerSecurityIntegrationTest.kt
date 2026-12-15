@@ -22,6 +22,7 @@ import kotlinx.rpc.grpc.client.GrpcClientCallScope
 import kotlinx.rpc.grpc.client.GrpcClientInterceptor
 import kotlinx.rpc.grpc.server.GrpcServerCallScope
 import kotlinx.rpc.grpc.server.GrpcServerInterceptor
+import kotlinx.rpc.grpc.server.spring7.GrpcServerConfigurationException
 import kotlinx.rpc.grpc.server.spring7.EnableGrpcServer
 import kotlinx.rpc.grpc.server.spring7.GrpcServerCustomizer
 import kotlinx.rpc.grpc.test.GreeterService
@@ -44,13 +45,40 @@ import org.springframework.security.core.context.SecurityContextHolder
 import org.springframework.security.oauth2.jwt.Jwt
 import org.springframework.security.oauth2.jwt.JwtDecoder
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationProvider as ResourceServerJwtAuthenticationProvider
-import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
-import kotlin.time.Duration.Companion.seconds
+import java.lang.reflect.InvocationTargetException
 import java.util.Base64
 import java.util.concurrent.CopyOnWriteArrayList
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertIs
+import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.seconds
 
 class GrpcServerSecurityIntegrationTest {
+    @Test
+    suspend fun httpBasicWorksWithoutOAuth2ResourceServerOnTheClassPath(): Unit {
+        val interceptor = isolatedInterceptor("httpBasic")
+        val context = createServer(listOf(interceptor), BasicServerConfiguration::class.java, GreeterServiceImpl())
+        try {
+            assertEquals("Hello, Junie", greet(context, basicHeader("ada", "password")))
+        } finally {
+            context.close()
+        }
+    }
+
+    @Test
+    fun bearerTokenRequiresOAuth2ResourceServerOnTheClassPath(): Unit {
+        val classLoader = IsolatedSecurityClassLoader(javaClass.classLoader)
+        val dslClass = classLoader.loadClass("kotlinx.rpc.grpc.server.spring.security7.GrpcServerSecurityDsl")
+        val dsl = dslClass.getDeclaredConstructor().newInstance()
+        val failure = assertFailsWith<InvocationTargetException> {
+            dslClass.getMethod("bearerToken").invoke(dsl)
+        }.targetException
+
+        assertIs<GrpcServerConfigurationException>(failure)
+        assertTrue(failure.message.orEmpty().contains("spring-security-oauth2-resource-server"))
+    }
+
     @Test
     suspend fun basicAuthenticationRejectsMissingInvalidAndUnsupportedCredentials(): Unit {
         val context = createServer(securityInterceptor { httpBasic() }, GreeterServiceImpl())
@@ -321,6 +349,21 @@ class GrpcServerSecurityIntegrationTest {
         configure: GrpcServerSecurityDsl.() -> Unit,
     ): GrpcServerSecurityInterceptor = GrpcServerSecurityInterceptor(manager, configure)
 
+    private fun isolatedInterceptor(methodName: String): GrpcServerInterceptor {
+        val classLoader = IsolatedSecurityClassLoader(javaClass.classLoader)
+        val interceptorClass = classLoader.loadClass(
+            "kotlinx.rpc.grpc.server.spring.security7.GrpcServerSecurityInterceptor"
+        )
+        val configure = object : Function1<Any?, Unit> {
+            override fun invoke(dsl: Any?): Unit {
+                dsl!!.javaClass.getMethod(methodName).invoke(dsl)
+            }
+        }
+        return interceptorClass
+            .getConstructor(AuthenticationManager::class.java, Function1::class.java)
+            .newInstance(testAuthenticationManager, configure) as GrpcServerInterceptor
+    }
+
     private val testAuthenticationManager: AuthenticationManager = AuthenticationManager { authentication ->
         val credentials = authentication as? UsernamePasswordAuthenticationToken
             ?: throw BadCredentialsException("Unsupported credentials.")
@@ -333,6 +376,33 @@ class GrpcServerSecurityIntegrationTest {
             emptyList()
         }
         UsernamePasswordAuthenticationToken.authenticated(credentials.name, null, authorities)
+    }
+}
+
+private class IsolatedSecurityClassLoader(parent: ClassLoader) : ClassLoader(parent) {
+    override fun loadClass(name: String, resolve: Boolean): Class<*> {
+        val loaded = synchronized(getClassLoadingLock(name)) {
+            findLoadedClass(name) ?: when {
+                name.startsWith(OAUTH2_PACKAGE) -> throw ClassNotFoundException(name)
+                name.startsWith(SECURITY_PACKAGE) -> findClass(name)
+                else -> parent.loadClass(name)
+            }
+        }
+        if (resolve) {
+            resolveClass(loaded)
+        }
+        return loaded
+    }
+
+    override fun findClass(name: String): Class<*> {
+        val resource = name.replace('.', '/') + ".class"
+        val bytes = parent.getResourceAsStream(resource)?.use { it.readBytes() } ?: throw ClassNotFoundException(name)
+        return defineClass(name, bytes, 0, bytes.size)
+    }
+
+    private companion object {
+        const val OAUTH2_PACKAGE: String = "org.springframework.security.oauth2."
+        const val SECURITY_PACKAGE: String = "kotlinx.rpc.grpc.server.spring.security7."
     }
 }
 

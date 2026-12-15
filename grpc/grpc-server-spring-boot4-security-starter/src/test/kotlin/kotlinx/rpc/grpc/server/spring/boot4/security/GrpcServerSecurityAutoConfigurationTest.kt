@@ -48,6 +48,20 @@ class GrpcServerSecurityAutoConfigurationTest {
     }
 
     @Test
+    fun userDetailsServiceCreatesTheDefaultInterceptorWithoutResourceServer(): Unit {
+        val (runner, classLoader) = isolatedContextRunner()
+        withContextClassLoader(classLoader) {
+            runner.withUserConfiguration(UserDetailsConfiguration::class.java).run { context ->
+                assertNull(context.startupFailure)
+                val authentication = context.getBean(AuthenticationManager::class.java).authenticate(
+                    UsernamePasswordAuthenticationToken.unauthenticated("ada", "password")
+                )
+                assertTrue(authentication.isAuthenticated)
+            }
+        }
+    }
+
+    @Test
     fun applicationInterceptorReplacesTheDefault(): Unit {
         contextRunner.withUserConfiguration(CustomInterceptorConfiguration::class.java).run { context ->
             assertNull(context.startupFailure)
@@ -102,6 +116,22 @@ class GrpcServerSecurityAutoConfigurationTest {
     }
 
     @Test
+    fun missingResourceServerDependencyIsNamedForJwtDecoder(): Unit {
+        val (runner, classLoader) = isolatedContextRunner()
+        withContextClassLoader(classLoader) {
+            runner.withUserConfiguration(JwtDecoderConfiguration::class.java).run { context ->
+                val failure = assertNotNull(context.startupFailure)
+                assertTrue(
+                    failure.causes().any {
+                        it is GrpcServerConfigurationException &&
+                            it.message.orEmpty().contains("spring-security-oauth2-resource-server")
+                    }
+                )
+            }
+        }
+    }
+
+    @Test
     fun disabledPropertyDisablesSecurityAutoConfiguration(): Unit {
         contextRunner.withPropertyValues("kotlinx.rpc.grpc.server.security.enabled=false").run { context ->
             assertNull(context.startupFailure)
@@ -115,6 +145,32 @@ class GrpcServerSecurityAutoConfigurationTest {
             assertNull(context.startupFailure)
             assertFalse(context.containsBean("grpcServerSecurityInterceptor"))
         }
+    }
+}
+
+private fun isolatedContextRunner(
+    hideAllOAuth2: Boolean = false,
+): Pair<ApplicationContextRunner, ClassLoader> {
+    val classLoader = OptionalResourceServerClassLoader(
+        GrpcServerSecurityAutoConfigurationTest::class.java.classLoader,
+        hideAllOAuth2,
+    )
+    val autoConfiguration = classLoader.loadClass(
+        "kotlinx.rpc.grpc.server.spring.boot4.security.GrpcServerSecurityAutoConfiguration"
+    )
+    return ApplicationContextRunner()
+        .withClassLoader(classLoader)
+        .withConfiguration(AutoConfigurations.of(autoConfiguration)) to classLoader
+}
+
+internal inline fun <T> withContextClassLoader(classLoader: ClassLoader, block: () -> T): T {
+    val thread = Thread.currentThread()
+    val previousClassLoader = thread.contextClassLoader
+    thread.contextClassLoader = classLoader
+    return try {
+        block()
+    } finally {
+        thread.contextClassLoader = previousClassLoader
     }
 }
 
@@ -163,3 +219,43 @@ class TwoTokenSourcesConfiguration {
 }
 
 private fun Throwable.causes(): Sequence<Throwable> = generateSequence(this) { it.cause }
+
+internal class OptionalResourceServerClassLoader(
+    parent: ClassLoader,
+    hideAllOAuth2: Boolean = false,
+) : ClassLoader(parent) {
+    private val hiddenPackage = if (hideAllOAuth2) {
+        OAUTH2_PACKAGE
+    } else {
+        RESOURCE_SERVER_PACKAGE
+    }
+
+    override fun loadClass(name: String, resolve: Boolean): Class<*> {
+        val loaded = synchronized(getClassLoadingLock(name)) {
+            findLoadedClass(name) ?: when {
+                name.startsWith(hiddenPackage) -> throw ClassNotFoundException(name)
+                CHILD_FIRST_PACKAGES.any(name::startsWith) -> findClass(name)
+                else -> parent.loadClass(name)
+            }
+        }
+        if (resolve) {
+            resolveClass(loaded)
+        }
+        return loaded
+    }
+
+    override fun findClass(name: String): Class<*> {
+        val resource = name.replace('.', '/') + ".class"
+        val bytes = parent.getResourceAsStream(resource)?.use { it.readBytes() } ?: throw ClassNotFoundException(name)
+        return defineClass(name, bytes, 0, bytes.size)
+    }
+
+    private companion object {
+        const val OAUTH2_PACKAGE: String = "org.springframework.security.oauth2."
+        const val RESOURCE_SERVER_PACKAGE: String = "org.springframework.security.oauth2.server.resource."
+        val CHILD_FIRST_PACKAGES: List<String> = listOf(
+            "kotlinx.rpc.grpc.server.spring.boot4.security.",
+            "kotlinx.rpc.grpc.server.spring.security7.",
+        )
+    }
+}

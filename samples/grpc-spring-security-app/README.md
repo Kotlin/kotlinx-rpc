@@ -35,5 +35,9 @@ grpcurl -plaintext -import-path src/main/proto -proto greeter.proto -d '{"name":
 The starter creates the `AuthenticationManager` from the `UserDetailsService` bean. The application's
 `GrpcServerSecurityInterceptor` bean replaces the default interceptor of the starter.
 
+To use Bearer tokens, add `spring-security-oauth2-resource-server` and call `bearerToken()` in the interceptor
+configuration. Add `spring-security-oauth2-jose` and a `JwtDecoder` for JWT validation. For opaque tokens, declare an
+`OpaqueTokenIntrospector` bean.
+
 To use `@PostAuthorize` on a `suspend` function, use `@EnableReactiveMethodSecurity` and add
 `kotlinx-coroutines-reactor`. With `@EnableMethodSecurity`, the expression doesn't get the result of the function.

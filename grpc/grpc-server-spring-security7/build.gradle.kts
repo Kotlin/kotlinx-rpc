@@ -15,13 +15,14 @@ dependencies {
     api(libs.spring.security7.core)
 
     implementation(libs.coroutines.core)
-    implementation(libs.spring.security7.oauth2.resource.server)
+    compileOnly(libs.spring.security7.oauth2.resource.server)
 
     testImplementation(libs.coroutines.reactor)
     testImplementation(libs.grpc.netty)
     testImplementation(libs.reactor.core)
     testImplementation(libs.spring.security7.config)
     testImplementation(libs.spring.security7.oauth2.jose)
+    testImplementation(libs.spring.security7.oauth2.resource.server)
     testImplementation(libs.spring7.test)
     testImplementation(projects.grpc.grpcClient)
     testImplementation(projects.tests.testGrpcProtos)

@@ -23,7 +23,9 @@ import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.SpringBootConfiguration
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration
 import org.springframework.boot.test.context.SpringBootTest
+import org.springframework.context.annotation.AnnotationConfigApplicationContext
 import org.springframework.context.annotation.Bean
+import org.springframework.core.env.MapPropertySource
 import org.springframework.security.access.prepost.PreAuthorize
 import org.springframework.security.authentication.AuthenticationManager
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity
@@ -43,6 +45,18 @@ import kotlin.time.Duration.Companion.seconds
 class GrpcServerSecurityIntegrationTest {
     @Autowired
     private lateinit var lifecycle: GrpcServerLifecycle
+
+    @Test
+    suspend fun basicWorksWithoutOAuth2ResourceServerOnTheClassPath(): Unit {
+        val context = createContextWithoutResourceServer()
+        try {
+            val port = context.getBean(GrpcServerLifecycle::class.java).port
+            assertEquals("Hello, ada", greet(port, basicHeader("ada", "password")))
+            assertEquals(Status.Code.UNAUTHENTICATED, statusOf { greet(port, "Bearer token") })
+        } finally {
+            context.close()
+        }
+    }
 
     @Test
     suspend fun callWithoutCredentialsIsUnauthenticated(): Unit {
@@ -65,6 +79,31 @@ class GrpcServerSecurityIntegrationTest {
             Status.Code.PERMISSION_DENIED,
             statusOf { greet(lifecycle.port, basicHeader("guest", "password")) },
         )
+    }
+}
+
+private fun createContextWithoutResourceServer(): AnnotationConfigApplicationContext {
+    val classLoader = OptionalResourceServerClassLoader(
+        GrpcServerSecurityIntegrationTest::class.java.classLoader,
+        hideAllOAuth2 = true,
+    )
+    val securityConfiguration = classLoader.loadClass(
+        "kotlinx.rpc.grpc.server.spring.boot4.security.GrpcServerSecurityAutoConfiguration"
+    )
+    val serverConfiguration = classLoader.loadClass(
+        "kotlinx.rpc.grpc.server.spring.boot4.GrpcServerAutoConfiguration"
+    )
+    return AnnotationConfigApplicationContext().apply {
+        this.classLoader = classLoader
+        environment.propertySources.addFirst(
+            MapPropertySource("test", mapOf("kotlinx.rpc.grpc.server.port" to "0"))
+        )
+        beanFactory.registerSingleton("userDetailsService", testUsers())
+        beanFactory.registerSingleton("greeter", PrincipalGreeterService())
+        withContextClassLoader(classLoader) {
+            register(serverConfiguration, securityConfiguration)
+            refresh()
+        }
     }
 }
 

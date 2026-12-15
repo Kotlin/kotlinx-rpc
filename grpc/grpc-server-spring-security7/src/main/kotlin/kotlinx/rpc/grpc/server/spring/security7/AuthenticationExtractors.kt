@@ -7,7 +7,6 @@ package kotlinx.rpc.grpc.server.spring.security7
 import kotlinx.rpc.grpc.getAll
 import org.springframework.security.authentication.BadCredentialsException
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken
-import org.springframework.security.oauth2.server.resource.authentication.BearerTokenAuthenticationToken
 import java.nio.charset.StandardCharsets
 import java.util.Base64
 
@@ -27,15 +26,6 @@ internal fun extractBasicAuthentication(call: GrpcSecuredCall): UsernamePassword
         decoded.substring(0, separator),
         decoded.substring(separator + 1),
     )
-}
-
-internal fun extractBearerAuthentication(call: GrpcSecuredCall): BearerTokenAuthenticationToken? {
-    val value = authorizationHeader(call) ?: return null
-    val token = value.takeIf { it.startsWith("Bearer ", ignoreCase = true) }?.substringAfter(' ') ?: return null
-    if (token.isBlank()) {
-        throw BadCredentialsException("The Bearer authorization header is invalid.")
-    }
-    return BearerTokenAuthenticationToken(token)
 }
 
 internal fun authorizationHeader(call: GrpcSecuredCall): String? {

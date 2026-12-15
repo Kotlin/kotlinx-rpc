@@ -17,11 +17,13 @@ dependencies {
 
     implementation(libs.spring.boot4.autoconfigure)
     implementation(libs.spring.boot4.starter)
-    implementation(libs.spring.security7.oauth2.jose)
-    implementation(libs.spring.security7.oauth2.resource.server)
+    compileOnly(libs.spring.security7.oauth2.jose)
+    compileOnly(libs.spring.security7.oauth2.resource.server)
 
     testImplementation(libs.grpc.inprocess)
     testImplementation(libs.spring.boot4.starter.test)
+    testImplementation(libs.spring.security7.oauth2.jose)
+    testImplementation(libs.spring.security7.oauth2.resource.server)
     testImplementation(projects.grpc.grpcClient)
     testImplementation(projects.tests.testGrpcProtos)
 }
