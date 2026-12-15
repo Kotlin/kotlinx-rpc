@@ -10,7 +10,7 @@ import io.grpc.Status
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.coroutineScope
 import kotlinx.rpc.grpc.GrpcStatusException
 import kotlinx.rpc.grpc.client.GrpcClient
 import kotlinx.rpc.grpc.test.GreeterService
@@ -18,6 +18,7 @@ import kotlinx.rpc.grpc.test.HelloReply
 import kotlinx.rpc.grpc.test.HelloRequest
 import kotlinx.rpc.internal.WithServiceDescriptor
 import kotlinx.rpc.withService
+import org.junit.jupiter.api.Test
 import org.springframework.aot.hint.RuntimeHints
 import org.springframework.aot.hint.predicate.RuntimeHintsPredicates
 import org.springframework.beans.factory.support.DefaultListableBeanFactory
@@ -26,7 +27,6 @@ import org.springframework.context.ApplicationContextException
 import org.springframework.context.annotation.AnnotationConfigApplicationContext
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
-import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
@@ -35,7 +35,7 @@ import kotlin.time.Duration.Companion.seconds
 
 class GrpcServerLifecycleTest {
     @Test
-    fun discoversServiceBeansAndIgnoresUnannotatedBeans(): Unit = runBlocking {
+    suspend fun discoversServiceBeansAndIgnoresUnannotatedBeans(): Unit {
         val context = createContext(GreeterConfiguration::class.java, 0)
         try {
             assertTrue(context.getBean(GrpcServerLifecycle::class.java).isRunning)
@@ -62,7 +62,7 @@ class GrpcServerLifecycleTest {
     }
 
     @Test
-    fun blockingHandlersRunConcurrently(): Unit = runBlocking {
+    suspend fun blockingHandlersRunConcurrently(): Unit {
         activeHandlerCount.set(0)
         maxConcurrentHandlerCount.set(0)
         val context = createUnrefreshedContext(SingletonGreeterConfiguration::class.java, 0).apply {
@@ -75,9 +75,13 @@ class GrpcServerLifecycleTest {
             }
             try {
                 val service = client.withService<GreeterService>()
-                val replies = (1..2).map { name ->
-                    async(Dispatchers.IO) { service.sayHello(HelloRequest { this.name = name.toString() }).message }
-                }.awaitAll()
+                val replies = coroutineScope {
+                    (1..2).map { name ->
+                        async(Dispatchers.IO) {
+                            service.sayHello(HelloRequest { this.name = name.toString() }).message
+                        }
+                    }.awaitAll()
+                }
 
                 assertEquals(listOf("Hello, 1", "Hello, 2"), replies)
                 assertTrue(maxConcurrentHandlerCount.get() > 1)
@@ -91,7 +95,7 @@ class GrpcServerLifecycleTest {
     }
 
     @Test
-    fun clientStubBeanIsNotServed(): Unit = runBlocking {
+    suspend fun clientStubBeanIsNotServed(): Unit {
         val upstreamClient = GrpcClient("127.0.0.1", 1) { credentials = plaintext() }
         val context = createContextWithClientStub(upstreamClient)
         try {
@@ -106,7 +110,7 @@ class GrpcServerLifecycleTest {
     }
 
     @Test
-    fun clientStubBeanDoesNotConflictWithServiceBean(): Unit = runBlocking {
+    suspend fun clientStubBeanDoesNotConflictWithServiceBean(): Unit {
         val upstreamClient = GrpcClient("127.0.0.1", 1) { credentials = plaintext() }
         val context = createContextWithClientStub(upstreamClient, TestGreeterService())
         try {
@@ -120,7 +124,7 @@ class GrpcServerLifecycleTest {
     }
 
     @Test
-    fun lazyClientStubBeanIsNotServed(): Unit = runBlocking {
+    suspend fun lazyClientStubBeanIsNotServed(): Unit {
         val upstreamClient = GrpcClient("127.0.0.1", 1) { credentials = plaintext() }
         val context = createContextWithClientStub(upstreamClient, lazy = true)
         try {
@@ -135,7 +139,7 @@ class GrpcServerLifecycleTest {
     }
 
     @Test
-    fun discoversRegisteredSingletonServices(): Unit = runBlocking {
+    suspend fun discoversRegisteredSingletonServices(): Unit {
         val context = AnnotationConfigApplicationContext()
         context.beanFactory.registerSingleton("greeter", TestGreeterService())
         context.register(SingletonGreeterConfiguration::class.java)
@@ -160,7 +164,7 @@ class GrpcServerLifecycleTest {
     }
 
     @Test
-    fun lifecycleStopsAndRestartsTheServer(): Unit = runBlocking {
+    suspend fun lifecycleStopsAndRestartsTheServer(): Unit {
         val context = createContext(GreeterConfiguration::class.java, 0)
         try {
             val lifecycle = context.getBean(GrpcServerLifecycle::class.java)

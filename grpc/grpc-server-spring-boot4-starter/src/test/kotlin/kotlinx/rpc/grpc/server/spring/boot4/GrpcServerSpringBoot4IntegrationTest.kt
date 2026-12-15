@@ -4,7 +4,6 @@
 
 package kotlinx.rpc.grpc.server.spring.boot4
 
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.flow.Flow
 import kotlinx.rpc.grpc.client.GrpcClient
 import kotlinx.rpc.grpc.server.GrpcServerCallScope
@@ -15,7 +14,7 @@ import kotlinx.rpc.grpc.test.GreeterService
 import kotlinx.rpc.grpc.test.HelloReply
 import kotlinx.rpc.grpc.test.HelloRequest
 import kotlinx.rpc.withService
-import org.junit.runner.RunWith
+import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.SpringBootConfiguration
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration
@@ -24,9 +23,7 @@ import org.springframework.context.annotation.Bean
 import org.springframework.core.Ordered
 import org.springframework.core.annotation.Order
 import org.springframework.core.env.Environment
-import org.springframework.test.context.junit4.SpringRunner
 import java.util.concurrent.CopyOnWriteArrayList
-import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
@@ -36,7 +33,6 @@ import kotlin.time.Duration.Companion.seconds
     classes = [GrpcServerSpringBoot4TestApplication::class],
     properties = ["kotlinx.rpc.grpc.server.port=0"],
 )
-@RunWith(SpringRunner::class)
 class GrpcServerSpringBoot4IntegrationTest {
     @Autowired
     private lateinit var environment: Environment
@@ -45,7 +41,7 @@ class GrpcServerSpringBoot4IntegrationTest {
     private lateinit var lifecycle: GrpcServerLifecycle
 
     @Test
-    fun discoversServiceAndPublishesTheRandomPort(): Unit = runBlocking {
+    suspend fun discoversServiceAndPublishesTheRandomPort(): Unit {
         val port = lifecycle.port
         assertTrue(port in 1..65535)
         assertEquals(port, environment.getProperty("local.kotlinx.rpc.grpc.server.port", Int::class.java))
@@ -107,13 +103,12 @@ private fun recordingInterceptor(name: String): GrpcServerInterceptor = object :
         "spring.ssl.bundle.pem.grpc-server.keystore.private-key=classpath:certs/server-key.pem",
     ],
 )
-@RunWith(SpringRunner::class)
 class GrpcServerSslBundleIntegrationTest {
     @Autowired
     private lateinit var lifecycle: GrpcServerLifecycle
 
     @Test
-    fun servesTlsUsingTheConfiguredSslBundle(): Unit = runBlocking {
+    suspend fun servesTlsUsingTheConfiguredSslBundle(): Unit {
         assertTrue(lifecycle.isRunning)
         val certificate = assertNotNull(javaClass.getResourceAsStream("/certs/server-cert.pem"))
             .bufferedReader()

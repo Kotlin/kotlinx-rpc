@@ -4,16 +4,18 @@
 
 package kotlinx.rpc.grpc.server.spring.boot4
 
-import kotlinx.coroutines.runBlocking
 import kotlinx.rpc.grpc.client.GrpcClient
 import kotlinx.rpc.grpc.server.spring7.GrpcServerLifecycle
 import kotlinx.rpc.grpc.test.GreeterService
 import kotlinx.rpc.grpc.test.HelloReply
 import kotlinx.rpc.grpc.test.HelloRequest
 import kotlinx.rpc.withService
-import org.springframework.boot.autoconfigure.AutoConfigurations
+import org.junit.jupiter.api.Test
+import org.springframework.boot.WebApplicationType
+import org.springframework.boot.autoconfigure.ImportAutoConfiguration
 import org.springframework.boot.autoconfigure.ssl.SslAutoConfiguration
-import org.springframework.boot.test.context.runner.ApplicationContextRunner
+import org.springframework.boot.builder.SpringApplicationBuilder
+import org.springframework.context.ConfigurableApplicationContext
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import java.nio.file.Files
@@ -24,33 +26,24 @@ import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 import java.security.spec.PKCS8EncodedKeySpec
 import java.util.Base64
-import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.seconds
 
 class GrpcServerSslCustomizerTest {
-    private val contextRunner: ApplicationContextRunner = ApplicationContextRunner()
-        .withConfiguration(
-            AutoConfigurations.of(SslAutoConfiguration::class.java, GrpcServerAutoConfiguration::class.java)
-        )
-        .withUserConfiguration(GrpcServerSslTestConfiguration::class.java)
-
     private val certificate: String by lazy { readResource("/certs/server-cert.pem") }
     private val privateKey: String by lazy { readResource("/certs/server-key.pem") }
 
     @Test
-    fun mutualTlsRequiresAndAcceptsClientCertificate(): Unit {
-        contextRunner.withPropertyValues(*pemBundleProperties(clientAuth = "REQUIRE", trustStore = true).toTypedArray())
-            .run { context ->
-                assertNull(context.startupFailure)
-                val port = context.getBean(GrpcServerLifecycle::class.java).port
+    suspend fun mutualTlsRequiresAndAcceptsClientCertificate(): Unit {
+        startContext(pemBundleProperties(clientAuth = "REQUIRE", trustStore = true)).use { context ->
+            val port = context.getBean(GrpcServerLifecycle::class.java).port
 
-                assertTrue(call(port, withClientCertificate = false).isFailure)
-                assertEquals("Hello, TLS", call(port, withClientCertificate = true).getOrThrow())
-            }
+            assertTrue(call(port, withClientCertificate = false).isFailure)
+            assertEquals("Hello, TLS", call(port, withClientCertificate = true).getOrThrow())
+        }
     }
 
     @Test
@@ -62,19 +55,17 @@ class GrpcServerSslCustomizerTest {
             listOf("kotlinx.rpc.grpc.server.port=70000"),
             listOf("kotlinx.rpc.grpc.server.port=0", "kotlinx.rpc.grpc.server.shutdown-grace-period=-1s"),
         ).forEach { properties ->
-            contextRunner.withPropertyValues(*properties.toTypedArray()).run { context ->
-                assertNotNull(context.startupFailure)
-            }
+            assertFailsWith<Exception> { startContext(properties) }
         }
     }
 
     @Test
-    fun servesTlsWithPkcs12AndJksBundles(): Unit {
+    suspend fun servesTlsWithPkcs12AndJksBundles(): Unit {
         val stores = listOf(
             Triple("PKCS12", "secret", "secret"),
             Triple("JKS", "storepass", "keypass"),
         )
-        stores.forEach { (type, storePassword, keyPassword) ->
+        for ((type, storePassword, keyPassword) in stores) {
             val store = createKeyStore(type, storePassword, keyPassword)
             try {
                 val properties = listOf(
@@ -85,8 +76,7 @@ class GrpcServerSslCustomizerTest {
                     "spring.ssl.bundle.jks.grpc-server.keystore.type=$type",
                     "spring.ssl.bundle.jks.grpc-server.key.password=$keyPassword",
                 )
-                contextRunner.withPropertyValues(*properties.toTypedArray()).run { context ->
-                    assertNull(context.startupFailure)
+                startContext(properties).use { context ->
                     assertEquals(
                         "Hello, TLS",
                         call(context.getBean(GrpcServerLifecycle::class.java).port, withClientCertificate = false)
@@ -109,6 +99,12 @@ class GrpcServerSslCustomizerTest {
             add("spring.ssl.bundle.pem.grpc-server.truststore.certificate=classpath:certs/server-cert.pem")
         }
     }
+
+    private fun startContext(properties: List<String> = emptyList()): ConfigurableApplicationContext =
+        SpringApplicationBuilder(GrpcServerSslTestConfiguration::class.java)
+            .web(WebApplicationType.NONE)
+            .properties(*properties.toTypedArray())
+            .run()
 
     private fun createKeyStore(type: String, storePassword: String, keyPassword: String): Path {
         val store = KeyStore.getInstance(type)
@@ -140,7 +136,7 @@ class GrpcServerSslCustomizerTest {
     private fun readResource(path: String): String =
         assertNotNull(javaClass.getResourceAsStream(path)).bufferedReader().use { it.readText() }
 
-    private fun call(port: Int, withClientCertificate: Boolean): Result<String> = runBlocking {
+    private suspend fun call(port: Int, withClientCertificate: Boolean): Result<String> {
         val client = GrpcClient("localhost", port) {
             credentials = tls {
                 trustManager(certificate)
@@ -149,7 +145,7 @@ class GrpcServerSslCustomizerTest {
                 }
             }
         }
-        try {
+        return try {
             runCatching {
                 client.withService<GreeterService>().sayHello(HelloRequest { name = "TLS" }).message
             }
@@ -161,6 +157,7 @@ class GrpcServerSslCustomizerTest {
 }
 
 @Configuration(proxyBeanMethods = false)
+@ImportAutoConfiguration(SslAutoConfiguration::class, GrpcServerAutoConfiguration::class)
 class GrpcServerSslTestConfiguration {
     @Bean
     fun greeter(): GreeterService = object : GreeterService {
