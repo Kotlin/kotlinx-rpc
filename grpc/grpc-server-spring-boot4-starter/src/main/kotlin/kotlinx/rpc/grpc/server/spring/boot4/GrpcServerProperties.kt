@@ -62,7 +62,8 @@ public class GrpcServerProperties {
     public class Ssl {
         /**
          * The name of a Spring Boot SSL bundle. The default is null, so the server uses plaintext.
-         * The server rejects a bundle that sets `options.ciphers` or `options.enabled-protocols`.
+         * The server rejects a bundle that sets `options.ciphers`, `options.enabled-protocols`, or a non-default
+         * `protocol`.
          */
         public var bundle: String? = null
 

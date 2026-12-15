@@ -74,6 +74,16 @@ class GrpcServerSslCustomizerTest {
     }
 
     @Test
+    fun bundleWithNonDefaultProtocolFailsStartup(): Unit {
+        listOf("TLSv1.33", "TLSv1.3").forEach { protocol ->
+            val exception = assertFailsWith<Exception> {
+                startContext(pemBundleProperties() + "spring.ssl.bundle.pem.grpc-server.protocol=$protocol").close()
+            }
+            assertTrue(exception.causes().any { it is GrpcServerConfigurationException }, protocol)
+        }
+    }
+
+    @Test
     suspend fun servesTlsWithPkcs12AndJksBundles(): Unit {
         val stores = listOf(
             Triple("PKCS12", "secret", "secret"),
@@ -100,6 +110,17 @@ class GrpcServerSslCustomizerTest {
             } finally {
                 Files.deleteIfExists(store)
             }
+        }
+    }
+
+    @Test
+    suspend fun servesTlsWithExplicitDefaultProtocol(): Unit {
+        val properties = pemBundleProperties() + "spring.ssl.bundle.pem.grpc-server.protocol=TLS"
+        startContext(properties).use { context ->
+            assertEquals(
+                "Hello, TLS",
+                call(context.getBean(GrpcServerLifecycle::class.java).port, withClientCertificate = false).getOrThrow(),
+            )
         }
     }
 

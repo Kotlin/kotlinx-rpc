@@ -90,6 +90,12 @@ internal class GrpcServerSslCustomizer(
                     "but the gRPC server can't apply them. Remove these options from the bundle."
             )
         }
+        if (!bundle.protocol.equals(SslBundle.DEFAULT_PROTOCOL, ignoreCase = true)) {
+            throw GrpcServerConfigurationException(
+                "SSL bundle '$bundleName' sets the unsupported protocol '${bundle.protocol}'. " +
+                    "Set `protocol` to `${SslBundle.DEFAULT_PROTOCOL}`."
+            )
+        }
         builder.configuration {
             credentials = bundle.toGrpcCredentials(properties.ssl.clientAuth)
         }

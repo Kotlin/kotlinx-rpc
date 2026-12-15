@@ -63,7 +63,7 @@ public class GrpcServerLifecycle(
         val thread = Thread({
             runBlocking {
                 val serverContext = currentCoroutineContext()
-                try {
+                val failure = try {
                     withContext(Dispatchers.Default) {
                         serverDefinition().serve(signal) { server ->
                             val startupFinished = withContext(serverContext.minusKey(Job)) {
@@ -74,36 +74,37 @@ public class GrpcServerLifecycle(
                             }
                         }
                     }
-                    if (!started.isCompleted) {
-                        started.completeExceptionally(
-                            GrpcServerStartupException(
-                                "The gRPC server received a stop request before its startup finished, " +
-                                    "so it didn't start."
-                            )
-                        )
-                    }
+                    null
                 } catch (cause: Throwable) {
-                    val starting = started.completeExceptionally(cause)
-                    if (!starting && cause !is CancellationException) {
-                        logger.error("The gRPC server stopped unexpectedly after startup.", cause)
-                    }
-                } finally {
-                    val wasRunning: Boolean
-                    val callbacks = synchronized(lock) {
-                        wasRunning = running
-                        running = false
-                        boundPort = -1
-                        if (shutdownSignal === signal) {
-                            shutdownSignal = null
-                            serverThread = null
-                        }
-                        stopCallbacks.toList().also { stopCallbacks.clear() }
-                    }
-                    if (wasRunning) {
-                        logger.info("The gRPC server stopped.")
-                    }
-                    callbacks.forEach { it.run() }
+                    cause
                 }
+                val startupFailure = if (started.isCompleted) {
+                    null
+                } else {
+                    failure ?: GrpcServerStartupException(
+                        "The gRPC server received a stop request before its startup finished, " +
+                            "so it didn't start."
+                    )
+                }
+                val wasRunning: Boolean
+                val callbacks = synchronized(lock) {
+                    wasRunning = running
+                    running = false
+                    boundPort = -1
+                    if (shutdownSignal === signal) {
+                        shutdownSignal = null
+                        serverThread = null
+                    }
+                    stopCallbacks.toList().also { stopCallbacks.clear() }
+                }
+                val startupFailed = startupFailure?.let { started.completeExceptionally(it) } ?: false
+                if (failure != null && !startupFailed && failure !is CancellationException) {
+                    logger.error("The gRPC server stopped unexpectedly after startup.", failure)
+                }
+                if (wasRunning) {
+                    logger.info("The gRPC server stopped.")
+                }
+                callbacks.forEach { it.run() }
             }
         }, "kotlinx-rpc-grpc-server").apply {
             isDaemon = false

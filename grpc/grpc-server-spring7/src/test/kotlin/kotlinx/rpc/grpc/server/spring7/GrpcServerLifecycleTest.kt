@@ -6,6 +6,7 @@ package kotlinx.rpc.grpc.server.spring7
 
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 import io.grpc.Status
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -266,6 +267,35 @@ class GrpcServerLifecycleTest {
     }
 
     @Test
+    @Timeout(30)
+    fun canRestartAfterStopDuringStartupFailure(): Unit {
+        val stopOnFirstStartup = AtomicBoolean(true)
+        lateinit var lifecycle: GrpcServerLifecycle
+        lifecycle = GrpcServerLifecycle(
+            DefaultListableBeanFactory(),
+            listOf(
+                GrpcServerCustomizer { builder ->
+                    builder.configuration { port = 0 }
+                    if (stopOnFirstStartup.compareAndSet(true, false)) {
+                        lifecycle.stop(Runnable { })
+                    }
+                },
+            ),
+            ApplicationEventPublisher { },
+        )
+
+        assertFailsWith<GrpcServerStartupException> { lifecycle.start() }
+
+        try {
+            lifecycle.start()
+            assertTrue(lifecycle.isRunning)
+            assertTrue(lifecycle.port in 1..65535)
+        } finally {
+            lifecycle.stop()
+        }
+    }
+
+    @Test
     fun bindFailureFailsContextStartup(): Unit {
         val firstContext = createContext(GreeterConfiguration::class.java, 0)
         val port = firstContext.getBean(GrpcServerLifecycle::class.java).port
@@ -275,6 +305,30 @@ class GrpcServerLifecycleTest {
             assertTrue(exception.causes().any { it is java.io.IOException })
         } finally {
             secondContext.close()
+            firstContext.close()
+        }
+    }
+
+    @Test
+    @Timeout(30)
+    fun canRestartAfterBindFailure(): Unit {
+        val firstContext = createContext(GreeterConfiguration::class.java, 0)
+        val port = firstContext.getBean(GrpcServerLifecycle::class.java).port
+        val lifecycle = GrpcServerLifecycle(
+            DefaultListableBeanFactory(),
+            listOf(GrpcServerCustomizer { builder -> builder.configuration { this.port = port } }),
+            ApplicationEventPublisher { },
+        )
+        try {
+            val exception = assertFailsWith<Exception> { lifecycle.start() }
+            assertTrue(exception.causes().any { it is java.io.IOException })
+
+            firstContext.close()
+            lifecycle.start()
+            assertTrue(lifecycle.isRunning)
+            assertEquals(port, lifecycle.port)
+        } finally {
+            lifecycle.stop()
             firstContext.close()
         }
     }
