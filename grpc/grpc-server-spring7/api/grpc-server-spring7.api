@@ -30,3 +30,7 @@ public final class kotlinx/rpc/grpc/server/spring7/GrpcServerStartedEvent : org/
 	public final fun getPort ()I
 }
 
+public final class kotlinx/rpc/grpc/server/spring7/GrpcServerStartupException : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
