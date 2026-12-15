@@ -13,7 +13,7 @@ import org.springframework.context.annotation.Import
 
 /**
  * Enables a gRPC server in a Spring application context. The server finds beans that implement a `@Grpc` interface.
- * A client stub bean counts as a service and conflicts with a bean that implements the same interface.
+ * Spring doesn't register client stub beans as server services.
  */
 @Target(AnnotationTarget.CLASS)
 @Retention(AnnotationRetention.RUNTIME)

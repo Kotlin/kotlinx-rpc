@@ -6,22 +6,30 @@ package kotlinx.rpc.grpc.server.spring7
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import kotlinx.rpc.RpcServer
 import kotlinx.rpc.grpc.annotations.Grpc
 import kotlinx.rpc.grpc.server.GrpcServer
-import kotlinx.rpc.grpc.server.GrpcServerBuilder
 import kotlinx.rpc.grpc.server.GrpcServerShutdownSignal
+import kotlinx.rpc.internal.WithServiceDescriptor
+import kotlinx.rpc.internal.utils.InternalRpcApi
+import org.springframework.aop.framework.AopProxyUtils
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory
 import org.springframework.context.ApplicationEventPublisher
 import org.springframework.context.SmartLifecycle
 import org.springframework.util.ClassUtils
 import kotlin.reflect.KClass
 
-/** Starts and stops a gRPC server in a Spring application context. */
+/**
+ * Starts and stops a gRPC server in a Spring application context. Server call handlers run on [Dispatchers.Default].
+ */
 @IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.API_DESIGN)
 public class GrpcServerLifecycle(
     private val beanFactory: ConfigurableListableBeanFactory,
@@ -49,15 +57,22 @@ public class GrpcServerLifecycle(
         val signal = GrpcServerShutdownSignal()
         val thread = Thread({
             runBlocking {
+                val serverContext = currentCoroutineContext()
                 try {
-                    serverDefinition().serve(signal) { server ->
-                        synchronized(lock) {
-                            boundPort = server.port
-                            running = true
+                    withContext(Dispatchers.Default) {
+                        serverDefinition().serve(signal) { server ->
+                            withContext(serverContext.minusKey(Job)) {
+                                synchronized(lock) {
+                                    boundPort = server.port
+                                    running = true
+                                }
+                                eventPublisher.publishEvent(
+                                    GrpcServerStartedEvent(this@GrpcServerLifecycle, server.port)
+                                )
+                                started.complete(Unit)
+                            }
+                            awaitCancellation()
                         }
-                        eventPublisher.publishEvent(GrpcServerStartedEvent(this@GrpcServerLifecycle, server.port))
-                        started.complete(Unit)
-                        awaitCancellation()
                     }
                 } catch (cause: Throwable) {
                     val starting = started.completeExceptionally(cause)
@@ -143,8 +158,23 @@ public class GrpcServerLifecycle(
 
     private fun serverDefinition() = GrpcServer {
         customizers.forEach { it.customize(this) }
+        val servicesByType = linkedMapOf<Class<*>, GrpcServiceBean>()
+        for (service in discoverGrpcServices(beanFactory)) {
+            val serviceInstance = beanFactory.getBean(service.beanName)
+            val targetClass = AopProxyUtils.ultimateTargetClass(serviceInstance)
+            if (targetClass.isGeneratedGrpcStubFor(service.serviceType)) {
+                continue
+            }
+            val existing = servicesByType.putIfAbsent(service.serviceType, service)
+            if (existing != null) {
+                throw GrpcServerDiscoveryException(
+                    "Beans '${existing.beanName}' and '${service.beanName}' both implement @Grpc service " +
+                        "${service.serviceType.name}. Keep one bean for this service."
+                )
+            }
+        }
         services {
-            discoverGrpcServices(beanFactory).forEach { service ->
+            servicesByType.values.forEach { service ->
                 registerSpringService<DiscoveredGrpcService>(beanFactory, service)
             }
         }
@@ -157,7 +187,7 @@ private interface DiscoveredGrpcService
 internal data class GrpcServiceBean(val serviceType: Class<*>, val beanName: String)
 
 internal fun discoverGrpcServices(beanFactory: ConfigurableListableBeanFactory): List<GrpcServiceBean> {
-    val servicesByType = linkedMapOf<Class<*>, GrpcServiceBean>()
+    val services = mutableListOf<GrpcServiceBean>()
     val beanNames = linkedSetOf<String>().apply {
         addAll(beanFactory.beanDefinitionNames)
         addAll(beanFactory.singletonNames)
@@ -169,17 +199,19 @@ internal fun discoverGrpcServices(beanFactory: ConfigurableListableBeanFactory):
             if (!serviceType.isAnnotationPresent(Grpc::class.java)) {
                 continue
             }
-            val serviceBean = GrpcServiceBean(serviceType, beanName)
-            val existing = servicesByType.putIfAbsent(serviceType, serviceBean)
-            if (existing != null) {
-                throw GrpcServerDiscoveryException(
-                    "Beans '${existing.beanName}' and '$beanName' both implement @Grpc service ${serviceType.name}. " +
-                        "Keep one bean for this service."
-                )
+            if (!userType.isGeneratedGrpcStubFor(serviceType)) {
+                services += GrpcServiceBean(serviceType, beanName)
             }
         }
     }
-    return servicesByType.values.toList()
+    return services
+}
+
+@OptIn(InternalRpcApi::class)
+private fun Class<*>.isGeneratedGrpcStubFor(serviceType: Class<*>): Boolean {
+    val descriptorType = serviceType.getAnnotation(WithServiceDescriptor::class.java)?.stub?.java ?: return false
+    val stubType = descriptorType.enclosingClass ?: return false
+    return stubType.isAssignableFrom(this)
 }
 
 private fun <@Grpc Service : Any> RpcServer.registerSpringService(

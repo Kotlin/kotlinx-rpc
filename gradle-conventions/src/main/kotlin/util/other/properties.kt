@@ -22,6 +22,18 @@ val Project.useProxyRepositories get(): Boolean {
     return (this.extra["useProxyRepositories"] as Boolean)
 }
 
+val Project.jvmRelease: Int
+    get() = (providers.gradleProperty("kotlinx.rpc.jvm.release").orNull
+        ?: moduleGradleProperty("kotlinx.rpc.jvm.release"))?.toInt() ?: 8
+
+private fun Project.moduleGradleProperty(name: String): String? {
+    val propertiesFile = projectDir.resolve("gradle.properties")
+    if (!propertiesFile.isFile) {
+        return null
+    }
+    return Properties().apply { propertiesFile.inputStream().use { load(it) } }.getProperty(name)
+}
+
 fun Project.getSensitiveProperty(name: String?): String? {
     if (name == null) {
         error("Expected not null property 'name' for publication repository config")

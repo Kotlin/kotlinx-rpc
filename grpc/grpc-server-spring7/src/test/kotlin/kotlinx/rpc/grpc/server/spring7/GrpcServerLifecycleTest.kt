@@ -6,7 +6,12 @@ package kotlinx.rpc.grpc.server.spring7
 
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import io.grpc.Status
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.runBlocking
+import kotlinx.rpc.grpc.GrpcStatusException
 import kotlinx.rpc.grpc.client.GrpcClient
 import kotlinx.rpc.grpc.test.GreeterService
 import kotlinx.rpc.grpc.test.HelloReply
@@ -54,6 +59,79 @@ class GrpcServerLifecycleTest {
 
         assertEquals(listOf(GreeterService::class.java), services.map { it.serviceType })
         assertEquals(0, greeterInstances.get())
+    }
+
+    @Test
+    fun blockingHandlersRunConcurrently(): Unit = runBlocking {
+        activeHandlerCount.set(0)
+        maxConcurrentHandlerCount.set(0)
+        val context = createUnrefreshedContext(SingletonGreeterConfiguration::class.java, 0).apply {
+            beanFactory.registerSingleton("greeter", ConcurrentGreeterService())
+            refresh()
+        }
+        try {
+            val client = GrpcClient("127.0.0.1", context.getBean(GrpcServerLifecycle::class.java).port) {
+                credentials = plaintext()
+            }
+            try {
+                val service = client.withService<GreeterService>()
+                val replies = (1..2).map { name ->
+                    async(Dispatchers.IO) { service.sayHello(HelloRequest { this.name = name.toString() }).message }
+                }.awaitAll()
+
+                assertEquals(listOf("Hello, 1", "Hello, 2"), replies)
+                assertTrue(maxConcurrentHandlerCount.get() > 1)
+            } finally {
+                client.shutdownNow()
+                client.awaitTermination(15.seconds)
+            }
+        } finally {
+            context.close()
+        }
+    }
+
+    @Test
+    fun clientStubBeanIsNotServed(): Unit = runBlocking {
+        val upstreamClient = GrpcClient("127.0.0.1", 1) { credentials = plaintext() }
+        val context = createContextWithClientStub(upstreamClient)
+        try {
+            val lifecycle = context.getBean(GrpcServerLifecycle::class.java)
+            val exception = assertFailsWith<GrpcStatusException> { callGreeter(lifecycle.port) }
+            assertEquals(Status.Code.UNIMPLEMENTED, exception.status.code)
+        } finally {
+            context.close()
+            upstreamClient.shutdownNow()
+            upstreamClient.awaitTermination(15.seconds)
+        }
+    }
+
+    @Test
+    fun clientStubBeanDoesNotConflictWithServiceBean(): Unit = runBlocking {
+        val upstreamClient = GrpcClient("127.0.0.1", 1) { credentials = plaintext() }
+        val context = createContextWithClientStub(upstreamClient, TestGreeterService())
+        try {
+            val lifecycle = context.getBean(GrpcServerLifecycle::class.java)
+            assertEquals("Hello, Junie", callGreeter(lifecycle.port))
+        } finally {
+            context.close()
+            upstreamClient.shutdownNow()
+            upstreamClient.awaitTermination(15.seconds)
+        }
+    }
+
+    @Test
+    fun lazyClientStubBeanIsNotServed(): Unit = runBlocking {
+        val upstreamClient = GrpcClient("127.0.0.1", 1) { credentials = plaintext() }
+        val context = createContextWithClientStub(upstreamClient, lazy = true)
+        try {
+            val lifecycle = context.getBean(GrpcServerLifecycle::class.java)
+            val exception = assertFailsWith<GrpcStatusException> { callGreeter(lifecycle.port) }
+            assertEquals(Status.Code.UNIMPLEMENTED, exception.status.code)
+        } finally {
+            context.close()
+            upstreamClient.shutdownNow()
+            upstreamClient.awaitTermination(15.seconds)
+        }
     }
 
     @Test
@@ -152,6 +230,33 @@ class GrpcServerLifecycleTest {
             register(configuration)
         }
 
+    private fun createContextWithClientStub(
+        upstreamClient: GrpcClient,
+        service: GreeterService? = null,
+        lazy: Boolean = false,
+    ): AnnotationConfigApplicationContext = AnnotationConfigApplicationContext().apply {
+        beanFactory.registerSingleton(
+            "grpcServerCustomizer",
+            GrpcServerCustomizer { builder -> builder.configuration { port = 0 } },
+        )
+        if (lazy) {
+            (beanFactory as DefaultListableBeanFactory).registerBeanDefinition(
+                "upstreamStub",
+                RootBeanDefinition(GreeterService::class.java).apply {
+                    isLazyInit = true
+                    setInstanceSupplier { upstreamClient.withService<GreeterService>() }
+                },
+            )
+        } else {
+            beanFactory.registerSingleton("upstreamStub", upstreamClient.withService<GreeterService>())
+        }
+        if (service != null) {
+            beanFactory.registerSingleton("greeter", service)
+        }
+        register(SingletonGreeterConfiguration::class.java)
+        refresh()
+    }
+
     private suspend fun callGreeter(port: Int): String {
         val client = GrpcClient("127.0.0.1", port) { credentials = plaintext() }
         try {
@@ -191,6 +296,22 @@ class DuplicateGreeterConfiguration {
 private class TestGreeterService : GreeterService {
     override suspend fun sayHello(message: HelloRequest): HelloReply =
         HelloReply { this.message = "Hello, ${message.name}" }
+}
+
+private val activeHandlerCount = java.util.concurrent.atomic.AtomicInteger()
+private val maxConcurrentHandlerCount = java.util.concurrent.atomic.AtomicInteger()
+
+private class ConcurrentGreeterService : GreeterService {
+    override suspend fun sayHello(message: HelloRequest): HelloReply {
+        val activeHandlers = activeHandlerCount.incrementAndGet()
+        maxConcurrentHandlerCount.updateAndGet { maxOf(it, activeHandlers) }
+        try {
+            Thread.sleep(500)
+            return HelloReply { this.message = "Hello, ${message.name}" }
+        } finally {
+            activeHandlerCount.decrementAndGet()
+        }
+    }
 }
 
 private fun Throwable.causes(): Sequence<Throwable> = generateSequence(this) { it.cause }

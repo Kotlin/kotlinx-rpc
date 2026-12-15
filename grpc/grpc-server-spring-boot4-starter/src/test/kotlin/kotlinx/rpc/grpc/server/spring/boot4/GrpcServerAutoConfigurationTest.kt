@@ -14,7 +14,6 @@ import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
@@ -27,7 +26,7 @@ class GrpcServerAutoConfigurationTest {
         contextRunner
             .withPropertyValues("kotlinx.rpc.grpc.server.enabled=false")
             .run { context ->
-                assertFalse(context.containsBean("grpcServerLifecycle"))
+                assertTrue(context.getBeansOfType(GrpcServerLifecycle::class.java).isEmpty())
                 assertTrue(context.getBeansOfType(GrpcServerProperties::class.java).isEmpty())
             }
     }
@@ -56,6 +55,10 @@ class GrpcServerAutoConfigurationTest {
                 assertEquals(1_048_576, properties.maxInboundMessageSize)
                 assertTrue(lifecycle.isRunning)
                 assertTrue(lifecycle.port in 1..65535)
+                assertEquals(
+                    "grpcServerLifecycle",
+                    context.getBeanNamesForType(GrpcServerLifecycle::class.java).single(),
+                )
             }
     }
 

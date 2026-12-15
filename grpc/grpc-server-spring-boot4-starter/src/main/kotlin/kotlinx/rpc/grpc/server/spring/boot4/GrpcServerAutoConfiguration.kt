@@ -29,13 +29,13 @@ internal class GrpcServerAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean(GrpcServerPropertiesCustomizer::class)
     @Order(Ordered.HIGHEST_PRECEDENCE)
-    internal fun grpcServerPropertiesCustomizer(properties: GrpcServerProperties): GrpcServerPropertiesCustomizer =
+    fun grpcServerPropertiesCustomizer(properties: GrpcServerProperties): GrpcServerPropertiesCustomizer =
         GrpcServerPropertiesCustomizer(properties)
 
     @Bean
     @ConditionalOnMissingBean(GrpcServerSslCustomizer::class)
     @Order(Ordered.HIGHEST_PRECEDENCE + 1)
-    internal fun grpcServerSslCustomizer(
+    fun grpcServerSslCustomizer(
         properties: GrpcServerProperties,
         sslBundles: ObjectProvider<org.springframework.boot.ssl.SslBundles>,
     ): GrpcServerSslCustomizer = GrpcServerSslCustomizer(properties, sslBundles)
@@ -43,13 +43,13 @@ internal class GrpcServerAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean(GrpcServerInterceptorCustomizer::class)
     @Order(Ordered.HIGHEST_PRECEDENCE + 2)
-    internal fun grpcServerInterceptorCustomizer(
+    fun grpcServerInterceptorCustomizer(
         interceptors: ObjectProvider<GrpcServerInterceptor>,
     ): GrpcServerInterceptorCustomizer = GrpcServerInterceptorCustomizer(interceptors.orderedStream().toList())
 
     @Bean
     @ConditionalOnMissingBean(GrpcServerLifecycle::class)
-    internal fun grpcServerLifecycle(
+    fun grpcServerLifecycle(
         beanFactory: ConfigurableListableBeanFactory,
         customizers: ObjectProvider<GrpcServerCustomizer>,
         eventPublisher: ApplicationEventPublisher,
@@ -57,7 +57,7 @@ internal class GrpcServerAutoConfiguration {
 
     @Bean
     @ConditionalOnMissingBean(GrpcServerPortEnvironmentListener::class)
-    internal fun grpcServerPortEnvironmentListener(
+    fun grpcServerPortEnvironmentListener(
         environment: ConfigurableEnvironment,
     ): GrpcServerPortEnvironmentListener = GrpcServerPortEnvironmentListener(environment)
 }
