@@ -10,8 +10,12 @@ import hello.HelloService
 import io.grpc.Status
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.single
+import kotlinx.coroutines.reactor.ReactorContext
+import kotlinx.coroutines.reactor.awaitSingle
 import kotlinx.coroutines.withContext
 import kotlinx.rpc.grpc.GrpcStatus
 import kotlinx.rpc.grpc.GrpcStatusCode
@@ -41,6 +45,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity
 import org.springframework.security.config.annotation.method.configuration.EnableReactiveMethodSecurity
 import org.springframework.security.core.authority.SimpleGrantedAuthority
+import org.springframework.security.core.context.ReactiveSecurityContextHolder
 import org.springframework.security.core.context.SecurityContextHolder
 import org.springframework.security.oauth2.jwt.Jwt
 import org.springframework.security.oauth2.jwt.JwtDecoder
@@ -48,6 +53,8 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtAut
 import java.lang.reflect.InvocationTargetException
 import java.util.Base64
 import java.util.concurrent.CopyOnWriteArrayList
+import reactor.core.publisher.Mono
+import reactor.util.context.Context
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
@@ -123,7 +130,7 @@ class GrpcServerSecurityIntegrationTest {
         val context = createServer(interceptor, ContextGreeterService())
         try {
             assertEquals("ada", greet(context, basicHeader("ada", "password")))
-            assertEquals("anonymous", greet(context, null))
+            assertEquals("anonymousUser", greet(context, null))
             assertEquals("ada", greet(context, basicHeader("ada", "password")))
         } finally {
             context.close()
@@ -186,6 +193,26 @@ class GrpcServerSecurityIntegrationTest {
     }
 
     @Test
+    suspend fun earlierInterceptorReactorContextReachesTheService(): Unit {
+        val contextInterceptor = object : GrpcServerInterceptor {
+            override fun <Request, Response> GrpcServerCallScope<Request, Response>.intercept(
+                request: Flow<Request>,
+            ): Flow<Response> = flow { emitAll(proceed(request)) }
+                .flowOn(ReactorContext(Context.of("traceId", "trace-123")))
+        }
+        val context = createServer(
+            listOf(contextInterceptor, securityInterceptor { httpBasic() }),
+            BasicServerConfiguration::class.java,
+            ContextAwareGreeterService(),
+        )
+        try {
+            assertEquals("trace-123:ada", greet(context, basicHeader("ada", "password")))
+        } finally {
+            context.close()
+        }
+    }
+
+    @Test
     suspend fun handlerStatusReachesTheClient(): Unit {
         val context = createServer(securityInterceptor { httpBasic() }, FailingGreeterService())
         try {
@@ -204,6 +231,38 @@ class GrpcServerSecurityIntegrationTest {
         try {
             assertEquals("Hello, Junie", greet(context, basicHeader("ada", "password")))
             assertEquals(Status.Code.PERMISSION_DENIED, status(context, basicHeader("guest", "password")))
+        } finally {
+            context.close()
+        }
+    }
+
+    @Test
+    suspend fun methodSecurityAllowsAnAnonymousCallWithPermitAll(): Unit {
+        val context = createServer(
+            interceptor = securityInterceptor {
+                httpBasic()
+                authorizeCalls { authorize(anyCall, permitAll) }
+            },
+            configuration = AnonymousMethodSecurityConfiguration::class.java,
+        )
+        try {
+            assertEquals("Hello, Junie", greet(context, null))
+        } finally {
+            context.close()
+        }
+    }
+
+    @Test
+    suspend fun methodSecurityReportsDeniedAnonymousCallAsUnauthenticated(): Unit {
+        val context = createServer(
+            interceptor = securityInterceptor {
+                httpBasic()
+                authorizeCalls { authorize(anyCall, permitAll) }
+            },
+            configuration = MethodSecurityConfiguration::class.java,
+        )
+        try {
+            assertEquals(Status.Code.UNAUTHENTICATED, status(context, null))
         } finally {
             context.close()
         }
@@ -429,6 +488,14 @@ class ReactiveMethodSecurityConfiguration {
     fun helloService(): HelloService = ReactiveSecuredHelloService()
 }
 
+@Configuration(proxyBeanMethods = false)
+@EnableGrpcServer
+@EnableMethodSecurity
+class AnonymousMethodSecurityConfiguration {
+    @Bean
+    fun greeter(): GreeterService = AnonymousMethodSecuredGreeterService()
+}
+
 private class GreeterServiceImpl : GreeterService {
     override suspend fun sayHello(message: GreeterRequest): HelloReply =
         HelloReply { this.message = "Hello, ${message.name}" }
@@ -446,8 +513,24 @@ private class ContextGreeterService : GreeterService {
     }
 }
 
+private class ContextAwareGreeterService : GreeterService {
+    override suspend fun sayHello(message: GreeterRequest): HelloReply {
+        val traceId = Mono.deferContextual { context -> Mono.just(context.get<String>("traceId")) }.awaitSingle()
+        val principal = ReactiveSecurityContextHolder.getContext()
+            .map { it.authentication?.name ?: "anonymous" }
+            .awaitSingle()
+        return HelloReply { this.message = "$traceId:$principal" }
+    }
+}
+
 private class MethodSecuredGreeterService : GreeterService {
     @PreAuthorize("hasAuthority('ROLE_USER')")
+    override suspend fun sayHello(message: GreeterRequest): HelloReply =
+        HelloReply { this.message = "Hello, ${message.name}" }
+}
+
+private class AnonymousMethodSecuredGreeterService : GreeterService {
+    @PreAuthorize("isAnonymous()")
     override suspend fun sayHello(message: GreeterRequest): HelloReply =
         HelloReply { this.message = "Hello, ${message.name}" }
 }

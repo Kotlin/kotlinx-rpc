@@ -29,7 +29,10 @@ internal class SecurityContextElement(
     companion object Key : CoroutineContext.Key<SecurityContextElement>
 }
 
-internal fun securityContextCoroutineElement(securityContext: SecurityContext): CoroutineContext {
+internal fun securityContextCoroutineElement(
+    securityContext: SecurityContext,
+    coroutineContext: CoroutineContext,
+): CoroutineContext {
     val context = SecurityContextElement(securityContext)
     val reactorElementType = try {
         Class.forName("kotlinx.coroutines.reactor.ReactorContext")
@@ -40,12 +43,28 @@ internal fun securityContextCoroutineElement(securityContext: SecurityContext): 
     return try {
         val monoType = Class.forName("reactor.core.publisher.Mono")
         val reactorContextType = Class.forName("reactor.util.context.Context")
+        val reactorContextViewType = Class.forName("reactor.util.context.ContextView")
         val mono = monoType.getMethod("just", Any::class.java).invoke(null, securityContext)
         val reactiveSecurityContextHolder = Class.forName(
             "org.springframework.security.core.context.ReactiveSecurityContextHolder"
         )
-        val reactorContext = reactiveSecurityContextHolder.getMethod("withSecurityContext", monoType)
+        val securityReactorContext = reactiveSecurityContextHolder.getMethod("withSecurityContext", monoType)
             .invoke(null, mono)
+        val reactorKey = reactorElementType.getField("Key").get(null)
+        val inheritedReactorElement = coroutineContext.fold(null as CoroutineContext.Element?) { existing, element ->
+            if (element.key == reactorKey) {
+                element
+            } else {
+                existing
+            }
+        }
+        val reactorContext = if (inheritedReactorElement == null) {
+            securityReactorContext
+        } else {
+            val inheritedReactorContext = reactorElementType.getMethod("getContext").invoke(inheritedReactorElement)
+            reactorContextType.getMethod("putAll", reactorContextViewType)
+                .invoke(inheritedReactorContext, securityReactorContext)
+        }
         context + (
             reactorElementType.getConstructor(reactorContextType).newInstance(reactorContext) as CoroutineContext
         )

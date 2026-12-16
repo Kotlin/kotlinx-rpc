@@ -4,6 +4,7 @@
 
 package kotlinx.rpc.grpc.server.spring.security7
 
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.emitAll
@@ -46,6 +47,9 @@ import java.util.function.Supplier
  *    `SecurityContextHolder` returns this context on every thread of the call coroutine. When
  *    `kotlinx-coroutines-reactor` is on the classpath, `ReactiveSecurityContextHolder` returns it too.
  *
+ * A call without credentials uses an anonymous authentication named `anonymousUser` with the authority
+ * `ROLE_ANONYMOUS`. This authentication isn't `null`. Check its type or authority to identify an anonymous caller.
+ *
  * So `@PreAuthorize` and the other method security annotations work on a service bean. The application enables them
  * with `@EnableMethodSecurity` or `@EnableReactiveMethodSecurity`.
  *
@@ -86,11 +90,17 @@ public class GrpcServerSecurityInterceptor(
         val call = GrpcSecuredCall(method.getFullMethodName(), requestHeaders)
         var authentication: Authentication? = null
         return flow {
-            authentication = authenticate(call)
-            authorize(call, authentication)
+            val callAuthentication = authenticate(call)
+            authentication = callAuthentication
+            authorize(call, callAuthentication)
 
             val securedCall = flow { emitAll(callScope.proceed(request)) }
-            emitAll(securedCall.flowOn(securityContextCoroutineElement(securityContextOf(authentication))))
+            val coroutineContext = currentCoroutineContext()
+            val securityContextCoroutineContext = securityContextCoroutineElement(
+                securityContextOf(callAuthentication),
+                coroutineContext,
+            )
+            emitAll(securedCall.flowOn(securityContextCoroutineContext))
         }.catch { cause ->
             when (cause) {
                 is AuthenticationException -> {
@@ -118,7 +128,7 @@ public class GrpcServerSecurityInterceptor(
             GrpcStatus(GrpcStatusCode.PERMISSION_DENIED, "Access is denied.")
         }
 
-    private fun authenticate(call: GrpcSecuredCall): Authentication? {
+    private fun authenticate(call: GrpcSecuredCall): Authentication {
         val authorization = authorizationHeader(call)
         var extracted: Authentication? = null
         for (extractor in security.extractors) {
@@ -131,7 +141,7 @@ public class GrpcServerSecurityInterceptor(
             if (authorization != null) {
                 throw BadCredentialsException("The authorization scheme is not supported.")
             }
-            return null
+            return anonymousAuthentication()
         }
         return authenticationManager.authenticate(extracted).also {
             if (!it.isAuthenticated) {
@@ -140,17 +150,16 @@ public class GrpcServerSecurityInterceptor(
         }
     }
 
-    private fun authorize(call: GrpcSecuredCall, authentication: Authentication?): Unit {
+    private fun authorize(call: GrpcSecuredCall, authentication: Authentication): Unit {
         if (!security.hasAuthorizationRules) {
-            if (authentication == null || authentication is AnonymousAuthenticationToken) {
+            if (authentication is AnonymousAuthenticationToken) {
                 throw BadCredentialsException("Authentication is required.")
             }
             return
         }
 
         val rule = security.rules.firstOrNull { it.matches(call) }
-        val principal = authentication ?: anonymousAuthentication()
-        val result: AuthorizationResult? = rule?.authorizationManager?.authorize(Supplier { principal }, call)
+        val result: AuthorizationResult? = rule?.authorizationManager?.authorize(Supplier { authentication }, call)
         if (result?.isGranted != true) {
             throw AccessDeniedException("Access is denied.")
         }
