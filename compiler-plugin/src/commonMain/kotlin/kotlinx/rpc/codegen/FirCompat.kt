@@ -4,8 +4,10 @@
 
 package kotlinx.rpc.codegen
 
+import org.jetbrains.kotlin.KtSourceElement
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.expressions.FirAnnotation
+import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
 import org.jetbrains.kotlin.fir.types.ConeClassLikeType
 import org.jetbrains.kotlin.fir.types.ConeKotlinType
 import org.jetbrains.kotlin.name.ClassId
@@ -27,3 +29,9 @@ internal expect fun FirAnnotation.getBooleanArgumentCompat(name: Name, session: 
 internal expect fun FirAnnotation.getStringArgumentCompat(name: Name, session: FirSession): String?
 
 internal expect fun ConeClassLikeType.fullyExpandedClassIdCompat(session: FirSession): ClassId?
+
+internal expect fun FirRegularClassSymbol.typeFromQualifierPartsCompat(
+    qualifierNames: List<Name>,
+    source: KtSourceElement,
+    session: FirSession,
+): ConeKotlinType?
