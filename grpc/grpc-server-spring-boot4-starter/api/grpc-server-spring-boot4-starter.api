@@ -1,0 +1,40 @@
+public final class kotlinx/rpc/grpc/server/spring/boot4/GrpcServerProperties {
+	public fun <init> ()V
+	public final fun getEnabled ()Z
+	public final fun getKeepAlive ()Lkotlinx/rpc/grpc/server/spring/boot4/GrpcServerProperties$KeepAlive;
+	public final fun getMaxConnectionAge ()Ljava/time/Duration;
+	public final fun getMaxConnectionAgeGrace ()Ljava/time/Duration;
+	public final fun getMaxConnectionIdle ()Ljava/time/Duration;
+	public final fun getMaxInboundMessageSize ()I
+	public final fun getMaxInboundMetadataSize ()I
+	public final fun getPort ()I
+	public final fun getShutdownGracePeriod ()Ljava/time/Duration;
+	public final fun getSsl ()Lkotlinx/rpc/grpc/server/spring/boot4/GrpcServerProperties$Ssl;
+	public final fun setEnabled (Z)V
+	public final fun setKeepAlive (Lkotlinx/rpc/grpc/server/spring/boot4/GrpcServerProperties$KeepAlive;)V
+	public final fun setMaxConnectionAge (Ljava/time/Duration;)V
+	public final fun setMaxConnectionAgeGrace (Ljava/time/Duration;)V
+	public final fun setMaxConnectionIdle (Ljava/time/Duration;)V
+	public final fun setMaxInboundMessageSize (I)V
+	public final fun setMaxInboundMetadataSize (I)V
+	public final fun setPort (I)V
+	public final fun setShutdownGracePeriod (Ljava/time/Duration;)V
+	public final fun setSsl (Lkotlinx/rpc/grpc/server/spring/boot4/GrpcServerProperties$Ssl;)V
+}
+
+public final class kotlinx/rpc/grpc/server/spring/boot4/GrpcServerProperties$KeepAlive {
+	public fun <init> ()V
+	public final fun getTime ()Ljava/time/Duration;
+	public final fun getTimeout ()Ljava/time/Duration;
+	public final fun setTime (Ljava/time/Duration;)V
+	public final fun setTimeout (Ljava/time/Duration;)V
+}
+
+public final class kotlinx/rpc/grpc/server/spring/boot4/GrpcServerProperties$Ssl {
+	public fun <init> ()V
+	public final fun getBundle ()Ljava/lang/String;
+	public final fun getClientAuth ()Lkotlinx/rpc/grpc/server/GrpcTlsClientAuth;
+	public final fun setBundle (Ljava/lang/String;)V
+	public final fun setClientAuth (Lkotlinx/rpc/grpc/server/GrpcTlsClientAuth;)V
+}
+

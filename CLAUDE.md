@@ -40,6 +40,7 @@ A comment is the last resort. Write one only when the code has a behavior that t
 - A module family has a common prefix, and `core` for the shared part: `krpc-core`, `krpc-client`, `krpc-server`.
 - Write filesystem paths for all operating systems: `Path.of("a", "b")`, not `Path.of("a/b")`.
 - To disable a KMP target for a module, set `kotlinx.rpc.exclude.<target>=true` in the `gradle.properties` of the module.
+- Set `kotlinx.rpc.jvm.release` in a module's `gradle.properties` to override the JVM release from `conventions-jvm`.
 
 ## Build and checks
 

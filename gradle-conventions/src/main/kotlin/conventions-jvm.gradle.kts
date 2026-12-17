@@ -13,6 +13,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 import util.apiWatchdogSkip
 import util.configureAbiFilters
 import util.enableAbiValidation
+import util.other.jvmRelease
 import util.other.isPublicModule
 import util.other.libs
 import util.targets.configureJvm
@@ -27,7 +28,7 @@ java {
 }
 
 if (project.name != "gradle-plugin") {
-    configureJavaCompatibility(8)
+    configureJavaCompatibility(jvmRelease)
 
     tasks.named<JavaCompile>("compileTestJava") {
         options.release = 17

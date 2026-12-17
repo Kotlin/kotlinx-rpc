@@ -1,0 +1,41 @@
+public abstract interface annotation class kotlinx/rpc/grpc/server/spring7/EnableGrpcServer : java/lang/annotation/Annotation {
+}
+
+public final class kotlinx/rpc/grpc/server/spring7/GrpcServerConfigurationException : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public abstract interface class kotlinx/rpc/grpc/server/spring7/GrpcServerCoroutineDispatcherProvider {
+	public abstract fun get ()Lkotlinx/coroutines/CoroutineDispatcher;
+}
+
+public abstract interface class kotlinx/rpc/grpc/server/spring7/GrpcServerCustomizer {
+	public abstract fun customize (Lkotlinx/rpc/grpc/server/GrpcServerConfiguration;)V
+}
+
+public final class kotlinx/rpc/grpc/server/spring7/GrpcServerDiscoveryException : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class kotlinx/rpc/grpc/server/spring7/GrpcServerLifecycle : org/springframework/context/SmartLifecycle {
+	public fun <init> (Lorg/springframework/beans/factory/config/ConfigurableListableBeanFactory;Ljava/util/List;Lkotlinx/coroutines/CoroutineDispatcher;Lorg/springframework/context/ApplicationEventPublisher;)V
+	public synthetic fun <init> (Lorg/springframework/beans/factory/config/ConfigurableListableBeanFactory;Ljava/util/List;Lkotlinx/coroutines/CoroutineDispatcher;Lorg/springframework/context/ApplicationEventPublisher;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getPhase ()I
+	public final fun getPort ()I
+	public fun isAutoStartup ()Z
+	public fun isRunning ()Z
+	public fun start ()V
+	public fun stop ()V
+	public fun stop (Ljava/lang/Runnable;)V
+}
+
+public final class kotlinx/rpc/grpc/server/spring7/GrpcServerStartedEvent : org/springframework/context/ApplicationEvent {
+	public fun <init> (Ljava/lang/Object;I)V
+	public final fun getPort ()I
+}
+
+public final class kotlinx/rpc/grpc/server/spring7/GrpcServerStartupException : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;)V
+}
+

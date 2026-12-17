@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package countdown;
+
+option java_multiple_files = true;
+option java_package = "kotlinx.rpc.sample.grpc";
+
+message CountdownRequest {
+  int32 start = 1;
+}
+
+message CountdownReply {
+  int32 value = 1;
+}
+
+service CountdownService {
+  rpc Countdown(CountdownRequest) returns (stream CountdownReply);
+}
