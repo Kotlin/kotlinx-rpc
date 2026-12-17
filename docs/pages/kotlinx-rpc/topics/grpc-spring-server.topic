@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  - Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+  -->
+
+<!DOCTYPE topic
+        SYSTEM "https://resources.jetbrains.com/writerside/1.0/xhtml-entities.dtd">
+<topic xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="https://resources.jetbrains.com/writerside/1.0/topic.v2.xsd"
+       title="Spring Server" id="grpc-spring-server">
+
+    <p>
+        The Spring Boot starter runs a gRPC server in a Spring Boot application.
+        The server starts and stops with the application context.
+        It serves each bean that implements a <code>@Grpc</code> service interface.
+    </p>
+    <p>
+        For a full example, see the
+        <a href="%repo-tree-path%/samples/grpc-spring-boot-app">Spring Boot sample</a>.
+    </p>
+
+    <chapter title="Dependencies" id="grpc-spring-dependencies">
+        <p>
+            Add the starter and the Protobuf runtime to your project:
+        </p>
+        <code-block lang="Kotlin">
+            dependencies {
+                implementation("org.jetbrains.kotlinx:kotlinx-rpc-grpc-server-spring-boot4-starter:&lt;version&gt;")
+                implementation("org.jetbrains.kotlinx:kotlinx-rpc-protobuf:&lt;version&gt;")
+            }
+        </code-block>
+        <p>
+            Version to use:
+        </p>
+        <p>
+            <a href="https://redirector.kotlinlang.org/maven/kxrpc-grpc">
+                <img alt="Latest dev version"
+                     src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fredirector.kotlinlang.org%2Fmaven%2Fkxrpc-grpc%2Forg%2Fjetbrains%2Fkotlinx%2Fkotlinx-rpc-core%2Fmaven-metadata.xml&amp;query=%2F%2Fmetadata%2Fversioning%2Flatest&amp;label=Latest%20dev%20version&amp;color=forest-green&amp;cacheSeconds=60"/>
+            </a>
+        </p>
+        <list>
+            <li>The starter needs Spring Boot 4 and JVM 17 or later.</li>
+            <li>
+                The starter includes the gRPC server and the Netty transport,
+                so the project doesn't need a <code>grpc-netty</code> dependency.
+            </li>
+            <li>
+                The project needs the Gradle plugin and the repositories from the
+                <a href="grpc-configuration.topic">gRPC configuration</a>.
+            </li>
+        </list>
+    </chapter>
+
+    <chapter title="Services" id="grpc-spring-services">
+        <p>
+            Declare the implementation of a <code>@Grpc</code> service interface as a bean:
+        </p>
+        <code-block lang="Kotlin">
+            @Service
+            class GreeterServiceImpl : GreeterService {
+                override suspend fun sayHello(message: HelloRequest): HelloReply =
+                    HelloReply { this.message = "Hello, ${message.name}" }
+            }
+        </code-block>
+        <p>
+            The server finds the bean and serves it. The application doesn't call <code>registerService</code>.
+        </p>
+        <list>
+            <li>
+                The application context can have only one bean for each <code>@Grpc</code> interface.
+                With a second bean for the same interface, the application fails to start
+                with <code>GrpcServerDiscoveryException</code>.
+            </li>
+            <li>
+                The server doesn't serve a bean that is a client of a <code>@Grpc</code> interface,
+                such as the result of <code>withService</code>.
+            </li>
+        </list>
+    </chapter>
+
+    <chapter title="Properties" id="grpc-spring-properties">
+        <p>
+            Configure the server with the <code>kotlinx.rpc.grpc.server</code> properties:
+        </p>
+        <code-block lang="properties">
+            kotlinx.rpc.grpc.server.port=9090
+            kotlinx.rpc.grpc.server.shutdown-grace-period=10s
+        </code-block>
+        <table>
+            <tr>
+                <td>Property</td>
+                <td>Description</td>
+                <td>Default</td>
+            </tr>
+            <tr>
+                <td><code>kotlinx.rpc.grpc.server.enabled</code></td>
+                <td>Whether the application runs the gRPC server.</td>
+                <td><code>true</code></td>
+            </tr>
+            <tr>
+                <td><code>kotlinx.rpc.grpc.server.port</code></td>
+                <td>
+                    The port that the server listens on.
+                    With <code>0</code>, the server listens on an available port.
+                </td>
+                <td><code>50051</code></td>
+            </tr>
+            <tr>
+                <td><code>kotlinx.rpc.grpc.server.shutdown-grace-period</code></td>
+                <td>The time that the server waits for active calls to finish during shutdown.</td>
+                <td><code>30s</code></td>
+            </tr>
+            <tr>
+                <td><code>kotlinx.rpc.grpc.server.max-inbound-message-size</code></td>
+                <td>The maximum size of an inbound message, in bytes.</td>
+                <td><code>4194304</code></td>
+            </tr>
+            <tr>
+                <td><code>kotlinx.rpc.grpc.server.max-inbound-metadata-size</code></td>
+                <td>The maximum size of inbound metadata, in bytes.</td>
+                <td><code>8192</code></td>
+            </tr>
+            <tr>
+                <td><code>kotlinx.rpc.grpc.server.max-connection-idle</code></td>
+                <td>The maximum idle time of a connection.</td>
+                <td>No limit</td>
+            </tr>
+            <tr>
+                <td><code>kotlinx.rpc.grpc.server.max-connection-age</code></td>
+                <td>The maximum age of a connection.</td>
+                <td>No limit</td>
+            </tr>
+            <tr>
+                <td><code>kotlinx.rpc.grpc.server.max-connection-age-grace</code></td>
+                <td>The time that active calls have to finish after a connection reaches its maximum age.</td>
+                <td>No limit</td>
+            </tr>
+            <tr>
+                <td><code>kotlinx.rpc.grpc.server.keep-alive.time</code></td>
+                <td>The time without read activity after which the server sends a keepalive ping.</td>
+                <td>Two hours</td>
+            </tr>
+            <tr>
+                <td><code>kotlinx.rpc.grpc.server.keep-alive.timeout</code></td>
+                <td>The time that the server waits for read activity after a keepalive ping.</td>
+                <td>20 seconds</td>
+            </tr>
+            <tr>
+                <td><code>kotlinx.rpc.grpc.server.ssl.bundle</code></td>
+                <td>The name of the Spring Boot SSL bundle for <a anchor="grpc-spring-tls">TLS</a>.</td>
+                <td>None. The server uses plaintext.</td>
+            </tr>
+            <tr>
+                <td><code>kotlinx.rpc.grpc.server.ssl.client-auth</code></td>
+                <td>
+                    Whether the server requests a client certificate:
+                    <code>NONE</code>, <code>OPTIONAL</code>, or <code>REQUIRE</code>.
+                </td>
+                <td><code>NONE</code></td>
+            </tr>
+        </table>
+        <list>
+            <li>
+                The gRPC server has its own port. It doesn't use the port of the web server
+                (<code>server.port</code>).
+            </li>
+            <li>
+                With an invalid value, or with a port that the server can't bind to,
+                the application fails to start.
+                The <a href="grpc-server.topic" anchor="grpc-server-configuration">server configuration</a>
+                gives the limits of the values.
+            </li>
+        </list>
+    </chapter>
+
+    <chapter title="Port of a running server" id="grpc-spring-port">
+        <p>
+            With <code>kotlinx.rpc.grpc.server.port=0</code>, the server listens on an available port.
+            After the server starts, each of these gives the port:
+        </p>
+        <list>
+            <li><code>local.kotlinx.rpc.grpc.server.port</code>: a property of the Spring <code>Environment</code>.</li>
+            <li><code>GrpcServerLifecycle.port</code>: a property of the <code>GrpcServerLifecycle</code> bean.</li>
+            <li>
+                <code>GrpcServerStartedEvent.port</code>: a property of the application event
+                that the server publishes after it starts.
+            </li>
+        </list>
+        <p>
+            Use an available port in a test:
+        </p>
+        <code-block lang="Kotlin">
+            @SpringBootTest(properties = ["kotlinx.rpc.grpc.server.port=0"])
+            class GreeterServiceTest {
+                @Autowired
+                private lateinit var grpcServer: GrpcServerLifecycle
+
+                @Test
+                fun sayHello(): Unit = runBlocking {
+                    val client = GrpcClient("localhost", grpcServer.port) { credentials = plaintext() }
+                    try {
+                        val reply = client.withService&lt;GreeterService&gt;().sayHello(HelloRequest { name = "Ada" })
+                        assertEquals("Hello, Ada", reply.message)
+                    } finally {
+                        client.shutdownNow()
+                    }
+                }
+            }
+        </code-block>
+    </chapter>
+
+    <chapter title="Interceptors" id="grpc-spring-interceptors">
+        <p>
+            The starter adds each <code>GrpcServerInterceptor</code> bean to the server:
+        </p>
+        <code-block lang="Kotlin">
+            @Component
+            class LoggingInterceptor : GrpcServerInterceptor {
+                private val logger = LoggerFactory.getLogger(LoggingInterceptor::class.java)
+
+                override fun &lt;Request, Response&gt; GrpcServerCallScope&lt;Request, Response&gt;.intercept(
+                    request: Flow&lt;Request&gt;,
+                ): Flow&lt;Response&gt; {
+                    logger.info("Call to ${method.getFullMethodName()}")
+                    return proceed(request)
+                }
+            }
+        </code-block>
+        <p>
+            The <code>@Order</code> annotation of Spring sets the order of the interceptors.
+            The interceptor with the highest precedence receives a call first.
+        </p>
+    </chapter>
+
+    <chapter title="Configuration in code" id="grpc-spring-customizer">
+        <p>
+            For a setting that doesn't have a property, declare a <code>GrpcServerCustomizer</code> bean.
+            The customizer sets the options of the
+            <a href="grpc-server.topic" anchor="grpc-server-configuration">server configuration</a>:
+        </p>
+        <code-block lang="Kotlin">
+            @Bean
+            fun marshallerCustomizer(resolver: GrpcMarshallerResolver): GrpcServerCustomizer =
+                GrpcServerCustomizer {
+                    messageMarshallerResolver = resolver
+                }
+        </code-block>
+        <list>
+            <li>
+                The <code>@Order</code> annotation of Spring sets the order of the customizers.
+            </li>
+            <li>
+                A customizer without <code>@Order</code> runs after the starter applies the properties,
+                so a value from the customizer replaces the value of the property.
+            </li>
+            <li>
+                An interceptor that a customizer without <code>@Order</code> adds with <code>intercept</code>
+                receives a call after the <code>GrpcServerInterceptor</code> beans.
+            </li>
+        </list>
+    </chapter>
+
+    <chapter title="TLS" id="grpc-spring-tls">
+        <p>
+            To serve TLS, configure a
+            <a href="https://docs.spring.io/spring-boot/reference/features/ssl.html">Spring Boot SSL bundle</a>
+            and set its name in <code>kotlinx.rpc.grpc.server.ssl.bundle</code>:
+        </p>
+        <code-block lang="properties">
+            spring.ssl.bundle.pem.grpc-server.keystore.certificate=classpath:certs/server-cert.pem
+            spring.ssl.bundle.pem.grpc-server.keystore.private-key=classpath:certs/server-key.pem
+            kotlinx.rpc.grpc.server.ssl.bundle=grpc-server
+        </code-block>
+        <p>
+            The server accepts PEM bundles and Java keystore bundles (JKS and PKCS12).
+        </p>
+        <p>
+            For mutual TLS, set <code>kotlinx.rpc.grpc.server.ssl.client-auth</code>
+            and add a truststore with the trusted client certificates to the bundle:
+        </p>
+        <code-block lang="properties">
+            spring.ssl.bundle.pem.grpc-server.truststore.certificate=classpath:certs/client-ca.pem
+            kotlinx.rpc.grpc.server.ssl.client-auth=REQUIRE
+        </code-block>
+        <deflist>
+            <def title="NONE">
+                The server doesn't request a client certificate. This is the default.
+            </def>
+            <def title="OPTIONAL">
+                The server requests a client certificate and also accepts a client without one.
+            </def>
+            <def title="REQUIRE">
+                The server rejects a client without a trusted certificate.
+            </def>
+        </deflist>
+        <p>
+            The application fails to start with <code>GrpcServerConfigurationException</code> in these cases:
+        </p>
+        <list>
+            <li>Spring doesn't have a bundle with the name.</li>
+            <li>The bundle doesn't have a private key and a certificate.</li>
+            <li>
+                The bundle sets <code>options.ciphers</code> or <code>options.enabled-protocols</code>.
+                The server can't apply them.
+            </li>
+            <li>The bundle sets <code>protocol</code> to a value other than <code>TLS</code>.</li>
+            <li>
+                <code>client-auth</code> is <code>OPTIONAL</code> or <code>REQUIRE</code>,
+                and the server doesn't have a bundle with a truststore.
+            </li>
+        </list>
+    </chapter>
+
+    <chapter title="Coroutine dispatcher" id="grpc-spring-dispatcher">
+        <p>
+            The server runs the service functions on <code>Dispatchers.Default</code>.
+            To use another dispatcher, declare a <code>GrpcServerCoroutineDispatcherProvider</code> bean.
+            For service functions that block a thread, for example with JDBC calls,
+            use a dispatcher for blocking code:
+        </p>
+        <code-block lang="Kotlin">
+            @Bean
+            fun grpcServerDispatcher(): GrpcServerCoroutineDispatcherProvider =
+                GrpcServerCoroutineDispatcherProvider { Dispatchers.IO }
+        </code-block>
+    </chapter>
+
+    <chapter title="Spring Framework without Spring Boot" id="grpc-spring-framework">
+        <p>
+            For an application that uses Spring Framework 7 without Spring Boot,
+            add the <code>kotlinx-rpc-grpc-server-spring7</code> artifact and the Netty transport:
+        </p>
+        <code-block lang="Kotlin">
+            dependencies {
+                implementation("org.jetbrains.kotlinx:kotlinx-rpc-grpc-server-spring7:&lt;version&gt;")
+                implementation("org.jetbrains.kotlinx:kotlinx-rpc-protobuf:&lt;version&gt;")
+                implementation("io.grpc:grpc-netty:&lt;grpc-java-version&gt;")
+            }
+        </code-block>
+        <p>
+            Then add <code>@EnableGrpcServer</code> to a configuration class:
+        </p>
+        <code-block lang="Kotlin">
+            @Configuration
+            @EnableGrpcServer
+            class GrpcServerConfig {
+                @Bean
+                fun greeter(): GreeterService = GreeterServiceImpl()
+
+                @Bean
+                fun serverCustomizer(): GrpcServerCustomizer = GrpcServerCustomizer {
+                    port = 9090
+                }
+            }
+        </code-block>
+        <p>
+            The server finds the service beans, the <code>GrpcServerCustomizer</code> beans,
+            and the <code>GrpcServerCoroutineDispatcherProvider</code> bean as with the starter.
+            These parts of the starter aren't available:
+        </p>
+        <list>
+            <li>
+                The <code>kotlinx.rpc.grpc.server</code> properties and the SSL bundles.
+                Set the port, the credentials, and the other options in a <code>GrpcServerCustomizer</code> bean.
+            </li>
+            <li>
+                <code>GrpcServerInterceptor</code> beans.
+                Add each interceptor with <code>intercept</code> in a <code>GrpcServerCustomizer</code> bean.
+            </li>
+            <li>
+                The <code>local.kotlinx.rpc.grpc.server.port</code> property.
+                Use <code>GrpcServerLifecycle.port</code> or <code>GrpcServerStartedEvent.port</code>.
+            </li>
+        </list>
+    </chapter>
+</topic>

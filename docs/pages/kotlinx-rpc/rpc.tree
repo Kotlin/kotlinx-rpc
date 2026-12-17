@@ -38,6 +38,7 @@
             <toc-element topic="grpc-client.topic"/>
             <toc-element topic="grpc-server.topic"/>
             <toc-element topic="grpc-ktor-server.topic"/>
+            <toc-element topic="grpc-spring-server.topic"/>
             <toc-element topic="grpc-limitations.topic"/>
             <toc-element topic="grpc-versions.topic"/>
         </toc-element>
