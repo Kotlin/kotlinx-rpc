@@ -11,7 +11,6 @@ import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 /**
  * The factory that creates the stub of an RPC service.
  *
- * The compiler plugin generates one factory for each service interface.
  * The subtype of the factory depends on the functions of the service:
  *
  * | Functions of the service | Subtype |
@@ -19,6 +18,8 @@ import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
  * | Only `suspend` functions | [UnaryResponse] |
  * | Only functions that return a `Flow` | [FlowResponse] |
  * | Both | [EitherResponse] |
+ *
+ * Implemented by: the compiler plugin, in the companion object of each service interface.
  *
  * @param Protocol the protocol of the service.
  * @param Service the service interface.

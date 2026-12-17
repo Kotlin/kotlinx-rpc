@@ -13,7 +13,6 @@ public abstract class kotlinx/rpc/RpcClient {
 	public fun <init> ()V
 	protected abstract fun createStub (Lkotlinx/rpc/RpcServiceStubFactory;J)Lkotlinx/rpc/RpcService;
 	public final fun service (Lkotlin/reflect/KClass;)Lkotlinx/rpc/RpcService;
-	public final fun service (Lkotlin/reflect/KType;)Lkotlinx/rpc/RpcService;
 }
 
 public abstract interface class kotlinx/rpc/RpcFlowResponseCaller {
@@ -32,6 +31,11 @@ public abstract class kotlinx/rpc/RpcServer {
 public abstract interface class kotlinx/rpc/RpcService {
 	public abstract fun getDescriptor ()Lkotlinx/rpc/descriptor/RpcServiceDescriptor;
 	public abstract fun getFactory ()Lkotlinx/rpc/RpcServiceStubFactory;
+}
+
+public final class kotlinx/rpc/RpcServiceKt {
+	public static final fun getDescriptor (Lkotlin/reflect/KClass;)Lkotlinx/rpc/descriptor/RpcServiceDescriptor;
+	public static final fun getFactory (Lkotlin/reflect/KClass;)Lkotlinx/rpc/RpcServiceStubFactory;
 }
 
 public abstract interface class kotlinx/rpc/RpcServiceStubFactory {
@@ -65,8 +69,19 @@ public abstract interface annotation class kotlinx/rpc/annotations/RpcMeta : jav
 	public abstract fun protocolClass ()Ljava/lang/Class;
 }
 
-public abstract interface class kotlinx/rpc/descriptor/RpcCallable {
-	public abstract fun getInvokator ()Lkotlinx/rpc/descriptor/RpcInvokator;
+public abstract interface class kotlinx/rpc/descriptor/RpcInvoker {
+}
+
+public abstract interface class kotlinx/rpc/descriptor/RpcInvoker$FlowResponse : kotlinx/rpc/descriptor/RpcInvoker {
+	public abstract fun call (Lkotlinx/rpc/RpcService;Ljava/util/List;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public abstract interface class kotlinx/rpc/descriptor/RpcInvoker$UnaryResponse : kotlinx/rpc/descriptor/RpcInvoker {
+	public abstract fun call (Lkotlinx/rpc/RpcService;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class kotlinx/rpc/descriptor/RpcMethodDescriptor {
+	public abstract fun getInvoker ()Lkotlinx/rpc/descriptor/RpcInvoker;
 	public abstract fun getName ()Ljava/lang/String;
 	public abstract fun getParameters ()Ljava/util/List;
 	public abstract fun getReturnType ()Lkotlinx/rpc/descriptor/RpcType;
@@ -80,15 +95,16 @@ public abstract interface class kotlinx/rpc/descriptor/RpcParameter {
 }
 
 public abstract interface class kotlinx/rpc/descriptor/RpcServiceDescriptor {
-	public abstract fun getCallable (Ljava/lang/String;)Lkotlinx/rpc/descriptor/RpcCallable;
-	public abstract fun getCallables ()Ljava/util/Map;
 	public abstract fun getFqName ()Ljava/lang/String;
+	public abstract fun getMethods ()Ljava/util/Map;
 	public abstract fun getSimpleName ()Ljava/lang/String;
 }
 
 public final class kotlinx/rpc/descriptor/RpcServiceDescriptorKt {
-	public static final fun serviceDescriptorOf (Lkotlin/reflect/KClass;)Lkotlinx/rpc/descriptor/RpcServiceDescriptor;
-	public static final fun serviceDescriptorOf (Lkotlin/reflect/KType;)Lkotlinx/rpc/descriptor/RpcServiceDescriptor;
+	public static final fun getFlowInvoker (Lkotlinx/rpc/descriptor/RpcMethodDescriptor;)Lkotlinx/rpc/descriptor/RpcInvoker$FlowResponse;
+	public static final fun getUnaryInvoker (Lkotlinx/rpc/descriptor/RpcMethodDescriptor;)Lkotlinx/rpc/descriptor/RpcInvoker$UnaryResponse;
+	public static final fun serviceCompanionOf (Lkotlin/reflect/KClass;)Ljava/lang/Object;
+	public static final fun serviceCompanionOf (Lkotlin/reflect/KType;)Ljava/lang/Object;
 }
 
 public abstract interface class kotlinx/rpc/descriptor/RpcType {

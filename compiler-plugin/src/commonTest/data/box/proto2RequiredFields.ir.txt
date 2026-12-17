@@ -192,7 +192,7 @@ FILE fqName:test.proto2_required_fields fileName:/proto2RequiredFields.kt
                   ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=kotlinx.protobuf.ProtobufException.Companion
                   ARG messageName: CONST String type=kotlin.String value="RequiredMessage"
                   ARG fieldName: CONST String type=kotlin.String value="text"
-  CLASS INTERFACE name:RequiredMessage modality:ABSTRACT visibility:public superTypes:[kotlin.Any; kotlinx.rpc.protobuf.GeneratedProto]
+  CLASS INTERFACE name:RequiredMessage modality:ABSTRACT visibility:public superTypes:[kotlin.Any; kotlinx.rpc.protobuf.GeneratedProto<test.proto2_required_fields.RequiredMessage>]
     annotations:
       GeneratedProtoMessage
       WithProtoDescriptor(descriptor = DESCRIPTOR::class)

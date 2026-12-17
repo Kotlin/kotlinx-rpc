@@ -8,13 +8,14 @@ import kotlinx.rpc.RpcProtocol
 import kotlin.reflect.KClass
 
 /**
- * The meta-annotation of each RPC annotation.
+ * Marks an annotation class as an RPC annotation.
  *
- * The compiler plugin generates the RPC code for each interface that has an RPC annotation.
+ * An RPC annotation marks an interface as an RPC service.
+ * The compiler plugin generates the RPC code for each RPC service.
+ * For example, it adds the supertype [RpcService][kotlinx.rpc.RpcService]`<Protocol, Self>` to the interface,
+ * with [protocolClass] as `Protocol`.
  *
- * @property protocolClass the protocol of the services that have the marked annotation.
- *   The compiler plugin uses it as the `Protocol` type argument of the generated code,
- *   for example in the [kotlinx.rpc.RpcService] supertype of each service.
+ * @property protocolClass the protocol of the services.
  */
 @Target(AnnotationTarget.ANNOTATION_CLASS)
 public annotation class RpcMeta(

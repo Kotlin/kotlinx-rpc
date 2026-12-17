@@ -21,6 +21,6 @@ public actual annotation class WithProtoDescriptor(
 )
 
 @OptIn(ExperimentalAssociatedObjects::class)
-internal actual fun <T : GeneratedProto> findProtoDescriptorOf(kClass: KClass<T>): Any? {
+internal actual fun <T : GeneratedProto<T>> findProtoDescriptorOf(kClass: KClass<T>): Any? {
     return kClass.findAssociatedObject<WithProtoDescriptor>()
 }

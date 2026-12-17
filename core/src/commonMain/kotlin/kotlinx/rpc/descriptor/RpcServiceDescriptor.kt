@@ -5,31 +5,38 @@
 package kotlinx.rpc.descriptor
 
 import kotlinx.coroutines.flow.Flow
+import kotlinx.library.watchdog.IntentionallyOpen
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyExhaustive
 import kotlinx.rpc.RpcProtocol
 import kotlinx.rpc.RpcService
 import kotlinx.rpc.internal.internalRpcError
-import kotlinx.rpc.internal.internalServiceDescriptorOf
+import kotlinx.rpc.internal.internalServiceCompanionOf
 import kotlinx.rpc.internal.rpcInternalKClass
-import kotlinx.rpc.internal.rpcInternalQualifiedClassNameOrNull
 import kotlinx.rpc.internal.utils.DelicateRpcApi
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
-import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlin.reflect.KClass
 import kotlin.reflect.KType
 
 /**
- * Returns the [RpcServiceDescriptor] that the compiler plugin generates for [Service].
+ * Returns the companion object that the compiler plugin generates for [Service].
+ *
+ * By default, the companion object is the [RpcServiceDescriptor] and the [RpcServiceStubFactory][kotlinx.rpc.RpcServiceStubFactory]
+ * of [Service]. Cast the result to the type you need.
  *
  * If the module of [Service] doesn't apply the `org.jetbrains.kotlinx.rpc.plugin` Gradle plugin,
  * the function throws an exception.
  */
 @DelicateRpcApi
-public inline fun <reified Service : RpcService<*, Service>> serviceDescriptorOf(): RpcServiceDescriptor<*, Service> {
-    return serviceDescriptorOf(Service::class)
+public inline fun <reified Service : RpcService<*, Service>> serviceCompanionOf(): Any {
+    return serviceCompanionOf(Service::class)
 }
 
 /**
- * Returns the [RpcServiceDescriptor] that the compiler plugin generates for the service of [kType].
+ * Returns the companion object that the compiler plugin generates for the service of [kType].
+ *
+ * By default, the companion object is the [RpcServiceDescriptor] and the [RpcServiceStubFactory][kotlinx.rpc.RpcServiceStubFactory]
+ * of the service. Cast the result to the type you need.
  *
  * If the module of the service doesn't apply the `org.jetbrains.kotlinx.rpc.plugin` Gradle plugin,
  * the function throws an exception.
@@ -37,12 +44,15 @@ public inline fun <reified Service : RpcService<*, Service>> serviceDescriptorOf
  * @param kType the type of the service interface. Its classifier must be a class.
  */
 @DelicateRpcApi
-public fun <Service : RpcService<*, Service>> serviceDescriptorOf(kType: KType): RpcServiceDescriptor<*, Service> {
-    return serviceDescriptorOf(kType.rpcInternalKClass())
+public fun <Service : RpcService<*, Service>> serviceCompanionOf(kType: KType): Any {
+    return serviceCompanionOf(kType.rpcInternalKClass<Service>())
 }
 
 /**
- * Returns the [RpcServiceDescriptor] that the compiler plugin generates for the service of [kClass].
+ * Returns the companion object that the compiler plugin generates for the service of [kClass].
+ *
+ * By default, the companion object is the [RpcServiceDescriptor] and the [RpcServiceStubFactory][kotlinx.rpc.RpcServiceStubFactory]
+ * of the service. Cast the result to the type you need.
  *
  * If the module of the service doesn't apply the `org.jetbrains.kotlinx.rpc.plugin` Gradle plugin,
  * the function throws an exception.
@@ -50,28 +60,20 @@ public fun <Service : RpcService<*, Service>> serviceDescriptorOf(kType: KType):
  * @param kClass the class of the service interface.
  */
 @DelicateRpcApi
-public fun <Service : RpcService<*, Service>> serviceDescriptorOf(kClass: KClass<Service>): RpcServiceDescriptor<*, Service> {
-    val maybeDescriptor = internalServiceDescriptorOf(kClass)
-        ?: internalRpcError("Unable to find a service descriptor of the $kClass. " +
-                "Check that you have applied the “kotlinx.rpc” plugin to your build module.")
-
-    if (maybeDescriptor is RpcServiceDescriptor<*, *>) {
-        @Suppress("UNCHECKED_CAST")
-        return maybeDescriptor as RpcServiceDescriptor<*, Service>
-    }
-
-    internalRpcError(
-        "Located descriptor object is not of a desired type ${RpcServiceDescriptor::class}, " +
-                "instead found $maybeDescriptor of the class " +
-                (maybeDescriptor::class.rpcInternalQualifiedClassNameOrNull ?: maybeDescriptor::class)
-    )
+public fun <Service : RpcService<*, Service>> serviceCompanionOf(kClass: KClass<Service>): Any {
+    return internalServiceCompanionOf(kClass)
+        ?: internalRpcError(
+            "Unable to find the generated companion of $kClass. " +
+                "Check that the module of the service applies the kotlinx.rpc Gradle plugin."
+        )
 }
 
 /**
  * The descriptor of an RPC service interface and its functions.
  *
- * The compiler plugin generates one descriptor for each service interface.
- * Get it with [serviceDescriptorOf].
+ * Get it with the `descriptor` extension property of the service class: `MyService::class.descriptor`.
+ *
+ * Implemented by: the compiler plugin, in the companion object of each service interface.
  *
  * @param Protocol the protocol of the service.
  * @param Service the service interface.
@@ -83,50 +85,93 @@ public interface RpcServiceDescriptor<Protocol : RpcProtocol, Service : RpcServi
 
     public val fqName: String
 
-    public fun getCallable(name: String): RpcCallable<Protocol, Service>?
-
-    public val callables: Map<String, RpcCallable<Protocol, Service>>
+    public val methods: Map<String, RpcMethodDescriptor<Protocol, Service>>
 }
 
 /**
  * The descriptor of one function of an RPC service.
+ *
+ * Implemented by: kotlinx-rpc.
+ * The compiler plugin uses the implementation in the [RpcServiceDescriptor] that it generates:
+ * one instance for each service function.
  *
  * @param Protocol the protocol of the service.
  * @param Service the service interface.
  */
 @DelicateRpcApi
 @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
-public interface RpcCallable<Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> {
+public interface RpcMethodDescriptor<Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> {
     public val name: String
     public val returnType: RpcType
-    @InternalRpcApi
-    public val invokator: RpcInvokator<Protocol, Service>
+    public val invoker: RpcInvoker<Protocol, Service>
     public val parameters: List<RpcParameter>
 }
 
-@InternalRpcApi
-public val <Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> RpcCallable<Protocol, Service>.unaryInvokator: RpcInvokator.UnaryResponse<Protocol, Service>
-    get() = invokator as RpcInvokator.UnaryResponse<Protocol, Service>
+/**
+ * The [RpcMethodDescriptor.invoker] of a `suspend` service function.
+ */
+@DelicateRpcApi
+public val <Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> RpcMethodDescriptor<Protocol, Service>.unaryInvoker: RpcInvoker.UnaryResponse<Protocol, Service>
+    get() = invoker as RpcInvoker.UnaryResponse<Protocol, Service>
 
-@InternalRpcApi
-public val <Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> RpcCallable<Protocol, Service>.flowInvokator: RpcInvokator.FlowResponse<Protocol, Service>
-    get() = invokator as RpcInvokator.FlowResponse<Protocol, Service>
+/**
+ * The [RpcMethodDescriptor.invoker] of a service function that returns a [Flow].
+ */
+@DelicateRpcApi
+public val <Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> RpcMethodDescriptor<Protocol, Service>.flowInvoker: RpcInvoker.FlowResponse<Protocol, Service>
+    get() = invoker as RpcInvoker.FlowResponse<Protocol, Service>
 
-@InternalRpcApi
-public sealed interface RpcInvokator<Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> {
-    @InternalRpcApi
-    public fun interface UnaryResponse<Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> : RpcInvokator<Protocol, Service> {
+/**
+ * Calls one function of an RPC service on the service implementation of the server.
+ *
+ * The [RpcServer][kotlinx.rpc.RpcServer] of a protocol gets the invoker from [RpcMethodDescriptor.invoker]
+ * and calls it for each request.
+ * The subtype depends on the service function:
+ *
+ * | Service function | Subtype |
+ * |---|---|
+ * | A `suspend` function | [UnaryResponse] |
+ * | A function that returns a [Flow] | [FlowResponse] |
+ *
+ * Implemented by: the compiler plugin, for each service function.
+ *
+ * @param Protocol the protocol of the service.
+ * @param Service the service interface.
+ */
+@DelicateRpcApi
+@IntentionallyExhaustive(reason = ExemptionReason.API_DESIGN)
+public sealed interface RpcInvoker<Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> {
+    /**
+     * The invoker of a `suspend` service function.
+     */
+    @DelicateRpcApi
+    @IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
+    public fun interface UnaryResponse<Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> : RpcInvoker<Protocol, Service> {
+        /**
+         * Calls the service function on [service] and suspends until the function returns.
+         */
         public suspend fun call(service: Service, arguments: List<Any?>): Any?
     }
 
-    @InternalRpcApi
-    public fun interface FlowResponse<Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> : RpcInvokator<Protocol, Service> {
+    /**
+     * The invoker of a service function that returns a [Flow].
+     */
+    @DelicateRpcApi
+    @IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
+    public fun interface FlowResponse<Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> : RpcInvoker<Protocol, Service> {
+        /**
+         * Calls the service function on [service].
+         */
         public fun call(service: Service, arguments: List<Any?>): Flow<Any?>
     }
 }
 
 /**
  * The descriptor of one parameter of an RPC service function.
+ *
+ * Implemented by: kotlinx-rpc.
+ * The compiler plugin uses the implementation in the [RpcServiceDescriptor] that it generates:
+ * one instance for each parameter.
  */
 @DelicateRpcApi
 @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
@@ -145,6 +190,10 @@ public interface RpcParameter {
 
 /**
  * The descriptor of a parameter type or a return type of an RPC service function.
+ *
+ * Implemented by: kotlinx-rpc.
+ * The compiler plugin uses the implementation in the [RpcServiceDescriptor] that it generates:
+ * one instance for each parameter type and return type.
  */
 @DelicateRpcApi
 @SubclassOptInRequired(InternalForSubclassingRpcApi::class)

@@ -97,8 +97,8 @@ internal class RpcIrContext(
         referenceIrBuiltinClassSymbol(ProtoClassId.INTERNAL_PACKAGE, "WithProtoDescriptor")
     }
 
-    val withServiceDescriptor by lazy {
-        referenceRpcIrClassSymbol("WithServiceDescriptor", "internal")
+    val withServiceCompanion by lazy {
+        referenceRpcIrClassSymbol("WithServiceCompanion", "internal")
     }
 
     val rpcServiceDescriptor by lazy {
@@ -106,19 +106,19 @@ internal class RpcIrContext(
     }
 
     val krpcServiceDescriptor by lazy {
-        referenceIrBuiltinClassSymbol("kotlinx.rpc.krpc.descriptor", "KrpcServiceDescriptor")
+        referenceIrBuiltinClassSymbol("kotlinx.rpc.krpc.internal", "KrpcServiceDescriptor")
     }
 
     val krpcCallableSerializers by lazy {
-        referenceIrBuiltinClassSymbol("kotlinx.rpc.krpc.descriptor", "KrpcCallableSerializers")
+        referenceIrBuiltinClassSymbol("kotlinx.rpc.krpc.internal", "KrpcCallableSerializers")
     }
 
     val grpcServiceDescriptor by lazy {
-        referenceIrBuiltinClassSymbol("kotlinx.rpc.grpc.descriptor", "GrpcServiceDescriptor")
+        referenceIrBuiltinClassSymbol("kotlinx.rpc.grpc.internal", "GrpcServiceDescriptor")
     }
 
     val grpcServiceDelegate by lazy {
-        referenceIrBuiltinClassSymbol("kotlinx.rpc.grpc.descriptor", "GrpcServiceDelegate")
+        referenceIrBuiltinClassSymbol("kotlinx.rpc.grpc.internal", "GrpcServiceDelegate")
     }
 
     fun grpcPlatformServiceDescriptor(from: IrFile): IrClassSymbol {
@@ -190,27 +190,27 @@ internal class RpcIrContext(
     }
 
     val rpcTypeDefault by lazy {
-        referenceRpcIrClassSymbol("RpcTypeDefault", "descriptor")
+        referenceRpcIrClassSymbol("RpcTypeDefault", "internal")
     }
 
-    val rpcCallable by lazy {
-        referenceRpcIrClassSymbol("RpcCallable", "descriptor")
+    val rpcMethodDescriptor by lazy {
+        referenceRpcIrClassSymbol("RpcMethodDescriptor", "descriptor")
     }
 
-    val rpcCallableDefault by lazy {
-        referenceRpcIrClassSymbol("RpcCallableDefault", "descriptor")
+    val rpcMethodDescriptorDefault by lazy {
+        referenceRpcIrClassSymbol("RpcMethodDescriptorDefault", "internal")
     }
 
-    private val rpcInvokator by lazy {
-        referenceRpcIrClassSymbol("RpcInvokator", "descriptor")
+    private val rpcInvoker by lazy {
+        referenceRpcIrClassSymbol("RpcInvoker", "descriptor")
     }
 
-    val rpcInvokatorUnaryResponse by lazy {
-        rpcInvokator.subClass("UnaryResponse")
+    val rpcInvokerUnaryResponse by lazy {
+        rpcInvoker.subClass("UnaryResponse")
     }
 
-    val rpcInvokatorFlowResponse by lazy {
-        rpcInvokator.subClass("FlowResponse")
+    val rpcInvokerFlowResponse by lazy {
+        rpcInvoker.subClass("FlowResponse")
     }
 
     val rpcParameter by lazy {
@@ -218,7 +218,7 @@ internal class RpcIrContext(
     }
 
     val rpcParameterDefault by lazy {
-        referenceRpcIrClassSymbol("RpcParameterDefault", "descriptor")
+        referenceRpcIrClassSymbol("RpcParameterDefault", "internal")
     }
 
     fun kSerializer(from: IrFile): IrClassSymbol {
@@ -262,10 +262,6 @@ internal class RpcIrContext(
             namedBuiltinFunction("kotlin.collections", "listOf") {
                 it.owner.regularParameters().singleOrNull()?.isVararg ?: false
             }
-        }
-
-        val mapGet by lazy {
-            irBuiltIns.mapClass.namedFunction("get")
         }
 
         val listGet by lazy {
@@ -334,8 +330,8 @@ internal class RpcIrContext(
             rpcServiceDescriptor.namedProperty("fqName")
         }
 
-        val rpcServiceDescriptorCallables by lazy {
-            rpcServiceDescriptor.namedProperty("callables")
+        val rpcServiceDescriptorMethods by lazy {
+            rpcServiceDescriptor.namedProperty("methods")
         }
 
         val krpcServiceDescriptorSerializers by lazy {

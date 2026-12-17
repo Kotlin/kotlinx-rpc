@@ -32,8 +32,8 @@ import kotlinx.rpc.RpcClient
 import kotlinx.rpc.RpcFlowResponseCaller
 import kotlinx.rpc.RpcServiceStubFactory
 import kotlinx.rpc.RpcUnaryResponseCaller
-import kotlinx.rpc.descriptor.RpcCallable
-import kotlinx.rpc.descriptor.RpcInvokator
+import kotlinx.rpc.descriptor.RpcInvoker
+import kotlinx.rpc.descriptor.RpcMethodDescriptor
 import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlinx.rpc.internal.utils.getOrNull
 import kotlinx.rpc.internal.utils.map.RpcInternalConcurrentHashMap
@@ -45,8 +45,8 @@ import kotlinx.rpc.krpc.client.internal.ClientStreamContext
 import kotlinx.rpc.krpc.client.internal.ClientStreamSerializer
 import kotlinx.rpc.krpc.client.internal.KrpcClientConnector
 import kotlinx.rpc.krpc.client.internal.StreamCall
-import kotlinx.rpc.krpc.descriptor.KrpcCallableSerializers
-import kotlinx.rpc.krpc.descriptor.KrpcServiceDescriptor
+import kotlinx.rpc.krpc.internal.KrpcCallableSerializers
+import kotlinx.rpc.krpc.internal.KrpcServiceDescriptor
 import kotlinx.rpc.krpc.internal.*
 import kotlinx.rpc.krpc.internal.logging.RpcInternalCommonLogger
 import kotlinx.serialization.BinaryFormat
@@ -313,7 +313,7 @@ internal class KrpcClientImpl(
             initializeAndAwaitHandshakeCompletion()
 
             val id = callCounter.incrementAndGet()
-            val callable = call.descriptor.getCallable(call.callableName)
+            val callable = call.descriptor.methods[call.callableName]
                 ?: error("Unexpected callable '${call.callableName}' for ${call.descriptor.fqName} service")
 
             val serializers = (call.descriptor as KrpcServiceDescriptor<*>).serializers[callable.name]
@@ -412,7 +412,7 @@ internal class KrpcClientImpl(
     private suspend fun <T> handleStreamingMessage(
         message: KrpcCallMessage,
         channel: Channel<Result<T>>,
-        callable: RpcCallable<KrpcProtocol, *>,
+        callable: RpcMethodDescriptor<KrpcProtocol, *>,
         serializers: KrpcCallableSerializers?,
     ) {
         when (message) {
@@ -467,7 +467,7 @@ internal class KrpcClientImpl(
     private fun serializeRequest(
         callId: String,
         call: RpcCall<KrpcProtocol, *>,
-        callable: RpcCallable<KrpcProtocol, *>,
+        callable: RpcMethodDescriptor<KrpcProtocol, *>,
         serializers: KrpcCallableSerializers?,
         serialFormat: SerialFormat,
         pluginParams: Map<KrpcPluginKey, String> = emptyMap(),
@@ -624,10 +624,10 @@ internal class KrpcClientImpl(
     }
 
     @Suppress("SameReturnValue")
-    private fun RpcCallable<KrpcProtocol, *>.toMessageCallType(): KrpcCallMessage.CallType {
-        return when (invokator) {
-            is RpcInvokator.FlowResponse -> KrpcCallMessage.CallType.Method
-            is RpcInvokator.UnaryResponse -> KrpcCallMessage.CallType.Method
+    private fun RpcMethodDescriptor<KrpcProtocol, *>.toMessageCallType(): KrpcCallMessage.CallType {
+        return when (invoker) {
+            is RpcInvoker.FlowResponse -> KrpcCallMessage.CallType.Method
+            is RpcInvoker.UnaryResponse -> KrpcCallMessage.CallType.Method
         }
     }
 }

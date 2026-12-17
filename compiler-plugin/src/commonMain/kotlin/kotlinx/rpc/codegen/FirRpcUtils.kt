@@ -53,16 +53,15 @@ import org.jetbrains.kotlin.types.ConstantValueKind
 import kotlin.collections.plus
 import kotlin.collections.set
 
-fun FirAnnotation.protocolType(session: FirSession): ConeClassLikeType {
-    val annotationSymbol =
-        resolvedType.toRegularClassSymbol(session) ?: error("No annotation symbol found for type $resolvedType")
+fun FirAnnotation.protocolType(session: FirSession): ConeClassLikeType? {
+    val annotationSymbol = resolvedType.toRegularClassSymbol(session) ?: return null
 
     val rpcMetaAnnotation = annotationSymbol.resolvedCompilerAnnotationsWithClassIds.firstOrNull {
         it.toAnnotationClassIdSafe(session) == RpcClassId.rpcMetaAnnotation
-    } ?: error("No RPC meta annotation found $annotationSymbol")
+    } ?: return null
 
     val argumentClass = rpcMetaAnnotation.findArgumentByName(RpcNames.RPC_META_PROTOCOL_CLASS) as? FirGetClassCall
-        ?: error("Protocol argument not found in RPC meta annotation $annotationSymbol")
+        ?: return null
 
     @OptIn(UnresolvedExpressionTypeAccess::class)
     val protocolType = when {
@@ -71,7 +70,6 @@ fun FirAnnotation.protocolType(session: FirSession): ConeClassLikeType {
     }
 
     return protocolType as? ConeClassLikeType
-        ?: error("Argument '${RpcNames.RPC_META_PROTOCOL_CLASS}' of the RPC meta annotation $annotationSymbol is not a class literal")
 }
 
 private fun FirRegularClassSymbol.resolveConeTypeFromArgument(argumentClass: FirGetClassCall, session: FirSession): ConeKotlinType? {

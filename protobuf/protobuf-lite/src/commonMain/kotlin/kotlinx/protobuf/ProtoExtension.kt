@@ -17,7 +17,7 @@ import kotlin.reflect.KClass
  * But is used by the protoc plugin to generate extension descriptors.
  */
 @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
-public interface ProtoExtensionDescriptor<T : GeneratedProto, V : Any> {
+public interface ProtoExtensionDescriptor<T : GeneratedProto<T>, V : Any> {
     /** Message type that can be extended by this descriptor. */
     public val messageType: KClass<T>
 
@@ -68,7 +68,7 @@ public class ProtoExtensionRegistry internal constructor() {
     /**
      * Returns all registered extensions for [messageType], keyed by field number.
      */
-    public fun <T : GeneratedProto> getAllExtensionsForMessage(
+    public fun <T : GeneratedProto<T>> getAllExtensionsForMessage(
         messageType: KClass<T>,
     ): Map<Int, ProtoExtensionDescriptor<T, *>> {
         @Suppress ("UNCHECKED_CAST")

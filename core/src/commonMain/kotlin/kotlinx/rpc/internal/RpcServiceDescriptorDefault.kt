@@ -1,21 +1,25 @@
 /*
- * Copyright 2023-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
-package kotlinx.rpc.descriptor
+package kotlinx.rpc.internal
 
 import kotlinx.rpc.RpcProtocol
 import kotlinx.rpc.RpcService
+import kotlinx.rpc.descriptor.RpcInvoker
+import kotlinx.rpc.descriptor.RpcMethodDescriptor
+import kotlinx.rpc.descriptor.RpcParameter
+import kotlinx.rpc.descriptor.RpcType
 import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlin.reflect.KType
 
 @InternalRpcApi
-public class RpcCallableDefault<Protocol: RpcProtocol, Service : RpcService<Protocol, Service>>(
+public class RpcMethodDescriptorDefault<Protocol: RpcProtocol, Service : RpcService<Protocol, Service>>(
     override val name: String,
     override val returnType: RpcType,
-    override val invokator: RpcInvokator<Protocol, Service>,
+    override val invoker: RpcInvoker<Protocol, Service>,
     override val parameters: List<RpcParameter>,
-) : RpcCallable<Protocol, Service>
+) : RpcMethodDescriptor<Protocol, Service>
 
 @InternalRpcApi
 public class RpcParameterDefault(

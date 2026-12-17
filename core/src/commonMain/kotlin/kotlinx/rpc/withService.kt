@@ -4,6 +4,7 @@
 
 package kotlinx.rpc
 
+import kotlinx.rpc.internal.rpcInternalKClass
 import kotlin.reflect.KClass
 import kotlin.reflect.KType
 
@@ -15,7 +16,8 @@ import kotlin.reflect.KType
  * @return instance of the generated service.
  */
 @Deprecated(
-    "Use member function RpcClient.service<T>().",
+    "Use the member function RpcClient.service<T>(). " +
+        "This function will be removed in a later release.",
     ReplaceWith("service<T>()"),
     level = DeprecationLevel.ERROR,
 )
@@ -32,14 +34,15 @@ public inline fun <reified T : RpcService<Protocol, T>, Protocol : RpcProtocol> 
  * @return instance of the generated service.
  */
 @Deprecated(
-    "Use member function RpcClient.service(serviceKType).",
-    ReplaceWith("service(serviceKType)"),
+    "Use the member function RpcClient.service<T>() or RpcClient.service(serviceKClass). " +
+        "This function will be removed in a later release.",
+    ReplaceWith("service<T>()"),
     level = DeprecationLevel.ERROR,
 )
 public fun <T : RpcService<Protocol, T>, Protocol : RpcProtocol> RpcClient<Protocol>.withService(
     serviceKType: KType,
 ): T {
-    return service(serviceKType)
+    return service(serviceKType.rpcInternalKClass())
 }
 
 /**
@@ -51,7 +54,8 @@ public fun <T : RpcService<Protocol, T>, Protocol : RpcProtocol> RpcClient<Proto
  * @return instance of the generated service.
  */
 @Deprecated(
-    "Use member function RpcClient.service(serviceKClass).",
+    "Use the member function RpcClient.service(serviceKClass). " +
+        "This function will be removed in a later release.",
     ReplaceWith("service(serviceKClass)"),
     level = DeprecationLevel.ERROR,
 )

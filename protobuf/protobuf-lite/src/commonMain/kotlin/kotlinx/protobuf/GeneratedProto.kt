@@ -7,7 +7,6 @@ package kotlinx.protobuf
 import kotlinx.rpc.grpc.marshaller.HasGrpcMarshaller
 import kotlinx.rpc.internal.utils.DelicateRpcApi
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
-import kotlinx.rpc.internal.utils.InternalRpcApi
 
 /**
  * The supertype of each message class that the protobuf code generator generates from a `.proto` file.
@@ -16,4 +15,4 @@ import kotlinx.rpc.internal.utils.InternalRpcApi
  */
 @DelicateRpcApi
 @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
-public interface GeneratedProto : HasGrpcMarshaller
+public interface GeneratedProto<T : GeneratedProto<T>> : HasGrpcMarshaller<T>

@@ -21,16 +21,16 @@ public expect annotation class WithProtoDescriptor(
 )
 
 @InternalRpcApi
-public interface ProtoDescriptor<Message: GeneratedProto> {
+public interface ProtoDescriptor<Message: GeneratedProto<Message>> {
     public val fullName: String
 }
 
 @InternalRpcApi
-public inline fun <reified T : GeneratedProto> protoDescriptorOf(): ProtoDescriptor<T> =
+public inline fun <reified T : GeneratedProto<T>> protoDescriptorOf(): ProtoDescriptor<T> =
     protoDescriptorOf(T::class)
 
 @InternalRpcApi
-public fun <T: GeneratedProto> protoDescriptorOf(kType: KType): ProtoDescriptor<T> {
+public fun <T: GeneratedProto<T>> protoDescriptorOf(kType: KType): ProtoDescriptor<T> {
     val classifier = kType.classifier ?: error("Expected denotable type, found $kType")
     val classifierClass = classifier as? KClass<*> ?: error("Expected class type, found $kType")
 
@@ -39,7 +39,7 @@ public fun <T: GeneratedProto> protoDescriptorOf(kType: KType): ProtoDescriptor<
 }
 
 @InternalRpcApi
-public fun <T: GeneratedProto> protoDescriptorOf(clazz: KClass<T>): ProtoDescriptor<T> {
+public fun <T: GeneratedProto<T>> protoDescriptorOf(clazz: KClass<T>): ProtoDescriptor<T> {
     val maybeDescriptor = findProtoDescriptorOf(clazz)
         ?: internalRpcError("Unable to find a proto descriptor of the $clazz. " +
             "Check that you have applied the “kotlinx.rpc” plugin to your build module.")
@@ -52,5 +52,5 @@ public fun <T: GeneratedProto> protoDescriptorOf(clazz: KClass<T>): ProtoDescrip
                 "instead found $maybeDescriptor of the class ${maybeDescriptor::class}")
 }
 
-internal expect fun <T: GeneratedProto> findProtoDescriptorOf(kClass: KClass<T>): Any?
+internal expect fun <T: GeneratedProto<T>> findProtoDescriptorOf(kClass: KClass<T>): Any?
 

@@ -6,7 +6,6 @@ package kotlinx.rpc.codegen.extension
 
 import kotlinx.rpc.codegen.common.RpcClassId
 import kotlinx.rpc.codegen.common.RpcNames
-import org.jetbrains.kotlin.backend.jvm.functionByName
 import org.jetbrains.kotlin.cli.common.messages.MessageCollector
 import org.jetbrains.kotlin.descriptors.DescriptorVisibilities
 import org.jetbrains.kotlin.descriptors.DescriptorVisibility
@@ -55,14 +54,12 @@ import org.jetbrains.kotlin.ir.expressions.impl.IrVarargImpl
 import org.jetbrains.kotlin.ir.expressions.putClassTypeArgument
 import org.jetbrains.kotlin.ir.symbols.IrClassSymbol
 import org.jetbrains.kotlin.ir.symbols.IrPropertySymbol
-import org.jetbrains.kotlin.ir.symbols.IrSimpleFunctionSymbol
 import org.jetbrains.kotlin.ir.symbols.IrTypeParameterSymbol
 import org.jetbrains.kotlin.ir.symbols.IrValueSymbol
 import org.jetbrains.kotlin.ir.types.IrSimpleType
 import org.jetbrains.kotlin.ir.types.IrType
 import org.jetbrains.kotlin.ir.types.classOrNull
 import org.jetbrains.kotlin.ir.types.defaultType
-import org.jetbrains.kotlin.ir.types.makeNullable
 import org.jetbrains.kotlin.ir.types.typeOrFail
 import org.jetbrains.kotlin.ir.types.typeWith
 import org.jetbrains.kotlin.ir.util.companionObject
@@ -96,14 +93,47 @@ internal object Factory {
 }
 
 internal object Descriptor {
-    const val CALLABLES = "callables"
+    const val METHODS = "methods"
 
     // the kotlin class name
     const val FQ_NAME = "fqName"
     const val SIMPLE_NAME = "simpleName"
-    const val GET_CALLABLE = "getCallable"
 }
 
+/**
+ * Generates the RPC code of one service interface into the declarations that FIR adds to it:
+ *
+ * - The stub class `$rpcServiceStub`. It implements the service interface and sends each call to the caller.
+ * - The companion object of the stub class. It is the descriptor and the factory of the service.
+ * - The `@WithServiceCompanion` annotation on the service interface. It points to the companion object.
+ *
+ * ```kotlin
+ * @WithServiceCompanion(MyService.`$rpcServiceStub`.Companion::class)
+ * @MyRpc // has @RpcMeta(MyProtocol::class)
+ * interface MyService : RpcService<MyProtocol, MyService> {
+ *     suspend fun hello(name: String): String
+ *     fun stream(): Flow<String>
+ *
+ *     class `$rpcServiceStub`<T>(private val __rpc_stub_id: Long, private val __rpc_caller: T) : MyService
+ *         where T : RpcUnaryResponseCaller<MyProtocol>, T : RpcFlowResponseCaller<MyProtocol> {
+ *
+ *         override suspend fun hello(name: String): String = __rpc_caller.callWithUnaryResponse(RpcCall(...))
+ *         override fun stream(): Flow<String> = __rpc_caller.callWithFlowResponse(RpcCall(...))
+ *
+ *         companion object :
+ *             RpcServiceDescriptor<MyProtocol, MyService>,
+ *             RpcServiceStubFactory.EitherResponse<MyProtocol, MyService> {
+ *
+ *             override val simpleName = "MyService"
+ *             override val fqName = "my.pkg.MyService"
+ *             override val methods = mapOf(...)
+ *
+ *             override fun <Caller> create(serviceId: Long, caller: Caller): MyService = `$rpcServiceStub`(serviceId, caller)
+ *         }
+ *     }
+ * }
+ * ```
+ */
 internal open class RpcStubGenerator(
     protected val declaration: ServiceDeclaration,
     protected val ctx: RpcIrContext,
@@ -129,9 +159,9 @@ internal open class RpcStubGenerator(
     }
 
     /**
-     * Allows to add additional super type to the descriptor class.
+     * An additional supertype of the companion object, for example the descriptor type of the protocol.
      */
-    protected open fun getAdditionDescriptorSuperType(): IrType? = null
+    protected open fun getAdditionalCompanionObjectSuperType(): IrType? = null
 
     /**
      * Generate additional descriptor content.
@@ -141,7 +171,7 @@ internal open class RpcStubGenerator(
     fun generate() {
         generateStubClass()
 
-        addWithServiceDescriptorAnnotation()
+        addWithServiceCompanionAnnotation()
     }
 
     private fun generateStubClass() {
@@ -201,6 +231,17 @@ internal open class RpcStubGenerator(
         addAnyOverrides(declaration.service)
     }
 
+    /**
+     * Fake overrides of the `descriptor` and `factory` properties in the stub class.
+     * The stub class inherits the getters that [RpcIrServiceProcessor] implements in the service interface.
+     *
+     * ```kotlin
+     * class `$rpcServiceStub`<T>(...) : MyService {
+     *     override val descriptor: RpcServiceDescriptor<MyProtocol, MyService>
+     *     override val factory: RpcServiceStubFactory<MyProtocol, MyService>
+     * }
+     * ```
+     */
     private fun IrClass.addServicePropertyOverrides() {
         setOf(
             RpcNames.SERVICE_DESCRIPTOR_PROPERTY_NAME,
@@ -557,7 +598,7 @@ internal open class RpcStubGenerator(
 
             superTypes = listOfNotNull(
                 ctx.rpcServiceDescriptor.typeWith(protocolType, declaration.serviceType),
-                getAdditionDescriptorSuperType(),
+                getAdditionalCompanionObjectSuperType(),
                 factoryType()?.typeWith(protocolType, declaration.serviceType)
             )
 
@@ -576,15 +617,32 @@ internal open class RpcStubGenerator(
 
         generateFqName()
 
-        generateInvokators()
+        generateInvokers()
 
-        generateCallablesProperty()
-
-        generateGetCallableFunction()
+        generateMethodsProperty()
 
         generateCreateFunction()
     }
 
+    /**
+     * The `create` function of the `RpcServiceStubFactory` subtype that [factoryType] selects.
+     * If the service has no functions, [factoryType] returns `null`, and this function generates nothing.
+     *
+     * For `RpcServiceStubFactory.EitherResponse`:
+     * ```kotlin
+     * override fun <Caller> create(serviceId: Long, caller: Caller): MyService
+     *     where Caller : RpcFlowResponseCaller<MyProtocol>, Caller : RpcUnaryResponseCaller<MyProtocol> {
+     *     return `$rpcServiceStub`<Caller>(serviceId, caller)
+     * }
+     * ```
+     *
+     * For `RpcServiceStubFactory.UnaryResponse` or `RpcServiceStubFactory.FlowResponse`:
+     * ```kotlin
+     * override fun create(serviceId: Long, caller: Rpc(Unary/Flow)ResponseCaller<MyProtocol>): MyService {
+     *     return `$rpcServiceStub`<Rpc(Unary/Flow)ResponseCaller<MyProtocol>>(serviceId, caller)
+     * }
+     * ```
+     */
     private fun IrClass.generateCreateFunction() {
         val overriddenCreate = factoryType()?.getSimpleFunction(Factory.CREATE)?.owner ?: return
 
@@ -665,20 +723,20 @@ internal open class RpcStubGenerator(
         )
     }
 
-    private val invokators = mutableMapOf<String, IrProperty>()
+    private val invokers = mutableMapOf<String, IrProperty>()
 
-    private fun IrClass.generateInvokators() {
+    private fun IrClass.generateInvokers() {
         declaration.methods.forEach { method ->
-            generateInvokator(method)
+            generateInvoker(method)
         }
     }
 
     /**
-     * Generates an invokator (`RpcInvokator`) for this method.
+     * Generates an invoker (`RpcInvoker`) for this method.
      *
      * For suspend methods:
      * ```kotlin
-     * private val <method-name>Invokator = RpcInvokator.UnaryResponse<MyProtocol, MyService> {
+     * private val <method-name>Invoker = RpcInvoker.UnaryResponse<MyProtocol, MyService> {
      *     service: MyService, arguments: List<Any?> ->
      *
      *     service.<method-name>(arguments[0] as<?> <argument-type-1>, ...)
@@ -687,7 +745,7 @@ internal open class RpcStubGenerator(
      *
      * For flow methods:
      * ```kotlin
-     * private val <method-name>Invokator = RpcInvokator.FlowResponse<MyProtocol, MyService> {
+     * private val <method-name>Invoker = RpcInvoker.FlowResponse<MyProtocol, MyService> {
      *     service: MyService, arguments: List<Any?> ->
      *
      *     service.<method-name>(arguments[0] as<?> <argument-type-1>, ...)
@@ -695,26 +753,26 @@ internal open class RpcStubGenerator(
      * ```
      *
      * Difference is:
-     * - for RpcInvokator.UnaryResponse the lambda is `suspend` and returns Any?
-     * - for RpcInvokator.FlowResponse the lambda is not `suspend` and returns Flow<Any?>
+     * - for RpcInvoker.UnaryResponse the lambda is `suspend` and returns Any?
+     * - for RpcInvoker.FlowResponse the lambda is not `suspend` and returns Flow<Any?>
      *
      * Where:
      *  - `<method-name>` - the name of the method
      *  - <argument-type-k> - type of the kth argument
      */
-    private fun IrClass.generateInvokator(method: ServiceDeclaration.Method) {
-        invokators[method.name] = addProperty {
-            name = Name.identifier("${method.name}Invokator")
+    private fun IrClass.generateInvoker(method: ServiceDeclaration.Method) {
+        invokers[method.name] = addProperty {
+            name = Name.identifier("${method.name}Invoker")
             visibility = DescriptorVisibilities.PRIVATE
         }.apply {
             val returnsFlow = !method.function.isSuspend
 
             val propertyType = when {
-                returnsFlow -> ctx.rpcInvokatorFlowResponse.typeWith(
+                returnsFlow -> ctx.rpcInvokerFlowResponse.typeWith(
                     protocolType,
                     declaration.serviceType
                 )
-                else -> ctx.rpcInvokatorUnaryResponse.typeWith(
+                else -> ctx.rpcInvokerUnaryResponse.typeWith(
                     protocolType,
                     declaration.serviceType
                 )
@@ -822,41 +880,39 @@ internal open class RpcStubGenerator(
                 )
             }
 
-            addDefaultGetter(this@generateInvokator, ctx.irBuiltIns) {
+            addDefaultGetter(this@generateInvoker, ctx.irBuiltIns) {
                 visibility = DescriptorVisibilities.PRIVATE
             }
         }
     }
 
-    protected var callables: IrProperty by Delegates.notNull()
-
     /**
-     * Callable names map.
-     * A map that holds an RpcCallable that describes it.
+     * The `methods` property of the descriptor.
+     * It maps the name of each service function to its `RpcMethodDescriptor`.
      *
      * ```kotlin
-     *  override val callables: Map<String, RpcCallable<MyProtocol, MyService>> = mapOf(
-     *      Pair("<callable-name-1>", RpcCallable(...)),
+     *  override val methods: Map<String, RpcMethodDescriptor<MyProtocol, MyService>> = mapOf(
+     *      Pair("<method-name-1>", RpcMethodDescriptorDefault(...)),
      *      ...
-     *      Pair("<callable-name-n>", RpcCallable(...)),
+     *      Pair("<method-name-n>", RpcMethodDescriptorDefault(...)),
      *  )
      *
      *  // when n=0:
-     *  override val callables: Map<String, RpcCallable<MyProtocol, MyService>> = emptyMap()
+     *  override val methods: Map<String, RpcMethodDescriptor<MyProtocol, MyService>> = emptyMap()
      * ```
      *
      * Where:
-     *  - `<callable-name-k>` - the name of the k-th callable in the service
+     *  - `<method-name-k>` - the name of the k-th function of the service
      */
-    private fun IrClass.generateCallablesProperty() {
-        val interfaceProperty = ctx.properties.rpcServiceDescriptorCallables
+    private fun IrClass.generateMethodsProperty() {
+        val interfaceProperty = ctx.properties.rpcServiceDescriptorMethods
 
-        callables = generateMapProperty(
-            propertyName = Descriptor.CALLABLES,
-            values = declaration.methods.memoryOptimizedMap { callable ->
-                stringConst(callable.name) to irRpcCallable(callable)
+        generateMapProperty(
+            propertyName = Descriptor.METHODS,
+            values = declaration.methods.memoryOptimizedMap { method ->
+                stringConst(method.name) to irRpcMethodDescriptor(method)
             },
-            valueType = ctx.rpcCallable.typeWith(
+            valueType = ctx.rpcMethodDescriptor.typeWith(
                 protocolType,
                 declaration.serviceType
             ),
@@ -868,7 +924,7 @@ internal open class RpcStubGenerator(
             visibility = DescriptorVisibilities.PUBLIC
             overriddenSymbols = listOf(interfaceProperty)
 
-            addDefaultGetter(this@generateCallablesProperty, ctx.irBuiltIns) {
+            addDefaultGetter(this@generateMethodsProperty, ctx.irBuiltIns) {
                 visibility = DescriptorVisibilities.PUBLIC
                 overriddenSymbols = listOf(interfaceProperty.owner.getterOrFail.symbol)
             }
@@ -876,13 +932,13 @@ internal open class RpcStubGenerator(
     }
 
     /**
-     * A call to constructor of the RpcCallableDefault.
+     * A call to constructor of the RpcMethodDescriptorDefault.
      *
      * ```kotlin
-     * RpcCallableDefault<MyProtocol, MyService>(
-     *     name = "<callable-name>",
-     *     returnType = RpcCall(typeOf<<callable-return-type>>()),
-     *     invokator = <callable-invokator>,
+     * RpcMethodDescriptorDefault<MyProtocol, MyService>(
+     *     name = "<method-name>",
+     *     returnType = RpcCall(typeOf<<method-return-type>>()),
+     *     invoker = <method-invoker>,
      *     parameters = listOf( // or emptyList()
      *         RpcParameter(
      *             "<method-parameter-name-1>",
@@ -895,33 +951,33 @@ internal open class RpcStubGenerator(
      *```
      *
      * Where:
-     *  - `<callable-name>` - the name of the method (field)
-     *  - `<callable-data-type>` - a method class for a method and `FieldDataObject` for fields
-     *  - `<callable-return-type>` - the return type for the method and the field type for a field.
+     *  - `<method-name>` - the name of the method (field)
+     *  - `<method-data-type>` - a method class for a method and `FieldDataObject` for fields
+     *  - `<method-return-type>` - the return type for the method and the field type for a field.
      *  For a non-suspending flow the return type is its element type
-     *  - `<callable-invokator>` - an invokator, previously generated by [generateInvokators]
+     *  - `<method-invoker>` - an invoker, previously generated by [generateInvokers]
      *  - `<method-parameter-name-k>` - if a method, its k-th parameter name
      *  - `<method-parameter-type-k>` - if a method, its k-th parameter type
      */
-    private fun irRpcCallable(method: ServiceDeclaration.Method): IrExpression {
+    private fun irRpcMethodDescriptor(irRpcMethod: ServiceDeclaration.Method): IrExpression {
         return IrConstructorCallImpl(
             startOffset = UNDEFINED_OFFSET,
             endOffset = UNDEFINED_OFFSET,
-            type = ctx.rpcCallable.typeWith(
+            type = ctx.rpcMethodDescriptor.typeWith(
                 protocolType,
                 declaration.serviceType
             ),
-            symbol = ctx.rpcCallableDefault.constructors.single(),
+            symbol = ctx.rpcMethodDescriptorDefault.constructors.single(),
             typeArgumentsCount = 2,
             constructorTypeArgumentsCount = 0
         ).apply {
             putClassTypeArgument(0, protocolType)
             putClassTypeArgument(1, declaration.serviceType)
 
-            val invokator = invokators[method.name]
-                ?: error("Expected invokator for ${method.name} in ${declaration.service.name}")
+            val invoker = invokers[irRpcMethod.name]
+                ?: error("Expected invoker for ${irRpcMethod.name} in ${declaration.service.name}")
 
-            val parameters = method.arguments.memoryOptimizedMap { parameter ->
+            val parameters = irRpcMethod.arguments.memoryOptimizedMap { parameter ->
                 IrConstructorCallImpl(
                     startOffset = UNDEFINED_OFFSET,
                     endOffset = UNDEFINED_OFFSET,
@@ -944,13 +1000,13 @@ internal open class RpcStubGenerator(
             arguments {
                 values {
                     // name
-                    +stringConst(method.name)
+                    +stringConst(irRpcMethod.name)
 
                     // returnType
-                    +irRpcTypeCall(method.function.returnType.unwrapFlow())
+                    +irRpcTypeCall(irRpcMethod.function.returnType.unwrapFlow())
 
-                    // invokator
-                    +irCallProperty(stubCompanionObject.owner, invokator)
+                    // invoker
+                    +irCallProperty(stubCompanionObject.owner, invoker)
 
                     // parameters
                     +irListOf(ctx.rpcParameter.defaultType, parameters)
@@ -967,31 +1023,11 @@ internal open class RpcStubGenerator(
         return returnType.classOrNull == ctx.flow(from) && !isSuspend
     }
 
-    /**
-     * Accessor function for the `callables` property
-     * Defined in `RpcServiceDescriptor`
-     *
-     * ```kotlin
-     *  final override fun getCallable(name: String): RpcCallable<MyProtocol, MyService>? = callables[name]
-     * ```
-     */
-    private fun IrClass.generateGetCallableFunction() {
-        generateGetFromStringMap(
-            functionName = Descriptor.GET_CALLABLE,
-            resultType = ctx.rpcCallable.typeWith(
-                protocolType,
-                declaration.serviceType,
-            ).makeNullable(),
-            overriddenSymbol = ctx.rpcServiceDescriptor.functionByName(Descriptor.GET_CALLABLE),
-            mapProperty = callables,
-        )
-    }
-
-    private fun addWithServiceDescriptorAnnotation() {
+    private fun addWithServiceCompanionAnnotation() {
         val service = declaration.service
 
         val annotation = irBuilder(ctx.pluginContext, service.symbol)
-            .irAnnotation(ctx.withServiceDescriptor.constructors.single())
+            .irAnnotation(ctx.withServiceCompanion.constructors.single())
             .apply {
                 val companionObjectType = stubCompanionObject.defaultType
                 arguments {
@@ -1224,51 +1260,6 @@ internal open class RpcStubGenerator(
                 addDefaultGetter(this@generateMapProperty, ctx.irBuiltIns) {
                     visibility = DescriptorVisibilities.PRIVATE
                 }
-            }
-        }
-    }
-
-    private fun IrClass.generateGetFromStringMap(
-        functionName: String,
-        resultType: IrType,
-        overriddenSymbol: IrSimpleFunctionSymbol,
-        mapProperty: IrProperty,
-    ) {
-        addFunction {
-            name = Name.identifier(functionName)
-            visibility = DescriptorVisibilities.PUBLIC
-            modality = Modality.FINAL
-            returnType = resultType
-        }.apply {
-            overriddenSymbols = listOf(overriddenSymbol)
-
-            val functionThisReceiver = stubCompanionObjectThisReceiver.copyTo(this@apply, origin = IrDeclarationOrigin.DEFINED).also {
-                addDispatchReceiver(it)
-            }
-
-            val parameter = addValueParameter {
-                name = Name.identifier("name")
-                type = ctx.irBuiltIns.stringType
-            }
-
-            body = irBuilder(ctx.pluginContext, symbol).irBlockBody {
-                +irReturn(
-                    irCall(ctx.functions.mapGet.symbol, resultType).apply {
-                        origin = IrStatementOrigin.GET_ARRAY_ELEMENT
-
-                        arguments {
-                            dispatchReceiver = irCallProperty(
-                                clazz = this@generateGetFromStringMap,
-                                property = mapProperty,
-                                symbol = functionThisReceiver.symbol,
-                            )
-
-                            values {
-                                +irGet(parameter)
-                            }
-                        }
-                    }
-                )
             }
         }
     }

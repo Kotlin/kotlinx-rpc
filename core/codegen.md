@@ -38,9 +38,9 @@ and `RpcFlowResponseCaller<Protocol>` when the service has a function that retur
 | Declaration | Generated code |
 |---|---|
 | `$rpcServiceStub` | Implements the service. Each function passes an `RpcCall` to the caller of the stub. |
-| The companion | Implements `RpcServiceDescriptor<Protocol, MyService>`, with one `RpcCallable` for each function. Also implements the `RpcServiceStubFactory` subtype for the functions of the service: `UnaryResponse`, `FlowResponse`, or `EitherResponse`. |
+| The companion | Implements `RpcServiceDescriptor<Protocol, MyService>`, with one `RpcMethodDescriptor` for each function in `methods`. Also implements the `RpcServiceStubFactory` subtype for the functions of the service: `UnaryResponse`, `FlowResponse`, or `EitherResponse`. |
 | `descriptor`, `factory` | Getters that return the companion |
-| The service interface | Gets the `@WithServiceDescriptor($rpcServiceStub.Companion::class)` annotation |
+| The service interface | Gets the `@WithServiceCompanion($rpcServiceStub.Companion::class)` annotation |
 
 ```kotlin
 class `$rpcServiceStub`<T>(private val __rpc_stub_id: Long, private val __rpc_caller: T) : MyService {
@@ -57,7 +57,7 @@ class `$rpcServiceStub`<T>(private val __rpc_stub_id: Long, private val __rpc_ca
 
 A function that isn't `suspend` and returns a `Flow` calls `__rpc_caller.callWithFlowResponse` (`isNonSuspendingWithFlowReturn()`).
 
-At runtime, `serviceDescriptorOf<MyService>()` returns the companion as the descriptor.
+At runtime, `MyService::class.descriptor` returns the companion as the descriptor, and `MyService::class.factory` returns it as the factory.
 `client.service<MyService>()` makes the stub through the companion as the factory, with the client as the caller.
 
 ## Diagnostics

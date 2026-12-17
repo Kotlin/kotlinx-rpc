@@ -16,8 +16,8 @@ import kotlinx.rpc.krpc.KrpcConfig
 import kotlinx.rpc.krpc.KrpcProtocol
 import kotlinx.rpc.krpc.KrpcService
 import kotlinx.rpc.krpc.KrpcTransport
-import kotlinx.rpc.krpc.descriptor.KrpcServiceDescriptor
-import kotlinx.rpc.krpc.descriptor.krpcDescriptor
+import kotlinx.rpc.krpc.internal.KrpcServiceDescriptor
+import kotlinx.rpc.krpc.internal.krpcDescriptor
 import kotlinx.rpc.krpc.internal.*
 import kotlinx.rpc.krpc.internal.logging.RpcInternalCommonLogger
 import kotlinx.rpc.krpc.server.internal.KrpcServerConnector

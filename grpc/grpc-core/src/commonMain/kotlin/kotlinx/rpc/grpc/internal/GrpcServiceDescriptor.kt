@@ -2,13 +2,13 @@
  * Copyright 2023-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
-package kotlinx.rpc.grpc.descriptor
+package kotlinx.rpc.grpc.internal
 
 import kotlinx.rpc.descriptor.RpcServiceDescriptor
-import kotlinx.rpc.descriptor.serviceDescriptorOf
+import kotlinx.rpc.descriptor.serviceCompanionOf
 import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.GrpcService
-import kotlinx.rpc.grpc.internal.ServiceDescriptor
+import kotlinx.rpc.grpc.descriptor.GrpcMethodDescriptor
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver
 import kotlinx.rpc.internal.internalRpcError
@@ -31,5 +31,5 @@ public class GrpcServiceDelegate(
 @InternalRpcApi
 public val <Service : GrpcService<Service>> KClass<Service>.grpcDescriptor: GrpcServiceDescriptor<Service>
     @Suppress("UNCHECKED_CAST")
-    get() = serviceDescriptorOf(this) as? GrpcServiceDescriptor<Service>
+    get() = serviceCompanionOf(this) as? GrpcServiceDescriptor<Service>
         ?: internalRpcError("Service $this is not a gRPC service")

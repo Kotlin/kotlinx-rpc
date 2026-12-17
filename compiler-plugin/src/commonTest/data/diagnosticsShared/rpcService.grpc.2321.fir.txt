@@ -32,7 +32,7 @@ FILE: rpcService.kt
         }
 
     }
-    @R|kotlinx/rpc/grpc/annotations/Grpc|() public abstract interface MyServiceT<T> : R|kotlin/Any|, R|kotlinx/rpc/RpcService<kotlinx/rpc/grpc/GrpcProtocol, MyServiceT>| {
+    @R|kotlinx/rpc/grpc/annotations/Grpc|() public abstract interface MyServiceT<T> : R|kotlin/Any|, R|kotlinx/rpc/RpcService<kotlinx/rpc/grpc/GrpcProtocol, MyServiceT<T>>| {
         public open override val descriptor: R|kotlinx/rpc/descriptor/RpcServiceDescriptor<kotlinx/rpc/grpc/GrpcProtocol, MyServiceT<T>>|
             public get(): R|kotlinx/rpc/descriptor/RpcServiceDescriptor<kotlinx/rpc/grpc/GrpcProtocol, MyServiceT<T>>|
 
@@ -46,7 +46,7 @@ FILE: rpcService.kt
         }
 
     }
-    @R|kotlinx/rpc/grpc/annotations/Grpc|() public abstract interface MyServiceT2<T, R, A, B> : R|kotlin/Any|, R|kotlinx/rpc/RpcService<kotlinx/rpc/grpc/GrpcProtocol, MyServiceT2>| {
+    @R|kotlinx/rpc/grpc/annotations/Grpc|() public abstract interface MyServiceT2<T, R, A, B> : R|kotlin/Any|, R|kotlinx/rpc/RpcService<kotlinx/rpc/grpc/GrpcProtocol, MyServiceT2<T, R, A, B>>| {
         public open override val descriptor: R|kotlinx/rpc/descriptor/RpcServiceDescriptor<kotlinx/rpc/grpc/GrpcProtocol, MyServiceT2<T, R, A, B>>|
             public get(): R|kotlinx/rpc/descriptor/RpcServiceDescriptor<kotlinx/rpc/grpc/GrpcProtocol, MyServiceT2<T, R, A, B>>|
 

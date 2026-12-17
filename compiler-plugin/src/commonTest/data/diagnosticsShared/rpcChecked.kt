@@ -7,7 +7,9 @@
 @file:OptIn(DelicateRpcApi::class)
 
 // PROTOCOL_IMPORT
-import kotlinx.rpc.descriptor.serviceDescriptorOf
+import kotlinx.rpc.descriptor
+import kotlinx.rpc.descriptor.serviceCompanionOf
+import kotlinx.rpc.factory
 import kotlinx.rpc.internal.utils.DelicateRpcApi
 
 @Protocol
@@ -24,8 +26,14 @@ inline suspend fun <reified T : ProtocolService<T>> ok(client: ProtocolClient, s
     server.registerService<MyService> { MyServiceImpl() }
     server.registerService<T> { impl }
 
-    serviceDescriptorOf<MyService>()
-    serviceDescriptorOf<T>()
+    MyService::class.descriptor
+    T::class.descriptor
+
+    MyService::class.factory
+    T::class.factory
+
+    serviceCompanionOf<MyService>()
+    serviceCompanionOf<T>()
 }
 
 inline suspend fun <reified T : Any> fail(client: ProtocolClient, server: ProtocolServer, impl: T) {
@@ -37,9 +45,9 @@ inline suspend fun <reified T : Any> fail(client: ProtocolClient, server: Protoc
     server.registerService<<!UPPER_BOUND_VIOLATED!>NotAService<!>> <!ARGUMENT_TYPE_MISMATCH!>{ NotAService() }<!>
     server.registerService<<!UPPER_BOUND_VIOLATED!>T<!>> <!ARGUMENT_TYPE_MISMATCH!>{ impl }<!>
 
-    serviceDescriptorOf<<!UPPER_BOUND_VIOLATED!>MyServiceImpl<!>>()
-    serviceDescriptorOf<<!UPPER_BOUND_VIOLATED!>NotAService<!>>()
-    serviceDescriptorOf<<!UPPER_BOUND_VIOLATED!>T<!>>()
+    serviceCompanionOf<<!UPPER_BOUND_VIOLATED!>MyServiceImpl<!>>()
+    serviceCompanionOf<<!UPPER_BOUND_VIOLATED!>NotAService<!>>()
+    serviceCompanionOf<<!UPPER_BOUND_VIOLATED!>T<!>>()
 }
 
 <!WRONG_RPC_ANNOTATION_TARGET!>@Protocol<!>

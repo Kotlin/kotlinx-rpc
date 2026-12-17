@@ -18,7 +18,7 @@ import kotlin.reflect.safeCast
  * Internal runtime descriptor for a protobuf extension field.
  */
 @InternalRpcApi
-public class InternalExtensionDescriptor<T : GeneratedProto, V : Any> private constructor(
+public class InternalExtensionDescriptor<T : GeneratedProto<T>, V : Any> private constructor(
     /** Extendee message type used by [kotlinx.protobuf.ProtoExtensionRegistry] lookup. */
     public override val messageType: KClass<T>,
     /** Runtime value type used for safe casts from erased `Any` slots. */
@@ -61,7 +61,7 @@ public class InternalExtensionDescriptor<T : GeneratedProto, V : Any> private co
 
     @InternalRpcApi
     public companion object {
-        public fun <T : GeneratedProto> bool(
+        public fun <T : GeneratedProto<T>> bool(
             fieldNumber: Int,
             name: String,
             extendee: KClass<T>,
@@ -89,7 +89,7 @@ public class InternalExtensionDescriptor<T : GeneratedProto, V : Any> private co
             },
         )
 
-        public fun <T : GeneratedProto> int32(
+        public fun <T : GeneratedProto<T>> int32(
             fieldNumber: Int,
             name: String,
             extendee: KClass<T>,
@@ -118,7 +118,7 @@ public class InternalExtensionDescriptor<T : GeneratedProto, V : Any> private co
             },
         )
 
-        public fun <T : GeneratedProto> int64(
+        public fun <T : GeneratedProto<T>> int64(
             fieldNumber: Int,
             name: String,
             extendee: KClass<T>,
@@ -147,7 +147,7 @@ public class InternalExtensionDescriptor<T : GeneratedProto, V : Any> private co
             },
         )
 
-        public fun <T : GeneratedProto> uint32(
+        public fun <T : GeneratedProto<T>> uint32(
             fieldNumber: Int,
             name: String,
             extendee: KClass<T>,
@@ -176,7 +176,7 @@ public class InternalExtensionDescriptor<T : GeneratedProto, V : Any> private co
             },
         )
 
-        public fun <T : GeneratedProto> uint64(
+        public fun <T : GeneratedProto<T>> uint64(
             fieldNumber: Int,
             name: String,
             extendee: KClass<T>,
@@ -205,7 +205,7 @@ public class InternalExtensionDescriptor<T : GeneratedProto, V : Any> private co
             },
         )
 
-        public fun <T : GeneratedProto> sint32(
+        public fun <T : GeneratedProto<T>> sint32(
             fieldNumber: Int,
             name: String,
             extendee: KClass<T>,
@@ -234,7 +234,7 @@ public class InternalExtensionDescriptor<T : GeneratedProto, V : Any> private co
             },
         )
 
-        public fun <T : GeneratedProto> sint64(
+        public fun <T : GeneratedProto<T>> sint64(
             fieldNumber: Int,
             name: String,
             extendee: KClass<T>,
@@ -263,7 +263,7 @@ public class InternalExtensionDescriptor<T : GeneratedProto, V : Any> private co
             },
         )
 
-        public fun <T : GeneratedProto> fixed32(
+        public fun <T : GeneratedProto<T>> fixed32(
             fieldNumber: Int,
             name: String,
             extendee: KClass<T>,
@@ -291,7 +291,7 @@ public class InternalExtensionDescriptor<T : GeneratedProto, V : Any> private co
             },
         )
 
-        public fun <T : GeneratedProto> fixed64(
+        public fun <T : GeneratedProto<T>> fixed64(
             fieldNumber: Int,
             name: String,
             extendee: KClass<T>,
@@ -319,7 +319,7 @@ public class InternalExtensionDescriptor<T : GeneratedProto, V : Any> private co
             },
         )
 
-        public fun <T : GeneratedProto> sfixed32(
+        public fun <T : GeneratedProto<T>> sfixed32(
             fieldNumber: Int,
             name: String,
             extendee: KClass<T>,
@@ -347,7 +347,7 @@ public class InternalExtensionDescriptor<T : GeneratedProto, V : Any> private co
             },
         )
 
-        public fun <T : GeneratedProto> sfixed64(
+        public fun <T : GeneratedProto<T>> sfixed64(
             fieldNumber: Int,
             name: String,
             extendee: KClass<T>,
@@ -375,7 +375,7 @@ public class InternalExtensionDescriptor<T : GeneratedProto, V : Any> private co
             },
         )
 
-        public fun <T : GeneratedProto> float(
+        public fun <T : GeneratedProto<T>> float(
             fieldNumber: Int,
             name: String,
             extendee: KClass<T>,
@@ -403,7 +403,7 @@ public class InternalExtensionDescriptor<T : GeneratedProto, V : Any> private co
             },
         )
 
-        public fun <T : GeneratedProto> double(
+        public fun <T : GeneratedProto<T>> double(
             fieldNumber: Int,
             name: String,
             extendee: KClass<T>,
@@ -431,7 +431,7 @@ public class InternalExtensionDescriptor<T : GeneratedProto, V : Any> private co
             },
         )
 
-        public fun <T : GeneratedProto> bytes(
+        public fun <T : GeneratedProto<T>> bytes(
             fieldNumber: Int,
             name: String,
             extendee: KClass<T>,
@@ -453,7 +453,7 @@ public class InternalExtensionDescriptor<T : GeneratedProto, V : Any> private co
             copy = { it as ByteString },
         )
 
-        public fun <T : GeneratedProto> string(
+        public fun <T : GeneratedProto<T>> string(
             fieldNumber: Int,
             name: String,
             extendee: KClass<T>,
@@ -475,7 +475,7 @@ public class InternalExtensionDescriptor<T : GeneratedProto, V : Any> private co
             copy = { it as String },
         )
 
-        public fun <T : GeneratedProto, V : Any> enum(
+        public fun <T : GeneratedProto<T>, V : Any> enum(
             fieldNumber: Int,
             name: String,
             extendee: KClass<T>,
@@ -513,7 +513,7 @@ public class InternalExtensionDescriptor<T : GeneratedProto, V : Any> private co
             },
         )
 
-        public fun <T : GeneratedProto, V : Any> message(
+        public fun <T : GeneratedProto<T>, V : Any> message(
             fieldNumber: Int,
             name: String,
             extendee: KClass<T>,
@@ -558,7 +558,7 @@ public class InternalExtensionDescriptor<T : GeneratedProto, V : Any> private co
             )
         }
 
-        public fun <T : GeneratedProto, V : Any> group(
+        public fun <T : GeneratedProto<T>, V : Any> group(
             fieldNumber: Int,
             name: String,
             extendee: KClass<T>,
@@ -606,7 +606,7 @@ public class InternalExtensionDescriptor<T : GeneratedProto, V : Any> private co
             )
         }
 
-        public fun <T : GeneratedProto, E : Any> repeated(
+        public fun <T : GeneratedProto<T>, E : Any> repeated(
             elementDescriptor: InternalExtensionDescriptor<T, E>,
             defaultValue: () -> List<E> = { emptyList() },
         ): InternalExtensionDescriptor<T, List<E>> {
@@ -647,7 +647,7 @@ public class InternalExtensionDescriptor<T : GeneratedProto, V : Any> private co
             )
         }
 
-        public fun <T : GeneratedProto, E : Any> packedRepeated(
+        public fun <T : GeneratedProto<T>, E : Any> packedRepeated(
             elementDescriptor: InternalExtensionDescriptor<T, E>,
             defaultValue: () -> List<E> = { emptyList() },
         ): InternalExtensionDescriptor<T, List<E>> {
