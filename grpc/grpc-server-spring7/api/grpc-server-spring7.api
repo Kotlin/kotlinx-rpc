@@ -6,8 +6,12 @@ public final class kotlinx/rpc/grpc/server/spring7/GrpcServerConfigurationExcept
 	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 }
 
+public abstract interface class kotlinx/rpc/grpc/server/spring7/GrpcServerCoroutineDispatcherProvider {
+	public abstract fun get ()Lkotlinx/coroutines/CoroutineDispatcher;
+}
+
 public abstract interface class kotlinx/rpc/grpc/server/spring7/GrpcServerCustomizer {
-	public abstract fun customize (Lkotlinx/rpc/grpc/server/GrpcServerBuilder;)V
+	public abstract fun customize (Lkotlinx/rpc/grpc/server/GrpcServerConfiguration;)V
 }
 
 public final class kotlinx/rpc/grpc/server/spring7/GrpcServerDiscoveryException : java/lang/RuntimeException {
@@ -15,7 +19,8 @@ public final class kotlinx/rpc/grpc/server/spring7/GrpcServerDiscoveryException 
 }
 
 public final class kotlinx/rpc/grpc/server/spring7/GrpcServerLifecycle : org/springframework/context/SmartLifecycle {
-	public fun <init> (Lorg/springframework/beans/factory/config/ConfigurableListableBeanFactory;Ljava/util/List;Lorg/springframework/context/ApplicationEventPublisher;)V
+	public fun <init> (Lorg/springframework/beans/factory/config/ConfigurableListableBeanFactory;Ljava/util/List;Lkotlinx/coroutines/CoroutineDispatcher;Lorg/springframework/context/ApplicationEventPublisher;)V
+	public synthetic fun <init> (Lorg/springframework/beans/factory/config/ConfigurableListableBeanFactory;Ljava/util/List;Lkotlinx/coroutines/CoroutineDispatcher;Lorg/springframework/context/ApplicationEventPublisher;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun getPhase ()I
 	public final fun getPort ()I
 	public fun isAutoStartup ()Z
