@@ -44,7 +44,8 @@ internal class GrpcServerSpringConfiguration {
 }
 
 /**
- * Provides the [CoroutineDispatcher] to use for the GrpcServer.
+ * Provides the [CoroutineDispatcher] to use for the GrpcServer. The RPC-Calls are executed on this Dispatcher.
+ * By default [Dispatchers.Default] will be used.
  */
 @IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
 public fun interface GrpcServerCoroutineDispatcherProvider {

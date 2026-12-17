@@ -9,8 +9,7 @@ import kotlinx.library.watchdog.IntentionallyOpen
 import kotlinx.rpc.grpc.server.GrpcServerConfiguration
 
 /**
- * Configures the gRPC server in a Spring application context. Only settings applied through `builder.configuration { }`
- * take effect. Spring ignores services registered through `builder.services { }` and uses the service beans it finds.
+ * Configures the gRPC server in a Spring application context.
  */
 @IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
 public fun interface GrpcServerCustomizer {
