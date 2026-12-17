@@ -5,7 +5,6 @@
 package kotlinx.rpc.internal
 
 import kotlinx.rpc.RpcService
-import kotlinx.rpc.descriptor.RpcServiceDescriptor
 import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlin.reflect.AssociatedObjectKey
 import kotlin.reflect.ExperimentalAssociatedObjects
@@ -16,11 +15,12 @@ import kotlin.reflect.findAssociatedObject
 @AssociatedObjectKey
 @OptIn(ExperimentalAssociatedObjects::class)
 @Target(AnnotationTarget.CLASS)
-public actual annotation class WithServiceDescriptor(
-    actual val stub: KClass<out RpcServiceDescriptor<*,*>>,
+public actual annotation class WithServiceCompanion(
+    actual val companion: KClass<*>,
 )
 
 @OptIn(ExperimentalAssociatedObjects::class)
-internal actual fun <Service: RpcService<*, Service>> internalServiceDescriptorOf(kClass: KClass<Service>): Any? {
-    return kClass.findAssociatedObject<WithServiceDescriptor>()
+@InternalRpcApi
+public actual fun <Service: RpcService<*, Service>> internalServiceCompanionOf(kClass: KClass<Service>): Any? {
+    return kClass.findAssociatedObject<WithServiceCompanion>()
 }

@@ -87,7 +87,7 @@ internal class GrpcStubGenerator(
     // the name of the service based on the proto file (or @Grpc annotation)
     private val serviceFqName: String = if (protoPackage.isNotEmpty()) "$protoPackage.$simpleName" else simpleName
 
-    override fun getAdditionDescriptorSuperType(): IrType {
+    override fun getAdditionalCompanionObjectSuperType(): IrType {
         return ctx.grpcServiceDescriptor.typeWith(declaration.serviceType)
     }
 

@@ -38,7 +38,7 @@ internal class KrpcStubGenerator(
     ctx: RpcIrContext,
     logger: MessageCollector,
 ) : RpcStubGenerator(declaration, ctx, logger) {
-    override fun getAdditionDescriptorSuperType(): IrType {
+    override fun getAdditionalCompanionObjectSuperType(): IrType {
         return ctx.krpcServiceDescriptor.typeWith(declaration.serviceType)
     }
 

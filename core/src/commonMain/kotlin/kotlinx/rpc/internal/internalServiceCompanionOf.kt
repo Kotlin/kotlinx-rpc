@@ -5,14 +5,14 @@
 package kotlinx.rpc.internal
 
 import kotlinx.rpc.RpcService
-import kotlinx.rpc.descriptor.RpcServiceDescriptor
 import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlin.reflect.KClass
 
 @InternalRpcApi
 @Target(AnnotationTarget.CLASS)
-public expect annotation class WithServiceDescriptor(
-    val stub: KClass<out RpcServiceDescriptor<*, *>>,
+public expect annotation class WithServiceCompanion(
+    val companion: KClass<*>,
 )
 
-internal expect fun <Service: RpcService<*, Service>> internalServiceDescriptorOf(kClass: KClass<Service>): Any?
+@InternalRpcApi
+public expect fun <Service: RpcService<*, Service>> internalServiceCompanionOf(kClass: KClass<Service>): Any?

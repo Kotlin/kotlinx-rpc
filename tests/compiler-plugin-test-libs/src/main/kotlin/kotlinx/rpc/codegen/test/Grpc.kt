@@ -6,8 +6,8 @@ package kotlinx.rpc.codegen.test
 
 import io.grpc.MethodDescriptor
 import kotlinx.rpc.grpc.GrpcService
-import kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate
-import kotlinx.rpc.grpc.descriptor.grpcDescriptor
+import kotlinx.rpc.grpc.internal.GrpcServiceDelegate
+import kotlinx.rpc.grpc.internal.grpcDescriptor
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig

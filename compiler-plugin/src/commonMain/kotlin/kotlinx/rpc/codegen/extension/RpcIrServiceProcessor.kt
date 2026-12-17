@@ -53,11 +53,25 @@ internal class RpcIrServiceProcessor(
 
     private fun processService(service: IrClass, context: RpcIrContext, stubGenerator: StubGeneratorFactory) {
         val declaration = RpcDeclarationScanner.scanServiceDeclaration(service, logger)
-        service.implementCompanionGetters(declaration, context)
+        service.implementServicePropertyGetters(declaration, context)
         stubGenerator(declaration, context, logger).generate()
     }
 
-    private fun IrClass.implementCompanionGetters(
+    /**
+     * Implements the `descriptor` and `factory` properties that FIR adds to the service interface.
+     * Both getters return the companion object of the stub class.
+     *
+     * ```kotlin
+     * interface MyService : RpcService<MyProtocol, MyService> {
+     *     override val descriptor: RpcServiceDescriptor<MyProtocol, MyService>
+     *         get() = `$rpcServiceStub`.Companion
+     *
+     *     override val factory: RpcServiceStubFactory<MyProtocol, MyService>
+     *         get() = `$rpcServiceStub`.Companion
+     * }
+     * ```
+     */
+    private fun IrClass.implementServicePropertyGetters(
         declaration: ServiceDeclaration,
         ctx: RpcIrContext,
     ) {

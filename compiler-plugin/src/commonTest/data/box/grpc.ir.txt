@@ -1,7 +1,7 @@
 FILE fqName:<root> fileName:/grpc.kt
   annotations:
     OptIn(markerClass = [ExperimentalRpcApi::class, InternalRpcApi::class] type=kotlin.Array<out kotlin.reflect.KClass<out kotlin.Annotation>> varargElementType=kotlin.reflect.KClass<out kotlin.Annotation>)
-  CLASS CLASS name:Custom modality:FINAL visibility:public superTypes:[kotlin.Any; kotlinx.rpc.grpc.marshaller.HasGrpcMarshaller]
+  CLASS CLASS name:Custom modality:FINAL visibility:public superTypes:[kotlin.Any; kotlinx.rpc.grpc.marshaller.HasGrpcMarshaller<<root>.Custom>]
     annotations:
       WithGrpcMarshaller(marshaller = Companion::class)
     thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:<root>.Custom
@@ -57,7 +57,7 @@ FILE fqName:<root> fileName:/grpc.kt
       VALUE_PARAMETER kind:Regular name:content index:0 type:kotlin.String
       BLOCK_BODY
         DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
-        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:Custom modality:FINAL visibility:public superTypes:[kotlin.Any; kotlinx.rpc.grpc.marshaller.HasGrpcMarshaller]' type=kotlin.Unit
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:Custom modality:FINAL visibility:public superTypes:[kotlin.Any; kotlinx.rpc.grpc.marshaller.HasGrpcMarshaller<<root>.Custom>]' type=kotlin.Unit
     FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
       VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
       VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
@@ -77,7 +77,7 @@ FILE fqName:<root> fileName:/grpc.kt
   CLASS INTERFACE name:BoxService modality:ABSTRACT visibility:public superTypes:[kotlin.Any; kotlinx.rpc.RpcService<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>]
     annotations:
       Grpc(protoPackage = <null>, protoServiceName = <null>)
-      WithServiceDescriptor(stub = Companion::class)
+      WithServiceCompanion(companion = Companion::class)
     thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:<root>.BoxService
     CLASS GENERATED[kotlinx.rpc.codegen.RpcGeneratedStubKey] CLASS name:$rpcServiceStub modality:FINAL visibility:public superTypes:[<root>.BoxService]
       thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:<root>.BoxService.$rpcServiceStub<T of <root>.BoxService.$rpcServiceStub>
@@ -104,7 +104,7 @@ FILE fqName:<root> fileName:/grpc.kt
             RETURN type=kotlin.Nothing from='private final fun <get-__rpc_caller> (): T of <root>.BoxService.$rpcServiceStub declared in <root>.BoxService.$rpcServiceStub'
               GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:__rpc_caller type:T of <root>.BoxService.$rpcServiceStub visibility:private [final]' type=T of <root>.BoxService.$rpcServiceStub origin=null
                 receiver: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub<T of <root>.BoxService.$rpcServiceStub> declared in <root>.BoxService.$rpcServiceStub.<get-__rpc_caller>' type=<root>.BoxService.$rpcServiceStub<T of <root>.BoxService.$rpcServiceStub> origin=null
-      CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>; kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor<<root>.BoxService>; kotlinx.rpc.RpcServiceStubFactory.EitherResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>]
+      CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>; kotlinx.rpc.grpc.internal.GrpcServiceDescriptor<<root>.BoxService>; kotlinx.rpc.RpcServiceStubFactory.EitherResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>]
         thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:<root>.BoxService.$rpcServiceStub.Companion
         PROPERTY name:simpleName visibility:public modality:FINAL [val]
           overridden:
@@ -136,162 +136,162 @@ FILE fqName:<root> fileName:/grpc.kt
               RETURN type=kotlin.Nothing from='public final fun <get-fqName> (): kotlin.String declared in <root>.BoxService.$rpcServiceStub.Companion'
                 GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:fqName type:kotlin.String visibility:private [final]' type=kotlin.String origin=null
                   receiver: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion.<get-fqName>' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
-        PROPERTY name:simpleInvokator visibility:private modality:FINAL [val]
-          FIELD PROPERTY_BACKING_FIELD name:simpleInvokator type:kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]
+        PROPERTY name:simpleInvoker visibility:private modality:FINAL [val]
+          FIELD PROPERTY_BACKING_FIELD name:simpleInvoker type:kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]
             EXPRESSION_BODY
-              TYPE_OP type=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=SAM_CONVERSION typeOperand=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
+              TYPE_OP type=kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=SAM_CONVERSION typeOperand=kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
                 FUN_EXPR type=kotlin.coroutines.SuspendFunction2<<root>.BoxService, kotlin.collections.List<out kotlin.Any?>, kotlin.Any?> origin=LAMBDA
                   FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.Any? [suspend]
                     VALUE_PARAMETER kind:Regular name:service index:0 type:<root>.BoxService
                     VALUE_PARAMETER kind:Regular name:arguments index:1 type:kotlin.collections.List<out kotlin.Any?>
                     BLOCK_BODY
-                      RETURN type=kotlin.Nothing from='local final fun <anonymous> (service: <root>.BoxService, arguments: kotlin.collections.List<out kotlin.Any?>): kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.simpleInvokator'
+                      RETURN type=kotlin.Nothing from='local final fun <anonymous> (service: <root>.BoxService, arguments: kotlin.collections.List<out kotlin.Any?>): kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.simpleInvoker'
                         CALL 'public abstract fun simple (value: kotlin.String): kotlin.String declared in <root>.BoxService' type=kotlin.String origin=null
-                          ARG <this>: GET_VAR 'service: <root>.BoxService declared in <root>.BoxService.$rpcServiceStub.Companion.simpleInvokator.<anonymous>' type=<root>.BoxService origin=null
+                          ARG <this>: GET_VAR 'service: <root>.BoxService declared in <root>.BoxService.$rpcServiceStub.Companion.simpleInvoker.<anonymous>' type=<root>.BoxService origin=null
                           ARG value: TYPE_OP type=kotlin.String origin=CAST typeOperand=kotlin.String
                             CALL 'public abstract fun get (index: kotlin.Int): E of kotlin.collections.List declared in kotlin.collections.List' type=kotlin.Any? origin=GET_ARRAY_ELEMENT
-                              ARG <this>: GET_VAR 'arguments: kotlin.collections.List<out kotlin.Any?> declared in <root>.BoxService.$rpcServiceStub.Companion.simpleInvokator.<anonymous>' type=kotlin.collections.List<out kotlin.Any?> origin=null
+                              ARG <this>: GET_VAR 'arguments: kotlin.collections.List<out kotlin.Any?> declared in <root>.BoxService.$rpcServiceStub.Companion.simpleInvoker.<anonymous>' type=kotlin.collections.List<out kotlin.Any?> origin=null
                               ARG index: CONST Int type=kotlin.Int value=0
-          FUN DEFAULT_PROPERTY_ACCESSOR name:<get-simpleInvokator> visibility:private modality:FINAL returnType:kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
+          FUN DEFAULT_PROPERTY_ACCESSOR name:<get-simpleInvoker> visibility:private modality:FINAL returnType:kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
             VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.BoxService.$rpcServiceStub.Companion
-            correspondingProperty: PROPERTY name:simpleInvokator visibility:private modality:FINAL [val]
+            correspondingProperty: PROPERTY name:simpleInvoker visibility:private modality:FINAL [val]
             BLOCK_BODY
-              RETURN type=kotlin.Nothing from='private final fun <get-simpleInvokator> (): kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion'
-                GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:simpleInvokator type:kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]' type=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
-                  receiver: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion.<get-simpleInvokator>' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
-        PROPERTY name:unitInvokator visibility:private modality:FINAL [val]
-          FIELD PROPERTY_BACKING_FIELD name:unitInvokator type:kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]
+              RETURN type=kotlin.Nothing from='private final fun <get-simpleInvoker> (): kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion'
+                GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:simpleInvoker type:kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]' type=kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
+                  receiver: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion.<get-simpleInvoker>' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
+        PROPERTY name:unitInvoker visibility:private modality:FINAL [val]
+          FIELD PROPERTY_BACKING_FIELD name:unitInvoker type:kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]
             EXPRESSION_BODY
-              TYPE_OP type=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=SAM_CONVERSION typeOperand=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
+              TYPE_OP type=kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=SAM_CONVERSION typeOperand=kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
                 FUN_EXPR type=kotlin.coroutines.SuspendFunction2<<root>.BoxService, kotlin.collections.List<out kotlin.Any?>, kotlin.Any?> origin=LAMBDA
                   FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.Any? [suspend]
                     VALUE_PARAMETER kind:Regular name:service index:0 type:<root>.BoxService
                     VALUE_PARAMETER kind:Regular name:arguments index:1 type:kotlin.collections.List<out kotlin.Any?>
                     BLOCK_BODY
-                      RETURN type=kotlin.Nothing from='local final fun <anonymous> (service: <root>.BoxService, arguments: kotlin.collections.List<out kotlin.Any?>): kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.unitInvokator'
+                      RETURN type=kotlin.Nothing from='local final fun <anonymous> (service: <root>.BoxService, arguments: kotlin.collections.List<out kotlin.Any?>): kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.unitInvoker'
                         CALL 'public abstract fun unit (): kotlin.Unit declared in <root>.BoxService' type=kotlin.Unit origin=null
-                          ARG <this>: GET_VAR 'service: <root>.BoxService declared in <root>.BoxService.$rpcServiceStub.Companion.unitInvokator.<anonymous>' type=<root>.BoxService origin=null
-          FUN DEFAULT_PROPERTY_ACCESSOR name:<get-unitInvokator> visibility:private modality:FINAL returnType:kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
+                          ARG <this>: GET_VAR 'service: <root>.BoxService declared in <root>.BoxService.$rpcServiceStub.Companion.unitInvoker.<anonymous>' type=<root>.BoxService origin=null
+          FUN DEFAULT_PROPERTY_ACCESSOR name:<get-unitInvoker> visibility:private modality:FINAL returnType:kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
             VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.BoxService.$rpcServiceStub.Companion
-            correspondingProperty: PROPERTY name:unitInvokator visibility:private modality:FINAL [val]
+            correspondingProperty: PROPERTY name:unitInvoker visibility:private modality:FINAL [val]
             BLOCK_BODY
-              RETURN type=kotlin.Nothing from='private final fun <get-unitInvokator> (): kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion'
-                GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:unitInvokator type:kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]' type=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
-                  receiver: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion.<get-unitInvokator>' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
-        PROPERTY name:clientStreamInvokator visibility:private modality:FINAL [val]
-          FIELD PROPERTY_BACKING_FIELD name:clientStreamInvokator type:kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]
+              RETURN type=kotlin.Nothing from='private final fun <get-unitInvoker> (): kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion'
+                GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:unitInvoker type:kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]' type=kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
+                  receiver: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion.<get-unitInvoker>' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
+        PROPERTY name:clientStreamInvoker visibility:private modality:FINAL [val]
+          FIELD PROPERTY_BACKING_FIELD name:clientStreamInvoker type:kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]
             EXPRESSION_BODY
-              TYPE_OP type=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=SAM_CONVERSION typeOperand=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
+              TYPE_OP type=kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=SAM_CONVERSION typeOperand=kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
                 FUN_EXPR type=kotlin.coroutines.SuspendFunction2<<root>.BoxService, kotlin.collections.List<out kotlin.Any?>, kotlin.Any?> origin=LAMBDA
                   FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.Any? [suspend]
                     VALUE_PARAMETER kind:Regular name:service index:0 type:<root>.BoxService
                     VALUE_PARAMETER kind:Regular name:arguments index:1 type:kotlin.collections.List<out kotlin.Any?>
                     BLOCK_BODY
-                      RETURN type=kotlin.Nothing from='local final fun <anonymous> (service: <root>.BoxService, arguments: kotlin.collections.List<out kotlin.Any?>): kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.clientStreamInvokator'
+                      RETURN type=kotlin.Nothing from='local final fun <anonymous> (service: <root>.BoxService, arguments: kotlin.collections.List<out kotlin.Any?>): kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.clientStreamInvoker'
                         CALL 'public abstract fun clientStream (flow: kotlinx.coroutines.flow.Flow<kotlin.String>): kotlin.Unit declared in <root>.BoxService' type=kotlin.Unit origin=null
-                          ARG <this>: GET_VAR 'service: <root>.BoxService declared in <root>.BoxService.$rpcServiceStub.Companion.clientStreamInvokator.<anonymous>' type=<root>.BoxService origin=null
+                          ARG <this>: GET_VAR 'service: <root>.BoxService declared in <root>.BoxService.$rpcServiceStub.Companion.clientStreamInvoker.<anonymous>' type=<root>.BoxService origin=null
                           ARG flow: TYPE_OP type=kotlinx.coroutines.flow.Flow<kotlin.String> origin=CAST typeOperand=kotlinx.coroutines.flow.Flow<kotlin.String>
                             CALL 'public abstract fun get (index: kotlin.Int): E of kotlin.collections.List declared in kotlin.collections.List' type=kotlin.Any? origin=GET_ARRAY_ELEMENT
-                              ARG <this>: GET_VAR 'arguments: kotlin.collections.List<out kotlin.Any?> declared in <root>.BoxService.$rpcServiceStub.Companion.clientStreamInvokator.<anonymous>' type=kotlin.collections.List<out kotlin.Any?> origin=null
+                              ARG <this>: GET_VAR 'arguments: kotlin.collections.List<out kotlin.Any?> declared in <root>.BoxService.$rpcServiceStub.Companion.clientStreamInvoker.<anonymous>' type=kotlin.collections.List<out kotlin.Any?> origin=null
                               ARG index: CONST Int type=kotlin.Int value=0
-          FUN DEFAULT_PROPERTY_ACCESSOR name:<get-clientStreamInvokator> visibility:private modality:FINAL returnType:kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
+          FUN DEFAULT_PROPERTY_ACCESSOR name:<get-clientStreamInvoker> visibility:private modality:FINAL returnType:kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
             VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.BoxService.$rpcServiceStub.Companion
-            correspondingProperty: PROPERTY name:clientStreamInvokator visibility:private modality:FINAL [val]
+            correspondingProperty: PROPERTY name:clientStreamInvoker visibility:private modality:FINAL [val]
             BLOCK_BODY
-              RETURN type=kotlin.Nothing from='private final fun <get-clientStreamInvokator> (): kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion'
-                GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:clientStreamInvokator type:kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]' type=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
-                  receiver: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion.<get-clientStreamInvokator>' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
-        PROPERTY name:serverStreamInvokator visibility:private modality:FINAL [val]
-          FIELD PROPERTY_BACKING_FIELD name:serverStreamInvokator type:kotlinx.rpc.descriptor.RpcInvokator.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]
+              RETURN type=kotlin.Nothing from='private final fun <get-clientStreamInvoker> (): kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion'
+                GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:clientStreamInvoker type:kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]' type=kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
+                  receiver: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion.<get-clientStreamInvoker>' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
+        PROPERTY name:serverStreamInvoker visibility:private modality:FINAL [val]
+          FIELD PROPERTY_BACKING_FIELD name:serverStreamInvoker type:kotlinx.rpc.descriptor.RpcInvoker.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]
             EXPRESSION_BODY
-              TYPE_OP type=kotlinx.rpc.descriptor.RpcInvokator.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=SAM_CONVERSION typeOperand=kotlinx.rpc.descriptor.RpcInvokator.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
+              TYPE_OP type=kotlinx.rpc.descriptor.RpcInvoker.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=SAM_CONVERSION typeOperand=kotlinx.rpc.descriptor.RpcInvoker.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
                 FUN_EXPR type=kotlin.Function2<<root>.BoxService, kotlin.collections.List<out kotlin.Any?>, kotlinx.coroutines.flow.Flow<kotlin.Any?>> origin=LAMBDA
                   FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlinx.coroutines.flow.Flow<kotlin.Any?>
                     VALUE_PARAMETER kind:Regular name:service index:0 type:<root>.BoxService
                     VALUE_PARAMETER kind:Regular name:arguments index:1 type:kotlin.collections.List<out kotlin.Any?>
                     BLOCK_BODY
-                      RETURN type=kotlin.Nothing from='local final fun <anonymous> (service: <root>.BoxService, arguments: kotlin.collections.List<out kotlin.Any?>): kotlinx.coroutines.flow.Flow<kotlin.Any?> declared in <root>.BoxService.$rpcServiceStub.Companion.serverStreamInvokator'
+                      RETURN type=kotlin.Nothing from='local final fun <anonymous> (service: <root>.BoxService, arguments: kotlin.collections.List<out kotlin.Any?>): kotlinx.coroutines.flow.Flow<kotlin.Any?> declared in <root>.BoxService.$rpcServiceStub.Companion.serverStreamInvoker'
                         CALL 'public abstract fun serverStream (): kotlinx.coroutines.flow.Flow<kotlin.Unit> declared in <root>.BoxService' type=kotlinx.coroutines.flow.Flow<kotlin.Unit> origin=null
-                          ARG <this>: GET_VAR 'service: <root>.BoxService declared in <root>.BoxService.$rpcServiceStub.Companion.serverStreamInvokator.<anonymous>' type=<root>.BoxService origin=null
-          FUN DEFAULT_PROPERTY_ACCESSOR name:<get-serverStreamInvokator> visibility:private modality:FINAL returnType:kotlinx.rpc.descriptor.RpcInvokator.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
+                          ARG <this>: GET_VAR 'service: <root>.BoxService declared in <root>.BoxService.$rpcServiceStub.Companion.serverStreamInvoker.<anonymous>' type=<root>.BoxService origin=null
+          FUN DEFAULT_PROPERTY_ACCESSOR name:<get-serverStreamInvoker> visibility:private modality:FINAL returnType:kotlinx.rpc.descriptor.RpcInvoker.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
             VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.BoxService.$rpcServiceStub.Companion
-            correspondingProperty: PROPERTY name:serverStreamInvokator visibility:private modality:FINAL [val]
+            correspondingProperty: PROPERTY name:serverStreamInvoker visibility:private modality:FINAL [val]
             BLOCK_BODY
-              RETURN type=kotlin.Nothing from='private final fun <get-serverStreamInvokator> (): kotlinx.rpc.descriptor.RpcInvokator.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion'
-                GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:serverStreamInvokator type:kotlinx.rpc.descriptor.RpcInvokator.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]' type=kotlinx.rpc.descriptor.RpcInvokator.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
-                  receiver: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion.<get-serverStreamInvokator>' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
-        PROPERTY name:bidiStreamInvokator visibility:private modality:FINAL [val]
-          FIELD PROPERTY_BACKING_FIELD name:bidiStreamInvokator type:kotlinx.rpc.descriptor.RpcInvokator.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]
+              RETURN type=kotlin.Nothing from='private final fun <get-serverStreamInvoker> (): kotlinx.rpc.descriptor.RpcInvoker.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion'
+                GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:serverStreamInvoker type:kotlinx.rpc.descriptor.RpcInvoker.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]' type=kotlinx.rpc.descriptor.RpcInvoker.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
+                  receiver: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion.<get-serverStreamInvoker>' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
+        PROPERTY name:bidiStreamInvoker visibility:private modality:FINAL [val]
+          FIELD PROPERTY_BACKING_FIELD name:bidiStreamInvoker type:kotlinx.rpc.descriptor.RpcInvoker.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]
             EXPRESSION_BODY
-              TYPE_OP type=kotlinx.rpc.descriptor.RpcInvokator.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=SAM_CONVERSION typeOperand=kotlinx.rpc.descriptor.RpcInvokator.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
+              TYPE_OP type=kotlinx.rpc.descriptor.RpcInvoker.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=SAM_CONVERSION typeOperand=kotlinx.rpc.descriptor.RpcInvoker.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
                 FUN_EXPR type=kotlin.Function2<<root>.BoxService, kotlin.collections.List<out kotlin.Any?>, kotlinx.coroutines.flow.Flow<kotlin.Any?>> origin=LAMBDA
                   FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlinx.coroutines.flow.Flow<kotlin.Any?>
                     VALUE_PARAMETER kind:Regular name:service index:0 type:<root>.BoxService
                     VALUE_PARAMETER kind:Regular name:arguments index:1 type:kotlin.collections.List<out kotlin.Any?>
                     BLOCK_BODY
-                      RETURN type=kotlin.Nothing from='local final fun <anonymous> (service: <root>.BoxService, arguments: kotlin.collections.List<out kotlin.Any?>): kotlinx.coroutines.flow.Flow<kotlin.Any?> declared in <root>.BoxService.$rpcServiceStub.Companion.bidiStreamInvokator'
+                      RETURN type=kotlin.Nothing from='local final fun <anonymous> (service: <root>.BoxService, arguments: kotlin.collections.List<out kotlin.Any?>): kotlinx.coroutines.flow.Flow<kotlin.Any?> declared in <root>.BoxService.$rpcServiceStub.Companion.bidiStreamInvoker'
                         CALL 'public abstract fun bidiStream (flow: kotlinx.coroutines.flow.Flow<kotlinx.rpc.codegen.test.Message>): kotlinx.coroutines.flow.Flow<kotlinx.rpc.codegen.test.Message> declared in <root>.BoxService' type=kotlinx.coroutines.flow.Flow<kotlinx.rpc.codegen.test.Message> origin=null
-                          ARG <this>: GET_VAR 'service: <root>.BoxService declared in <root>.BoxService.$rpcServiceStub.Companion.bidiStreamInvokator.<anonymous>' type=<root>.BoxService origin=null
+                          ARG <this>: GET_VAR 'service: <root>.BoxService declared in <root>.BoxService.$rpcServiceStub.Companion.bidiStreamInvoker.<anonymous>' type=<root>.BoxService origin=null
                           ARG flow: TYPE_OP type=kotlinx.coroutines.flow.Flow<kotlinx.rpc.codegen.test.Message> origin=CAST typeOperand=kotlinx.coroutines.flow.Flow<kotlinx.rpc.codegen.test.Message>
                             CALL 'public abstract fun get (index: kotlin.Int): E of kotlin.collections.List declared in kotlin.collections.List' type=kotlin.Any? origin=GET_ARRAY_ELEMENT
-                              ARG <this>: GET_VAR 'arguments: kotlin.collections.List<out kotlin.Any?> declared in <root>.BoxService.$rpcServiceStub.Companion.bidiStreamInvokator.<anonymous>' type=kotlin.collections.List<out kotlin.Any?> origin=null
+                              ARG <this>: GET_VAR 'arguments: kotlin.collections.List<out kotlin.Any?> declared in <root>.BoxService.$rpcServiceStub.Companion.bidiStreamInvoker.<anonymous>' type=kotlin.collections.List<out kotlin.Any?> origin=null
                               ARG index: CONST Int type=kotlin.Int value=0
-          FUN DEFAULT_PROPERTY_ACCESSOR name:<get-bidiStreamInvokator> visibility:private modality:FINAL returnType:kotlinx.rpc.descriptor.RpcInvokator.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
+          FUN DEFAULT_PROPERTY_ACCESSOR name:<get-bidiStreamInvoker> visibility:private modality:FINAL returnType:kotlinx.rpc.descriptor.RpcInvoker.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
             VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.BoxService.$rpcServiceStub.Companion
-            correspondingProperty: PROPERTY name:bidiStreamInvokator visibility:private modality:FINAL [val]
+            correspondingProperty: PROPERTY name:bidiStreamInvoker visibility:private modality:FINAL [val]
             BLOCK_BODY
-              RETURN type=kotlin.Nothing from='private final fun <get-bidiStreamInvokator> (): kotlinx.rpc.descriptor.RpcInvokator.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion'
-                GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:bidiStreamInvokator type:kotlinx.rpc.descriptor.RpcInvokator.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]' type=kotlinx.rpc.descriptor.RpcInvokator.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
-                  receiver: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion.<get-bidiStreamInvokator>' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
-        PROPERTY name:customInvokator visibility:private modality:FINAL [val]
-          FIELD PROPERTY_BACKING_FIELD name:customInvokator type:kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]
+              RETURN type=kotlin.Nothing from='private final fun <get-bidiStreamInvoker> (): kotlinx.rpc.descriptor.RpcInvoker.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion'
+                GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:bidiStreamInvoker type:kotlinx.rpc.descriptor.RpcInvoker.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]' type=kotlinx.rpc.descriptor.RpcInvoker.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
+                  receiver: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion.<get-bidiStreamInvoker>' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
+        PROPERTY name:customInvoker visibility:private modality:FINAL [val]
+          FIELD PROPERTY_BACKING_FIELD name:customInvoker type:kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]
             EXPRESSION_BODY
-              TYPE_OP type=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=SAM_CONVERSION typeOperand=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
+              TYPE_OP type=kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=SAM_CONVERSION typeOperand=kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
                 FUN_EXPR type=kotlin.coroutines.SuspendFunction2<<root>.BoxService, kotlin.collections.List<out kotlin.Any?>, kotlin.Any?> origin=LAMBDA
                   FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.Any? [suspend]
                     VALUE_PARAMETER kind:Regular name:service index:0 type:<root>.BoxService
                     VALUE_PARAMETER kind:Regular name:arguments index:1 type:kotlin.collections.List<out kotlin.Any?>
                     BLOCK_BODY
-                      RETURN type=kotlin.Nothing from='local final fun <anonymous> (service: <root>.BoxService, arguments: kotlin.collections.List<out kotlin.Any?>): kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.customInvokator'
+                      RETURN type=kotlin.Nothing from='local final fun <anonymous> (service: <root>.BoxService, arguments: kotlin.collections.List<out kotlin.Any?>): kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.customInvoker'
                         CALL 'public abstract fun custom (): <root>.Custom declared in <root>.BoxService' type=<root>.Custom origin=null
-                          ARG <this>: GET_VAR 'service: <root>.BoxService declared in <root>.BoxService.$rpcServiceStub.Companion.customInvokator.<anonymous>' type=<root>.BoxService origin=null
-          FUN DEFAULT_PROPERTY_ACCESSOR name:<get-customInvokator> visibility:private modality:FINAL returnType:kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
+                          ARG <this>: GET_VAR 'service: <root>.BoxService declared in <root>.BoxService.$rpcServiceStub.Companion.customInvoker.<anonymous>' type=<root>.BoxService origin=null
+          FUN DEFAULT_PROPERTY_ACCESSOR name:<get-customInvoker> visibility:private modality:FINAL returnType:kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
             VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.BoxService.$rpcServiceStub.Companion
-            correspondingProperty: PROPERTY name:customInvokator visibility:private modality:FINAL [val]
+            correspondingProperty: PROPERTY name:customInvoker visibility:private modality:FINAL [val]
             BLOCK_BODY
-              RETURN type=kotlin.Nothing from='private final fun <get-customInvokator> (): kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion'
-                GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:customInvokator type:kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]' type=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
-                  receiver: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion.<get-customInvokator>' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
-        PROPERTY name:callables visibility:public modality:FINAL [val]
+              RETURN type=kotlin.Nothing from='private final fun <get-customInvoker> (): kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion'
+                GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:customInvoker type:kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> visibility:private [final]' type=kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
+                  receiver: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion.<get-customInvoker>' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
+        PROPERTY name:methods visibility:public modality:FINAL [val]
           overridden:
-            public abstract callables: kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<Protocol of kotlinx.rpc.descriptor.RpcServiceDescriptor, Service of kotlinx.rpc.descriptor.RpcServiceDescriptor>> declared in kotlinx.rpc.descriptor.RpcServiceDescriptor
-          FIELD PROPERTY_BACKING_FIELD name:callables type:kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> visibility:private [final]
+            public abstract methods: kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<Protocol of kotlinx.rpc.descriptor.RpcServiceDescriptor, Service of kotlinx.rpc.descriptor.RpcServiceDescriptor>> declared in kotlinx.rpc.descriptor.RpcServiceDescriptor
+          FIELD PROPERTY_BACKING_FIELD name:methods type:kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> visibility:private [final]
             EXPRESSION_BODY
-              CALL 'public final fun mapOf <K, V> (vararg pairs: kotlin.Pair<K of kotlin.collections.mapOf, V of kotlin.collections.mapOf>): kotlin.collections.Map<K of kotlin.collections.mapOf, V of kotlin.collections.mapOf> declared in kotlin.collections' type=kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> origin=null
+              CALL 'public final fun mapOf <K, V> (vararg pairs: kotlin.Pair<K of kotlin.collections.mapOf, V of kotlin.collections.mapOf>): kotlin.collections.Map<K of kotlin.collections.mapOf, V of kotlin.collections.mapOf> declared in kotlin.collections' type=kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> origin=null
                 TYPE_ARG K: kotlin.String
-                TYPE_ARG V: kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
-                ARG pairs: VARARG type=kotlin.Array<out kotlin.Pair<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>>> varargElementType=kotlin.Pair<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>>
-                  CALL 'public final fun to <A, B> (<this>: A of kotlin.to, that: B of kotlin.to): kotlin.Pair<A of kotlin.to, B of kotlin.to> declared in kotlin' type=kotlin.Pair<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> origin=null
+                TYPE_ARG V: kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
+                ARG pairs: VARARG type=kotlin.Array<out kotlin.Pair<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>>> varargElementType=kotlin.Pair<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>>
+                  CALL 'public final fun to <A, B> (<this>: A of kotlin.to, that: B of kotlin.to): kotlin.Pair<A of kotlin.to, B of kotlin.to> declared in kotlin' type=kotlin.Pair<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> origin=null
                     TYPE_ARG A: kotlin.String
-                    TYPE_ARG B: kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
+                    TYPE_ARG B: kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
                     ARG <this>: CONST String type=kotlin.String value="simple"
-                    ARG that: CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, returnType: kotlinx.rpc.descriptor.RpcType, invokator: kotlinx.rpc.descriptor.RpcInvokator<Protocol of kotlinx.rpc.descriptor.RpcCallableDefault, Service of kotlinx.rpc.descriptor.RpcCallableDefault>, parameters: kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter>) declared in kotlinx.rpc.descriptor.RpcCallableDefault' type=kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
+                    ARG that: CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, returnType: kotlinx.rpc.descriptor.RpcType, invoker: kotlinx.rpc.descriptor.RpcInvoker<Protocol of kotlinx.rpc.internal.RpcMethodDescriptorDefault, Service of kotlinx.rpc.internal.RpcMethodDescriptorDefault>, parameters: kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter>) declared in kotlinx.rpc.internal.RpcMethodDescriptorDefault' type=kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
                       TYPE_ARG (of class) Protocol: kotlinx.rpc.grpc.GrpcProtocol
                       TYPE_ARG (of class) Service: <root>.BoxService
                       ARG name: CONST String type=kotlin.String value="simple"
-                      ARG returnType: CONSTRUCTOR_CALL 'public constructor <init> (kType: kotlin.reflect.KType, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.descriptor.RpcTypeDefault' type=kotlinx.rpc.descriptor.RpcType origin=null
+                      ARG returnType: CONSTRUCTOR_CALL 'public constructor <init> (kType: kotlin.reflect.KType, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.internal.RpcTypeDefault' type=kotlinx.rpc.descriptor.RpcType origin=null
                         ARG kType: CALL 'public final fun typeOf <T> (): kotlin.reflect.KType declared in kotlin.reflect' type=kotlin.reflect.KType origin=null
                           TYPE_ARG T: kotlin.String
                         ARG annotations: CALL 'public final fun emptyList <T> (): kotlin.collections.List<T of kotlin.collections.emptyList> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Annotation> origin=null
                           TYPE_ARG T: kotlin.Annotation
-                      ARG invokator: CALL 'private final fun <get-simpleInvokator> (): kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion' type=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=GET_PROPERTY
+                      ARG invoker: CALL 'private final fun <get-simpleInvoker> (): kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion' type=kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=GET_PROPERTY
                         ARG <this>: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
                       ARG parameters: CALL 'public final fun listOf <T> (vararg elements: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter> origin=null
                         TYPE_ARG T: kotlinx.rpc.descriptor.RpcParameter
                         ARG elements: VARARG type=kotlin.Array<out kotlinx.rpc.descriptor.RpcParameter> varargElementType=kotlinx.rpc.descriptor.RpcParameter
-                          CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, type: kotlinx.rpc.descriptor.RpcType, isOptional: kotlin.Boolean, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.descriptor.RpcParameterDefault' type=kotlinx.rpc.descriptor.RpcParameter origin=null
+                          CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, type: kotlinx.rpc.descriptor.RpcType, isOptional: kotlin.Boolean, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.internal.RpcParameterDefault' type=kotlinx.rpc.descriptor.RpcParameter origin=null
                             ARG name: CONST String type=kotlin.String value="value"
-                            ARG type: CONSTRUCTOR_CALL 'public constructor <init> (kType: kotlin.reflect.KType, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.descriptor.RpcTypeDefault' type=kotlinx.rpc.descriptor.RpcType origin=null
+                            ARG type: CONSTRUCTOR_CALL 'public constructor <init> (kType: kotlin.reflect.KType, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.internal.RpcTypeDefault' type=kotlinx.rpc.descriptor.RpcType origin=null
                               ARG kType: CALL 'public final fun typeOf <T> (): kotlin.reflect.KType declared in kotlin.reflect' type=kotlin.reflect.KType origin=null
                                 TYPE_ARG T: kotlin.String
                               ARG annotations: CALL 'public final fun emptyList <T> (): kotlin.collections.List<T of kotlin.collections.emptyList> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Annotation> origin=null
@@ -299,44 +299,44 @@ FILE fqName:<root> fileName:/grpc.kt
                             ARG isOptional: CONST Boolean type=kotlin.Boolean value=false
                             ARG annotations: CALL 'public final fun emptyList <T> (): kotlin.collections.List<T of kotlin.collections.emptyList> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Annotation> origin=null
                               TYPE_ARG T: kotlin.Annotation
-                  CALL 'public final fun to <A, B> (<this>: A of kotlin.to, that: B of kotlin.to): kotlin.Pair<A of kotlin.to, B of kotlin.to> declared in kotlin' type=kotlin.Pair<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> origin=null
+                  CALL 'public final fun to <A, B> (<this>: A of kotlin.to, that: B of kotlin.to): kotlin.Pair<A of kotlin.to, B of kotlin.to> declared in kotlin' type=kotlin.Pair<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> origin=null
                     TYPE_ARG A: kotlin.String
-                    TYPE_ARG B: kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
+                    TYPE_ARG B: kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
                     ARG <this>: CONST String type=kotlin.String value="unit"
-                    ARG that: CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, returnType: kotlinx.rpc.descriptor.RpcType, invokator: kotlinx.rpc.descriptor.RpcInvokator<Protocol of kotlinx.rpc.descriptor.RpcCallableDefault, Service of kotlinx.rpc.descriptor.RpcCallableDefault>, parameters: kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter>) declared in kotlinx.rpc.descriptor.RpcCallableDefault' type=kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
+                    ARG that: CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, returnType: kotlinx.rpc.descriptor.RpcType, invoker: kotlinx.rpc.descriptor.RpcInvoker<Protocol of kotlinx.rpc.internal.RpcMethodDescriptorDefault, Service of kotlinx.rpc.internal.RpcMethodDescriptorDefault>, parameters: kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter>) declared in kotlinx.rpc.internal.RpcMethodDescriptorDefault' type=kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
                       TYPE_ARG (of class) Protocol: kotlinx.rpc.grpc.GrpcProtocol
                       TYPE_ARG (of class) Service: <root>.BoxService
                       ARG name: CONST String type=kotlin.String value="unit"
-                      ARG returnType: CONSTRUCTOR_CALL 'public constructor <init> (kType: kotlin.reflect.KType, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.descriptor.RpcTypeDefault' type=kotlinx.rpc.descriptor.RpcType origin=null
+                      ARG returnType: CONSTRUCTOR_CALL 'public constructor <init> (kType: kotlin.reflect.KType, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.internal.RpcTypeDefault' type=kotlinx.rpc.descriptor.RpcType origin=null
                         ARG kType: CALL 'public final fun typeOf <T> (): kotlin.reflect.KType declared in kotlin.reflect' type=kotlin.reflect.KType origin=null
                           TYPE_ARG T: kotlin.Unit
                         ARG annotations: CALL 'public final fun emptyList <T> (): kotlin.collections.List<T of kotlin.collections.emptyList> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Annotation> origin=null
                           TYPE_ARG T: kotlin.Annotation
-                      ARG invokator: CALL 'private final fun <get-unitInvokator> (): kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion' type=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=GET_PROPERTY
+                      ARG invoker: CALL 'private final fun <get-unitInvoker> (): kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion' type=kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=GET_PROPERTY
                         ARG <this>: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
                       ARG parameters: CALL 'public final fun emptyList <T> (): kotlin.collections.List<T of kotlin.collections.emptyList> declared in kotlin.collections' type=kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter> origin=null
                         TYPE_ARG T: kotlinx.rpc.descriptor.RpcParameter
-                  CALL 'public final fun to <A, B> (<this>: A of kotlin.to, that: B of kotlin.to): kotlin.Pair<A of kotlin.to, B of kotlin.to> declared in kotlin' type=kotlin.Pair<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> origin=null
+                  CALL 'public final fun to <A, B> (<this>: A of kotlin.to, that: B of kotlin.to): kotlin.Pair<A of kotlin.to, B of kotlin.to> declared in kotlin' type=kotlin.Pair<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> origin=null
                     TYPE_ARG A: kotlin.String
-                    TYPE_ARG B: kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
+                    TYPE_ARG B: kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
                     ARG <this>: CONST String type=kotlin.String value="clientStream"
-                    ARG that: CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, returnType: kotlinx.rpc.descriptor.RpcType, invokator: kotlinx.rpc.descriptor.RpcInvokator<Protocol of kotlinx.rpc.descriptor.RpcCallableDefault, Service of kotlinx.rpc.descriptor.RpcCallableDefault>, parameters: kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter>) declared in kotlinx.rpc.descriptor.RpcCallableDefault' type=kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
+                    ARG that: CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, returnType: kotlinx.rpc.descriptor.RpcType, invoker: kotlinx.rpc.descriptor.RpcInvoker<Protocol of kotlinx.rpc.internal.RpcMethodDescriptorDefault, Service of kotlinx.rpc.internal.RpcMethodDescriptorDefault>, parameters: kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter>) declared in kotlinx.rpc.internal.RpcMethodDescriptorDefault' type=kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
                       TYPE_ARG (of class) Protocol: kotlinx.rpc.grpc.GrpcProtocol
                       TYPE_ARG (of class) Service: <root>.BoxService
                       ARG name: CONST String type=kotlin.String value="clientStream"
-                      ARG returnType: CONSTRUCTOR_CALL 'public constructor <init> (kType: kotlin.reflect.KType, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.descriptor.RpcTypeDefault' type=kotlinx.rpc.descriptor.RpcType origin=null
+                      ARG returnType: CONSTRUCTOR_CALL 'public constructor <init> (kType: kotlin.reflect.KType, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.internal.RpcTypeDefault' type=kotlinx.rpc.descriptor.RpcType origin=null
                         ARG kType: CALL 'public final fun typeOf <T> (): kotlin.reflect.KType declared in kotlin.reflect' type=kotlin.reflect.KType origin=null
                           TYPE_ARG T: kotlin.Unit
                         ARG annotations: CALL 'public final fun emptyList <T> (): kotlin.collections.List<T of kotlin.collections.emptyList> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Annotation> origin=null
                           TYPE_ARG T: kotlin.Annotation
-                      ARG invokator: CALL 'private final fun <get-clientStreamInvokator> (): kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion' type=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=GET_PROPERTY
+                      ARG invoker: CALL 'private final fun <get-clientStreamInvoker> (): kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion' type=kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=GET_PROPERTY
                         ARG <this>: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
                       ARG parameters: CALL 'public final fun listOf <T> (vararg elements: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter> origin=null
                         TYPE_ARG T: kotlinx.rpc.descriptor.RpcParameter
                         ARG elements: VARARG type=kotlin.Array<out kotlinx.rpc.descriptor.RpcParameter> varargElementType=kotlinx.rpc.descriptor.RpcParameter
-                          CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, type: kotlinx.rpc.descriptor.RpcType, isOptional: kotlin.Boolean, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.descriptor.RpcParameterDefault' type=kotlinx.rpc.descriptor.RpcParameter origin=null
+                          CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, type: kotlinx.rpc.descriptor.RpcType, isOptional: kotlin.Boolean, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.internal.RpcParameterDefault' type=kotlinx.rpc.descriptor.RpcParameter origin=null
                             ARG name: CONST String type=kotlin.String value="flow"
-                            ARG type: CONSTRUCTOR_CALL 'public constructor <init> (kType: kotlin.reflect.KType, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.descriptor.RpcTypeDefault' type=kotlinx.rpc.descriptor.RpcType origin=null
+                            ARG type: CONSTRUCTOR_CALL 'public constructor <init> (kType: kotlin.reflect.KType, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.internal.RpcTypeDefault' type=kotlinx.rpc.descriptor.RpcType origin=null
                               ARG kType: CALL 'public final fun typeOf <T> (): kotlin.reflect.KType declared in kotlin.reflect' type=kotlin.reflect.KType origin=null
                                 TYPE_ARG T: kotlinx.coroutines.flow.Flow<kotlin.String>
                               ARG annotations: CALL 'public final fun emptyList <T> (): kotlin.collections.List<T of kotlin.collections.emptyList> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Annotation> origin=null
@@ -344,44 +344,44 @@ FILE fqName:<root> fileName:/grpc.kt
                             ARG isOptional: CONST Boolean type=kotlin.Boolean value=false
                             ARG annotations: CALL 'public final fun emptyList <T> (): kotlin.collections.List<T of kotlin.collections.emptyList> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Annotation> origin=null
                               TYPE_ARG T: kotlin.Annotation
-                  CALL 'public final fun to <A, B> (<this>: A of kotlin.to, that: B of kotlin.to): kotlin.Pair<A of kotlin.to, B of kotlin.to> declared in kotlin' type=kotlin.Pair<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> origin=null
+                  CALL 'public final fun to <A, B> (<this>: A of kotlin.to, that: B of kotlin.to): kotlin.Pair<A of kotlin.to, B of kotlin.to> declared in kotlin' type=kotlin.Pair<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> origin=null
                     TYPE_ARG A: kotlin.String
-                    TYPE_ARG B: kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
+                    TYPE_ARG B: kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
                     ARG <this>: CONST String type=kotlin.String value="serverStream"
-                    ARG that: CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, returnType: kotlinx.rpc.descriptor.RpcType, invokator: kotlinx.rpc.descriptor.RpcInvokator<Protocol of kotlinx.rpc.descriptor.RpcCallableDefault, Service of kotlinx.rpc.descriptor.RpcCallableDefault>, parameters: kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter>) declared in kotlinx.rpc.descriptor.RpcCallableDefault' type=kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
+                    ARG that: CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, returnType: kotlinx.rpc.descriptor.RpcType, invoker: kotlinx.rpc.descriptor.RpcInvoker<Protocol of kotlinx.rpc.internal.RpcMethodDescriptorDefault, Service of kotlinx.rpc.internal.RpcMethodDescriptorDefault>, parameters: kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter>) declared in kotlinx.rpc.internal.RpcMethodDescriptorDefault' type=kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
                       TYPE_ARG (of class) Protocol: kotlinx.rpc.grpc.GrpcProtocol
                       TYPE_ARG (of class) Service: <root>.BoxService
                       ARG name: CONST String type=kotlin.String value="serverStream"
-                      ARG returnType: CONSTRUCTOR_CALL 'public constructor <init> (kType: kotlin.reflect.KType, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.descriptor.RpcTypeDefault' type=kotlinx.rpc.descriptor.RpcType origin=null
+                      ARG returnType: CONSTRUCTOR_CALL 'public constructor <init> (kType: kotlin.reflect.KType, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.internal.RpcTypeDefault' type=kotlinx.rpc.descriptor.RpcType origin=null
                         ARG kType: CALL 'public final fun typeOf <T> (): kotlin.reflect.KType declared in kotlin.reflect' type=kotlin.reflect.KType origin=null
                           TYPE_ARG T: kotlin.Unit
                         ARG annotations: CALL 'public final fun emptyList <T> (): kotlin.collections.List<T of kotlin.collections.emptyList> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Annotation> origin=null
                           TYPE_ARG T: kotlin.Annotation
-                      ARG invokator: CALL 'private final fun <get-serverStreamInvokator> (): kotlinx.rpc.descriptor.RpcInvokator.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion' type=kotlinx.rpc.descriptor.RpcInvokator.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=GET_PROPERTY
+                      ARG invoker: CALL 'private final fun <get-serverStreamInvoker> (): kotlinx.rpc.descriptor.RpcInvoker.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion' type=kotlinx.rpc.descriptor.RpcInvoker.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=GET_PROPERTY
                         ARG <this>: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
                       ARG parameters: CALL 'public final fun emptyList <T> (): kotlin.collections.List<T of kotlin.collections.emptyList> declared in kotlin.collections' type=kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter> origin=null
                         TYPE_ARG T: kotlinx.rpc.descriptor.RpcParameter
-                  CALL 'public final fun to <A, B> (<this>: A of kotlin.to, that: B of kotlin.to): kotlin.Pair<A of kotlin.to, B of kotlin.to> declared in kotlin' type=kotlin.Pair<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> origin=null
+                  CALL 'public final fun to <A, B> (<this>: A of kotlin.to, that: B of kotlin.to): kotlin.Pair<A of kotlin.to, B of kotlin.to> declared in kotlin' type=kotlin.Pair<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> origin=null
                     TYPE_ARG A: kotlin.String
-                    TYPE_ARG B: kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
+                    TYPE_ARG B: kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
                     ARG <this>: CONST String type=kotlin.String value="bidiStream"
-                    ARG that: CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, returnType: kotlinx.rpc.descriptor.RpcType, invokator: kotlinx.rpc.descriptor.RpcInvokator<Protocol of kotlinx.rpc.descriptor.RpcCallableDefault, Service of kotlinx.rpc.descriptor.RpcCallableDefault>, parameters: kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter>) declared in kotlinx.rpc.descriptor.RpcCallableDefault' type=kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
+                    ARG that: CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, returnType: kotlinx.rpc.descriptor.RpcType, invoker: kotlinx.rpc.descriptor.RpcInvoker<Protocol of kotlinx.rpc.internal.RpcMethodDescriptorDefault, Service of kotlinx.rpc.internal.RpcMethodDescriptorDefault>, parameters: kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter>) declared in kotlinx.rpc.internal.RpcMethodDescriptorDefault' type=kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
                       TYPE_ARG (of class) Protocol: kotlinx.rpc.grpc.GrpcProtocol
                       TYPE_ARG (of class) Service: <root>.BoxService
                       ARG name: CONST String type=kotlin.String value="bidiStream"
-                      ARG returnType: CONSTRUCTOR_CALL 'public constructor <init> (kType: kotlin.reflect.KType, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.descriptor.RpcTypeDefault' type=kotlinx.rpc.descriptor.RpcType origin=null
+                      ARG returnType: CONSTRUCTOR_CALL 'public constructor <init> (kType: kotlin.reflect.KType, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.internal.RpcTypeDefault' type=kotlinx.rpc.descriptor.RpcType origin=null
                         ARG kType: CALL 'public final fun typeOf <T> (): kotlin.reflect.KType declared in kotlin.reflect' type=kotlin.reflect.KType origin=null
                           TYPE_ARG T: kotlinx.rpc.codegen.test.Message
                         ARG annotations: CALL 'public final fun emptyList <T> (): kotlin.collections.List<T of kotlin.collections.emptyList> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Annotation> origin=null
                           TYPE_ARG T: kotlin.Annotation
-                      ARG invokator: CALL 'private final fun <get-bidiStreamInvokator> (): kotlinx.rpc.descriptor.RpcInvokator.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion' type=kotlinx.rpc.descriptor.RpcInvokator.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=GET_PROPERTY
+                      ARG invoker: CALL 'private final fun <get-bidiStreamInvoker> (): kotlinx.rpc.descriptor.RpcInvoker.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion' type=kotlinx.rpc.descriptor.RpcInvoker.FlowResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=GET_PROPERTY
                         ARG <this>: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
                       ARG parameters: CALL 'public final fun listOf <T> (vararg elements: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter> origin=null
                         TYPE_ARG T: kotlinx.rpc.descriptor.RpcParameter
                         ARG elements: VARARG type=kotlin.Array<out kotlinx.rpc.descriptor.RpcParameter> varargElementType=kotlinx.rpc.descriptor.RpcParameter
-                          CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, type: kotlinx.rpc.descriptor.RpcType, isOptional: kotlin.Boolean, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.descriptor.RpcParameterDefault' type=kotlinx.rpc.descriptor.RpcParameter origin=null
+                          CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, type: kotlinx.rpc.descriptor.RpcType, isOptional: kotlin.Boolean, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.internal.RpcParameterDefault' type=kotlinx.rpc.descriptor.RpcParameter origin=null
                             ARG name: CONST String type=kotlin.String value="flow"
-                            ARG type: CONSTRUCTOR_CALL 'public constructor <init> (kType: kotlin.reflect.KType, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.descriptor.RpcTypeDefault' type=kotlinx.rpc.descriptor.RpcType origin=null
+                            ARG type: CONSTRUCTOR_CALL 'public constructor <init> (kType: kotlin.reflect.KType, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.internal.RpcTypeDefault' type=kotlinx.rpc.descriptor.RpcType origin=null
                               ARG kType: CALL 'public final fun typeOf <T> (): kotlin.reflect.KType declared in kotlin.reflect' type=kotlin.reflect.KType origin=null
                                 TYPE_ARG T: kotlinx.coroutines.flow.Flow<kotlinx.rpc.codegen.test.Message>
                               ARG annotations: CALL 'public final fun emptyList <T> (): kotlin.collections.List<T of kotlin.collections.emptyList> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Annotation> origin=null
@@ -389,36 +389,36 @@ FILE fqName:<root> fileName:/grpc.kt
                             ARG isOptional: CONST Boolean type=kotlin.Boolean value=false
                             ARG annotations: CALL 'public final fun emptyList <T> (): kotlin.collections.List<T of kotlin.collections.emptyList> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Annotation> origin=null
                               TYPE_ARG T: kotlin.Annotation
-                  CALL 'public final fun to <A, B> (<this>: A of kotlin.to, that: B of kotlin.to): kotlin.Pair<A of kotlin.to, B of kotlin.to> declared in kotlin' type=kotlin.Pair<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> origin=null
+                  CALL 'public final fun to <A, B> (<this>: A of kotlin.to, that: B of kotlin.to): kotlin.Pair<A of kotlin.to, B of kotlin.to> declared in kotlin' type=kotlin.Pair<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> origin=null
                     TYPE_ARG A: kotlin.String
-                    TYPE_ARG B: kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
+                    TYPE_ARG B: kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>
                     ARG <this>: CONST String type=kotlin.String value="custom"
-                    ARG that: CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, returnType: kotlinx.rpc.descriptor.RpcType, invokator: kotlinx.rpc.descriptor.RpcInvokator<Protocol of kotlinx.rpc.descriptor.RpcCallableDefault, Service of kotlinx.rpc.descriptor.RpcCallableDefault>, parameters: kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter>) declared in kotlinx.rpc.descriptor.RpcCallableDefault' type=kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
+                    ARG that: CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, returnType: kotlinx.rpc.descriptor.RpcType, invoker: kotlinx.rpc.descriptor.RpcInvoker<Protocol of kotlinx.rpc.internal.RpcMethodDescriptorDefault, Service of kotlinx.rpc.internal.RpcMethodDescriptorDefault>, parameters: kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter>) declared in kotlinx.rpc.internal.RpcMethodDescriptorDefault' type=kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
                       TYPE_ARG (of class) Protocol: kotlinx.rpc.grpc.GrpcProtocol
                       TYPE_ARG (of class) Service: <root>.BoxService
                       ARG name: CONST String type=kotlin.String value="custom"
-                      ARG returnType: CONSTRUCTOR_CALL 'public constructor <init> (kType: kotlin.reflect.KType, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.descriptor.RpcTypeDefault' type=kotlinx.rpc.descriptor.RpcType origin=null
+                      ARG returnType: CONSTRUCTOR_CALL 'public constructor <init> (kType: kotlin.reflect.KType, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.internal.RpcTypeDefault' type=kotlinx.rpc.descriptor.RpcType origin=null
                         ARG kType: CALL 'public final fun typeOf <T> (): kotlin.reflect.KType declared in kotlin.reflect' type=kotlin.reflect.KType origin=null
                           TYPE_ARG T: <root>.Custom
                         ARG annotations: CALL 'public final fun emptyList <T> (): kotlin.collections.List<T of kotlin.collections.emptyList> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Annotation> origin=null
                           TYPE_ARG T: kotlin.Annotation
-                      ARG invokator: CALL 'private final fun <get-customInvokator> (): kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion' type=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=GET_PROPERTY
+                      ARG invoker: CALL 'private final fun <get-customInvoker> (): kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService.$rpcServiceStub.Companion' type=kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=GET_PROPERTY
                         ARG <this>: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
                       ARG parameters: CALL 'public final fun emptyList <T> (): kotlin.collections.List<T of kotlin.collections.emptyList> declared in kotlin.collections' type=kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter> origin=null
                         TYPE_ARG T: kotlinx.rpc.descriptor.RpcParameter
-          FUN DEFAULT_PROPERTY_ACCESSOR name:<get-callables> visibility:public modality:FINAL returnType:kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>>
+          FUN DEFAULT_PROPERTY_ACCESSOR name:<get-methods> visibility:public modality:FINAL returnType:kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>>
             VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.BoxService.$rpcServiceStub.Companion
-            correspondingProperty: PROPERTY name:callables visibility:public modality:FINAL [val]
+            correspondingProperty: PROPERTY name:methods visibility:public modality:FINAL [val]
             overridden:
-              public abstract fun <get-callables> (): kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<Protocol of kotlinx.rpc.descriptor.RpcServiceDescriptor, Service of kotlinx.rpc.descriptor.RpcServiceDescriptor>> declared in kotlinx.rpc.descriptor.RpcServiceDescriptor
+              public abstract fun <get-methods> (): kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<Protocol of kotlinx.rpc.descriptor.RpcServiceDescriptor, Service of kotlinx.rpc.descriptor.RpcServiceDescriptor>> declared in kotlinx.rpc.descriptor.RpcServiceDescriptor
             BLOCK_BODY
-              RETURN type=kotlin.Nothing from='public final fun <get-callables> (): kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> declared in <root>.BoxService.$rpcServiceStub.Companion'
-                GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:callables type:kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> visibility:private [final]' type=kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> origin=null
-                  receiver: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion.<get-callables>' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
+              RETURN type=kotlin.Nothing from='public final fun <get-methods> (): kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> declared in <root>.BoxService.$rpcServiceStub.Companion'
+                GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:methods type:kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> visibility:private [final]' type=kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> origin=null
+                  receiver: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion.<get-methods>' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
         CONSTRUCTOR visibility:private returnType:<root>.BoxService.$rpcServiceStub.Companion [primary]
           BLOCK_BODY
             DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
-            INSTANCE_INITIALIZER_CALL classDescriptor='CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>; kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor<<root>.BoxService>; kotlinx.rpc.RpcServiceStubFactory.EitherResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>]' type=kotlin.Unit
+            INSTANCE_INITIALIZER_CALL classDescriptor='CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>; kotlinx.rpc.grpc.internal.GrpcServiceDescriptor<<root>.BoxService>; kotlinx.rpc.RpcServiceStubFactory.EitherResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>]' type=kotlin.Unit
         FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
           VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
           VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
@@ -445,12 +445,12 @@ FILE fqName:<root> fileName:/grpc.kt
                 TYPE_ARG (of class) T: Caller of <root>.BoxService.$rpcServiceStub.Companion.create
                 ARG __rpc_stub_id: GET_VAR 'serviceId: kotlin.Long declared in <root>.BoxService.$rpcServiceStub.Companion.create' type=kotlin.Long origin=null
                 ARG __rpc_caller: GET_VAR 'caller: Caller of <root>.BoxService.$rpcServiceStub.Companion.create declared in <root>.BoxService.$rpcServiceStub.Companion.create' type=Caller of <root>.BoxService.$rpcServiceStub.Companion.create origin=null
-        FUN name:delegate visibility:public modality:FINAL returnType:kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate
+        FUN name:delegate visibility:public modality:FINAL returnType:kotlinx.rpc.grpc.internal.GrpcServiceDelegate
           VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.BoxService.$rpcServiceStub.Companion
           VALUE_PARAMETER kind:Regular name:resolver index:1 type:kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver
           VALUE_PARAMETER kind:Regular name:marshallerConfig index:2 type:kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?
           overridden:
-            public abstract fun delegate (resolver: kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver, marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?): kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor
+            public abstract fun delegate (resolver: kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver, marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?): kotlinx.rpc.grpc.internal.GrpcServiceDelegate declared in kotlinx.rpc.grpc.internal.GrpcServiceDescriptor
           BLOCK_BODY
             VAR IR_TEMPORARY_VARIABLE name:tmp_0 type:kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.String> [val]
               BLOCK type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.String> origin=ELVIS
@@ -874,21 +874,10 @@ FILE fqName:<root> fileName:/grpc.kt
                 ARG methods: CALL 'public abstract fun <get-values> (): kotlin.collections.Collection<V of kotlin.collections.Map> declared in kotlin.collections.Map' type=kotlin.collections.Collection<io.grpc.MethodDescriptor<*, *>> origin=GET_PROPERTY
                   ARG <this>: GET_VAR 'val tmp_23: kotlin.collections.Map<kotlin.String, io.grpc.MethodDescriptor<*, *>> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.collections.Map<kotlin.String, io.grpc.MethodDescriptor<*, *>> origin=null
                 ARG schemaDescriptor: CONST Null type=kotlin.Any? value=null
-            RETURN type=kotlin.Nothing from='public final fun delegate (resolver: kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver, marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?): kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in <root>.BoxService.$rpcServiceStub.Companion'
-              CONSTRUCTOR_CALL 'public constructor <init> (methodDescriptorMap: kotlin.collections.Map<kotlin.String, io.grpc.MethodDescriptor<*, *>>, serviceDescriptor: io.grpc.ServiceDescriptor) declared in kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate' type=kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate origin=null
+            RETURN type=kotlin.Nothing from='public final fun delegate (resolver: kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver, marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?): kotlinx.rpc.grpc.internal.GrpcServiceDelegate declared in <root>.BoxService.$rpcServiceStub.Companion'
+              CONSTRUCTOR_CALL 'public constructor <init> (methodDescriptorMap: kotlin.collections.Map<kotlin.String, io.grpc.MethodDescriptor<*, *>>, serviceDescriptor: io.grpc.ServiceDescriptor) declared in kotlinx.rpc.grpc.internal.GrpcServiceDelegate' type=kotlinx.rpc.grpc.internal.GrpcServiceDelegate origin=null
                 ARG methodDescriptorMap: GET_VAR 'val tmp_23: kotlin.collections.Map<kotlin.String, io.grpc.MethodDescriptor<*, *>> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.collections.Map<kotlin.String, io.grpc.MethodDescriptor<*, *>> origin=null
                 ARG serviceDescriptor: GET_VAR 'val tmp_24: io.grpc.ServiceDescriptor declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=io.grpc.ServiceDescriptor origin=null
-        FUN name:getCallable visibility:public modality:FINAL returnType:kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>?
-          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.BoxService.$rpcServiceStub.Companion
-          VALUE_PARAMETER kind:Regular name:name index:1 type:kotlin.String
-          overridden:
-            public abstract fun getCallable (name: kotlin.String): kotlinx.rpc.descriptor.RpcCallable<Protocol of kotlinx.rpc.descriptor.RpcServiceDescriptor, Service of kotlinx.rpc.descriptor.RpcServiceDescriptor>? declared in kotlinx.rpc.descriptor.RpcServiceDescriptor
-          BLOCK_BODY
-            RETURN type=kotlin.Nothing from='public final fun getCallable (name: kotlin.String): kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>? declared in <root>.BoxService.$rpcServiceStub.Companion'
-              CALL 'public abstract fun get (key: K of kotlin.collections.Map): V of kotlin.collections.Map? declared in kotlin.collections.Map' type=kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>? origin=GET_ARRAY_ELEMENT
-                ARG <this>: CALL 'public final fun <get-callables> (): kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> declared in <root>.BoxService.$rpcServiceStub.Companion' type=kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>> origin=GET_PROPERTY
-                  ARG <this>: GET_VAR '<this>: <root>.BoxService.$rpcServiceStub.Companion declared in <root>.BoxService.$rpcServiceStub.Companion.getCallable' type=<root>.BoxService.$rpcServiceStub.Companion origin=null
-                ARG key: GET_VAR 'name: kotlin.String declared in <root>.BoxService.$rpcServiceStub.Companion.getCallable' type=kotlin.String origin=null
       CONSTRUCTOR visibility:public returnType:<root>.BoxService.$rpcServiceStub<T of <root>.BoxService.$rpcServiceStub> [primary]
         VALUE_PARAMETER kind:Regular name:__rpc_stub_id index:0 type:kotlin.Long
         VALUE_PARAMETER kind:Regular name:__rpc_caller index:1 type:T of <root>.BoxService.$rpcServiceStub
@@ -923,7 +912,7 @@ FILE fqName:<root> fileName:/grpc.kt
               ARG call: CONSTRUCTOR_CALL 'public constructor <init> (descriptor: kotlinx.rpc.descriptor.RpcServiceDescriptor<Protocol of kotlinx.rpc.RpcCall, Service of kotlinx.rpc.RpcCall>, callableName: kotlin.String, arguments: kotlin.collections.List<kotlin.Any?>, serviceId: kotlin.Long) declared in kotlinx.rpc.RpcCall' type=kotlinx.rpc.RpcCall<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
                 TYPE_ARG (of class) Protocol: kotlinx.rpc.grpc.GrpcProtocol
                 TYPE_ARG (of class) Service: <root>.BoxService
-                ARG descriptor: GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>; kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor<<root>.BoxService>; kotlinx.rpc.RpcServiceStubFactory.EitherResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>]' type=<root>.BoxService.$rpcServiceStub.Companion
+                ARG descriptor: GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>; kotlinx.rpc.grpc.internal.GrpcServiceDescriptor<<root>.BoxService>; kotlinx.rpc.RpcServiceStubFactory.EitherResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>]' type=<root>.BoxService.$rpcServiceStub.Companion
                 ARG callableName: CONST String type=kotlin.String value="bidiStream"
                 ARG arguments: CALL 'public final fun listOf <T> (vararg elements: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Any?> origin=null
                   TYPE_ARG T: kotlin.Any?
@@ -945,7 +934,7 @@ FILE fqName:<root> fileName:/grpc.kt
             ARG call: CONSTRUCTOR_CALL 'public constructor <init> (descriptor: kotlinx.rpc.descriptor.RpcServiceDescriptor<Protocol of kotlinx.rpc.RpcCall, Service of kotlinx.rpc.RpcCall>, callableName: kotlin.String, arguments: kotlin.collections.List<kotlin.Any?>, serviceId: kotlin.Long) declared in kotlinx.rpc.RpcCall' type=kotlinx.rpc.RpcCall<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
               TYPE_ARG (of class) Protocol: kotlinx.rpc.grpc.GrpcProtocol
               TYPE_ARG (of class) Service: <root>.BoxService
-              ARG descriptor: GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>; kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor<<root>.BoxService>; kotlinx.rpc.RpcServiceStubFactory.EitherResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>]' type=<root>.BoxService.$rpcServiceStub.Companion
+              ARG descriptor: GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>; kotlinx.rpc.grpc.internal.GrpcServiceDescriptor<<root>.BoxService>; kotlinx.rpc.RpcServiceStubFactory.EitherResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>]' type=<root>.BoxService.$rpcServiceStub.Companion
               ARG callableName: CONST String type=kotlin.String value="clientStream"
               ARG arguments: CALL 'public final fun listOf <T> (vararg elements: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Any?> origin=null
                 TYPE_ARG T: kotlin.Any?
@@ -967,7 +956,7 @@ FILE fqName:<root> fileName:/grpc.kt
               ARG call: CONSTRUCTOR_CALL 'public constructor <init> (descriptor: kotlinx.rpc.descriptor.RpcServiceDescriptor<Protocol of kotlinx.rpc.RpcCall, Service of kotlinx.rpc.RpcCall>, callableName: kotlin.String, arguments: kotlin.collections.List<kotlin.Any?>, serviceId: kotlin.Long) declared in kotlinx.rpc.RpcCall' type=kotlinx.rpc.RpcCall<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
                 TYPE_ARG (of class) Protocol: kotlinx.rpc.grpc.GrpcProtocol
                 TYPE_ARG (of class) Service: <root>.BoxService
-                ARG descriptor: GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>; kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor<<root>.BoxService>; kotlinx.rpc.RpcServiceStubFactory.EitherResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>]' type=<root>.BoxService.$rpcServiceStub.Companion
+                ARG descriptor: GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>; kotlinx.rpc.grpc.internal.GrpcServiceDescriptor<<root>.BoxService>; kotlinx.rpc.RpcServiceStubFactory.EitherResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>]' type=<root>.BoxService.$rpcServiceStub.Companion
                 ARG callableName: CONST String type=kotlin.String value="custom"
                 ARG arguments: CALL 'public final fun emptyList <T> (): kotlin.collections.List<T of kotlin.collections.emptyList> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Any?> origin=null
                   TYPE_ARG T: kotlin.Any?
@@ -987,7 +976,7 @@ FILE fqName:<root> fileName:/grpc.kt
               ARG call: CONSTRUCTOR_CALL 'public constructor <init> (descriptor: kotlinx.rpc.descriptor.RpcServiceDescriptor<Protocol of kotlinx.rpc.RpcCall, Service of kotlinx.rpc.RpcCall>, callableName: kotlin.String, arguments: kotlin.collections.List<kotlin.Any?>, serviceId: kotlin.Long) declared in kotlinx.rpc.RpcCall' type=kotlinx.rpc.RpcCall<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
                 TYPE_ARG (of class) Protocol: kotlinx.rpc.grpc.GrpcProtocol
                 TYPE_ARG (of class) Service: <root>.BoxService
-                ARG descriptor: GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>; kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor<<root>.BoxService>; kotlinx.rpc.RpcServiceStubFactory.EitherResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>]' type=<root>.BoxService.$rpcServiceStub.Companion
+                ARG descriptor: GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>; kotlinx.rpc.grpc.internal.GrpcServiceDescriptor<<root>.BoxService>; kotlinx.rpc.RpcServiceStubFactory.EitherResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>]' type=<root>.BoxService.$rpcServiceStub.Companion
                 ARG callableName: CONST String type=kotlin.String value="serverStream"
                 ARG arguments: CALL 'public final fun emptyList <T> (): kotlin.collections.List<T of kotlin.collections.emptyList> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Any?> origin=null
                   TYPE_ARG T: kotlin.Any?
@@ -1008,7 +997,7 @@ FILE fqName:<root> fileName:/grpc.kt
               ARG call: CONSTRUCTOR_CALL 'public constructor <init> (descriptor: kotlinx.rpc.descriptor.RpcServiceDescriptor<Protocol of kotlinx.rpc.RpcCall, Service of kotlinx.rpc.RpcCall>, callableName: kotlin.String, arguments: kotlin.collections.List<kotlin.Any?>, serviceId: kotlin.Long) declared in kotlinx.rpc.RpcCall' type=kotlinx.rpc.RpcCall<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
                 TYPE_ARG (of class) Protocol: kotlinx.rpc.grpc.GrpcProtocol
                 TYPE_ARG (of class) Service: <root>.BoxService
-                ARG descriptor: GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>; kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor<<root>.BoxService>; kotlinx.rpc.RpcServiceStubFactory.EitherResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>]' type=<root>.BoxService.$rpcServiceStub.Companion
+                ARG descriptor: GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>; kotlinx.rpc.grpc.internal.GrpcServiceDescriptor<<root>.BoxService>; kotlinx.rpc.RpcServiceStubFactory.EitherResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>]' type=<root>.BoxService.$rpcServiceStub.Companion
                 ARG callableName: CONST String type=kotlin.String value="simple"
                 ARG arguments: CALL 'public final fun listOf <T> (vararg elements: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Any?> origin=null
                   TYPE_ARG T: kotlin.Any?
@@ -1029,7 +1018,7 @@ FILE fqName:<root> fileName:/grpc.kt
             ARG call: CONSTRUCTOR_CALL 'public constructor <init> (descriptor: kotlinx.rpc.descriptor.RpcServiceDescriptor<Protocol of kotlinx.rpc.RpcCall, Service of kotlinx.rpc.RpcCall>, callableName: kotlin.String, arguments: kotlin.collections.List<kotlin.Any?>, serviceId: kotlin.Long) declared in kotlinx.rpc.RpcCall' type=kotlinx.rpc.RpcCall<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> origin=null
               TYPE_ARG (of class) Protocol: kotlinx.rpc.grpc.GrpcProtocol
               TYPE_ARG (of class) Service: <root>.BoxService
-              ARG descriptor: GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>; kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor<<root>.BoxService>; kotlinx.rpc.RpcServiceStubFactory.EitherResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>]' type=<root>.BoxService.$rpcServiceStub.Companion
+              ARG descriptor: GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>; kotlinx.rpc.grpc.internal.GrpcServiceDescriptor<<root>.BoxService>; kotlinx.rpc.RpcServiceStubFactory.EitherResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>]' type=<root>.BoxService.$rpcServiceStub.Companion
               ARG callableName: CONST String type=kotlin.String value="unit"
               ARG arguments: CALL 'public final fun emptyList <T> (): kotlin.collections.List<T of kotlin.collections.emptyList> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Any?> origin=null
                 TYPE_ARG T: kotlin.Any?
@@ -1092,7 +1081,7 @@ FILE fqName:<root> fileName:/grpc.kt
           public abstract fun <get-descriptor> (): kotlinx.rpc.descriptor.RpcServiceDescriptor<Protocol of kotlinx.rpc.RpcService, Self of kotlinx.rpc.RpcService> declared in kotlinx.rpc.RpcService
         BLOCK_BODY
           RETURN type=kotlin.Nothing from='public open fun <get-descriptor> (): kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService'
-            GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>; kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor<<root>.BoxService>; kotlinx.rpc.RpcServiceStubFactory.EitherResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>]' type=<root>.BoxService.$rpcServiceStub.Companion
+            GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>; kotlinx.rpc.grpc.internal.GrpcServiceDescriptor<<root>.BoxService>; kotlinx.rpc.RpcServiceStubFactory.EitherResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>]' type=<root>.BoxService.$rpcServiceStub.Companion
     PROPERTY GENERATED[kotlinx.rpc.codegen.FirRpcServiceFactoryPropertyKey] name:factory visibility:public modality:OPEN [val]
       overridden:
         public abstract factory: kotlinx.rpc.RpcServiceStubFactory<Protocol of kotlinx.rpc.RpcService, Self of kotlinx.rpc.RpcService> declared in kotlinx.rpc.RpcService
@@ -1103,11 +1092,11 @@ FILE fqName:<root> fileName:/grpc.kt
           public abstract fun <get-factory> (): kotlinx.rpc.RpcServiceStubFactory<Protocol of kotlinx.rpc.RpcService, Self of kotlinx.rpc.RpcService> declared in kotlinx.rpc.RpcService
         BLOCK_BODY
           RETURN type=kotlin.Nothing from='public open fun <get-factory> (): kotlinx.rpc.RpcServiceStubFactory<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService> declared in <root>.BoxService'
-            GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>; kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor<<root>.BoxService>; kotlinx.rpc.RpcServiceStubFactory.EitherResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>]' type=<root>.BoxService.$rpcServiceStub.Companion
+            GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>; kotlinx.rpc.grpc.internal.GrpcServiceDescriptor<<root>.BoxService>; kotlinx.rpc.RpcServiceStubFactory.EitherResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.BoxService>]' type=<root>.BoxService.$rpcServiceStub.Companion
   CLASS INTERFACE name:ProtoPkgService modality:ABSTRACT visibility:public superTypes:[kotlin.Any; kotlinx.rpc.RpcService<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>]
     annotations:
       Grpc(protoPackage = "my.proto.package", protoServiceName = <null>)
-      WithServiceDescriptor(stub = Companion::class)
+      WithServiceCompanion(companion = Companion::class)
     thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:<root>.ProtoPkgService
     CLASS GENERATED[kotlinx.rpc.codegen.RpcGeneratedStubKey] CLASS name:$rpcServiceStub modality:FINAL visibility:public superTypes:[<root>.ProtoPkgService]
       thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:<root>.ProtoPkgService.$rpcServiceStub<T of <root>.ProtoPkgService.$rpcServiceStub>
@@ -1134,7 +1123,7 @@ FILE fqName:<root> fileName:/grpc.kt
             RETURN type=kotlin.Nothing from='private final fun <get-__rpc_caller> (): T of <root>.ProtoPkgService.$rpcServiceStub declared in <root>.ProtoPkgService.$rpcServiceStub'
               GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:__rpc_caller type:T of <root>.ProtoPkgService.$rpcServiceStub visibility:private [final]' type=T of <root>.ProtoPkgService.$rpcServiceStub origin=null
                 receiver: GET_VAR '<this>: <root>.ProtoPkgService.$rpcServiceStub<T of <root>.ProtoPkgService.$rpcServiceStub> declared in <root>.ProtoPkgService.$rpcServiceStub.<get-__rpc_caller>' type=<root>.ProtoPkgService.$rpcServiceStub<T of <root>.ProtoPkgService.$rpcServiceStub> origin=null
-      CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>; kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor<<root>.ProtoPkgService>; kotlinx.rpc.RpcServiceStubFactory.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>]
+      CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>; kotlinx.rpc.grpc.internal.GrpcServiceDescriptor<<root>.ProtoPkgService>; kotlinx.rpc.RpcServiceStubFactory.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>]
         thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:<root>.ProtoPkgService.$rpcServiceStub.Companion
         PROPERTY name:simpleName visibility:public modality:FINAL [val]
           overridden:
@@ -1166,64 +1155,64 @@ FILE fqName:<root> fileName:/grpc.kt
               RETURN type=kotlin.Nothing from='public final fun <get-fqName> (): kotlin.String declared in <root>.ProtoPkgService.$rpcServiceStub.Companion'
                 GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:fqName type:kotlin.String visibility:private [final]' type=kotlin.String origin=null
                   receiver: GET_VAR '<this>: <root>.ProtoPkgService.$rpcServiceStub.Companion declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.<get-fqName>' type=<root>.ProtoPkgService.$rpcServiceStub.Companion origin=null
-        PROPERTY name:unitInvokator visibility:private modality:FINAL [val]
-          FIELD PROPERTY_BACKING_FIELD name:unitInvokator type:kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService> visibility:private [final]
+        PROPERTY name:unitInvoker visibility:private modality:FINAL [val]
+          FIELD PROPERTY_BACKING_FIELD name:unitInvoker type:kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService> visibility:private [final]
             EXPRESSION_BODY
-              TYPE_OP type=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService> origin=SAM_CONVERSION typeOperand=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>
+              TYPE_OP type=kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService> origin=SAM_CONVERSION typeOperand=kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>
                 FUN_EXPR type=kotlin.coroutines.SuspendFunction2<<root>.ProtoPkgService, kotlin.collections.List<out kotlin.Any?>, kotlin.Any?> origin=LAMBDA
                   FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.Any? [suspend]
                     VALUE_PARAMETER kind:Regular name:service index:0 type:<root>.ProtoPkgService
                     VALUE_PARAMETER kind:Regular name:arguments index:1 type:kotlin.collections.List<out kotlin.Any?>
                     BLOCK_BODY
-                      RETURN type=kotlin.Nothing from='local final fun <anonymous> (service: <root>.ProtoPkgService, arguments: kotlin.collections.List<out kotlin.Any?>): kotlin.Any? declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.unitInvokator'
+                      RETURN type=kotlin.Nothing from='local final fun <anonymous> (service: <root>.ProtoPkgService, arguments: kotlin.collections.List<out kotlin.Any?>): kotlin.Any? declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.unitInvoker'
                         CALL 'public abstract fun unit (): kotlin.Unit declared in <root>.ProtoPkgService' type=kotlin.Unit origin=null
-                          ARG <this>: GET_VAR 'service: <root>.ProtoPkgService declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.unitInvokator.<anonymous>' type=<root>.ProtoPkgService origin=null
-          FUN DEFAULT_PROPERTY_ACCESSOR name:<get-unitInvokator> visibility:private modality:FINAL returnType:kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>
+                          ARG <this>: GET_VAR 'service: <root>.ProtoPkgService declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.unitInvoker.<anonymous>' type=<root>.ProtoPkgService origin=null
+          FUN DEFAULT_PROPERTY_ACCESSOR name:<get-unitInvoker> visibility:private modality:FINAL returnType:kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>
             VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.ProtoPkgService.$rpcServiceStub.Companion
-            correspondingProperty: PROPERTY name:unitInvokator visibility:private modality:FINAL [val]
+            correspondingProperty: PROPERTY name:unitInvoker visibility:private modality:FINAL [val]
             BLOCK_BODY
-              RETURN type=kotlin.Nothing from='private final fun <get-unitInvokator> (): kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService> declared in <root>.ProtoPkgService.$rpcServiceStub.Companion'
-                GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:unitInvokator type:kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService> visibility:private [final]' type=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService> origin=null
-                  receiver: GET_VAR '<this>: <root>.ProtoPkgService.$rpcServiceStub.Companion declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.<get-unitInvokator>' type=<root>.ProtoPkgService.$rpcServiceStub.Companion origin=null
-        PROPERTY name:callables visibility:public modality:FINAL [val]
+              RETURN type=kotlin.Nothing from='private final fun <get-unitInvoker> (): kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService> declared in <root>.ProtoPkgService.$rpcServiceStub.Companion'
+                GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:unitInvoker type:kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService> visibility:private [final]' type=kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService> origin=null
+                  receiver: GET_VAR '<this>: <root>.ProtoPkgService.$rpcServiceStub.Companion declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.<get-unitInvoker>' type=<root>.ProtoPkgService.$rpcServiceStub.Companion origin=null
+        PROPERTY name:methods visibility:public modality:FINAL [val]
           overridden:
-            public abstract callables: kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<Protocol of kotlinx.rpc.descriptor.RpcServiceDescriptor, Service of kotlinx.rpc.descriptor.RpcServiceDescriptor>> declared in kotlinx.rpc.descriptor.RpcServiceDescriptor
-          FIELD PROPERTY_BACKING_FIELD name:callables type:kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>> visibility:private [final]
+            public abstract methods: kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<Protocol of kotlinx.rpc.descriptor.RpcServiceDescriptor, Service of kotlinx.rpc.descriptor.RpcServiceDescriptor>> declared in kotlinx.rpc.descriptor.RpcServiceDescriptor
+          FIELD PROPERTY_BACKING_FIELD name:methods type:kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>> visibility:private [final]
             EXPRESSION_BODY
-              CALL 'public final fun mapOf <K, V> (vararg pairs: kotlin.Pair<K of kotlin.collections.mapOf, V of kotlin.collections.mapOf>): kotlin.collections.Map<K of kotlin.collections.mapOf, V of kotlin.collections.mapOf> declared in kotlin.collections' type=kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>> origin=null
+              CALL 'public final fun mapOf <K, V> (vararg pairs: kotlin.Pair<K of kotlin.collections.mapOf, V of kotlin.collections.mapOf>): kotlin.collections.Map<K of kotlin.collections.mapOf, V of kotlin.collections.mapOf> declared in kotlin.collections' type=kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>> origin=null
                 TYPE_ARG K: kotlin.String
-                TYPE_ARG V: kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>
-                ARG pairs: VARARG type=kotlin.Array<out kotlin.Pair<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>>> varargElementType=kotlin.Pair<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>>
-                  CALL 'public final fun to <A, B> (<this>: A of kotlin.to, that: B of kotlin.to): kotlin.Pair<A of kotlin.to, B of kotlin.to> declared in kotlin' type=kotlin.Pair<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>> origin=null
+                TYPE_ARG V: kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>
+                ARG pairs: VARARG type=kotlin.Array<out kotlin.Pair<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>>> varargElementType=kotlin.Pair<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>>
+                  CALL 'public final fun to <A, B> (<this>: A of kotlin.to, that: B of kotlin.to): kotlin.Pair<A of kotlin.to, B of kotlin.to> declared in kotlin' type=kotlin.Pair<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>> origin=null
                     TYPE_ARG A: kotlin.String
-                    TYPE_ARG B: kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>
+                    TYPE_ARG B: kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>
                     ARG <this>: CONST String type=kotlin.String value="unit"
-                    ARG that: CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, returnType: kotlinx.rpc.descriptor.RpcType, invokator: kotlinx.rpc.descriptor.RpcInvokator<Protocol of kotlinx.rpc.descriptor.RpcCallableDefault, Service of kotlinx.rpc.descriptor.RpcCallableDefault>, parameters: kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter>) declared in kotlinx.rpc.descriptor.RpcCallableDefault' type=kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService> origin=null
+                    ARG that: CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, returnType: kotlinx.rpc.descriptor.RpcType, invoker: kotlinx.rpc.descriptor.RpcInvoker<Protocol of kotlinx.rpc.internal.RpcMethodDescriptorDefault, Service of kotlinx.rpc.internal.RpcMethodDescriptorDefault>, parameters: kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter>) declared in kotlinx.rpc.internal.RpcMethodDescriptorDefault' type=kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService> origin=null
                       TYPE_ARG (of class) Protocol: kotlinx.rpc.grpc.GrpcProtocol
                       TYPE_ARG (of class) Service: <root>.ProtoPkgService
                       ARG name: CONST String type=kotlin.String value="unit"
-                      ARG returnType: CONSTRUCTOR_CALL 'public constructor <init> (kType: kotlin.reflect.KType, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.descriptor.RpcTypeDefault' type=kotlinx.rpc.descriptor.RpcType origin=null
+                      ARG returnType: CONSTRUCTOR_CALL 'public constructor <init> (kType: kotlin.reflect.KType, annotations: kotlin.collections.List<kotlin.Annotation>) declared in kotlinx.rpc.internal.RpcTypeDefault' type=kotlinx.rpc.descriptor.RpcType origin=null
                         ARG kType: CALL 'public final fun typeOf <T> (): kotlin.reflect.KType declared in kotlin.reflect' type=kotlin.reflect.KType origin=null
                           TYPE_ARG T: kotlin.Unit
                         ARG annotations: CALL 'public final fun emptyList <T> (): kotlin.collections.List<T of kotlin.collections.emptyList> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Annotation> origin=null
                           TYPE_ARG T: kotlin.Annotation
-                      ARG invokator: CALL 'private final fun <get-unitInvokator> (): kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService> declared in <root>.ProtoPkgService.$rpcServiceStub.Companion' type=kotlinx.rpc.descriptor.RpcInvokator.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService> origin=GET_PROPERTY
+                      ARG invoker: CALL 'private final fun <get-unitInvoker> (): kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService> declared in <root>.ProtoPkgService.$rpcServiceStub.Companion' type=kotlinx.rpc.descriptor.RpcInvoker.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService> origin=GET_PROPERTY
                         ARG <this>: GET_VAR '<this>: <root>.ProtoPkgService.$rpcServiceStub.Companion declared in <root>.ProtoPkgService.$rpcServiceStub.Companion' type=<root>.ProtoPkgService.$rpcServiceStub.Companion origin=null
                       ARG parameters: CALL 'public final fun emptyList <T> (): kotlin.collections.List<T of kotlin.collections.emptyList> declared in kotlin.collections' type=kotlin.collections.List<kotlinx.rpc.descriptor.RpcParameter> origin=null
                         TYPE_ARG T: kotlinx.rpc.descriptor.RpcParameter
-          FUN DEFAULT_PROPERTY_ACCESSOR name:<get-callables> visibility:public modality:FINAL returnType:kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>>
+          FUN DEFAULT_PROPERTY_ACCESSOR name:<get-methods> visibility:public modality:FINAL returnType:kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>>
             VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.ProtoPkgService.$rpcServiceStub.Companion
-            correspondingProperty: PROPERTY name:callables visibility:public modality:FINAL [val]
+            correspondingProperty: PROPERTY name:methods visibility:public modality:FINAL [val]
             overridden:
-              public abstract fun <get-callables> (): kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<Protocol of kotlinx.rpc.descriptor.RpcServiceDescriptor, Service of kotlinx.rpc.descriptor.RpcServiceDescriptor>> declared in kotlinx.rpc.descriptor.RpcServiceDescriptor
+              public abstract fun <get-methods> (): kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<Protocol of kotlinx.rpc.descriptor.RpcServiceDescriptor, Service of kotlinx.rpc.descriptor.RpcServiceDescriptor>> declared in kotlinx.rpc.descriptor.RpcServiceDescriptor
             BLOCK_BODY
-              RETURN type=kotlin.Nothing from='public final fun <get-callables> (): kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>> declared in <root>.ProtoPkgService.$rpcServiceStub.Companion'
-                GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:callables type:kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>> visibility:private [final]' type=kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>> origin=null
-                  receiver: GET_VAR '<this>: <root>.ProtoPkgService.$rpcServiceStub.Companion declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.<get-callables>' type=<root>.ProtoPkgService.$rpcServiceStub.Companion origin=null
+              RETURN type=kotlin.Nothing from='public final fun <get-methods> (): kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>> declared in <root>.ProtoPkgService.$rpcServiceStub.Companion'
+                GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:methods type:kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>> visibility:private [final]' type=kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcMethodDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>> origin=null
+                  receiver: GET_VAR '<this>: <root>.ProtoPkgService.$rpcServiceStub.Companion declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.<get-methods>' type=<root>.ProtoPkgService.$rpcServiceStub.Companion origin=null
         CONSTRUCTOR visibility:private returnType:<root>.ProtoPkgService.$rpcServiceStub.Companion [primary]
           BLOCK_BODY
             DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
-            INSTANCE_INITIALIZER_CALL classDescriptor='CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>; kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor<<root>.ProtoPkgService>; kotlinx.rpc.RpcServiceStubFactory.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>]' type=kotlin.Unit
+            INSTANCE_INITIALIZER_CALL classDescriptor='CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>; kotlinx.rpc.grpc.internal.GrpcServiceDescriptor<<root>.ProtoPkgService>; kotlinx.rpc.RpcServiceStubFactory.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>]' type=kotlin.Unit
         FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
           VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
           VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
@@ -1249,12 +1238,12 @@ FILE fqName:<root> fileName:/grpc.kt
                 TYPE_ARG (of class) T: kotlinx.rpc.RpcUnaryResponseCaller<kotlinx.rpc.grpc.GrpcProtocol>
                 ARG __rpc_stub_id: GET_VAR 'serviceId: kotlin.Long declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.create' type=kotlin.Long origin=null
                 ARG __rpc_caller: GET_VAR 'caller: kotlinx.rpc.RpcUnaryResponseCaller<kotlinx.rpc.grpc.GrpcProtocol> declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.create' type=kotlinx.rpc.RpcUnaryResponseCaller<kotlinx.rpc.grpc.GrpcProtocol> origin=null
-        FUN name:delegate visibility:public modality:FINAL returnType:kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate
+        FUN name:delegate visibility:public modality:FINAL returnType:kotlinx.rpc.grpc.internal.GrpcServiceDelegate
           VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.ProtoPkgService.$rpcServiceStub.Companion
           VALUE_PARAMETER kind:Regular name:resolver index:1 type:kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver
           VALUE_PARAMETER kind:Regular name:marshallerConfig index:2 type:kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?
           overridden:
-            public abstract fun delegate (resolver: kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver, marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?): kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor
+            public abstract fun delegate (resolver: kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver, marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?): kotlinx.rpc.grpc.internal.GrpcServiceDelegate declared in kotlinx.rpc.grpc.internal.GrpcServiceDescriptor
           BLOCK_BODY
             VAR IR_TEMPORARY_VARIABLE name:tmp_25 type:kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> [val]
               BLOCK type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=ELVIS
@@ -1338,21 +1327,10 @@ FILE fqName:<root> fileName:/grpc.kt
                 ARG methods: CALL 'public abstract fun <get-values> (): kotlin.collections.Collection<V of kotlin.collections.Map> declared in kotlin.collections.Map' type=kotlin.collections.Collection<io.grpc.MethodDescriptor<*, *>> origin=GET_PROPERTY
                   ARG <this>: GET_VAR 'val tmp_29: kotlin.collections.Map<kotlin.String, io.grpc.MethodDescriptor<*, *>> declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.delegate' type=kotlin.collections.Map<kotlin.String, io.grpc.MethodDescriptor<*, *>> origin=null
                 ARG schemaDescriptor: CONST Null type=kotlin.Any? value=null
-            RETURN type=kotlin.Nothing from='public final fun delegate (resolver: kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver, marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?): kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in <root>.ProtoPkgService.$rpcServiceStub.Companion'
-              CONSTRUCTOR_CALL 'public constructor <init> (methodDescriptorMap: kotlin.collections.Map<kotlin.String, io.grpc.MethodDescriptor<*, *>>, serviceDescriptor: io.grpc.ServiceDescriptor) declared in kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate' type=kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate origin=null
+            RETURN type=kotlin.Nothing from='public final fun delegate (resolver: kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver, marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?): kotlinx.rpc.grpc.internal.GrpcServiceDelegate declared in <root>.ProtoPkgService.$rpcServiceStub.Companion'
+              CONSTRUCTOR_CALL 'public constructor <init> (methodDescriptorMap: kotlin.collections.Map<kotlin.String, io.grpc.MethodDescriptor<*, *>>, serviceDescriptor: io.grpc.ServiceDescriptor) declared in kotlinx.rpc.grpc.internal.GrpcServiceDelegate' type=kotlinx.rpc.grpc.internal.GrpcServiceDelegate origin=null
                 ARG methodDescriptorMap: GET_VAR 'val tmp_29: kotlin.collections.Map<kotlin.String, io.grpc.MethodDescriptor<*, *>> declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.delegate' type=kotlin.collections.Map<kotlin.String, io.grpc.MethodDescriptor<*, *>> origin=null
                 ARG serviceDescriptor: GET_VAR 'val tmp_30: io.grpc.ServiceDescriptor declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.delegate' type=io.grpc.ServiceDescriptor origin=null
-        FUN name:getCallable visibility:public modality:FINAL returnType:kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>?
-          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.ProtoPkgService.$rpcServiceStub.Companion
-          VALUE_PARAMETER kind:Regular name:name index:1 type:kotlin.String
-          overridden:
-            public abstract fun getCallable (name: kotlin.String): kotlinx.rpc.descriptor.RpcCallable<Protocol of kotlinx.rpc.descriptor.RpcServiceDescriptor, Service of kotlinx.rpc.descriptor.RpcServiceDescriptor>? declared in kotlinx.rpc.descriptor.RpcServiceDescriptor
-          BLOCK_BODY
-            RETURN type=kotlin.Nothing from='public final fun getCallable (name: kotlin.String): kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>? declared in <root>.ProtoPkgService.$rpcServiceStub.Companion'
-              CALL 'public abstract fun get (key: K of kotlin.collections.Map): V of kotlin.collections.Map? declared in kotlin.collections.Map' type=kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>? origin=GET_ARRAY_ELEMENT
-                ARG <this>: CALL 'public final fun <get-callables> (): kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>> declared in <root>.ProtoPkgService.$rpcServiceStub.Companion' type=kotlin.collections.Map<kotlin.String, kotlinx.rpc.descriptor.RpcCallable<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>> origin=GET_PROPERTY
-                  ARG <this>: GET_VAR '<this>: <root>.ProtoPkgService.$rpcServiceStub.Companion declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.getCallable' type=<root>.ProtoPkgService.$rpcServiceStub.Companion origin=null
-                ARG key: GET_VAR 'name: kotlin.String declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.getCallable' type=kotlin.String origin=null
       CONSTRUCTOR visibility:public returnType:<root>.ProtoPkgService.$rpcServiceStub<T of <root>.ProtoPkgService.$rpcServiceStub> [primary]
         VALUE_PARAMETER kind:Regular name:__rpc_stub_id index:0 type:kotlin.Long
         VALUE_PARAMETER kind:Regular name:__rpc_caller index:1 type:T of <root>.ProtoPkgService.$rpcServiceStub
@@ -1385,7 +1363,7 @@ FILE fqName:<root> fileName:/grpc.kt
             ARG call: CONSTRUCTOR_CALL 'public constructor <init> (descriptor: kotlinx.rpc.descriptor.RpcServiceDescriptor<Protocol of kotlinx.rpc.RpcCall, Service of kotlinx.rpc.RpcCall>, callableName: kotlin.String, arguments: kotlin.collections.List<kotlin.Any?>, serviceId: kotlin.Long) declared in kotlinx.rpc.RpcCall' type=kotlinx.rpc.RpcCall<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService> origin=null
               TYPE_ARG (of class) Protocol: kotlinx.rpc.grpc.GrpcProtocol
               TYPE_ARG (of class) Service: <root>.ProtoPkgService
-              ARG descriptor: GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>; kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor<<root>.ProtoPkgService>; kotlinx.rpc.RpcServiceStubFactory.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>]' type=<root>.ProtoPkgService.$rpcServiceStub.Companion
+              ARG descriptor: GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>; kotlinx.rpc.grpc.internal.GrpcServiceDescriptor<<root>.ProtoPkgService>; kotlinx.rpc.RpcServiceStubFactory.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>]' type=<root>.ProtoPkgService.$rpcServiceStub.Companion
               ARG callableName: CONST String type=kotlin.String value="unit"
               ARG arguments: CALL 'public final fun emptyList <T> (): kotlin.collections.List<T of kotlin.collections.emptyList> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Any?> origin=null
                 TYPE_ARG T: kotlin.Any?
@@ -1435,7 +1413,7 @@ FILE fqName:<root> fileName:/grpc.kt
           public abstract fun <get-descriptor> (): kotlinx.rpc.descriptor.RpcServiceDescriptor<Protocol of kotlinx.rpc.RpcService, Self of kotlinx.rpc.RpcService> declared in kotlinx.rpc.RpcService
         BLOCK_BODY
           RETURN type=kotlin.Nothing from='public open fun <get-descriptor> (): kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService> declared in <root>.ProtoPkgService'
-            GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>; kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor<<root>.ProtoPkgService>; kotlinx.rpc.RpcServiceStubFactory.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>]' type=<root>.ProtoPkgService.$rpcServiceStub.Companion
+            GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>; kotlinx.rpc.grpc.internal.GrpcServiceDescriptor<<root>.ProtoPkgService>; kotlinx.rpc.RpcServiceStubFactory.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>]' type=<root>.ProtoPkgService.$rpcServiceStub.Companion
     PROPERTY GENERATED[kotlinx.rpc.codegen.FirRpcServiceFactoryPropertyKey] name:factory visibility:public modality:OPEN [val]
       overridden:
         public abstract factory: kotlinx.rpc.RpcServiceStubFactory<Protocol of kotlinx.rpc.RpcService, Self of kotlinx.rpc.RpcService> declared in kotlinx.rpc.RpcService
@@ -1446,35 +1424,35 @@ FILE fqName:<root> fileName:/grpc.kt
           public abstract fun <get-factory> (): kotlinx.rpc.RpcServiceStubFactory<Protocol of kotlinx.rpc.RpcService, Self of kotlinx.rpc.RpcService> declared in kotlinx.rpc.RpcService
         BLOCK_BODY
           RETURN type=kotlin.Nothing from='public open fun <get-factory> (): kotlinx.rpc.RpcServiceStubFactory<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService> declared in <root>.ProtoPkgService'
-            GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>; kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor<<root>.ProtoPkgService>; kotlinx.rpc.RpcServiceStubFactory.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>]' type=<root>.ProtoPkgService.$rpcServiceStub.Companion
+            GET_OBJECT 'CLASS GENERATED[kotlinx.rpc.codegen.FirRpcServiceStubCompanionObject] OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlinx.rpc.descriptor.RpcServiceDescriptor<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>; kotlinx.rpc.grpc.internal.GrpcServiceDescriptor<<root>.ProtoPkgService>; kotlinx.rpc.RpcServiceStubFactory.UnaryResponse<kotlinx.rpc.grpc.GrpcProtocol, <root>.ProtoPkgService>]' type=<root>.ProtoPkgService.$rpcServiceStub.Companion
   FUN name:box visibility:public modality:FINAL returnType:kotlin.String
     BLOCK_BODY
-      VAR name:delegate type:kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate [val]
-        CALL 'public final fun grpcDelegate <T> (): kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in kotlinx.rpc.codegen.test' type=kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate origin=null
+      VAR name:delegate type:kotlinx.rpc.grpc.internal.GrpcServiceDelegate [val]
+        CALL 'public final fun grpcDelegate <T> (): kotlinx.rpc.grpc.internal.GrpcServiceDelegate declared in kotlinx.rpc.codegen.test' type=kotlinx.rpc.grpc.internal.GrpcServiceDelegate origin=null
           TYPE_ARG T: <root>.BoxService
       WHEN type=kotlin.Unit origin=IF
         BRANCH
           if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
             ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
               ARG arg0: CALL 'public open fun getName (): @[FlexibleNullability] kotlin.String? declared in io.grpc.ServiceDescriptor' type=@[FlexibleNullability] kotlin.String? origin=GET_PROPERTY
-                ARG <this>: CALL 'public final fun <get-serviceDescriptor> (): io.grpc.ServiceDescriptor declared in kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate' type=io.grpc.ServiceDescriptor origin=GET_PROPERTY
-                  ARG <this>: GET_VAR 'val delegate: kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in <root>.box' type=kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate origin=null
+                ARG <this>: CALL 'public final fun <get-serviceDescriptor> (): io.grpc.ServiceDescriptor declared in kotlinx.rpc.grpc.internal.GrpcServiceDelegate' type=io.grpc.ServiceDescriptor origin=GET_PROPERTY
+                  ARG <this>: GET_VAR 'val delegate: kotlinx.rpc.grpc.internal.GrpcServiceDelegate declared in <root>.box' type=kotlinx.rpc.grpc.internal.GrpcServiceDelegate origin=null
               ARG arg1: CONST String type=kotlin.String value="BoxService"
           then: BLOCK type=kotlin.Unit origin=null
             RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in <root>'
               STRING_CONCATENATION type=kotlin.String
                 CONST String type=kotlin.String value="Fail: Wrong service name: "
                 CALL 'public open fun getName (): @[FlexibleNullability] kotlin.String? declared in io.grpc.ServiceDescriptor' type=@[FlexibleNullability] kotlin.String? origin=GET_PROPERTY
-                  ARG <this>: CALL 'public final fun <get-serviceDescriptor> (): io.grpc.ServiceDescriptor declared in kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate' type=io.grpc.ServiceDescriptor origin=GET_PROPERTY
-                    ARG <this>: GET_VAR 'val delegate: kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in <root>.box' type=kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate origin=null
+                  ARG <this>: CALL 'public final fun <get-serviceDescriptor> (): io.grpc.ServiceDescriptor declared in kotlinx.rpc.grpc.internal.GrpcServiceDelegate' type=io.grpc.ServiceDescriptor origin=GET_PROPERTY
+                    ARG <this>: GET_VAR 'val delegate: kotlinx.rpc.grpc.internal.GrpcServiceDelegate declared in <root>.box' type=kotlinx.rpc.grpc.internal.GrpcServiceDelegate origin=null
       TYPE_OP type=kotlin.Unit origin=IMPLICIT_COERCION_TO_UNIT typeOperand=kotlin.Unit
         BLOCK type=kotlin.Nothing? origin=SAFE_CALL
           VAR IR_TEMPORARY_VARIABLE name:tmp_31 type:kotlin.String? [val]
             CALL 'public final fun checkMethod (<this>: io.grpc.MethodDescriptor<*, *>, expectedMethodName: kotlin.String, expectedFullMethodName: kotlin.String, expectedMethodType: io.grpc.MethodDescriptor.MethodType, expectedServiceName: kotlin.String, expectedIsSafe: kotlin.Boolean, expectedIsIdempotent: kotlin.Boolean, expectedIsSampledToLocalTracing: kotlin.Boolean): kotlin.String? declared in kotlinx.rpc.codegen.test' type=kotlin.String? origin=null
               ARG <this>: CALL 'public final fun CHECK_NOT_NULL <T0> (arg0: T0 of kotlin.internal.ir.CHECK_NOT_NULL?): {T0 of kotlin.internal.ir.CHECK_NOT_NULL & Any} declared in kotlin.internal.ir' type=io.grpc.MethodDescriptor<*, *> origin=EXCLEXCL
                 TYPE_ARG T0: io.grpc.MethodDescriptor<*, *>
-                ARG arg0: CALL 'public final fun getMethodDescriptor (methodName: kotlin.String): io.grpc.MethodDescriptor<*, *>? declared in kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate' type=io.grpc.MethodDescriptor<*, *>? origin=null
-                  ARG <this>: GET_VAR 'val delegate: kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in <root>.box' type=kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate origin=null
+                ARG arg0: CALL 'public final fun getMethodDescriptor (methodName: kotlin.String): io.grpc.MethodDescriptor<*, *>? declared in kotlinx.rpc.grpc.internal.GrpcServiceDelegate' type=io.grpc.MethodDescriptor<*, *>? origin=null
+                  ARG <this>: GET_VAR 'val delegate: kotlinx.rpc.grpc.internal.GrpcServiceDelegate declared in <root>.box' type=kotlinx.rpc.grpc.internal.GrpcServiceDelegate origin=null
                   ARG methodName: CONST String type=kotlin.String value="simple"
               ARG expectedMethodName: CONST String type=kotlin.String value="simple"
               ARG expectedFullMethodName: CONST String type=kotlin.String value="BoxService/simple"
@@ -1507,8 +1485,8 @@ FILE fqName:<root> fileName:/grpc.kt
             CALL 'public final fun checkMethod (<this>: io.grpc.MethodDescriptor<*, *>, expectedMethodName: kotlin.String, expectedFullMethodName: kotlin.String, expectedMethodType: io.grpc.MethodDescriptor.MethodType, expectedServiceName: kotlin.String, expectedIsSafe: kotlin.Boolean, expectedIsIdempotent: kotlin.Boolean, expectedIsSampledToLocalTracing: kotlin.Boolean): kotlin.String? declared in kotlinx.rpc.codegen.test' type=kotlin.String? origin=null
               ARG <this>: CALL 'public final fun CHECK_NOT_NULL <T0> (arg0: T0 of kotlin.internal.ir.CHECK_NOT_NULL?): {T0 of kotlin.internal.ir.CHECK_NOT_NULL & Any} declared in kotlin.internal.ir' type=io.grpc.MethodDescriptor<*, *> origin=EXCLEXCL
                 TYPE_ARG T0: io.grpc.MethodDescriptor<*, *>
-                ARG arg0: CALL 'public final fun getMethodDescriptor (methodName: kotlin.String): io.grpc.MethodDescriptor<*, *>? declared in kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate' type=io.grpc.MethodDescriptor<*, *>? origin=null
-                  ARG <this>: GET_VAR 'val delegate: kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in <root>.box' type=kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate origin=null
+                ARG arg0: CALL 'public final fun getMethodDescriptor (methodName: kotlin.String): io.grpc.MethodDescriptor<*, *>? declared in kotlinx.rpc.grpc.internal.GrpcServiceDelegate' type=io.grpc.MethodDescriptor<*, *>? origin=null
+                  ARG <this>: GET_VAR 'val delegate: kotlinx.rpc.grpc.internal.GrpcServiceDelegate declared in <root>.box' type=kotlinx.rpc.grpc.internal.GrpcServiceDelegate origin=null
                   ARG methodName: CONST String type=kotlin.String value="unit"
               ARG expectedMethodName: CONST String type=kotlin.String value="unit"
               ARG expectedFullMethodName: CONST String type=kotlin.String value="BoxService/unit"
@@ -1541,8 +1519,8 @@ FILE fqName:<root> fileName:/grpc.kt
             CALL 'public final fun checkMethod (<this>: io.grpc.MethodDescriptor<*, *>, expectedMethodName: kotlin.String, expectedFullMethodName: kotlin.String, expectedMethodType: io.grpc.MethodDescriptor.MethodType, expectedServiceName: kotlin.String, expectedIsSafe: kotlin.Boolean, expectedIsIdempotent: kotlin.Boolean, expectedIsSampledToLocalTracing: kotlin.Boolean): kotlin.String? declared in kotlinx.rpc.codegen.test' type=kotlin.String? origin=null
               ARG <this>: CALL 'public final fun CHECK_NOT_NULL <T0> (arg0: T0 of kotlin.internal.ir.CHECK_NOT_NULL?): {T0 of kotlin.internal.ir.CHECK_NOT_NULL & Any} declared in kotlin.internal.ir' type=io.grpc.MethodDescriptor<*, *> origin=EXCLEXCL
                 TYPE_ARG T0: io.grpc.MethodDescriptor<*, *>
-                ARG arg0: CALL 'public final fun getMethodDescriptor (methodName: kotlin.String): io.grpc.MethodDescriptor<*, *>? declared in kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate' type=io.grpc.MethodDescriptor<*, *>? origin=null
-                  ARG <this>: GET_VAR 'val delegate: kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in <root>.box' type=kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate origin=null
+                ARG arg0: CALL 'public final fun getMethodDescriptor (methodName: kotlin.String): io.grpc.MethodDescriptor<*, *>? declared in kotlinx.rpc.grpc.internal.GrpcServiceDelegate' type=io.grpc.MethodDescriptor<*, *>? origin=null
+                  ARG <this>: GET_VAR 'val delegate: kotlinx.rpc.grpc.internal.GrpcServiceDelegate declared in <root>.box' type=kotlinx.rpc.grpc.internal.GrpcServiceDelegate origin=null
                   ARG methodName: CONST String type=kotlin.String value="custom"
               ARG expectedMethodName: CONST String type=kotlin.String value="custom"
               ARG expectedFullMethodName: CONST String type=kotlin.String value="BoxService/custom"
@@ -1575,8 +1553,8 @@ FILE fqName:<root> fileName:/grpc.kt
             CALL 'public final fun checkMethod (<this>: io.grpc.MethodDescriptor<*, *>, expectedMethodName: kotlin.String, expectedFullMethodName: kotlin.String, expectedMethodType: io.grpc.MethodDescriptor.MethodType, expectedServiceName: kotlin.String, expectedIsSafe: kotlin.Boolean, expectedIsIdempotent: kotlin.Boolean, expectedIsSampledToLocalTracing: kotlin.Boolean): kotlin.String? declared in kotlinx.rpc.codegen.test' type=kotlin.String? origin=null
               ARG <this>: CALL 'public final fun CHECK_NOT_NULL <T0> (arg0: T0 of kotlin.internal.ir.CHECK_NOT_NULL?): {T0 of kotlin.internal.ir.CHECK_NOT_NULL & Any} declared in kotlin.internal.ir' type=io.grpc.MethodDescriptor<*, *> origin=EXCLEXCL
                 TYPE_ARG T0: io.grpc.MethodDescriptor<*, *>
-                ARG arg0: CALL 'public final fun getMethodDescriptor (methodName: kotlin.String): io.grpc.MethodDescriptor<*, *>? declared in kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate' type=io.grpc.MethodDescriptor<*, *>? origin=null
-                  ARG <this>: GET_VAR 'val delegate: kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in <root>.box' type=kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate origin=null
+                ARG arg0: CALL 'public final fun getMethodDescriptor (methodName: kotlin.String): io.grpc.MethodDescriptor<*, *>? declared in kotlinx.rpc.grpc.internal.GrpcServiceDelegate' type=io.grpc.MethodDescriptor<*, *>? origin=null
+                  ARG <this>: GET_VAR 'val delegate: kotlinx.rpc.grpc.internal.GrpcServiceDelegate declared in <root>.box' type=kotlinx.rpc.grpc.internal.GrpcServiceDelegate origin=null
                   ARG methodName: CONST String type=kotlin.String value="clientStream"
               ARG expectedMethodName: CONST String type=kotlin.String value="clientStream"
               ARG expectedFullMethodName: CONST String type=kotlin.String value="BoxService/clientStream"
@@ -1609,8 +1587,8 @@ FILE fqName:<root> fileName:/grpc.kt
             CALL 'public final fun checkMethod (<this>: io.grpc.MethodDescriptor<*, *>, expectedMethodName: kotlin.String, expectedFullMethodName: kotlin.String, expectedMethodType: io.grpc.MethodDescriptor.MethodType, expectedServiceName: kotlin.String, expectedIsSafe: kotlin.Boolean, expectedIsIdempotent: kotlin.Boolean, expectedIsSampledToLocalTracing: kotlin.Boolean): kotlin.String? declared in kotlinx.rpc.codegen.test' type=kotlin.String? origin=null
               ARG <this>: CALL 'public final fun CHECK_NOT_NULL <T0> (arg0: T0 of kotlin.internal.ir.CHECK_NOT_NULL?): {T0 of kotlin.internal.ir.CHECK_NOT_NULL & Any} declared in kotlin.internal.ir' type=io.grpc.MethodDescriptor<*, *> origin=EXCLEXCL
                 TYPE_ARG T0: io.grpc.MethodDescriptor<*, *>
-                ARG arg0: CALL 'public final fun getMethodDescriptor (methodName: kotlin.String): io.grpc.MethodDescriptor<*, *>? declared in kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate' type=io.grpc.MethodDescriptor<*, *>? origin=null
-                  ARG <this>: GET_VAR 'val delegate: kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in <root>.box' type=kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate origin=null
+                ARG arg0: CALL 'public final fun getMethodDescriptor (methodName: kotlin.String): io.grpc.MethodDescriptor<*, *>? declared in kotlinx.rpc.grpc.internal.GrpcServiceDelegate' type=io.grpc.MethodDescriptor<*, *>? origin=null
+                  ARG <this>: GET_VAR 'val delegate: kotlinx.rpc.grpc.internal.GrpcServiceDelegate declared in <root>.box' type=kotlinx.rpc.grpc.internal.GrpcServiceDelegate origin=null
                   ARG methodName: CONST String type=kotlin.String value="serverStream"
               ARG expectedMethodName: CONST String type=kotlin.String value="serverStream"
               ARG expectedFullMethodName: CONST String type=kotlin.String value="BoxService/serverStream"
@@ -1643,8 +1621,8 @@ FILE fqName:<root> fileName:/grpc.kt
             CALL 'public final fun checkMethod (<this>: io.grpc.MethodDescriptor<*, *>, expectedMethodName: kotlin.String, expectedFullMethodName: kotlin.String, expectedMethodType: io.grpc.MethodDescriptor.MethodType, expectedServiceName: kotlin.String, expectedIsSafe: kotlin.Boolean, expectedIsIdempotent: kotlin.Boolean, expectedIsSampledToLocalTracing: kotlin.Boolean): kotlin.String? declared in kotlinx.rpc.codegen.test' type=kotlin.String? origin=null
               ARG <this>: CALL 'public final fun CHECK_NOT_NULL <T0> (arg0: T0 of kotlin.internal.ir.CHECK_NOT_NULL?): {T0 of kotlin.internal.ir.CHECK_NOT_NULL & Any} declared in kotlin.internal.ir' type=io.grpc.MethodDescriptor<*, *> origin=EXCLEXCL
                 TYPE_ARG T0: io.grpc.MethodDescriptor<*, *>
-                ARG arg0: CALL 'public final fun getMethodDescriptor (methodName: kotlin.String): io.grpc.MethodDescriptor<*, *>? declared in kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate' type=io.grpc.MethodDescriptor<*, *>? origin=null
-                  ARG <this>: GET_VAR 'val delegate: kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in <root>.box' type=kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate origin=null
+                ARG arg0: CALL 'public final fun getMethodDescriptor (methodName: kotlin.String): io.grpc.MethodDescriptor<*, *>? declared in kotlinx.rpc.grpc.internal.GrpcServiceDelegate' type=io.grpc.MethodDescriptor<*, *>? origin=null
+                  ARG <this>: GET_VAR 'val delegate: kotlinx.rpc.grpc.internal.GrpcServiceDelegate declared in <root>.box' type=kotlinx.rpc.grpc.internal.GrpcServiceDelegate origin=null
                   ARG methodName: CONST String type=kotlin.String value="bidiStream"
               ARG expectedMethodName: CONST String type=kotlin.String value="bidiStream"
               ARG expectedFullMethodName: CONST String type=kotlin.String value="BoxService/bidiStream"
@@ -1671,32 +1649,32 @@ FILE fqName:<root> fileName:/grpc.kt
                         STRING_CONCATENATION type=kotlin.String
                           CONST String type=kotlin.String value="Fail: "
                           GET_VAR 'it: kotlin.String declared in <root>.box.<anonymous>' type=kotlin.String origin=null
-      VAR name:protoPkgDelegate type:kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate [val]
-        CALL 'public final fun grpcDelegate <T> (): kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in kotlinx.rpc.codegen.test' type=kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate origin=null
+      VAR name:protoPkgDelegate type:kotlinx.rpc.grpc.internal.GrpcServiceDelegate [val]
+        CALL 'public final fun grpcDelegate <T> (): kotlinx.rpc.grpc.internal.GrpcServiceDelegate declared in kotlinx.rpc.codegen.test' type=kotlinx.rpc.grpc.internal.GrpcServiceDelegate origin=null
           TYPE_ARG T: <root>.ProtoPkgService
       WHEN type=kotlin.Unit origin=IF
         BRANCH
           if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
             ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
               ARG arg0: CALL 'public open fun getName (): @[FlexibleNullability] kotlin.String? declared in io.grpc.ServiceDescriptor' type=@[FlexibleNullability] kotlin.String? origin=GET_PROPERTY
-                ARG <this>: CALL 'public final fun <get-serviceDescriptor> (): io.grpc.ServiceDescriptor declared in kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate' type=io.grpc.ServiceDescriptor origin=GET_PROPERTY
-                  ARG <this>: GET_VAR 'val protoPkgDelegate: kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in <root>.box' type=kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate origin=null
+                ARG <this>: CALL 'public final fun <get-serviceDescriptor> (): io.grpc.ServiceDescriptor declared in kotlinx.rpc.grpc.internal.GrpcServiceDelegate' type=io.grpc.ServiceDescriptor origin=GET_PROPERTY
+                  ARG <this>: GET_VAR 'val protoPkgDelegate: kotlinx.rpc.grpc.internal.GrpcServiceDelegate declared in <root>.box' type=kotlinx.rpc.grpc.internal.GrpcServiceDelegate origin=null
               ARG arg1: CONST String type=kotlin.String value="my.proto.package.ProtoPkgService"
           then: BLOCK type=kotlin.Unit origin=null
             RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in <root>'
               STRING_CONCATENATION type=kotlin.String
                 CONST String type=kotlin.String value="Fail: Wrong service name: "
                 CALL 'public open fun getName (): @[FlexibleNullability] kotlin.String? declared in io.grpc.ServiceDescriptor' type=@[FlexibleNullability] kotlin.String? origin=GET_PROPERTY
-                  ARG <this>: CALL 'public final fun <get-serviceDescriptor> (): io.grpc.ServiceDescriptor declared in kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate' type=io.grpc.ServiceDescriptor origin=GET_PROPERTY
-                    ARG <this>: GET_VAR 'val protoPkgDelegate: kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in <root>.box' type=kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate origin=null
+                  ARG <this>: CALL 'public final fun <get-serviceDescriptor> (): io.grpc.ServiceDescriptor declared in kotlinx.rpc.grpc.internal.GrpcServiceDelegate' type=io.grpc.ServiceDescriptor origin=GET_PROPERTY
+                    ARG <this>: GET_VAR 'val protoPkgDelegate: kotlinx.rpc.grpc.internal.GrpcServiceDelegate declared in <root>.box' type=kotlinx.rpc.grpc.internal.GrpcServiceDelegate origin=null
       TYPE_OP type=kotlin.Unit origin=IMPLICIT_COERCION_TO_UNIT typeOperand=kotlin.Unit
         BLOCK type=kotlin.Nothing? origin=SAFE_CALL
           VAR IR_TEMPORARY_VARIABLE name:tmp_37 type:kotlin.String? [val]
             CALL 'public final fun checkMethod (<this>: io.grpc.MethodDescriptor<*, *>, expectedMethodName: kotlin.String, expectedFullMethodName: kotlin.String, expectedMethodType: io.grpc.MethodDescriptor.MethodType, expectedServiceName: kotlin.String, expectedIsSafe: kotlin.Boolean, expectedIsIdempotent: kotlin.Boolean, expectedIsSampledToLocalTracing: kotlin.Boolean): kotlin.String? declared in kotlinx.rpc.codegen.test' type=kotlin.String? origin=null
               ARG <this>: CALL 'public final fun CHECK_NOT_NULL <T0> (arg0: T0 of kotlin.internal.ir.CHECK_NOT_NULL?): {T0 of kotlin.internal.ir.CHECK_NOT_NULL & Any} declared in kotlin.internal.ir' type=io.grpc.MethodDescriptor<*, *> origin=EXCLEXCL
                 TYPE_ARG T0: io.grpc.MethodDescriptor<*, *>
-                ARG arg0: CALL 'public final fun getMethodDescriptor (methodName: kotlin.String): io.grpc.MethodDescriptor<*, *>? declared in kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate' type=io.grpc.MethodDescriptor<*, *>? origin=null
-                  ARG <this>: GET_VAR 'val protoPkgDelegate: kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in <root>.box' type=kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate origin=null
+                ARG arg0: CALL 'public final fun getMethodDescriptor (methodName: kotlin.String): io.grpc.MethodDescriptor<*, *>? declared in kotlinx.rpc.grpc.internal.GrpcServiceDelegate' type=io.grpc.MethodDescriptor<*, *>? origin=null
+                  ARG <this>: GET_VAR 'val protoPkgDelegate: kotlinx.rpc.grpc.internal.GrpcServiceDelegate declared in <root>.box' type=kotlinx.rpc.grpc.internal.GrpcServiceDelegate origin=null
                   ARG methodName: CONST String type=kotlin.String value="unit"
               ARG expectedMethodName: CONST String type=kotlin.String value="unit"
               ARG expectedFullMethodName: CONST String type=kotlin.String value="my.proto.package.ProtoPkgService/unit"

@@ -8,7 +8,7 @@ The compiler plugin generates code against the interfaces of this module.
 
 | Protocol | Reference |
 |---|---|
-| All RPC annotations | [core/codegen.md](codegen.md): stub class, companion descriptor and factory, invokators|
+| All RPC annotations | [core/codegen.md](codegen.md): stub class, companion descriptor and factory, invokers|
 | kRPC | [krpc/codegen.md](../krpc/codegen.md): `KrpcServiceDescriptor`, `serializers` |
 | gRPC | [grpc/codegen.md](../grpc/codegen.md): `delegate()`, `MethodDescriptor`, streaming types |
 | Protobuf | [protobuf/codegen.md](../protobuf/codegen.md): `Builder` interface, `@WithProtoDescriptor` and `@WithGrpcMarshaller` |

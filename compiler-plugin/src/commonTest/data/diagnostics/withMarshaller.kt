@@ -22,7 +22,7 @@ open class Test
 class Test1
 
 @WithGrpcMarshaller(<!MARSHALLER_TYPE_MISMATCH!>TestMarshaller::class<!>)
-class Test2 : Test()
+class Test2 : <!INCONSISTENT_TYPE_PARAMETER_VALUES!>Test()<!>
 
 object TestMarshaller : GrpcMarshaller<Test> {
     override fun prepare(value: Test, config: GrpcMarshallerConfig?): GrpcEncodedMessage {

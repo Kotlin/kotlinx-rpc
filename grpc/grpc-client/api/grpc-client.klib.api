@@ -49,12 +49,6 @@ abstract interface kotlinx.rpc.grpc.client/GrpcTlsClientTransportCredentialsBuil
 
 abstract interface kotlinx.rpc.grpc.client/GrpcTransportCredentials : kotlinx.rpc.grpc.client/GrpcClientCredentials // kotlinx.rpc.grpc.client/GrpcTransportCredentials|null[0]
 
-abstract class kotlinx.rpc.grpc.client/GrpcClient : kotlinx.rpc/RpcClient<kotlinx.rpc.grpc/GrpcProtocol> { // kotlinx.rpc.grpc.client/GrpcClient|null[0]
-    final fun shutdown() // kotlinx.rpc.grpc.client/GrpcClient.shutdown|shutdown(){}[0]
-    final fun shutdownNow() // kotlinx.rpc.grpc.client/GrpcClient.shutdownNow|shutdownNow(){}[0]
-    final suspend fun awaitTermination(kotlin.time/Duration = ...) // kotlinx.rpc.grpc.client/GrpcClient.awaitTermination|awaitTermination(kotlin.time.Duration){}[0]
-}
-
 final class kotlinx.rpc.grpc.client/GrpcCallOptions { // kotlinx.rpc.grpc.client/GrpcCallOptions|null[0]
     constructor <init>() // kotlinx.rpc.grpc.client/GrpcCallOptions.<init>|<init>(){}[0]
 
@@ -132,6 +126,12 @@ open class kotlinx.rpc.grpc.client/GrpcClientBaseConfiguration { // kotlinx.rpc.
             final fun <get-withoutCalls>(): kotlin/Boolean // kotlinx.rpc.grpc.client/GrpcClientBaseConfiguration.KeepAlive.withoutCalls.<get-withoutCalls>|<get-withoutCalls>(){}[0]
             final fun <set-withoutCalls>(kotlin/Boolean) // kotlinx.rpc.grpc.client/GrpcClientBaseConfiguration.KeepAlive.withoutCalls.<set-withoutCalls>|<set-withoutCalls>(kotlin.Boolean){}[0]
     }
+}
+
+sealed class kotlinx.rpc.grpc.client/GrpcClient : kotlinx.rpc/RpcClient<kotlinx.rpc.grpc/GrpcProtocol> { // kotlinx.rpc.grpc.client/GrpcClient|null[0]
+    final fun shutdown() // kotlinx.rpc.grpc.client/GrpcClient.shutdown|shutdown(){}[0]
+    final fun shutdownNow() // kotlinx.rpc.grpc.client/GrpcClient.shutdownNow|shutdownNow(){}[0]
+    final suspend fun awaitTermination(kotlin.time/Duration = ...) // kotlinx.rpc.grpc.client/GrpcClient.awaitTermination|awaitTermination(kotlin.time.Duration){}[0]
 }
 
 final object kotlinx.rpc.grpc.client/GrpcDefaultClientTransportCredentials : kotlinx.rpc.grpc.client/GrpcTransportCredentials { // kotlinx.rpc.grpc.client/GrpcDefaultClientTransportCredentials|null[0]

@@ -10,6 +10,8 @@ import kotlinx.rpc.internal.utils.DelicateRpcApi
  * The type of an RPC protocol.
  *
  * Used to ensure that different RPC components are compatible with each other.
+ *
+ * Implemented by: each protocol, with one subtype. kotlinx-rpc has `KrpcProtocol` and `GrpcProtocol`.
  */
 @SubclassOptInRequired(DelicateRpcApi::class)
 public interface RpcProtocol

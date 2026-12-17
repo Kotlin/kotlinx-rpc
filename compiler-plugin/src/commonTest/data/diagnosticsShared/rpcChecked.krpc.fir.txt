@@ -37,8 +37,12 @@ FILE: rpcChecked.kt
             ^ R|<local>/impl|
         }
         )
-        R|kotlinx/rpc/descriptor/serviceDescriptorOf|<R|MyService|>()
-        R|kotlinx/rpc/descriptor/serviceDescriptorOf|<R|T|>()
+        <getClass>(Q|MyService|).R|kotlinx/rpc/descriptor|<R|kotlinx/rpc/krpc/KrpcProtocol|, R|MyService|>
+        <getClass>(R|T|).R|kotlinx/rpc/descriptor|<R|kotlinx/rpc/krpc/KrpcProtocol|, R|T|>
+        <getClass>(Q|MyService|).R|kotlinx/rpc/factory|<R|kotlinx/rpc/krpc/KrpcProtocol|, R|MyService|>
+        <getClass>(R|T|).R|kotlinx/rpc/factory|<R|kotlinx/rpc/krpc/KrpcProtocol|, R|T|>
+        R|kotlinx/rpc/descriptor/serviceCompanionOf|<R|MyService|>()
+        R|kotlinx/rpc/descriptor/serviceCompanionOf|<R|T|>()
     }
     public final inline suspend fun <reified T : R|kotlin/Any|> fail(client: R|kotlinx/rpc/krpc/client/KrpcClient|, server: R|kotlinx/rpc/krpc/server/KrpcServer|, impl: R|T|): R|kotlin/Unit| {
         R|<local>/client|.R|SubstitutionOverride<kotlinx/rpc/krpc/client/KrpcClient.service: R|T|><Inapplicable(INAPPLICABLE): kotlinx/rpc/krpc/client/KrpcClient.service>#|<R|MyServiceImpl|>()
@@ -56,9 +60,9 @@ FILE: rpcChecked.kt
             ^ R|<local>/impl|
         }
         )
-        R|kotlinx/rpc/descriptor/serviceDescriptorOf<Inapplicable(INAPPLICABLE): kotlinx/rpc/descriptor/serviceDescriptorOf>#|<R|MyServiceImpl|>()
-        R|kotlinx/rpc/descriptor/serviceDescriptorOf<Inapplicable(INAPPLICABLE): kotlinx/rpc/descriptor/serviceDescriptorOf>#|<R|NotAService|>()
-        R|kotlinx/rpc/descriptor/serviceDescriptorOf<Inapplicable(INAPPLICABLE): kotlinx/rpc/descriptor/serviceDescriptorOf>#|<R|T|>()
+        R|kotlinx/rpc/descriptor/serviceCompanionOf<Inapplicable(INAPPLICABLE): kotlinx/rpc/descriptor/serviceCompanionOf>#|<R|MyServiceImpl|>()
+        R|kotlinx/rpc/descriptor/serviceCompanionOf<Inapplicable(INAPPLICABLE): kotlinx/rpc/descriptor/serviceCompanionOf>#|<R|NotAService|>()
+        R|kotlinx/rpc/descriptor/serviceCompanionOf<Inapplicable(INAPPLICABLE): kotlinx/rpc/descriptor/serviceCompanionOf>#|<R|T|>()
     }
     @R|kotlinx/rpc/krpc/annotations/Krpc|() public final class WrongTarget : R|kotlin/Any| {
         public constructor(): R|WrongTarget| {

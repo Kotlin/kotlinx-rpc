@@ -36,7 +36,7 @@ import kotlin.reflect.KType
  * @see pack
  * @see unpack
  */
-public inline fun <reified T : GeneratedProto> Any.contains(): Boolean = this.contains(T::class)
+public inline fun <reified T : GeneratedProto<T>> Any.contains(): Boolean = this.contains(T::class)
 
 /**
  * Checks if this [Any] message contains a message of the specified [messageClass] type.
@@ -59,7 +59,7 @@ public inline fun <reified T : GeneratedProto> Any.contains(): Boolean = this.co
  * @see pack
  * @see unpack
  */
-public fun <T : GeneratedProto> Any.contains(messageClass: KClass<T>): Boolean {
+public fun <T : GeneratedProto<T>> Any.contains(messageClass: KClass<T>): Boolean {
     val fullName = protoDescriptorOf(messageClass).fullName
     return typeUrl.endsWith("/$fullName")
 }
@@ -85,7 +85,7 @@ public fun <T : GeneratedProto> Any.contains(messageClass: KClass<T>): Boolean {
  * @see pack
  * @see unpack
  */
-public fun <T : GeneratedProto> Any.contains(messageType: KType): Boolean {
+public fun <T : GeneratedProto<T>> Any.contains(messageType: KType): Boolean {
     val fullName = protoDescriptorOf<T>(messageType).fullName
     return typeUrl.endsWith("/$fullName")
 }
@@ -120,7 +120,7 @@ public fun <T : GeneratedProto> Any.contains(messageType: KType): Boolean {
  * @see contains
  * @see unpack
  */
-public inline fun <reified T : GeneratedProto> Any.Companion.pack(
+public inline fun <reified T : GeneratedProto<T>> Any.Companion.pack(
     value: T,
     urlPrefix: String = "type.googleapis.com",
 ): Any {
@@ -133,7 +133,7 @@ public inline fun <reified T : GeneratedProto> Any.Companion.pack(
  */
 @InternalRpcApi
 @OptIn(UnsafeByteStringApi::class)
-public fun <T : GeneratedProto> Any.Companion.pack(
+public fun <T : GeneratedProto<T>> Any.Companion.pack(
     value: T,
     valueClass: KClass<T>,
     urlPrefix: String = "type.googleapis.com",
@@ -172,7 +172,7 @@ public fun <T : GeneratedProto> Any.Companion.pack(
  * @see pack
  * @see contains
  */
-public inline fun <reified T : GeneratedProto> Any.unpack(): T {
+public inline fun <reified T : GeneratedProto<T>> Any.unpack(): T {
     return unpack(T::class)
 }
 
@@ -199,7 +199,7 @@ public inline fun <reified T : GeneratedProto> Any.unpack(): T {
  * @see contains
  */
 @OptIn(UnsafeByteStringApi::class)
-public fun <T : GeneratedProto> Any.unpack(kClass: KClass<T>): T {
+public fun <T : GeneratedProto<T>> Any.unpack(kClass: KClass<T>): T {
     require(contains(kClass)) { "Cannot unpack Any message of type $typeUrl to ${kClass.qualifiedName}" }
     val source = Buffer().apply {
         UnsafeByteStringOperations.withByteArrayUnsafe(value) {
@@ -232,7 +232,7 @@ public fun <T : GeneratedProto> Any.unpack(kClass: KClass<T>): T {
  * @see contains
  */
 @OptIn(UnsafeByteStringApi::class)
-public fun <T : GeneratedProto> Any.unpack(kType: KType): T {
+public fun <T : GeneratedProto<T>> Any.unpack(kType: KType): T {
     require(contains<T>(kType)) { "Cannot unpack Any message of type $typeUrl to ${kType.classifier}" }
     val source = Buffer().apply {
         UnsafeByteStringOperations.withByteArrayUnsafe(value) {
@@ -265,7 +265,7 @@ public fun <T : GeneratedProto> Any.unpack(kType: KType): T {
  * @see contains
  * @see unpack
  */
-public inline fun <reified T : GeneratedProto> Any.unpackOrNull(): T? {
+public inline fun <reified T : GeneratedProto<T>> Any.unpackOrNull(): T? {
     return unpackOrNull(T::class)
 }
 
@@ -291,7 +291,7 @@ public inline fun <reified T : GeneratedProto> Any.unpackOrNull(): T? {
  * @see contains
  * @see unpack
  */
-public fun <T : GeneratedProto> Any.unpackOrNull(kType: KType): T? {
+public fun <T : GeneratedProto<T>> Any.unpackOrNull(kType: KType): T? {
     return if (contains<T>(kType)) { unpack(kType) } else { null }
 }
 
@@ -317,6 +317,6 @@ public fun <T : GeneratedProto> Any.unpackOrNull(kType: KType): T? {
  * @see contains
  * @see unpack
  */
-public fun <T : GeneratedProto> Any.unpackOrNull(kClass: KClass<T>): T? {
+public fun <T : GeneratedProto<T>> Any.unpackOrNull(kClass: KClass<T>): T? {
     return if (contains(kClass)) { unpack(kClass) } else { null }
 }

@@ -53,7 +53,7 @@ public expect annotation class WithGrpcMarshaller(val marshaller: KClass<out Grp
  */
 @DelicateRpcApi
 @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
-public interface HasGrpcMarshaller
+public interface HasGrpcMarshaller<Self : HasGrpcMarshaller<Self>>
 
 /**
  * Retrieves the [GrpcMarshaller] for the specified type [T].
@@ -79,7 +79,7 @@ public interface HasGrpcMarshaller
  * @see GrpcMarshaller
  * @see GrpcMarshallerConfig
  */
-public inline fun <reified T : HasGrpcMarshaller> grpcMarshallerOf(
+public inline fun <reified T : HasGrpcMarshaller<T>> grpcMarshallerOf(
     config: GrpcMarshallerConfig? = null,
 ): GrpcMarshaller<T> {
     return grpcMarshallerOf(T::class, config)
@@ -112,7 +112,7 @@ public inline fun <reified T : HasGrpcMarshaller> grpcMarshallerOf(
  * @see GrpcMarshaller
  * @see GrpcMarshallerConfig
  */
-public fun <T : HasGrpcMarshaller> grpcMarshallerOf(
+public fun <T : HasGrpcMarshaller<T>> grpcMarshallerOf(
     messageType: KType,
     config: GrpcMarshallerConfig? = null
 ): GrpcMarshaller<T> {
@@ -149,7 +149,7 @@ public fun <T : HasGrpcMarshaller> grpcMarshallerOf(
  * @see GrpcMarshaller
  * @see GrpcMarshallerConfig
  */
-public fun <T : HasGrpcMarshaller> grpcMarshallerOf(
+public fun <T : HasGrpcMarshaller<T>> grpcMarshallerOf(
     messageClass: KClass<T>,
     config: GrpcMarshallerConfig? = null
 ): GrpcMarshaller<T> {

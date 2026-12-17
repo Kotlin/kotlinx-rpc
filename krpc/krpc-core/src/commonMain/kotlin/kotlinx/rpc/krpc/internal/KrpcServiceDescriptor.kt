@@ -2,10 +2,10 @@
  * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
-package kotlinx.rpc.krpc.descriptor
+package kotlinx.rpc.krpc.internal
 
 import kotlinx.rpc.descriptor.RpcServiceDescriptor
-import kotlinx.rpc.descriptor.serviceDescriptorOf
+import kotlinx.rpc.descriptor.serviceCompanionOf
 import kotlinx.rpc.internal.internalRpcError
 import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlinx.rpc.krpc.KrpcProtocol
@@ -27,5 +27,5 @@ public interface KrpcServiceDescriptor<T : KrpcService<T>> : RpcServiceDescripto
 @InternalRpcApi
 public val <Service : KrpcService<Service>> KClass<Service>.krpcDescriptor: KrpcServiceDescriptor<Service>
     @Suppress("UNCHECKED_CAST")
-    get() = serviceDescriptorOf(this) as? KrpcServiceDescriptor<Service>
+    get() = serviceCompanionOf(this) as? KrpcServiceDescriptor<Service>
         ?: internalRpcError("Service $this is not a kRPC service")

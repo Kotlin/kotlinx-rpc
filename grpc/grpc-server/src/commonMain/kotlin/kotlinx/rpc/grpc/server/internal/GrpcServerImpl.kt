@@ -11,14 +11,14 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.rpc.RpcServer
-import kotlinx.rpc.descriptor.RpcCallable
-import kotlinx.rpc.descriptor.flowInvokator
-import kotlinx.rpc.descriptor.unaryInvokator
+import kotlinx.rpc.descriptor.RpcMethodDescriptor
+import kotlinx.rpc.descriptor.flowInvoker
+import kotlinx.rpc.descriptor.unaryInvoker
 import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.GrpcService
 import kotlinx.rpc.grpc.descriptor.GrpcMethodDescriptor
 import kotlinx.rpc.grpc.descriptor.GrpcMethodType
-import kotlinx.rpc.grpc.descriptor.grpcDescriptor
+import kotlinx.rpc.grpc.internal.grpcDescriptor
 import kotlinx.rpc.grpc.descriptor.methodType
 import kotlinx.rpc.grpc.marshaller.GrpcEmptyMarshallerResolver
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
@@ -108,7 +108,7 @@ public class GrpcServerImpl internal constructor(
 
         val delegate = descriptor.delegate(messageMarshallerResolver, marshallerConfig)
 
-        val methods = descriptor.callables.values.map {
+        val methods = descriptor.methods.values.map {
             @Suppress("UNCHECKED_CAST")
             val methodDescriptor = delegate.getMethodDescriptor(it.name)
                 as? GrpcMethodDescriptor<RequestType, ResponseType>
@@ -121,7 +121,7 @@ public class GrpcServerImpl internal constructor(
         return serverServiceDefinition(delegate.serviceDescriptor, methods)
     }
 
-    private fun <Service : GrpcService<Service>> RpcCallable<GrpcProtocol, Service>.toDefinitionOn(
+    private fun <Service : GrpcService<Service>> RpcMethodDescriptor<GrpcProtocol, Service>.toDefinitionOn(
         descriptor: GrpcMethodDescriptor<RequestType, ResponseType>,
         service: Service,
         interceptors: List<GrpcServerInterceptor>,
@@ -133,7 +133,7 @@ public class GrpcServerImpl internal constructor(
                     responseKType = returnType.kType,
                     interceptors = interceptors,
                 ) { request ->
-                    unaryInvokator.call(service, listOf(request)) as ResponseType
+                    unaryInvoker.call(service, listOf(request)) as ResponseType
                 }
             }
 
@@ -143,7 +143,7 @@ public class GrpcServerImpl internal constructor(
                     responseKType = returnType.kType,
                     interceptors = interceptors,
                 ) { requests ->
-                    unaryInvokator.call(service, listOf(requests)) as ResponseType
+                    unaryInvoker.call(service, listOf(requests)) as ResponseType
                 }
             }
 
@@ -154,7 +154,7 @@ public class GrpcServerImpl internal constructor(
                     interceptors = interceptors,
                 ) { request ->
                     @Suppress("UNCHECKED_CAST")
-                    flowInvokator.call(service, listOf(request)) as Flow<ResponseType>
+                    flowInvoker.call(service, listOf(request)) as Flow<ResponseType>
                 }
             }
 
@@ -165,7 +165,7 @@ public class GrpcServerImpl internal constructor(
                     interceptors = interceptors,
                 ) { requests ->
                     @Suppress("UNCHECKED_CAST")
-                    flowInvokator.call(service, listOf(requests)) as Flow<ResponseType>
+                    flowInvoker.call(service, listOf(requests)) as Flow<ResponseType>
                 }
             }
 

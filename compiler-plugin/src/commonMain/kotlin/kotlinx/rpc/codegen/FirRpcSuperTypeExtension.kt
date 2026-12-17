@@ -16,10 +16,10 @@ import org.jetbrains.kotlin.fir.declarations.FirClassLikeDeclaration
 import org.jetbrains.kotlin.fir.extensions.FirDeclarationPredicateRegistrar
 import org.jetbrains.kotlin.fir.extensions.FirSupertypeGenerationExtension
 import org.jetbrains.kotlin.fir.extensions.predicateBasedProvider
+import org.jetbrains.kotlin.fir.resolve.defaultType
 import org.jetbrains.kotlin.fir.types.ConeKotlinType
 import org.jetbrains.kotlin.fir.types.FirResolvedTypeRef
 import org.jetbrains.kotlin.fir.types.constructClassLikeType
-import org.jetbrains.kotlin.fir.types.constructType
 
 class FirRpcServiceSuperTypeExtension(session: FirSession) : FirSupertypeGenerationExtension(session) {
     override fun needTransformSupertypes(declaration: FirClassLikeDeclaration): Boolean {
@@ -37,7 +37,7 @@ class FirRpcServiceSuperTypeExtension(session: FirSession) : FirSupertypeGenerat
     ): List<ConeKotlinType> {
         val protocolType = classLikeDeclaration.symbol.rpcAnnotation(session, rpcMeta)?.protocolType(session)
             ?: return emptyList()
-        val selfType = classLikeDeclaration.symbol.constructType()
+        val selfType = classLikeDeclaration.symbol.defaultType()
 
         return listOf(RpcClassId.rpcService.constructClassLikeType(arrayOf(protocolType, selfType)))
     }
@@ -61,7 +61,9 @@ class FirGrpcMarshallerSuperTypeExtension(session: FirSession) : FirSupertypeGen
         resolvedSupertypes: List<FirResolvedTypeRef>,
         typeResolver: TypeResolveService,
     ): List<ConeKotlinType> {
-        return listOf(RpcClassId.hasGrpcMarshaller.constructClassLikeType())
+        val selfType = classLikeDeclaration.symbol.defaultType()
+
+        return listOf(RpcClassId.hasGrpcMarshaller.constructClassLikeType(arrayOf(selfType)))
     }
 
     override fun FirDeclarationPredicateRegistrar.registerPredicates() {
@@ -83,7 +85,9 @@ class FirGeneratedProtoMessageSuperTypeExtension(session: FirSession) : FirSuper
         resolvedSupertypes: List<FirResolvedTypeRef>,
         typeResolver: TypeResolveService,
     ): List<ConeKotlinType> {
-        return listOf(ProtoClassId.generatedProto.constructClassLikeType())
+        val selfType = classLikeDeclaration.symbol.defaultType()
+
+        return listOf(ProtoClassId.generatedProto.constructClassLikeType(arrayOf(selfType)))
     }
 
     override fun FirDeclarationPredicateRegistrar.registerPredicates() {

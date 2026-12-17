@@ -4,11 +4,10 @@
 
 package kotlinx.rpc.krpc.internal
 
-import kotlinx.rpc.descriptor.RpcCallable
+import kotlinx.rpc.descriptor.RpcMethodDescriptor
 import kotlinx.rpc.internal.rpcInternalKClass
 import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlinx.rpc.krpc.KrpcProtocol
-import kotlinx.rpc.krpc.descriptor.KrpcCallableSerializers
 import kotlinx.serialization.*
 import kotlinx.serialization.builtins.nullable
 import kotlinx.serialization.descriptors.SerialDescriptor
@@ -88,7 +87,7 @@ public fun <T> decodeMessageData(
 
 @InternalRpcApi
 public class CallableParametersSerializer(
-    private val callable: RpcCallable<KrpcProtocol, *>,
+    private val callable: RpcMethodDescriptor<KrpcProtocol, *>,
     serializers: KrpcCallableSerializers?,
     module: SerializersModule,
 ) : KSerializer<List<Any?>> {

@@ -4,12 +4,11 @@
 
 package kotlinx.rpc.grpc.test
 
-import kotlinx.rpc.descriptor.serviceDescriptorOf
 import kotlinx.rpc.grpc.annotations.Grpc
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
-import kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor
+import kotlinx.rpc.grpc.internal.grpcDescriptor
 import kotlinx.rpc.grpc.marshaller.GrpcEmptyMarshallerResolver
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver
@@ -31,8 +30,7 @@ class GrpcAnnotationsTest {
     @Test
     fun nullMarshaller() {
         assertFailsWith<IllegalArgumentException> {
-            val descriptor = serviceDescriptorOf<GrpcAnnotationsService>()
-                    as GrpcServiceDescriptor<GrpcAnnotationsService>
+            val descriptor = GrpcAnnotationsService::class.grpcDescriptor
 
             descriptor.delegate(GrpcEmptyMarshallerResolver, null)
         }
@@ -40,8 +38,7 @@ class GrpcAnnotationsTest {
 
     @Test
     fun methodAnnotations() {
-        val descriptor = serviceDescriptorOf<GrpcAnnotationsService>()
-                as GrpcServiceDescriptor<GrpcAnnotationsService>
+        val descriptor = GrpcAnnotationsService::class.grpcDescriptor
         val methodDescriptor = descriptor
             .delegate(unitMarshaller, null)
             .getMethodDescriptor("empty")

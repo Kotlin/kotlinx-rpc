@@ -42,7 +42,7 @@ public class CompilerPluginFunctionalTest {
         result.assertOutputContains("client: Hello, stub")
         result.assertOutputContains("client stream: [0, 1, 2]")
         result.assertOutputContains("descriptor: test.Greeter [countTo, greet]")
-        result.assertOutputContains("server: Hello, invokator")
+        result.assertOutputContains("server: Hello, invoker")
         result.assertOutputContains("server stream: [0, 1]")
     }
 
@@ -89,10 +89,9 @@ private val main = """
     import kotlinx.rpc.RpcService
     import kotlinx.rpc.RpcServiceStubFactory
     import kotlinx.rpc.RpcUnaryResponseCaller
-    import kotlinx.rpc.descriptor.RpcServiceDescriptor
-    import kotlinx.rpc.descriptor.flowInvokator
-    import kotlinx.rpc.descriptor.serviceDescriptorOf
-    import kotlinx.rpc.descriptor.unaryInvokator
+    import kotlinx.rpc.descriptor.flowInvoker
+    import kotlinx.rpc.descriptor
+    import kotlinx.rpc.descriptor.unaryInvoker
     import kotlinx.rpc.internal.utils.DelicateRpcApi
     import kotlinx.rpc.internal.utils.InternalRpcApi
 
@@ -144,14 +143,13 @@ private val main = """
         println("client: " + stub.greet("stub"))
         println("client stream: " + stub.countTo(3).toList())
 
-        @Suppress("UNCHECKED_CAST")
-        val descriptor = serviceDescriptorOf<Greeter>() as RpcServiceDescriptor<TestProtocol, Greeter>
-        println("descriptor: " + descriptor.fqName + " " + descriptor.callables.keys.sorted())
+        val descriptor = Greeter::class.descriptor
+        println("descriptor: " + descriptor.fqName + " " + descriptor.methods.keys.sorted())
 
-        val greet = descriptor.getCallable("greet")!!.unaryInvokator
-        println("server: " + greet.call(implementation, listOf("invokator")))
+        val greet = descriptor.methods.getValue("greet").unaryInvoker
+        println("server: " + greet.call(implementation, listOf("invoker")))
 
-        val countTo = descriptor.getCallable("countTo")!!.flowInvokator
+        val countTo = descriptor.methods.getValue("countTo").flowInvoker
         println("server stream: " + countTo.call(implementation, listOf(2)).toList())
     }
 """.trimIndent()

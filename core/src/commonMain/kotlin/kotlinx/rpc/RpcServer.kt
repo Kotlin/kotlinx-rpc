@@ -12,6 +12,8 @@ import kotlin.reflect.KClass
  * RpcServer is used to accept RPC messages, route them to a specific service, and process given responses.
  * Server may contain multiple services.
  *
+ * Implemented by: each protocol. kotlinx-rpc has `KrpcServer` and `GrpcServer`.
+ *
  * @param Protocol the protocol this server implements. Only services of that protocol can be registered.
  */
 @SubclassOptInRequired(DelicateRpcApi::class)
@@ -69,7 +71,8 @@ public abstract class RpcServer<Protocol : RpcProtocol> {
  * @param serviceFactory function that produces the actual implementation of the service that will handle the calls.
  */
 @Deprecated(
-    "Use the member function RpcServer.registerService.",
+    "Use the member function RpcServer.registerService. " +
+        "This function will be removed in a later release.",
     ReplaceWith("registerService<Service>(serviceFactory)"),
 )
 public inline fun <reified Service : RpcService<Protocol, Service>, Protocol : RpcProtocol> RpcServer<Protocol>.registerService(

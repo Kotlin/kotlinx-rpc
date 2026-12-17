@@ -6,12 +6,12 @@ package kotlinx.rpc.krpc.server.internal
 
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.Flow
-import kotlinx.rpc.descriptor.RpcInvokator
+import kotlinx.rpc.descriptor.RpcInvoker
 import kotlinx.rpc.internal.utils.map.RpcInternalConcurrentHashMap
 import kotlinx.rpc.krpc.KrpcConfig
 import kotlinx.rpc.krpc.KrpcProtocol
 import kotlinx.rpc.krpc.KrpcService
-import kotlinx.rpc.krpc.descriptor.KrpcServiceDescriptor
+import kotlinx.rpc.krpc.internal.KrpcServiceDescriptor
 import kotlinx.rpc.krpc.internal.*
 import kotlinx.rpc.krpc.internal.logging.RpcInternalCommonLogger
 import kotlinx.serialization.BinaryFormat
@@ -127,7 +127,7 @@ internal class KrpcServerService<Service : KrpcService<Service>>(
         val callableName = callData.callableName
             .substringBefore('$') // compatibility with beta-4.2 clients
 
-        val callable = descriptor.getCallable(callableName)
+        val callable = descriptor.methods[callableName]
 
         if (callable == null || !isMethod) {
             val callType = if (isMethod) { "method" } else { "field" }
@@ -142,7 +142,7 @@ internal class KrpcServerService<Service : KrpcService<Service>>(
         }
 
         var failure: Throwable? = null
-        val isNonSuspendFunction = callable.invokator is RpcInvokator.FlowResponse
+        val isNonSuspendFunction = callable.invoker is RpcInvoker.FlowResponse
 
         val requestJob = serverScope.launch(start = CoroutineStart.LAZY) {
             var startedCollecting = false
@@ -159,9 +159,9 @@ internal class KrpcServerService<Service : KrpcService<Service>>(
                     )
                 }
 
-                when (val invokator = callable.invokator) {
-                    is RpcInvokator.UnaryResponse<KrpcProtocol, Service> -> {
-                        val value = invokator.call(service, data).let { interceptedValue ->
+                when (val invoker = callable.invoker) {
+                    is RpcInvoker.UnaryResponse<KrpcProtocol, Service> -> {
+                        val value = invoker.call(service, data).let { interceptedValue ->
                             // KRPC-173
                             if (callable.returnType.kType == unitKType) {
                                 Unit
@@ -175,8 +175,8 @@ internal class KrpcServerService<Service : KrpcService<Service>>(
                         sendMessageValue(serialFormat, returnSerializer, value, callData)
                     }
 
-                    is RpcInvokator.FlowResponse<KrpcProtocol, Service> -> {
-                        val value = invokator.call(service, data)
+                    is RpcInvoker.FlowResponse<KrpcProtocol, Service> -> {
+                        val value = invoker.call(service, data)
 
                         val returnSerializer = serializers?.returnType ?: serialFormat.serializersModule.buildContextual(callable.returnType.kType)
 
@@ -197,7 +197,7 @@ internal class KrpcServerService<Service : KrpcService<Service>>(
             } catch (cause: Throwable) {
                 failure = cause
             } finally {
-                val isNonSuspendFunction = callable.invokator is RpcInvokator.FlowResponse<KrpcProtocol, Service>
+                val isNonSuspendFunction = callable.invoker is RpcInvoker.FlowResponse<KrpcProtocol, Service>
 
                 if (failure != null) {
                     // flow cancellations are handled by the sendFlowMessages function

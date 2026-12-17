@@ -12,7 +12,8 @@ package kotlinx.rpc.annotations
  */
 @Deprecated(
     "The compiler plugin doesn't generate code for @Rpc. " +
-            "Use @Krpc for a kRPC service and @Grpc for a gRPC service.",
+            "Use @Krpc for a kRPC service and @Grpc for a gRPC service. " +
+            "@Rpc will be removed in a later release.",
     ReplaceWith("Krpc", "kotlinx.rpc.krpc.annotations.Krpc"),
     level = DeprecationLevel.ERROR,
 )

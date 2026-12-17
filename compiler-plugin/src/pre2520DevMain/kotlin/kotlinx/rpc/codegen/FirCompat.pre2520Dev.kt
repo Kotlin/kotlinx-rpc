@@ -69,7 +69,6 @@ private fun FirClassSymbol<*>.typeResolutionConfiguration(session: FirSession): 
     )
 }
 
-
 private fun resolutionScopes(containingClasses: List<FirClass>, file: FirFile?, session: FirSession): List<FirScope> {
     val nestedClassifierScopes = containingClasses.mapNotNull { session.nestedClassifierScope(it) }
     val importingScopes = file?.let { createImportingScopes(it, session, ScopeSession()).asReversed() }.orEmpty()

@@ -19,12 +19,13 @@ import kotlin.reflect.findAssociatedObject
 @AssociatedObjectKey
 @OptIn(ExperimentalAssociatedObjects::class)
 @Target(AnnotationTarget.CLASS)
-public actual annotation class WithServiceDescriptor(
-    actual val stub: KClass<out RpcServiceDescriptor<*, *>>,
+public actual annotation class WithServiceCompanion(
+    actual val companion: KClass<*>,
 )
 
-internal actual fun <Service: RpcService<*, Service>> internalServiceDescriptorOf(kClass: KClass<Service>): Any? {
-    return kClass.findAssociatedObjectImpl(WithServiceDescriptor::class)
+@InternalRpcApi
+public actual fun <Service: RpcService<*, Service>> internalServiceCompanionOf(kClass: KClass<Service>): Any? {
+    return kClass.findAssociatedObjectImpl(WithServiceCompanion::class)
 }
 
 /**
