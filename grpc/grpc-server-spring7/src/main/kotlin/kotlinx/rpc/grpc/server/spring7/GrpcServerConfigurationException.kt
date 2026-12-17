@@ -5,4 +5,5 @@
 package kotlinx.rpc.grpc.server.spring7
 
 /** Reports invalid configuration for the Spring gRPC server. */
-public class GrpcServerConfigurationException(message: String, cause: Throwable? = null) : RuntimeException(message, cause)
+public class GrpcServerConfigurationException(message: String, cause: Throwable? = null) :
+    RuntimeException(message, cause)

@@ -4,7 +4,9 @@
 
 package kotlinx.rpc.grpc.server.spring.boot4
 
+import kotlinx.coroutines.Dispatchers
 import kotlinx.rpc.grpc.server.GrpcServerInterceptor
+import kotlinx.rpc.grpc.server.spring7.GrpcServerCoroutineDispatcherProvider
 import kotlinx.rpc.grpc.server.spring7.GrpcServerCustomizer
 import kotlinx.rpc.grpc.server.spring7.GrpcServerLifecycle
 import org.springframework.beans.factory.ObjectProvider
@@ -53,11 +55,22 @@ internal class GrpcServerAutoConfiguration {
         beanFactory: ConfigurableListableBeanFactory,
         customizers: ObjectProvider<GrpcServerCustomizer>,
         eventPublisher: ApplicationEventPublisher,
-    ): GrpcServerLifecycle = GrpcServerLifecycle(beanFactory, customizers.orderedStream().toList(), eventPublisher)
+        dispatcherProvider: GrpcServerCoroutineDispatcherProvider,
+    ): GrpcServerLifecycle = GrpcServerLifecycle(
+        beanFactory = beanFactory,
+        customizers = customizers.orderedStream().toList(),
+        dispatcher = dispatcherProvider.get(),
+        eventPublisher = eventPublisher
+    )
 
     @Bean
     @ConditionalOnMissingBean(GrpcServerPortEnvironmentListener::class)
     fun grpcServerPortEnvironmentListener(
         environment: ConfigurableEnvironment,
     ): GrpcServerPortEnvironmentListener = GrpcServerPortEnvironmentListener(environment)
+
+    @Bean
+    @ConditionalOnMissingBean(GrpcServerCoroutineDispatcherProvider::class)
+    fun grpcServerCoroutineDispatcherProvider(): GrpcServerCoroutineDispatcherProvider =
+        GrpcServerCoroutineDispatcherProvider { Dispatchers.Default }
 }

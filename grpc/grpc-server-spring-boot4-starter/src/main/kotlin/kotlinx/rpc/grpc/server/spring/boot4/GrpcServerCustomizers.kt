@@ -5,6 +5,7 @@
 package kotlinx.rpc.grpc.server.spring.boot4
 
 import io.grpc.TlsServerCredentials
+import kotlinx.rpc.grpc.server.GrpcServerConfiguration
 import kotlinx.rpc.grpc.server.GrpcServerInterceptor
 import kotlinx.rpc.grpc.server.GrpcTlsClientAuth
 import kotlinx.rpc.grpc.server.spring7.GrpcServerConfigurationException
@@ -16,7 +17,7 @@ import org.springframework.boot.ssl.SslBundles
 import java.security.KeyStore
 import java.security.PrivateKey
 import java.security.cert.X509Certificate
-import java.util.Collections
+import java.util.*
 import javax.net.ssl.X509KeyManager
 import javax.net.ssl.X509TrustManager
 import kotlin.time.toKotlinDuration
@@ -24,26 +25,24 @@ import kotlin.time.toKotlinDuration
 internal class GrpcServerPropertiesCustomizer(
     private val properties: GrpcServerProperties,
 ) : GrpcServerCustomizer {
-    override fun customize(builder: kotlinx.rpc.grpc.server.GrpcServerBuilder): Unit {
+    override fun GrpcServerConfiguration.customize() {
         if (properties.port !in 0..65535) {
             throw GrpcServerConfigurationException(
                 "The value for `kotlinx.rpc.grpc.server.port` is invalid. Set it to 0 or a value from 1 to 65535."
             )
         }
         try {
-            builder.configuration {
-                port = properties.port
-                defaultGracePeriod = properties.shutdownGracePeriod.toKotlinDuration()
-                maxInboundMessageSize = properties.maxInboundMessageSize
-                maxInboundMetadataSize = properties.maxInboundMetadataSize
-                properties.maxConnectionIdle?.let { maxConnectionIdle = it.toKotlinDuration() }
-                properties.maxConnectionAge?.let { maxConnectionAge = it.toKotlinDuration() }
-                properties.maxConnectionAgeGrace?.let { maxConnectionAgeGrace = it.toKotlinDuration() }
-                if (properties.keepAlive.time != null || properties.keepAlive.timeout != null) {
-                    keepAlive {
-                        properties.keepAlive.time?.let { time = it.toKotlinDuration() }
-                        properties.keepAlive.timeout?.let { timeout = it.toKotlinDuration() }
-                    }
+            port = properties.port
+            defaultGracePeriod = properties.shutdownGracePeriod.toKotlinDuration()
+            maxInboundMessageSize = properties.maxInboundMessageSize
+            maxInboundMetadataSize = properties.maxInboundMetadataSize
+            properties.maxConnectionIdle?.let { maxConnectionIdle = it.toKotlinDuration() }
+            properties.maxConnectionAge?.let { maxConnectionAge = it.toKotlinDuration() }
+            properties.maxConnectionAgeGrace?.let { maxConnectionAgeGrace = it.toKotlinDuration() }
+            if (properties.keepAlive.time != null || properties.keepAlive.timeout != null) {
+                keepAlive {
+                    properties.keepAlive.time?.let { time = it.toKotlinDuration() }
+                    properties.keepAlive.timeout?.let { timeout = it.toKotlinDuration() }
                 }
             }
         } catch (cause: IllegalArgumentException) {
@@ -59,7 +58,7 @@ internal class GrpcServerSslCustomizer(
     private val properties: GrpcServerProperties,
     private val sslBundles: ObjectProvider<SslBundles>,
 ) : GrpcServerCustomizer {
-    override fun customize(builder: kotlinx.rpc.grpc.server.GrpcServerBuilder): Unit {
+    override fun GrpcServerConfiguration.customize() {
         val bundleName = properties.ssl.bundle
         if (bundleName == null) {
             if (properties.ssl.clientAuth != GrpcTlsClientAuth.NONE) {
@@ -96,20 +95,16 @@ internal class GrpcServerSslCustomizer(
                     "Set `protocol` to `${SslBundle.DEFAULT_PROTOCOL}`."
             )
         }
-        builder.configuration {
-            credentials = bundle.toGrpcCredentials(properties.ssl.clientAuth)
-        }
+        credentials = bundle.toGrpcCredentials(properties.ssl.clientAuth)
     }
 }
 
 internal class GrpcServerInterceptorCustomizer(
     private val interceptors: List<GrpcServerInterceptor>,
 ) : GrpcServerCustomizer {
-    override fun customize(builder: kotlinx.rpc.grpc.server.GrpcServerBuilder): Unit {
+    override fun GrpcServerConfiguration.customize() {
         if (interceptors.isNotEmpty()) {
-            builder.configuration {
-                intercept(*this@GrpcServerInterceptorCustomizer.interceptors.toTypedArray())
-            }
+            intercept(*this@GrpcServerInterceptorCustomizer.interceptors.toTypedArray())
         }
     }
 }

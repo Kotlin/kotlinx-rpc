@@ -5,7 +5,6 @@
 package kotlinx.rpc.grpc.server.spring7
 
 import kotlinx.rpc.internal.WithServiceDescriptor
-import kotlinx.rpc.internal.utils.InternalRpcApi
 import org.springframework.aot.hint.MemberCategory
 import org.springframework.aot.hint.RuntimeHints
 import org.springframework.aot.hint.TypeReference
@@ -13,7 +12,6 @@ import org.springframework.beans.factory.aot.BeanFactoryInitializationAotContrib
 import org.springframework.beans.factory.aot.BeanFactoryInitializationAotProcessor
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory
 
-@OptIn(InternalRpcApi::class)
 internal class GrpcServiceBeanAotProcessor : BeanFactoryInitializationAotProcessor {
     override fun processAheadOfTime(
         beanFactory: ConfigurableListableBeanFactory,
@@ -28,24 +26,14 @@ internal class GrpcServiceBeanAotProcessor : BeanFactoryInitializationAotProcess
     }
 }
 
-@OptIn(InternalRpcApi::class)
-internal fun RuntimeHints.registerGrpcServiceHints(serviceType: Class<*>): Unit {
+internal fun RuntimeHints.registerGrpcServiceHints(serviceType: Class<*>) {
     val reflection = reflection()
     reflection.registerType(
         TypeReference.of(serviceType),
         MemberCategory.INVOKE_PUBLIC_METHODS,
     )
-    reflection.registerType(
-        TypeReference.of(WithServiceDescriptor::class.java),
-        MemberCategory.INVOKE_PUBLIC_METHODS,
-    )
     val descriptorType = serviceType.getAnnotation(WithServiceDescriptor::class.java)?.stub?.java ?: return
-    reflection.registerType(
-        TypeReference.of(descriptorType),
-        MemberCategory.ACCESS_DECLARED_FIELDS,
-        MemberCategory.INVOKE_DECLARED_CONSTRUCTORS,
-        MemberCategory.INVOKE_PUBLIC_METHODS,
-    )
+    reflection.registerType(TypeReference.of(descriptorType))
     val stubType = descriptorType.enclosingClass ?: return
     reflection.registerType(TypeReference.of(stubType)) { stubHint ->
         stubHint.withField(descriptorType.simpleName)

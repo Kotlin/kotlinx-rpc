@@ -6,7 +6,7 @@ package kotlinx.rpc.grpc.server.spring7
 
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyOpen
-import kotlinx.rpc.grpc.server.GrpcServerBuilder
+import kotlinx.rpc.grpc.server.GrpcServerConfiguration
 
 /**
  * Configures the gRPC server in a Spring application context. Only settings applied through `builder.configuration { }`
@@ -14,6 +14,6 @@ import kotlinx.rpc.grpc.server.GrpcServerBuilder
  */
 @IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
 public fun interface GrpcServerCustomizer {
-    /** Applies settings to [builder]. */
-    public fun customize(builder: GrpcServerBuilder): Unit
+    /** Applies settings to [GrpcServerConfiguration]. */
+    public fun GrpcServerConfiguration.customize(): Unit
 }

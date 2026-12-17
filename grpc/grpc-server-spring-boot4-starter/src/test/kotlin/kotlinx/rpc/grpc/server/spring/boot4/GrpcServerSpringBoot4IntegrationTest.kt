@@ -23,6 +23,7 @@ import org.springframework.context.annotation.Bean
 import org.springframework.core.Ordered
 import org.springframework.core.annotation.Order
 import org.springframework.core.env.Environment
+import org.springframework.core.env.getProperty
 import java.util.concurrent.CopyOnWriteArrayList
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -41,10 +42,10 @@ class GrpcServerSpringBoot4IntegrationTest {
     private lateinit var lifecycle: GrpcServerLifecycle
 
     @Test
-    suspend fun discoversServiceAndPublishesTheRandomPort(): Unit {
+    suspend fun discoversServiceAndPublishesTheRandomPort() {
         val port = lifecycle.port
         assertTrue(port in 1..65535)
-        assertEquals(port, environment.getProperty("local.kotlinx.rpc.grpc.server.port", Int::class.java))
+        assertEquals(port, environment.getProperty<Int>("local.kotlinx.rpc.grpc.server.port"))
 
         interceptorCalls.clear()
         val client = GrpcClient("127.0.0.1", port) { credentials = plaintext() }
@@ -71,10 +72,8 @@ open class GrpcServerSpringBoot4TestApplication {
     open fun serverInterceptor(): GrpcServerInterceptor = recordingInterceptor("bean")
 
     @Bean
-    open fun serverCustomizer(): GrpcServerCustomizer = GrpcServerCustomizer { builder ->
-        builder.configuration {
-            intercept(recordingInterceptor("customizer"))
-        }
+    open fun serverCustomizer(): GrpcServerCustomizer = GrpcServerCustomizer {
+        intercept(recordingInterceptor("customizer"))
     }
 }
 
@@ -108,7 +107,7 @@ class GrpcServerSslBundleIntegrationTest {
     private lateinit var lifecycle: GrpcServerLifecycle
 
     @Test
-    suspend fun servesTlsUsingTheConfiguredSslBundle(): Unit {
+    suspend fun servesTlsUsingTheConfiguredSslBundle() {
         assertTrue(lifecycle.isRunning)
         val certificate = assertNotNull(javaClass.getResourceAsStream("/certs/server-cert.pem"))
             .bufferedReader()

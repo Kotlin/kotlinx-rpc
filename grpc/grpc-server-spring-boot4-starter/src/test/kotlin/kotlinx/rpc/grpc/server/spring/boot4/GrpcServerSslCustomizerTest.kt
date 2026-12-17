@@ -4,6 +4,8 @@
 
 package kotlinx.rpc.grpc.server.spring.boot4
 
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.rpc.grpc.client.GrpcClient
 import kotlinx.rpc.grpc.server.spring7.GrpcServerConfigurationException
 import kotlinx.rpc.grpc.server.spring7.GrpcServerLifecycle
@@ -12,6 +14,7 @@ import kotlinx.rpc.grpc.test.HelloReply
 import kotlinx.rpc.grpc.test.HelloRequest
 import kotlinx.rpc.withService
 import org.junit.jupiter.api.Test
+import org.springframework.beans.factory.getBean
 import org.springframework.boot.WebApplicationType
 import org.springframework.boot.autoconfigure.ImportAutoConfiguration
 import org.springframework.boot.autoconfigure.ssl.SslAutoConfiguration
@@ -26,7 +29,7 @@ import java.security.KeyStore
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 import java.security.spec.PKCS8EncodedKeySpec
-import java.util.Base64
+import java.util.*
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
@@ -38,9 +41,9 @@ class GrpcServerSslCustomizerTest {
     private val privateKey: String by lazy { readResource("/certs/server-key.pem") }
 
     @Test
-    suspend fun mutualTlsRequiresAndAcceptsClientCertificate(): Unit {
+    suspend fun mutualTlsRequiresAndAcceptsClientCertificate() {
         startContext(pemBundleProperties(clientAuth = "REQUIRE", trustStore = true)).use { context ->
-            val port = context.getBean(GrpcServerLifecycle::class.java).port
+            val port = context.getBean<GrpcServerLifecycle>().port
 
             assertTrue(call(port, withClientCertificate = false).isFailure)
             assertEquals("Hello, TLS", call(port, withClientCertificate = true).getOrThrow())
@@ -48,7 +51,7 @@ class GrpcServerSslCustomizerTest {
     }
 
     @Test
-    fun invalidPropertiesFailStartup(): Unit {
+    fun invalidPropertiesFailStartup() {
         listOf(
             listOf("kotlinx.rpc.grpc.server.port=0", "kotlinx.rpc.grpc.server.ssl.bundle=missing"),
             listOf("kotlinx.rpc.grpc.server.port=0", "kotlinx.rpc.grpc.server.ssl.client-auth=REQUIRE"),
@@ -61,7 +64,7 @@ class GrpcServerSslCustomizerTest {
     }
 
     @Test
-    fun bundleWithCiphersOrEnabledProtocolsFailsStartup(): Unit {
+    fun bundleWithCiphersOrEnabledProtocolsFailsStartup() {
         listOf(
             "spring.ssl.bundle.pem.grpc-server.options.ciphers=TLS_AES_256_GCM_SHA384",
             "spring.ssl.bundle.pem.grpc-server.options.enabled-protocols=TLSv1.3",
@@ -74,7 +77,7 @@ class GrpcServerSslCustomizerTest {
     }
 
     @Test
-    fun bundleWithNonDefaultProtocolFailsStartup(): Unit {
+    fun bundleWithNonDefaultProtocolFailsStartup() {
         listOf("TLSv1.33", "TLSv1.3").forEach { protocol ->
             val exception = assertFailsWith<Exception> {
                 startContext(pemBundleProperties() + "spring.ssl.bundle.pem.grpc-server.protocol=$protocol").close()
@@ -84,7 +87,7 @@ class GrpcServerSslCustomizerTest {
     }
 
     @Test
-    suspend fun servesTlsWithPkcs12AndJksBundles(): Unit {
+    suspend fun servesTlsWithPkcs12AndJksBundles() {
         val stores = listOf(
             Triple("PKCS12", "secret", "secret"),
             Triple("JKS", "storepass", "keypass"),
@@ -103,23 +106,25 @@ class GrpcServerSslCustomizerTest {
                 startContext(properties).use { context ->
                     assertEquals(
                         "Hello, TLS",
-                        call(context.getBean(GrpcServerLifecycle::class.java).port, withClientCertificate = false)
+                        call(context.getBean<GrpcServerLifecycle>().port, withClientCertificate = false)
                             .getOrThrow(),
                     )
                 }
             } finally {
-                Files.deleteIfExists(store)
+                withContext(Dispatchers.IO) {
+                    Files.deleteIfExists(store)
+                }
             }
         }
     }
 
     @Test
-    suspend fun servesTlsWithExplicitDefaultProtocol(): Unit {
+    suspend fun servesTlsWithExplicitDefaultProtocol() {
         val properties = pemBundleProperties() + "spring.ssl.bundle.pem.grpc-server.protocol=TLS"
         startContext(properties).use { context ->
             assertEquals(
                 "Hello, TLS",
-                call(context.getBean(GrpcServerLifecycle::class.java).port, withClientCertificate = false).getOrThrow(),
+                call(context.getBean<GrpcServerLifecycle>().port, withClientCertificate = false).getOrThrow(),
             )
         }
     }

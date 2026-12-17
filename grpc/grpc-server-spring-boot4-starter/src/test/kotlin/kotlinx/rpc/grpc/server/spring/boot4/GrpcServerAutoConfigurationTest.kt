@@ -7,6 +7,7 @@ package kotlinx.rpc.grpc.server.spring.boot4
 import kotlinx.rpc.grpc.server.spring7.GrpcServerCustomizer
 import kotlinx.rpc.grpc.server.spring7.GrpcServerLifecycle
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory
+import org.springframework.beans.factory.getBean
 import org.springframework.boot.autoconfigure.AutoConfigurations
 import org.springframework.boot.test.context.runner.ApplicationContextRunner
 import org.springframework.context.ApplicationEventPublisher
@@ -22,7 +23,7 @@ class GrpcServerAutoConfigurationTest {
         .withConfiguration(AutoConfigurations.of(GrpcServerAutoConfiguration::class.java))
 
     @Test
-    fun disabledPropertyDisablesAutoConfiguration(): Unit {
+    fun disabledPropertyDisablesAutoConfiguration() {
         contextRunner
             .withPropertyValues("kotlinx.rpc.grpc.server.enabled=false")
             .run { context ->
@@ -32,25 +33,25 @@ class GrpcServerAutoConfigurationTest {
     }
 
     @Test
-    fun userLifecycleBeanMakesAutoConfigurationBackOff(): Unit {
+    fun userLifecycleBeanMakesAutoConfigurationBackOff() {
         contextRunner
             .withUserConfiguration(UserLifecycleConfiguration::class.java)
             .run { context ->
                 assertEquals(1, context.getBeansOfType(GrpcServerLifecycle::class.java).size)
-                assertTrue(context.getBean(GrpcServerLifecycle::class.java).isRunning)
+                assertTrue(context.getBean<GrpcServerLifecycle>().isRunning)
             }
     }
 
     @Test
-    fun bindsServerPropertiesAndStartsOnAnAvailablePort(): Unit {
+    fun bindsServerPropertiesAndStartsOnAnAvailablePort() {
         contextRunner
             .withPropertyValues(
                 "kotlinx.rpc.grpc.server.port=0",
                 "kotlinx.rpc.grpc.server.max-inbound-message-size=1048576",
             )
             .run { context ->
-                val properties = context.getBean(GrpcServerProperties::class.java)
-                val lifecycle = context.getBean(GrpcServerLifecycle::class.java)
+                val properties = context.getBean<GrpcServerProperties>()
+                val lifecycle = context.getBean<GrpcServerLifecycle>()
                 assertEquals(0, properties.port)
                 assertEquals(1_048_576, properties.maxInboundMessageSize)
                 assertTrue(lifecycle.isRunning)
@@ -63,7 +64,7 @@ class GrpcServerAutoConfigurationTest {
     }
 
     @Test
-    fun autoConfigurationImportsNameAnExistingClass(): Unit {
+    fun autoConfigurationImportsNameAnExistingClass() {
         val imports = javaClass.classLoader.getResourceAsStream(
             "META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports",
         )
@@ -80,8 +81,8 @@ class UserLifecycleConfiguration {
         beanFactory: ConfigurableListableBeanFactory,
         eventPublisher: ApplicationEventPublisher,
     ): GrpcServerLifecycle = GrpcServerLifecycle(
-        beanFactory,
-        listOf(GrpcServerCustomizer { builder -> builder.configuration { port = 0 } }),
-        eventPublisher,
+        beanFactory = beanFactory,
+        customizers = listOf(GrpcServerCustomizer { port = 0 }),
+        eventPublisher = eventPublisher,
     )
 }

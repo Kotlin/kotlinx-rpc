@@ -4,194 +4,176 @@
 
 package kotlinx.rpc.grpc.server.spring7
 
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.awaitCancellation
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.*
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import kotlinx.rpc.RpcServer
 import kotlinx.rpc.grpc.annotations.Grpc
 import kotlinx.rpc.grpc.server.GrpcServer
 import kotlinx.rpc.grpc.server.GrpcServerShutdownSignal
-import kotlinx.rpc.internal.WithServiceDescriptor
-import kotlinx.rpc.internal.utils.InternalRpcApi
 import org.apache.commons.logging.Log
 import org.apache.commons.logging.LogFactory
 import org.springframework.aop.framework.AopProxyUtils
-import org.springframework.aop.scope.ScopedProxyUtils
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory
 import org.springframework.context.ApplicationEventPublisher
 import org.springframework.context.SmartLifecycle
-import org.springframework.util.ClassUtils
+import java.lang.Runnable
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.reflect.KClass
 
 /**
- * Starts and stops a gRPC server in a Spring application context. Server call handlers run on [Dispatchers.Default].
+ * Starts and stops a gRPC server in a Spring application context. Server call handlers run on [dispatcher].
+ * When using the Spring Boot Starter this is [Dispatchers.Default] unless overridden.
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.API_DESIGN)
 public class GrpcServerLifecycle(
     private val beanFactory: ConfigurableListableBeanFactory,
     private val customizers: List<GrpcServerCustomizer>,
+    private val dispatcher: CoroutineDispatcher = Dispatchers.Default,
     private val eventPublisher: ApplicationEventPublisher,
 ) : SmartLifecycle {
+    private class ServerRun(
+        // Represents the lifetime of the entire lifecycle, not only the server.
+        // Only completes once both, the server and start() finish.
+        // It guards against a start() while the previous start wasn't finished yet.
+        val lifetime: CompletableJob,
+        // The job of the server's `serve` itself.
+        // It's completion marks the complete shutdown of the gRPC server.
+        val serving: Job,
+        // The binding signal during startup. If startup completes, it is completed with the bound port.
+        // If startup failed, it is completed with an exception.
+        val boundPort: CompletableDeferred<Int>,
+        // The server's shutdown signal to trigger a shutdown on `stop()`.
+        // We use it in favor of `serving.cancel()` to preserve exceptions during shutdown.
+        val shutdownSignal: GrpcServerShutdownSignal,
+    ) {
+        fun requestStop(): Job {
+            // If startup already completed, this is a no-op.
+            boundPort.completeExceptionally(stoppedBeforeStartup())
+            shutdownSignal.shutdown()
+            return serving
+        }
+    }
+
     private val logger: Log = LogFactory.getLog(GrpcServerLifecycle::class.java)
-    private val lock: Any = Any()
+    private val latestRun = AtomicReference<ServerRun?>(null)
 
-    @Volatile
-    private var running: Boolean = false
-
-    @Volatile
-    private var boundPort: Int = -1
-
-    private var serverThread: Thread? = null
-    private var shutdownSignal: GrpcServerShutdownSignal? = null
-    private var stopRequested: Boolean = false
-    private val stopCallbacks: MutableList<Runnable> = mutableListOf()
+    // Binds the serving job to its dispatched coroutines and threads.
+    // This prevents joining serving in stop() from a thread that originates from serving itself,
+    // which would cause a deadlock.
+    private val servingJobOfCurrentThread = ThreadLocal<Job?>()
 
     /** The TCP port of the server. It is `-1` when the server doesn't run. */
+    @OptIn(ExperimentalCoroutinesApi::class)
     public val port: Int
-        get() = boundPort
-
-    override fun start(): Unit {
-        val started = CompletableDeferred<Unit>()
-        val signal = GrpcServerShutdownSignal()
-        val thread = Thread({
-            runBlocking {
-                val serverContext = currentCoroutineContext()
-                val failure = try {
-                    withContext(Dispatchers.Default) {
-                        serverDefinition().serve(signal) { server ->
-                            val startupFinished = withContext(serverContext.minusKey(Job)) {
-                                finishStartupUnlessStopRequested(server.port, started)
-                            }
-                            if (startupFinished) {
-                                awaitCancellation()
-                            }
-                        }
-                    }
-                    null
-                } catch (cause: Throwable) {
-                    cause
-                }
-                val startupFailure = if (started.isCompleted) {
-                    null
-                } else {
-                    failure ?: GrpcServerStartupException(
-                        "The gRPC server received a stop request before its startup finished, " +
-                            "so it didn't start."
-                    )
-                }
-                val wasRunning: Boolean
-                val callbacks = synchronized(lock) {
-                    wasRunning = running
-                    running = false
-                    boundPort = -1
-                    if (shutdownSignal === signal) {
-                        shutdownSignal = null
-                        serverThread = null
-                    }
-                    stopCallbacks.toList().also { stopCallbacks.clear() }
-                }
-                val startupFailed = startupFailure?.let { started.completeExceptionally(it) } ?: false
-                if (failure != null && !startupFailed && failure !is CancellationException) {
-                    logger.error("The gRPC server stopped unexpectedly after startup.", failure)
-                }
-                if (wasRunning) {
-                    logger.info("The gRPC server stopped.")
-                }
-                callbacks.forEach { it.run() }
+        get() {
+            val run = latestRun.get() ?: return -1
+            val bound = run.boundPort.isCompleted && !run.boundPort.isCancelled
+            return if (bound && !run.serving.isCompleted) {
+                run.boundPort.getCompleted()
+            } else {
+                -1
             }
-        }, "kotlinx-rpc-grpc-server").apply {
-            isDaemon = false
         }
 
-        synchronized(lock) {
-            if (running || serverThread != null) {
-                return
-            }
-            shutdownSignal = signal
-            serverThread = thread
-            stopRequested = false
+    override fun start() {
+        val previous = latestRun.get()
+        if (previous?.lifetime?.isCompleted == false) {
+            return
+        }
+        val run = createRun()
+        if (!latestRun.compareAndSet(previous, run)) {
+            run.lifetime.cancel()
+            return
         }
 
         try {
-            thread.start()
+            run.serving.start()
+            val port = runBlocking { run.boundPort.await() }
+            logger.info("The gRPC server started on port $port.")
+            eventPublisher.publishEvent(GrpcServerStartedEvent(this, port))
         } catch (cause: Throwable) {
-            val callbacks = synchronized(lock) {
-                shutdownSignal = null
-                serverThread = null
-                stopCallbacks.toList().also { stopCallbacks.clear() }
-            }
-            started.completeExceptionally(cause)
-            callbacks.forEach { it.run() }
-        }
-
-        runBlocking {
-            started.await()
+            run.requestStop()
+            runBlocking { run.serving.join() }
+            throw cause
+        } finally {
+            // Triggers completion, but will only complete once the `serving` job completes.
+            run.lifetime.complete()
         }
     }
 
-    override fun stop(): Unit {
-        val thread = synchronized(lock) {
-            requestStop()
-            serverThread
-        }
-        if (thread != null && thread !== Thread.currentThread()) {
-            thread.join()
+    override fun stop() {
+        val serving = requestStop() ?: return
+        if (servingJobOfCurrentThread.get() !== serving) {
+            runBlocking { serving.join() }
         }
     }
 
-    override fun stop(callback: Runnable): Unit {
-        val stopImmediately = synchronized(lock) {
-            if (serverThread == null) {
-                true
-            } else {
-                stopCallbacks.add(callback)
-                requestStop()
-                false
-            }
-        }
-        if (stopImmediately) {
+    override fun stop(callback: Runnable) {
+        val serving = requestStop()
+        if (serving == null) {
             callback.run()
+        } else {
+            serving.invokeOnCompletion { callback.run() }
         }
     }
 
-    override fun isRunning(): Boolean = running
+    override fun isRunning(): Boolean = port >= 0
 
     override fun isAutoStartup(): Boolean = true
 
     override fun getPhase(): Int = SmartLifecycle.DEFAULT_PHASE
 
-    private fun requestStop(): Unit {
-        stopRequested = true
-        shutdownSignal?.shutdown()
-    }
+    private fun requestStop(): Job? = latestRun.get()?.requestStop()
 
-    private fun finishStartupUnlessStopRequested(port: Int, started: CompletableDeferred<Unit>): Boolean {
-        val startupFinished = synchronized(lock) {
-            if (stopRequested) {
-                false
-            } else {
-                boundPort = port
-                running = true
-                true
+    private fun createRun(): ServerRun {
+        val lifetime = SupervisorJob()
+        val boundPort = CompletableDeferred<Int>()
+        val shutdownSignal = GrpcServerShutdownSignal()
+        val serverDefinition = serverDefinition()
+
+        val serverThread = Executors.newSingleThreadExecutor { task ->
+            Thread(task, "kotlinx-rpc-grpc-server").apply { isDaemon = false }
+        }.asCoroutineDispatcher()
+
+        val serving = CoroutineScope(serverThread + lifetime).async(start = CoroutineStart.LAZY) {
+            withContext(dispatcher + servingJobOfCurrentThread.asContextElement(coroutineContext.job)) {
+                serverDefinition.serve(shutdownSignal) { server ->
+                    if (boundPort.complete(server.port)) {
+                        awaitCancellation()
+                    }
+                }
             }
         }
-        if (startupFinished) {
-            logger.info("The gRPC server started on port $port.")
-            eventPublisher.publishEvent(GrpcServerStartedEvent(this, port))
-            started.complete(Unit)
+
+        serving.invokeOnCompletion { cause ->
+            serverThread.close()
+            boundPort.completeExceptionally(cause.asStartupFailure())
+            if (!boundPort.isCancelled) {
+                logTermination(cause)
+            }
         }
-        return startupFinished
+        return ServerRun(lifetime, serving, boundPort, shutdownSignal)
+    }
+
+    private fun logTermination(cause: Throwable?) {
+        if (cause == null) {
+            logger.info("The gRPC server stopped.")
+        } else {
+            logger.error("The gRPC server failed after startup.", cause)
+        }
     }
 
     private fun serverDefinition() = GrpcServer {
-        customizers.forEach { it.customize(this) }
+        configuration {
+            customizers.forEach {
+                with(it) {
+                    this@configuration.customize()
+                }
+            }
+        }
+
         val servicesByType = linkedMapOf<Class<*>, GrpcServiceBean>()
         for (service in discoverGrpcServices(beanFactory)) {
             val serviceInstance = beanFactory.getBean(service.beanName)
@@ -215,46 +197,24 @@ public class GrpcServerLifecycle(
     }
 }
 
+private fun stoppedBeforeStartup(): GrpcServerStartupException = GrpcServerStartupException(
+    "The gRPC server received a stop request before its startup finished, so it didn't start."
+)
+
+private fun Throwable?.asStartupFailure(): Throwable = when (this) {
+    null, is CancellationException -> stoppedBeforeStartup()
+    else -> this
+}
+
 @Grpc
 private interface DiscoveredGrpcService
 
 internal data class GrpcServiceBean(val serviceType: Class<*>, val beanName: String)
 
-internal fun discoverGrpcServices(beanFactory: ConfigurableListableBeanFactory): List<GrpcServiceBean> {
-    val services = mutableListOf<GrpcServiceBean>()
-    val beanNames = linkedSetOf<String>().apply {
-        addAll(beanFactory.beanDefinitionNames)
-        addAll(beanFactory.singletonNames)
-    }
-    for (beanName in beanNames) {
-        if (ScopedProxyUtils.isScopedTarget(beanName)) {
-            continue
-        }
-        val beanType = beanFactory.getType(beanName, false) ?: continue
-        val userType = ClassUtils.getUserClass(beanType)
-        for (serviceType in ClassUtils.getAllInterfacesForClassAsSet(userType)) {
-            if (!serviceType.isAnnotationPresent(Grpc::class.java)) {
-                continue
-            }
-            if (!userType.isGeneratedGrpcStubFor(serviceType)) {
-                services += GrpcServiceBean(serviceType, beanName)
-            }
-        }
-    }
-    return services
-}
-
-@OptIn(InternalRpcApi::class)
-private fun Class<*>.isGeneratedGrpcStubFor(serviceType: Class<*>): Boolean {
-    val descriptorType = serviceType.getAnnotation(WithServiceDescriptor::class.java)?.stub?.java ?: return false
-    val stubType = descriptorType.enclosingClass ?: return false
-    return stubType.isAssignableFrom(this)
-}
-
 private fun <@Grpc Service : Any> RpcServer.registerSpringService(
     beanFactory: ConfigurableListableBeanFactory,
     serviceBean: GrpcServiceBean,
-): Unit {
+) {
     @Suppress("UNCHECKED_CAST")
     val serviceType = serviceBean.serviceType.kotlin as KClass<Service>
     registerService(serviceType) {
