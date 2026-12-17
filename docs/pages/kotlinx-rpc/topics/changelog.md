@@ -837,7 +837,7 @@ You can still change the level manually, but in `0.8.0` strict mode will be enfo
 **Full Changelog**: [0.1.0...0.2.1](https://github.com/Kotlin/kotlinx-rpc/compare/0.1.0...0.2.1)
 
 #### Breaking changes {id=Breaking_changes_0_2_1}
-Release contains breaking changes, see the [migration guide](https://kotlin.github.io/kotlinx-rpc/0-2-0.html)
+Release contains breaking changes, see the [migration guide](https://kotlin.github.io/kotlinx-rpc/0-2-1.html)
 
 * Update the project structure to use a new versioning by [@Mr3zee](https://github.com/Mr3zee) in [#92](https://github.com/Kotlin/kotlinx-rpc/pull/92)
 * Consistent module structure by [@Mr3zee](https://github.com/Mr3zee) in [#114](https://github.com/Kotlin/kotlinx-rpc/pull/114)
