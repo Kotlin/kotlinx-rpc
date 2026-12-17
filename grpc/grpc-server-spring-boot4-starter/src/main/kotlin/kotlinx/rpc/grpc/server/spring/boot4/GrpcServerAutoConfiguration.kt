@@ -55,11 +55,11 @@ internal class GrpcServerAutoConfiguration {
         beanFactory: ConfigurableListableBeanFactory,
         customizers: ObjectProvider<GrpcServerCustomizer>,
         eventPublisher: ApplicationEventPublisher,
-        dispatcherProvider: GrpcServerCoroutineDispatcherProvider,
+        dispatcherProvider: ObjectProvider<GrpcServerCoroutineDispatcherProvider>,
     ): GrpcServerLifecycle = GrpcServerLifecycle(
         beanFactory = beanFactory,
         customizers = customizers.orderedStream().toList(),
-        dispatcher = dispatcherProvider.get(),
+        dispatcher = dispatcherProvider.ifAvailable?.get() ?: Dispatchers.Default,
         eventPublisher = eventPublisher
     )
 
@@ -68,9 +68,4 @@ internal class GrpcServerAutoConfiguration {
     fun grpcServerPortEnvironmentListener(
         environment: ConfigurableEnvironment,
     ): GrpcServerPortEnvironmentListener = GrpcServerPortEnvironmentListener(environment)
-
-    @Bean
-    @ConditionalOnMissingBean(GrpcServerCoroutineDispatcherProvider::class)
-    fun grpcServerCoroutineDispatcherProvider(): GrpcServerCoroutineDispatcherProvider =
-        GrpcServerCoroutineDispatcherProvider { Dispatchers.Default }
 }

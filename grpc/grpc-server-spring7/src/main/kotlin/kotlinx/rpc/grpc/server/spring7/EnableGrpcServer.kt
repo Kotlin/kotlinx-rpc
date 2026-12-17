@@ -5,6 +5,7 @@
 package kotlinx.rpc.grpc.server.spring7
 
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyOpen
 import org.springframework.beans.factory.ObjectProvider
@@ -18,7 +19,8 @@ import org.springframework.context.annotation.Import
  * Enables a gRPC server in a Spring application context. The server finds beans that implement a `@Grpc` interface.
  * Spring doesn't register client stub beans as server services.
  *
- * When used without Spring Boot a [GrpcServerCoroutineDispatcherProvider] needs to be defined.
+ * The Grpc Server is run on [Dispatchers.Default] by default. To override the [CoroutineDispatcher] provide a
+ * [GrpcServerCoroutineDispatcherProvider] bean.
  */
 @Target(AnnotationTarget.CLASS)
 @Retention(AnnotationRetention.RUNTIME)
@@ -32,12 +34,12 @@ internal class GrpcServerSpringConfiguration {
         beanFactory: ConfigurableListableBeanFactory,
         eventPublisher: ApplicationEventPublisher,
         customizers: ObjectProvider<GrpcServerCustomizer>,
-        dispatcherProvider: GrpcServerCoroutineDispatcherProvider,
+        dispatcherProvider: ObjectProvider<GrpcServerCoroutineDispatcherProvider>,
     ): GrpcServerLifecycle = GrpcServerLifecycle(
         beanFactory = beanFactory,
         customizers = customizers.orderedStream().toList(),
         eventPublisher = eventPublisher,
-        dispatcher = dispatcherProvider.get()
+        dispatcher = dispatcherProvider.ifAvailable?.get() ?: Dispatchers.Default
     )
 }
 

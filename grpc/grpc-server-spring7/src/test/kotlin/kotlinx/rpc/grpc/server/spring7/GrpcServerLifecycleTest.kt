@@ -176,10 +176,6 @@ class GrpcServerLifecycleTest {
     suspend fun discoversRegisteredSingletonServices() {
         val context = AnnotationConfigApplicationContext()
         context.beanFactory.registerSingleton("greeter", TestGreeterService())
-        context.beanFactory.registerSingleton(
-            "dispatcherProvider",
-            GrpcServerCoroutineDispatcherProvider { Dispatchers.Default },
-        )
         context.register(SingletonGreeterConfiguration::class.java)
         context.refresh()
         try {
@@ -356,10 +352,6 @@ class GrpcServerLifecycleTest {
                 "grpcServerCustomizer",
                 GrpcServerCustomizer { this.port = port },
             )
-            beanFactory.registerSingleton(
-                "dispatcherProvider",
-                GrpcServerCoroutineDispatcherProvider { Dispatchers.Default }
-            )
             register(configuration)
         }
 
@@ -371,10 +363,6 @@ class GrpcServerLifecycleTest {
         beanFactory.registerSingleton(
             "grpcServerCustomizer",
             GrpcServerCustomizer { port = 0 },
-        )
-        beanFactory.registerSingleton(
-            "dispatcherProvider",
-            GrpcServerCoroutineDispatcherProvider { Dispatchers.Default }
         )
         if (lazy) {
             (beanFactory as DefaultListableBeanFactory).registerBeanDefinition(
