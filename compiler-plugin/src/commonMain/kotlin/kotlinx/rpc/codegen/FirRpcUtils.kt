@@ -13,12 +13,16 @@ import org.jetbrains.kotlin.fir.declarations.FirClassLikeDeclaration
 import org.jetbrains.kotlin.fir.declarations.FirRegularClass
 import org.jetbrains.kotlin.fir.declarations.findArgumentByName
 import org.jetbrains.kotlin.fir.declarations.getDeprecationsProvider
+import org.jetbrains.kotlin.fir.declarations.getTargetType
 import org.jetbrains.kotlin.fir.declarations.processAllDeclarations
 import org.jetbrains.kotlin.fir.declarations.toAnnotationClassIdSafe
 import org.jetbrains.kotlin.fir.deserialization.toQualifiedPropertyAccessExpression
 import org.jetbrains.kotlin.fir.expressions.FirAnnotation
 import org.jetbrains.kotlin.fir.expressions.FirCall
+import org.jetbrains.kotlin.fir.expressions.FirExpression
+import org.jetbrains.kotlin.fir.expressions.FirGetClassCall
 import org.jetbrains.kotlin.fir.expressions.FirLiteralExpression
+import org.jetbrains.kotlin.fir.expressions.FirPropertyAccessExpression
 import org.jetbrains.kotlin.fir.expressions.FirVarargArgumentsExpression
 import org.jetbrains.kotlin.fir.expressions.UnresolvedExpressionTypeAccess
 import org.jetbrains.kotlin.fir.expressions.arguments
@@ -37,10 +41,11 @@ import org.jetbrains.kotlin.fir.symbols.SymbolInternals
 import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
 import org.jetbrains.kotlin.fir.toFirResolvedTypeRef
 import org.jetbrains.kotlin.fir.types.ConeClassLikeType
+import org.jetbrains.kotlin.fir.types.ConeErrorType
+import org.jetbrains.kotlin.fir.types.ConeKotlinType
 import org.jetbrains.kotlin.fir.types.FirTypeRef
 import org.jetbrains.kotlin.fir.types.coneTypeSafe
 import org.jetbrains.kotlin.fir.types.resolvedType
-import org.jetbrains.kotlin.fir.types.type
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.name.StandardClassIds
@@ -56,11 +61,29 @@ fun FirAnnotation.protocolType(session: FirSession): ConeClassLikeType {
         it.toAnnotationClassIdSafe(session) == RpcClassId.rpcMetaAnnotation
     } ?: error("No RPC meta annotation found $annotationSymbol")
 
-    val argumentClass = rpcMetaAnnotation.argumentMapping.mapping[RpcNames.RPC_META_PROTOCOL_CLASS]
+    val argumentClass = rpcMetaAnnotation.findArgumentByName(RpcNames.RPC_META_PROTOCOL_CLASS) as? FirGetClassCall
         ?: error("Protocol argument not found in RPC meta annotation $annotationSymbol")
 
-    return argumentClass.resolvedType.typeArguments.firstOrNull()?.type as? ConeClassLikeType
+    @OptIn(UnresolvedExpressionTypeAccess::class)
+    val protocolType = when {
+        argumentClass.coneTypeOrNull != null -> argumentClass.getTargetType()
+        else -> annotationSymbol.resolveConeTypeFromArgument(argumentClass, session)
+    }
+
+    return protocolType as? ConeClassLikeType
         ?: error("Argument '${RpcNames.RPC_META_PROTOCOL_CLASS}' of the RPC meta annotation $annotationSymbol is not a class literal")
+}
+
+private fun FirRegularClassSymbol.resolveConeTypeFromArgument(argumentClass: FirGetClassCall, session: FirSession): ConeKotlinType? {
+    val qualifierNames = argumentClass.argument.qualifierNames() ?: return null
+    val source = argumentClass.argument.source ?: return null
+    return typeFromQualifierPartsCompat(qualifierNames, source, session)?.takeUnless { it is ConeErrorType }
+}
+
+private fun FirExpression.qualifierNames(): List<Name>? {
+    if (this !is FirPropertyAccessExpression) return null
+    val receiver = explicitReceiver ?: return listOf(calleeReference.name)
+    return receiver.qualifierNames()?.plus(calleeReference.name)
 }
 
 fun FirBasedSymbol<*>.rpcAnnotationSource(

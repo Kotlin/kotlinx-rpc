@@ -14,8 +14,10 @@ import org.jetbrains.kotlin.diagnostics.DiagnosticFactory3DelegateProvider
 import org.jetbrains.kotlin.diagnostics.DiagnosticReporter
 import org.jetbrains.kotlin.diagnostics.KtDiagnosticFactory0
 import org.jetbrains.kotlin.diagnostics.KtDiagnosticsContainer
+import org.jetbrains.kotlin.KtSourceElement
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.expressions.FirAnnotation
+import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
 import org.jetbrains.kotlin.fir.types.ConeClassLikeType
 import org.jetbrains.kotlin.fir.types.ConeKotlinType
 import org.jetbrains.kotlin.name.ClassId
@@ -50,3 +52,9 @@ internal expect fun <A, B, C> KtDiagnosticsContainer.error3Compat(): DiagnosticF
 
 context(context: DiagnosticContext)
 internal expect fun DiagnosticReporter.reportOnValueArgumentsCompat(source: AbstractKtSourceElement?, factory: KtDiagnosticFactory0)
+
+internal expect fun FirRegularClassSymbol.typeFromQualifierPartsCompat(
+    qualifierNames: List<Name>,
+    source: KtSourceElement,
+    session: FirSession,
+): ConeKotlinType?
