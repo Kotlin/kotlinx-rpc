@@ -1,0 +1,8 @@
+syntax = "proto3";
+
+package test.enums;
+
+enum LegacyOpenEnum {
+  LEGACY_OPEN_ENUM_ZERO = 0;
+  LEGACY_OPEN_ENUM_ONE = 1;
+}

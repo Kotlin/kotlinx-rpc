@@ -80,6 +80,7 @@ private fun initNameTable(nameTable: FqNameTable) {
         FqName.RpcClasses.ProtoExtensionDescriptor,
         FqName.RpcClasses.InternalExtensionDescriptor,
         FqName.RpcClasses.ExtensionValue,
+        FqName.RpcClasses.ExtensionDecodeContext,
         FqName.RpcClasses.WireEncoder,
         FqName.RpcClasses.WireDecoder,
         FqName.RpcClasses.MsgFieldDelegate,
@@ -497,7 +498,9 @@ private fun Descriptors.EnumDescriptor.toModel(comments: Comments?, nameTable: F
         deprecated = options.deprecated,
     ).also { declaration ->
         nameTable.register { declaration.companionName }
-        nameTable.register { declaration.unrecognisedName }
+        if (!declaration.isClosed) {
+            nameTable.register { declaration.unrecognisedName }
+        }
     }
 }
 
