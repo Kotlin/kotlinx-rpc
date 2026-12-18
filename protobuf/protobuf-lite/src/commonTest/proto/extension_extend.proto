@@ -33,6 +33,11 @@ extend ExtensionBase {
 }
 
 extend ExtensionBase {
+  repeated int32 unpackedRepeatedInt32 = 24;
+  repeated MyEnum unpackedRepeatedEnum = 25;
+}
+
+extend ExtensionBase {
   repeated AllPrimitives repeatedMsg = 16;
   repeated ExtensionBase repeatedSubExt = 17;
 }

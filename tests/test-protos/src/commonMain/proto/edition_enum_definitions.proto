@@ -1,0 +1,16 @@
+edition = "2023";
+
+package test.enums;
+
+option features.enum_type = CLOSED;
+
+enum EditionClosedEnum {
+  EDITION_CLOSED_ENUM_ZERO = 0;
+  EDITION_CLOSED_ENUM_ONE = 1;
+}
+
+enum EditionOpenEnum {
+  option features.enum_type = OPEN;
+  EDITION_OPEN_ENUM_ZERO = 0;
+  EDITION_OPEN_ENUM_ONE = 1;
+}

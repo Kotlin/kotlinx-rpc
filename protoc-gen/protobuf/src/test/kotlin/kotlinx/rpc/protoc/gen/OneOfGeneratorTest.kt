@@ -280,7 +280,10 @@ class OneOfGeneratorTest {
         val generated = mixedEvent().generate(config())
 
         assertContains(generated.internal, "msg.text = decoder.readString()")
-        assertContains(generated.internal, "msg.level = Level.fromNumber(decoder.readEnum())")
+        assertContains(
+            generated.internal,
+            "decoder.readEnum(5, unknownFields) { Level.fromNumber(it) }?.let { msg.level = it }",
+        )
         assertContains(
             generated.internal,
             "val target = if (msg.presenceMask[EventInternal.PresenceIndices.inner]) msg.inner.asInternal() else InnerInternal().also { msg.inner = it }",

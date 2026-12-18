@@ -1,0 +1,20 @@
+edition = "2023";
+
+package test.enums;
+
+import "closed_enum_definitions.proto";
+import "edition_enum_definitions.proto";
+import "open_enum_definitions.proto";
+
+enum EditionDefaultEnum {
+  EDITION_DEFAULT_ENUM_ZERO = 0;
+  EDITION_DEFAULT_ENUM_ONE = 1;
+}
+
+message EditionEnumFields {
+  LegacyClosedEnum legacy_closed = 1;
+  LegacyOpenEnum legacy_open = 2;
+  EditionClosedEnum edition_closed = 3;
+  EditionOpenEnum edition_open = 4;
+  EditionDefaultEnum edition_default = 5;
+}

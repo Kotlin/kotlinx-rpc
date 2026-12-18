@@ -299,7 +299,7 @@ class WireMarshallerTest {
             assertEquals(WireType.VARINT, tag.wireType)
             assertEquals(fieldNr, tag.fieldNr)
 
-            val value = decoder.readEnum()
+            val value = decoder.readEnum(fieldNr, unknownFields = null) { it }
             assertNotNull(value)
             assertEquals(testValue, value)
         }
@@ -847,7 +847,7 @@ class WireMarshallerTest {
         { IntArrayList.copyOf(it) },
         WireSize::packedEnum,
         WireEncoder::writePackedEnum,
-        { destination -> readPackedEnum(destination) { number -> number } }
+        { destination -> readPackedEnum(destination, fieldNumber = 1, unknownFields = null) { number -> number } }
     )
 
     @Test

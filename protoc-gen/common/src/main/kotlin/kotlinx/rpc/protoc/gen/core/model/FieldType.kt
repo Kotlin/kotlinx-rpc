@@ -41,6 +41,7 @@ sealed interface FieldType {
         }
         override val wireType: WireType = WireType.VARINT
         override val isPackable: Boolean = true
+        val isClosed: Boolean get() = dec.value.isClosed
     }
 
     data class Message(val dec: Lazy<MessageDeclaration>) : FieldType {

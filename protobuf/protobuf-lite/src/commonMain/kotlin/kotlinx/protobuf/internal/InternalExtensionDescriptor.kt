@@ -4,6 +4,7 @@
 
 package kotlinx.protobuf.internal
 
+import kotlinx.io.Buffer
 import kotlinx.io.bytestring.ByteString
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtoExtensionDescriptor
@@ -40,10 +41,12 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
      *
      * `currentValue` The current value of the extension, or `null` if the field is unset.
      *                     This is necessary for messages that are send in multiple batches and not at ones.
+     * Returns `null` when the occurrence doesn't change the value.
      */
-    public val decode: (currentValue: Any?, decoder: WireDecoder, config: ProtoConfig?) -> V,
+    private val decodeUnpacked: (currentValue: Any?, decoder: WireDecoder, context: ExtensionDecodeContext) -> V?,
     /** Optional packed decoder for repeated packable extensions. */
-    public val decodePacked: ((currentValue: Any?, decoder: WireDecoder, config: ProtoConfig?) -> V)? = null,
+    private val decodePacked: ((currentValue: Any?, decoder: WireDecoder, context: ExtensionDecodeContext) -> V?)? =
+        null,
     /** Deep-copy strategy used when copying extension maps between messages. */
     public val copy: (value: Any) -> V,
     /** Packed payload encoder used by `packedRepeated(...)` element descriptors. */
@@ -53,10 +56,18 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
      * elements added. It changes `current` in place when `current` is already the list type of the element, so
      * `current` must not be a shared default.
      */
-    private val decodePackedValues: ((decoder: WireDecoder, current: List<V>) -> List<V>)? = null,
+    private val decodePackedValues: (
+        (decoder: WireDecoder, current: List<V>, context: ExtensionDecodeContext) -> List<V>
+    )? = null,
 ): ProtoExtensionDescriptor<T, V> {
-    // Packed-ness is fully determined by whether a packed decoder exists.
-    public val isPacked: Boolean get() = decodePacked != null
+    /** Decodes one occurrence of this extension. Returns `null` if the occurrence doesn't change the value. */
+    public fun decode(currentValue: Any?, decoder: WireDecoder, wireType: Int, context: ExtensionDecodeContext): V? {
+        return if (decodePacked != null && wireType == WireType.LENGTH_DELIMITED) {
+            decodePacked(currentValue, decoder, context)
+        } else {
+            decodeUnpacked(currentValue, decoder, context)
+        }
+    }
 
     @InternalRpcApi
     public companion object {
@@ -78,12 +89,12 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
             encode = { enc, fieldNr, value, _ ->
                 enc.writeBool(fieldNr, value.encodingCast<Boolean>())
             },
-            decode = { _, dec, _ -> dec.readBool() },
+            decodeUnpacked = { _, dec, _ -> dec.readBool() },
             copy = { it as Boolean },
             encodePacked = { enc, fieldNr, value ->
                 enc.writePackedBool(fieldNr, value.asPrimitiveList { BooleanArrayList.copyOf(it) })
             },
-            decodePackedValues = { dec, current ->
+            decodePackedValues = { dec, current, _ ->
                 current.asPrimitiveList { BooleanArrayList.copyOf(it) }.also { dec.readPackedBool(it) }
             },
         )
@@ -106,13 +117,13 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
             encode = { enc, fieldNr, value, _ ->
                 enc.writeInt32(fieldNr, value.encodingCast<Int>())
             },
-            decode = { _, dec, _ -> dec.readInt32() },
+            decodeUnpacked = { _, dec, _ -> dec.readInt32() },
             copy = { it as Int },
             encodePacked = { enc, fieldNr, value ->
                 val list = value.asPrimitiveList { IntArrayList.copyOf(it) }
                 enc.writePackedInt32(fieldNr, list, WireSize.packedInt32(list))
             },
-            decodePackedValues = { dec, current ->
+            decodePackedValues = { dec, current, _ ->
                 current.asPrimitiveList { IntArrayList.copyOf(it) }.also { dec.readPackedInt32(it) }
             },
         )
@@ -135,13 +146,13 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
             encode = { enc, fieldNr, value, _ ->
                 enc.writeInt64(fieldNr, value.encodingCast<Long>())
             },
-            decode = { _, dec, _ -> dec.readInt64() },
+            decodeUnpacked = { _, dec, _ -> dec.readInt64() },
             copy = { it as Long },
             encodePacked = { enc, fieldNr, value ->
                 val list = value.asPrimitiveList { LongArrayList.copyOf(it) }
                 enc.writePackedInt64(fieldNr, list, WireSize.packedInt64(list))
             },
-            decodePackedValues = { dec, current ->
+            decodePackedValues = { dec, current, _ ->
                 current.asPrimitiveList { LongArrayList.copyOf(it) }.also { dec.readPackedInt64(it) }
             },
         )
@@ -164,13 +175,13 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
             encode = { enc, fieldNr, value, _ ->
                 enc.writeUInt32(fieldNr, value.encodingCast<UInt>())
             },
-            decode = { _, dec, _ -> dec.readUInt32() },
+            decodeUnpacked = { _, dec, _ -> dec.readUInt32() },
             copy = { it as UInt },
             encodePacked = { enc, fieldNr, value ->
                 val list = value.asPrimitiveList { UIntArrayList.copyOf(it) }
                 enc.writePackedUInt32(fieldNr, list, WireSize.packedUInt32(list))
             },
-            decodePackedValues = { dec, current ->
+            decodePackedValues = { dec, current, _ ->
                 current.asPrimitiveList { UIntArrayList.copyOf(it) }.also { dec.readPackedUInt32(it) }
             },
         )
@@ -193,13 +204,13 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
             encode = { enc, fieldNr, value, _ ->
                 enc.writeUInt64(fieldNr, value.encodingCast<ULong>())
             },
-            decode = { _, dec, _ -> dec.readUInt64() },
+            decodeUnpacked = { _, dec, _ -> dec.readUInt64() },
             copy = { it as ULong },
             encodePacked = { enc, fieldNr, value ->
                 val list = value.asPrimitiveList { ULongArrayList.copyOf(it) }
                 enc.writePackedUInt64(fieldNr, list, WireSize.packedUInt64(list))
             },
-            decodePackedValues = { dec, current ->
+            decodePackedValues = { dec, current, _ ->
                 current.asPrimitiveList { ULongArrayList.copyOf(it) }.also { dec.readPackedUInt64(it) }
             },
         )
@@ -222,13 +233,13 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
             encode = { enc, fieldNr, value, _ ->
                 enc.writeSInt32(fieldNr, value.encodingCast<Int>())
             },
-            decode = { _, dec, _ -> dec.readSInt32() },
+            decodeUnpacked = { _, dec, _ -> dec.readSInt32() },
             copy = { it as Int },
             encodePacked = { enc, fieldNr, value ->
                 val list = value.asPrimitiveList { IntArrayList.copyOf(it) }
                 enc.writePackedSInt32(fieldNr, list, WireSize.packedSInt32(list))
             },
-            decodePackedValues = { dec, current ->
+            decodePackedValues = { dec, current, _ ->
                 current.asPrimitiveList { IntArrayList.copyOf(it) }.also { dec.readPackedSInt32(it) }
             },
         )
@@ -251,13 +262,13 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
             encode = { enc, fieldNr, value, _ ->
                 enc.writeSInt64(fieldNr, value.encodingCast<Long>())
             },
-            decode = { _, dec, _ -> dec.readSInt64() },
+            decodeUnpacked = { _, dec, _ -> dec.readSInt64() },
             copy = { it as Long },
             encodePacked = { enc, fieldNr, value ->
                 val list = value.asPrimitiveList { LongArrayList.copyOf(it) }
                 enc.writePackedSInt64(fieldNr, list, WireSize.packedSInt64(list))
             },
-            decodePackedValues = { dec, current ->
+            decodePackedValues = { dec, current, _ ->
                 current.asPrimitiveList { LongArrayList.copyOf(it) }.also { dec.readPackedSInt64(it) }
             },
         )
@@ -280,12 +291,12 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
             encode = { enc, fieldNr, value, _ ->
                 enc.writeFixed32(fieldNr, value.encodingCast<UInt>())
             },
-            decode = { _, dec, _ -> dec.readFixed32() },
+            decodeUnpacked = { _, dec, _ -> dec.readFixed32() },
             copy = { it as UInt },
             encodePacked = { enc, fieldNr, value ->
                 enc.writePackedFixed32(fieldNr, value.asPrimitiveList { UIntArrayList.copyOf(it) })
             },
-            decodePackedValues = { dec, current ->
+            decodePackedValues = { dec, current, _ ->
                 current.asPrimitiveList { UIntArrayList.copyOf(it) }.also { dec.readPackedFixed32(it) }
             },
         )
@@ -308,12 +319,12 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
             encode = { enc, fieldNr, value, _ ->
                 enc.writeFixed64(fieldNr, value.encodingCast<ULong>())
             },
-            decode = { _, dec, _ -> dec.readFixed64() },
+            decodeUnpacked = { _, dec, _ -> dec.readFixed64() },
             copy = { it as ULong },
             encodePacked = { enc, fieldNr, value ->
                 enc.writePackedFixed64(fieldNr, value.asPrimitiveList { ULongArrayList.copyOf(it) })
             },
-            decodePackedValues = { dec, current ->
+            decodePackedValues = { dec, current, _ ->
                 current.asPrimitiveList { ULongArrayList.copyOf(it) }.also { dec.readPackedFixed64(it) }
             },
         )
@@ -336,12 +347,12 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
             encode = { enc, fieldNr, value, _ ->
                 enc.writeSFixed32(fieldNr, value.encodingCast<Int>())
             },
-            decode = { _, dec, _ -> dec.readSFixed32() },
+            decodeUnpacked = { _, dec, _ -> dec.readSFixed32() },
             copy = { it as Int },
             encodePacked = { enc, fieldNr, value ->
                 enc.writePackedSFixed32(fieldNr, value.asPrimitiveList { IntArrayList.copyOf(it) })
             },
-            decodePackedValues = { dec, current ->
+            decodePackedValues = { dec, current, _ ->
                 current.asPrimitiveList { IntArrayList.copyOf(it) }.also { dec.readPackedSFixed32(it) }
             },
         )
@@ -364,12 +375,12 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
             encode = { enc, fieldNr, value, _ ->
                 enc.writeSFixed64(fieldNr, value.encodingCast<Long>())
             },
-            decode = { _, dec, _ -> dec.readSFixed64() },
+            decodeUnpacked = { _, dec, _ -> dec.readSFixed64() },
             copy = { it as Long },
             encodePacked = { enc, fieldNr, value ->
                 enc.writePackedSFixed64(fieldNr, value.asPrimitiveList { LongArrayList.copyOf(it) })
             },
-            decodePackedValues = { dec, current ->
+            decodePackedValues = { dec, current, _ ->
                 current.asPrimitiveList { LongArrayList.copyOf(it) }.also { dec.readPackedSFixed64(it) }
             },
         )
@@ -392,12 +403,12 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
             encode = { enc, fieldNr, value, _ ->
                 enc.writeFloat(fieldNr, value.encodingCast<Float>())
             },
-            decode = { _, dec, _ -> dec.readFloat() },
+            decodeUnpacked = { _, dec, _ -> dec.readFloat() },
             copy = { it as Float },
             encodePacked = { enc, fieldNr, value ->
                 enc.writePackedFloat(fieldNr, value.asPrimitiveList { FloatArrayList.copyOf(it) })
             },
-            decodePackedValues = { dec, current ->
+            decodePackedValues = { dec, current, _ ->
                 current.asPrimitiveList { FloatArrayList.copyOf(it) }.also { dec.readPackedFloat(it) }
             },
         )
@@ -420,12 +431,12 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
             encode = { enc, fieldNr, value, _ ->
                 enc.writeDouble(fieldNr, value.encodingCast<Double>())
             },
-            decode = { _, dec, _ -> dec.readDouble() },
+            decodeUnpacked = { _, dec, _ -> dec.readDouble() },
             copy = { it as Double },
             encodePacked = { enc, fieldNr, value ->
                 enc.writePackedDouble(fieldNr, value.asPrimitiveList { DoubleArrayList.copyOf(it) })
             },
-            decodePackedValues = { dec, current ->
+            decodePackedValues = { dec, current, _ ->
                 current.asPrimitiveList { DoubleArrayList.copyOf(it) }.also { dec.readPackedDouble(it) }
             },
         )
@@ -448,7 +459,7 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
                     WireSize.uInt32(bytes.size.toUInt()) + WireSize.bytes(bytes)
             },
             encode = { enc, fieldNr, value, _ -> enc.writeBytes(fieldNr, value.encodingCast<ByteString>()) },
-            decode = { _, dec, _ -> dec.readBytes() },
+            decodeUnpacked = { _, dec, _ -> dec.readBytes() },
             copy = { it as ByteString },
         )
 
@@ -470,7 +481,7 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
                 WireSize.tag(fieldNr, WireType.LENGTH_DELIMITED) + WireSize.uInt32(size.toUInt()) + size
             },
             encode = { enc, fieldNr, value, _ -> enc.writeString(fieldNr, value.encodingCast<String>()) },
-            decode = { _, dec, _ -> dec.readString() },
+            decodeUnpacked = { _, dec, _ -> dec.readString() },
             copy = { it as String },
         )
 
@@ -480,7 +491,7 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
             extendee: KClass<T>,
             valueType: KClass<V>,
             encodeValue: (V) -> Int,
-            decodeValue: (Int) -> V,
+            decodeValue: (Int) -> V?,
             defaultValue: () -> V
         ): InternalExtensionDescriptor<T, V> = InternalExtensionDescriptor(
             fieldNumber = fieldNumber,
@@ -498,16 +509,16 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
                     value = encodeValue(value.encodingCast(valueType))
                 )
             },
-            decode = { _, dec, _ -> decodeValue(dec.readEnum()) },
+            decodeUnpacked = { _, dec, context -> dec.readEnum(fieldNumber, context.unknownFields, decodeValue) },
             copy = { valueType.cast(it) },
             encodePacked = { enc, fieldNr, value ->
                 val numbers = value.mapToIntArrayList(encodeValue)
                 enc.writePackedEnum(fieldNr, numbers, WireSize.packedEnum(numbers))
             },
-            decodePackedValues = { dec, current ->
+            decodePackedValues = { dec, current, context ->
                 @Suppress("UNCHECKED_CAST")
                 val destination = current as? ArrayList<V> ?: ArrayList(current)
-                dec.readPackedEnum(destination, decodeValue)
+                dec.readPackedEnum(destination, fieldNumber, context.unknownFields, decodeValue)
                 destination
             },
         )
@@ -539,14 +550,14 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
                     val internal = asInternal(value)
                     enc.writeMessage(fieldNr, internal) { encodeWith(value, it, config) }
                 },
-                decode = { currentMessage, dec, config ->
+                decodeUnpacked = { currentMessage, dec, context ->
                     val msg = currentMessage?.let { valueType.cast(it) } ?: run {
                         @Suppress("UNCHECKED_CAST")
                         asInternal(sharedDefault.value).copyInternal() as V
                     }
                     val internal = asInternal(msg)
                     dec.readMessage(internal) { _, dec ->
-                        decodeWith(msg, dec, config)
+                        decodeWith(msg, dec, context.config)
                     }
                     msg
                 },
@@ -586,7 +597,7 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
                     val internal = asInternal(value)
                     enc.writeGroupMessage(fieldNr, internal) { encodeWith(value, it, config) }
                 },
-                decode = { currentMessage, dec, config ->
+                decodeUnpacked = { currentMessage, dec, context ->
                     val msg = currentMessage?.let { valueType.cast(it) } ?: run {
                         @Suppress("UNCHECKED_CAST")
                         asInternal(sharedDefault.value).copyInternal() as V
@@ -594,7 +605,7 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
                     val internal = asInternal(msg)
                     val startGroup = WireTag(fieldNumber, WireType.START_GROUP)
                     dec.readGroup(internal) { _, decoder ->
-                        decodeWith(msg, decoder, config, startGroup)
+                        decodeWith(msg, decoder, context.config, startGroup)
                     }
                     msg
                 },
@@ -607,19 +618,23 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
 
         public fun <@GeneratedProtoMessage T : Any, E : Any> repeated(
             elementDescriptor: InternalExtensionDescriptor<T, E>,
-            defaultValue: () -> List<E> = { emptyList() },
         ): InternalExtensionDescriptor<T, List<E>> {
             @Suppress("UNCHECKED_CAST")
             val listType = List::class as KClass<List<E>>
-            val sharedDefault = lazy(defaultValue)
 
             return InternalExtensionDescriptor(
                 fieldNumber = elementDescriptor.fieldNumber,
                 name = elementDescriptor.name,
                 wireType = elementDescriptor.wireType,
+                // A parser must accept packed and unpacked data for each repeated packable field.
+                acceptedWireTypes = if (elementDescriptor.decodePackedValues != null) {
+                    setOf(WireType.LENGTH_DELIMITED, elementDescriptor.wireType)
+                } else {
+                    setOf(elementDescriptor.wireType)
+                },
                 messageType = elementDescriptor.messageType,
                 valueType = listType,
-                defaultValue = sharedDefault,
+                defaultValue = lazyOf(emptyList()),
                 size = { _, value ->
                     // Non-packed repeated extensions write one field occurrence per element.
                     listType.cast(value).sumOf { rawElement ->
@@ -631,12 +646,9 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
                         elementDescriptor.encode(enc, elementDescriptor.fieldNumber, rawElement, config)
                     }
                 },
-                decode = { currentValue, dec, config ->
-                    val result = currentValue
-                        ?.let { listType.cast(it) as MutableList }
-                        ?: sharedDefault.value.toMutableList()
-                    result += elementDescriptor.decode(null, dec, config)
-                    result
+                decodeUnpacked = elementDescriptor.unpackedListDecoder(listType),
+                decodePacked = elementDescriptor.decodePackedValues?.let { decodePackedValues ->
+                    packedListDecoder(decodePackedValues, listType)
                 },
                 copy = { value ->
                     listType.cast(value).map { rawElement ->
@@ -648,7 +660,6 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
 
         public fun <@GeneratedProtoMessage T : Any, E : Any> packedRepeated(
             elementDescriptor: InternalExtensionDescriptor<T, E>,
-            defaultValue: () -> List<E> = { emptyList() },
         ): InternalExtensionDescriptor<T, List<E>> {
             val encodePacked = requireNotNull(elementDescriptor.encodePacked) {
                 "Packed extension not supported for " +
@@ -662,7 +673,6 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
             @Suppress("UNCHECKED_CAST")
             val listType = List::class as KClass<List<E>>
             val elementTagSize = WireSize.tag(elementDescriptor.fieldNumber, elementDescriptor.wireType)
-            val sharedDefault = lazy(defaultValue)
 
             return InternalExtensionDescriptor(
                 fieldNumber = elementDescriptor.fieldNumber,
@@ -671,7 +681,7 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
                 acceptedWireTypes = setOf(WireType.LENGTH_DELIMITED, elementDescriptor.wireType),
                 messageType = elementDescriptor.messageType,
                 valueType = listType,
-                defaultValue = sharedDefault,
+                defaultValue = lazyOf(emptyList()),
                 size = { _, value ->
                     val elements = listType.cast(value)
                     if (elements.isEmpty()) {
@@ -691,18 +701,8 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
                         encodePacked(enc, elementDescriptor.fieldNumber, elements)
                     }
                 },
-                decode = { currentValue, dec, config ->
-                    val result = currentValue
-                        ?.let { listType.cast(it) as MutableList }
-                        ?: sharedDefault.value.toMutableList()
-                    result += elementDescriptor.decode(null, dec, config)
-                    result
-                },
-                decodePacked = { currentValue, dec, _ ->
-                    // toList() copies the shared default, so the decoder never changes it
-                    val current = currentValue?.let { listType.cast(it) } ?: sharedDefault.value.toList()
-                    decodePackedValues(dec, current)
-                },
+                decodeUnpacked = elementDescriptor.unpackedListDecoder(listType),
+                decodePacked = packedListDecoder(decodePackedValues, listType),
                 copy = { value ->
                     listType.cast(value).map { rawElement ->
                         elementDescriptor.copy(rawElement)
@@ -711,7 +711,37 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
             )
         }
     }
+
+    private fun unpackedListDecoder(
+        listType: KClass<List<V>>,
+    ): (Any?, WireDecoder, ExtensionDecodeContext) -> List<V>? = { currentValue, dec, context ->
+        val current = currentValue?.let { listType.cast(it) }
+        val element = decodeUnpacked(null, dec, context)
+        if (element == null) {
+            current
+        } else {
+            val result = current as MutableList? ?: mutableListOf()
+            result += element
+            result
+        }
+    }
 }
+
+private fun <E> packedListDecoder(
+    decodePackedValues: (WireDecoder, List<E>, ExtensionDecodeContext) -> List<E>,
+    listType: KClass<List<E>>,
+): (Any?, WireDecoder, ExtensionDecodeContext) -> List<E>? = { currentValue, dec, context ->
+    val current = currentValue?.let { listType.cast(it) } ?: emptyList()
+    // An unset extension stays unset if the payload has no known elements.
+    decodePackedValues(dec, current, context).takeUnless { it.isEmpty() }
+}
+
+/** [unknownFields] is `null` if the config discards unknown fields. */
+@InternalRpcApi
+public class ExtensionDecodeContext(
+    public val config: ProtoConfig?,
+    public val unknownFields: Buffer?,
+)
 
 private inline fun <reified T : Any> Any.encodingCast(): T {
     return encodingCast(T::class)

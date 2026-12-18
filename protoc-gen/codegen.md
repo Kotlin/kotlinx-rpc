@@ -64,7 +64,9 @@ request.presence.hasTimeout  // true
 | `message` | The generated interface |
 | `enum` | The generated sealed class |
 
-An enum is a sealed class. `UNRECOGNIZED` holds a number that the `.proto` file doesn't have:
+The generator emits a sealed class for each enum, with one object for each distinct declared number.
+An open enum also has an `UNRECOGNIZED` class that holds an unknown number.
+For a closed enum, the decoder stores unknown numbers in the message's unknown fields.
 
 ```kotlin
 @GeneratedProtoEnum
@@ -74,7 +76,7 @@ sealed class Priority(open val number: Int) {
     data class UNRECOGNIZED(override val number: Int) : Priority(number)
 
     companion object {
-        val entries: List<Priority>   // without UNRECOGNIZED
+        val entries: List<Priority>
     }
 }
 ```

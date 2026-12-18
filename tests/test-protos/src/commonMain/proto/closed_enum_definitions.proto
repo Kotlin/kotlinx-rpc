@@ -1,0 +1,9 @@
+syntax = "proto2";
+
+package test.enums;
+
+enum LegacyClosedEnum {
+  LEGACY_CLOSED_ENUM_ZERO = 0;
+  LEGACY_CLOSED_ENUM_ONE = 1;
+  LEGACY_CLOSED_ENUM_TWO = 2;
+}

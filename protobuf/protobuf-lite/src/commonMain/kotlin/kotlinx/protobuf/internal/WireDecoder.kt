@@ -74,7 +74,16 @@ public class WireDecoder internal constructor(
 
     public fun readDouble(): Double = Double.fromBits(input.readFixed64())
 
-    public fun readEnum(): Int = readInt32()
+    public fun <T : Any> readEnum(fieldNumber: Int, unknownFields: Buffer?, fromNumber: (Int) -> T?): T? {
+        // All 64 bits, so that an unknown negative number goes to the unknown fields unchanged.
+        val number = input.readVarint64()
+        val value = fromNumber(number.toInt())
+        if (value == null && unknownFields != null) {
+            writeUnknownTag(WireTag(fieldNumber, WireType.VARINT), unknownFields)
+            Varint.encode(UInt64(number)) { unknownFields.writeByte(it) }
+        }
+        return value
+    }
 
     public fun readString(): String = input.readUtf8(readLength())
 
@@ -88,8 +97,46 @@ public class WireDecoder internal constructor(
         }
     }
 
-    public fun <T> readPackedEnum(destination: MutableList<T>, fromNumber: (Int) -> T) {
-        readPackedVarints { destination.add(fromNumber(readEnum())) }
+    public fun <T : Any> readPackedEnum(
+        destination: MutableList<T>,
+        fieldNumber: Int,
+        unknownFields: Buffer?,
+        fromNumber: (Int) -> T?,
+    ) {
+        readPackedVarints {
+            readEnum(fieldNumber, unknownFields, fromNumber)?.let { destination.add(it) }
+        }
+    }
+
+    /**
+     * Returns `false` if [entry] has unknown fields, for example an unknown closed enum value. The map then skips the
+     * entry, and [unknownFields] gets the original entry bytes. So [decoder] must keep unknown fields even
+     * if the config discards them.
+     */
+    public fun <T : InternalMessage> readMapEntry(
+        entry: T,
+        fieldNumber: Int,
+        unknownFields: Buffer?,
+        decoder: (T, WireDecoder) -> Unit,
+    ): Boolean {
+        enterNested()
+        try {
+            val bytes = input.readBytes(readLength())
+            decodeSegments(ArrayInputSegments(bytes, 0, bytes.size), bytes.size, recursionLimit - depth) {
+                decoder(entry, it)
+            }
+            if (entry._unknownFields.exhausted()) {
+                return true
+            }
+            if (unknownFields != null) {
+                writeUnknownTag(WireTag(fieldNumber, WireType.LENGTH_DELIMITED), unknownFields)
+                Varint.encode(UInt32(bytes.size)) { unknownFields.writeByte(it) }
+                unknownFields.write(bytes)
+            }
+            return false
+        } finally {
+            depth--
+        }
     }
 
     /**
@@ -184,8 +231,9 @@ public class WireDecoder internal constructor(
 
     /**
      * Appends the original bytes of [tag] and its value to [unknownFields].
+     * If [unknownFields] is `null`, skips the field.
      */
-    public fun readUnknownField(tag: WireTag, unknownFields: Buffer) {
+    public fun readUnknownField(tag: WireTag, unknownFields: Buffer?) {
         readOrSkipUnknownField(tag, unknownFields)
     }
 
