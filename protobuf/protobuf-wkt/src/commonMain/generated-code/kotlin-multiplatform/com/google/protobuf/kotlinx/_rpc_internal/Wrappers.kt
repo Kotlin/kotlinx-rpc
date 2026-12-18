@@ -871,6 +871,7 @@ public fun DoubleValueInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -886,11 +887,7 @@ public fun DoubleValueInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -932,6 +929,7 @@ public fun FloatValueInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -947,11 +945,7 @@ public fun FloatValueInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -993,6 +987,7 @@ public fun Int64ValueInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -1008,11 +1003,7 @@ public fun Int64ValueInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -1054,6 +1045,7 @@ public fun UInt64ValueInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -1069,11 +1061,7 @@ public fun UInt64ValueInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -1115,6 +1103,7 @@ public fun Int32ValueInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -1130,11 +1119,7 @@ public fun Int32ValueInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -1176,6 +1161,7 @@ public fun UInt32ValueInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -1191,11 +1177,7 @@ public fun UInt32ValueInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -1237,6 +1219,7 @@ public fun BoolValueInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -1252,11 +1235,7 @@ public fun BoolValueInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -1298,6 +1277,7 @@ public fun StringValueInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -1313,11 +1293,7 @@ public fun StringValueInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -1359,6 +1335,7 @@ public fun BytesValueInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -1374,11 +1351,7 @@ public fun BytesValueInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }

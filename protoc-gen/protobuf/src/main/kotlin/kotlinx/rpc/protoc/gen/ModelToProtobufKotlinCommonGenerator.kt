@@ -481,10 +481,7 @@ class ModelToProtobufKotlinCommonGenerator(
 
         return when (val type = field.type) {
             is FieldType.Message -> "($referenceSlotName as %T)".scoped(type.dec.value.name)
-            is FieldType.Enum -> "%T.%F($num$toInt)".scoped(
-                type.dec.value.name,
-                type.dec.value.name.topLevelFP("fromNumber"),
-            )
+            is FieldType.Enum -> "%T.%F($num$toInt)".scoped(type.dec.value.name, type.dec.value.fromNumberName)
 
             FieldType.IntegralType.STRING -> "($referenceSlotName as %T)".scoped(FqName.Implicits.String)
             FieldType.IntegralType.BYTES -> "($referenceSlotName as %T)".scoped(FqName.KotlinLibs.ByteString)
@@ -1443,6 +1440,13 @@ class ModelToProtobufKotlinCommonGenerator(
             contextReceiver = declaration.internalCompanionName.scoped(),
             returnType = FqName.Implicits.Unit.scoped(),
         ) {
+            if (declaration.hasClosedEnumMapEntryValue) {
+                // WireDecoder.readMapEntry rejects an entry with unknown fields, so the entry keeps them even if the
+                // config discards unknown fields. The parent message applies the config to the rejected entry.
+                code("val unknownFields = msg._unknownFields".scoped())
+            } else {
+                code("val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }".scoped())
+            }
             if (declaration.hasExtensionRange) {
                 code(
                     "val knownExtensions = config?.extensionRegistry?.getAllExtensionsForMessage(%T::class) ?: emptyMap()"
@@ -1488,10 +1492,12 @@ class ModelToProtobufKotlinCommonGenerator(
                                 ifBlock = {
                                     code("val currentExtension = msg._extensions[tag.fieldNr]?.takeIf { it.descriptor == extension }?.value".scoped())
                                     code(
-                                        "val decodedExtension = if (extension.isPacked && tag.wireType == %T) extension.decodePacked!!(currentExtension, decoder, config) else extension.decode(currentExtension, decoder, config)"
-                                            .scoped(FqName.RpcClasses.WireType_LENGTH_DELIMITED)
+                                        ("val decodedExtension = extension.decode(currentExtension, decoder, tag.wireType, " +
+                                            "%T(config, unknownFields))").scoped(FqName.RpcClasses.ExtensionDecodeContext)
                                     )
-                                    code("msg._extensions[tag.fieldNr] = %T(decodedExtension, extension)".scoped(FqName.RpcClasses.ExtensionValue))
+                                    ifBranch(condition = "decodedExtension != null".scoped(), ifBlock = {
+                                        code("msg._extensions[tag.fieldNr] = %T(decodedExtension, extension)".scoped(FqName.RpcClasses.ExtensionValue))
+                                    })
                                     code("continue // with next tag".scoped())
                                 })
                         }
@@ -1508,13 +1514,7 @@ class ModelToProtobufKotlinCommonGenerator(
                             )
                         }
 
-                        // handle unknown fields
-                        ifBranch(condition = "config?.discardUnknownFields ?: false".scoped(), ifBlock = {
-                            // discard unknown fields if set in the config
-                            code("decoder.skipUnknownField(tag)".scoped())
-                        }, elseBlock = {
-                            code("decoder.readUnknownField(tag, msg._unknownFields)".scoped())
-                        })
+                        code("decoder.readUnknownField(tag, unknownFields)".scoped())
                     }
                 }
             }
@@ -1579,7 +1579,7 @@ class ModelToProtobufKotlinCommonGenerator(
             is FieldType.IntegralType -> whenCase(
                 tagNames.getValue(field.number to false)
             ) {
-                generateDecodeFieldValue(fieldType, lvalue)
+                generateDecodeFieldValue(fieldType, lvalue, field.number)
             }
 
             is FieldType.List -> {
@@ -1591,7 +1591,7 @@ class ModelToProtobufKotlinCommonGenerator(
                         tagNames.getValue(field.number to true)
                     ) {
                         val target = repeatedDecodeTarget()
-                        generateDecodeFieldValue(fieldType, target, isPacked = true)
+                        generateDecodeFieldValue(fieldType, target, field.number, isPacked = true)
                     }
                 }
 
@@ -1599,14 +1599,14 @@ class ModelToProtobufKotlinCommonGenerator(
                     tagNames.getValue(field.number to false)
                 ) {
                     val target = repeatedDecodeTarget()
-                    generateDecodeFieldValue(fieldType, target, isPacked = false)
+                    generateDecodeFieldValue(fieldType, target, field.number, isPacked = false)
                 }
             }
 
             is FieldType.Enum -> whenCase(
                 tagNames.getValue(field.number to false)
             ) {
-                generateDecodeFieldValue(fieldType, lvalue)
+                generateDecodeFieldValue(fieldType, lvalue, field.number)
             }
 
             is FieldType.Message -> {
@@ -1614,22 +1614,36 @@ class ModelToProtobufKotlinCommonGenerator(
                     tagNames.getValue(field.number to false)
                 ) {
                     val target = messageDecodeTarget(fieldType.dec.value)
-                    generateDecodeFieldValue(fieldType, target)
+                    generateDecodeFieldValue(fieldType, target, field.number)
                 }
             }
 
             is FieldType.Map -> whenCase(
                 tagNames.getValue(field.number to false)
             ) {
-                val target = mapDecodeTarget()
-                generateDecodeFieldValue(fieldType, target)
+                generateDecodeFieldValue(fieldType, mapDecodeTarget(), field.number)
             }
         }
     }
 
+    private val MessageDeclaration.hasClosedEnumMapEntryValue: Boolean
+        get() = isMapEntry && actualFields.any { it.number == 2 && (it.type as? FieldType.Enum)?.isClosed == true }
+
+    private fun FieldType.Enum.decodeLookup(): ScopedFormattedString {
+        val enum = dec.value
+        // fromNumberOrNull returns null for an unknown number,
+        // so WireDecoder.readEnum puts the number into the unknown fields.
+        val lookupName = if (enum.isClosed) enum.fromNumberOrNullName else enum.fromNumberName
+        return "{ %T.%F(it) }".scoped(enum.name, lookupName)
+    }
+
+    private fun FieldType.Enum.readEnumExpr(fieldNumber: Int): ScopedFormattedString =
+        decodeLookup().wrapIn { lookup -> "decoder.readEnum($fieldNumber, unknownFields) $lookup" }
+
     private fun CodeGenerator.generateDecodeFieldValue(
         fieldType: FieldType,
         lvalue: ScopedFormattedString,
+        fieldNumber: Int,
         isPacked: Boolean = false,
     ) {
         fun emitAssignment(raw: ScopedFormattedString) {
@@ -1651,13 +1665,8 @@ class ModelToProtobufKotlinCommonGenerator(
                 // In this case, the payloads should be concatenated.
                 if (elementType is FieldType.Enum) {
                     code(
-                        lvalue.merge(
-                            "%T.%F(it)".scoped(
-                                elementType.dec.value.name,
-                                elementType.dec.value.name.topLevelFP("fromNumber"),
-                            )
-                        ) { target, conversion ->
-                            "decoder.readPackedEnum($target) { $conversion }"
+                        lvalue.merge(elementType.decodeLookup()) { target, lookup ->
+                            "decoder.readPackedEnum($target, $fieldNumber, unknownFields) $lookup"
                         }
                     )
                 } else {
@@ -1668,23 +1677,29 @@ class ModelToProtobufKotlinCommonGenerator(
                     )
                 }
             } else {
+                val addMethod = "add${fieldType.value.primitiveListSuffix.orEmpty()}"
                 when (val elemType = fieldType.value) {
-                    is FieldType.Message -> {
-                        code("val elem = %T()".scoped(elemType.dec.value.internalClassName))
-                        generateDecodeFieldValue(fieldType.value, "elem".scoped())
+                    is FieldType.Enum -> {
+                        code(elemType.readEnumExpr(fieldNumber).merge(lvalue) { read, target ->
+                            "$read?.let { $target.$addMethod(it) }"
+                        })
+                        return
                     }
 
-                    else -> generateDecodeFieldValue(fieldType.value, "val elem".scoped())
+                    is FieldType.Message -> {
+                        code("val elem = %T()".scoped(elemType.dec.value.internalClassName))
+                        generateDecodeFieldValue(fieldType.value, "elem".scoped(), fieldNumber)
+                    }
+
+                    else -> generateDecodeFieldValue(fieldType.value, "val elem".scoped(), fieldNumber)
                 }
-                val addMethod = "add${fieldType.value.primitiveListSuffix.orEmpty()}"
                 code(lvalue.wrapIn { target -> "$target.$addMethod(elem)" })
             }
 
             is FieldType.Enum -> {
-                val raw = "%T.%F(decoder.read${fieldType.decodeEncodeFuncName()}())"
-                    .scoped(fieldType.dec.value.name, fieldType.dec.value.name.topLevelFP("fromNumber"))
-
-                emitAssignment(raw)
+                code(fieldType.readEnumExpr(fieldNumber).merge(lvalue) { read, target ->
+                    "$read?.let { $target = it }"
+                })
             }
 
             is FieldType.Message -> {
@@ -1716,10 +1731,26 @@ class ModelToProtobufKotlinCommonGenerator(
             }
 
             is FieldType.Map -> {
+                val entry = fieldType.entry.dec.value
+                if (entry.hasClosedEnumMapEntryValue) {
+                    scope("with(%T())".scoped(entry.internalClassName)) {
+                        val readEntry = entry.internalClassName.scoped().merge(
+                            entry.name.topLevelFP("decodeWith").scoped(),
+                        ) { internalClassName, decodeWith ->
+                            "decoder.readMapEntry(this, $fieldNumber, unknownFields) { msg, decoder -> " +
+                                "$internalClassName.$decodeWith(msg, decoder, config) }"
+                        }
+                        ifBranch(condition = readEntry, ifBlock = {
+                            code(lvalue.wrapIn { target -> "$target[key] = value" })
+                        })
+                    }
+                    return
+                }
                 scope("with(%T())".scoped(fieldType.entry.dec.value.internalClassName)) {
                     generateDecodeFieldValue(
                         fieldType = FieldType.Message(fieldType.entry.dec),
                         lvalue = "this".scoped(),
+                        fieldNumber = fieldNumber,
                         isPacked = false,
                     )
                     code(lvalue.wrapIn { target -> "$target[key] = value" })
@@ -1908,11 +1939,11 @@ class ModelToProtobufKotlinCommonGenerator(
 
     private fun CodeGenerator.generateInternalEnumConstructor(enum: EnumDeclaration) {
         function(
-            name = "fromNumber",
+            name = enum.fromNumberOrNullName.simpleName,
             args = listOf("number: %T".scoped(FqName.Implicits.Int)),
             annotations = listOf(FqName.Annotations.InternalRpcApi.scopedAnnotation()),
             contextReceiver = enum.companionName.scoped(),
-            returnType = enum.name.scoped(),
+            returnType = enum.name.scoped().wrapIn { "$it?" },
         ) {
             whenBlock(prefix = "return".scoped(), condition = "number".scoped()) {
                 enum.originalEntries.forEach { entry ->
@@ -1921,9 +1952,29 @@ class ModelToProtobufKotlinCommonGenerator(
                     }
                 }
                 whenCase("else".scoped()) {
-                    code("%T(number)".scoped(enum.unrecognisedName))
+                    code("null".scoped())
                 }
             }
+        }
+
+        // A closed enum value always has a known number, so the generated code never reaches this throw.
+        val unknownNumber = if (enum.isClosed) {
+            "throw %T.unknownClosedEnumNumber(\"${enum.name.simpleName}\", number)"
+                .scoped(FqName.RpcClasses.ProtobufException)
+        } else {
+            "%T(number)".scoped(enum.unrecognisedName)
+        }
+        function(
+            name = enum.fromNumberName.simpleName,
+            args = listOf("number: %T".scoped(FqName.Implicits.Int)),
+            annotations = listOf(FqName.Annotations.InternalRpcApi.scopedAnnotation()),
+            contextReceiver = enum.companionName.scoped(),
+            returnType = enum.name.scoped(),
+        ) {
+            code(
+                "return %T.%F(number) ?: ".scoped(enum.name, enum.fromNumberOrNullName)
+                    .merge(unknownNumber) { lookup, unknown -> "$lookup$unknown" }
+            )
         }
     }
 
@@ -2528,12 +2579,14 @@ class ModelToProtobufKotlinCommonGenerator(
                 )
             }
 
-            clazz(
-                modifiers = "data",
-                name = declaration.unrecognisedName.simpleName,
-                constructorArgs = listOf("override val number: %T".scoped(FqName.Implicits.Int)),
-                superTypes = listOf("%T(number)".scoped(declaration.name)),
-            )
+            if (!declaration.isClosed) {
+                clazz(
+                    modifiers = "data",
+                    name = declaration.unrecognisedName.simpleName,
+                    constructorArgs = listOf("override val number: %T".scoped(FqName.Implicits.Int)),
+                    superTypes = listOf("%T(number)".scoped(declaration.name)),
+                )
+            }
 
             newLine()
 
@@ -2647,7 +2700,7 @@ class ModelToProtobufKotlinCommonGenerator(
             namedArgs = field.baseExtensionDescriptorArgs() + listOf(
                 "valueType" to "%T::class".scoped(enumType),
                 "encodeValue" to "{ it.number }".scoped(),
-                "decodeValue" to "{ %T.%F(it) }".scoped(enumType, enumType.topLevelFP("fromNumber")),
+                "decodeValue" to type.decodeLookup(),
                 "defaultValue" to "{ %T }".scoped(defaultValue),
             ),
         )

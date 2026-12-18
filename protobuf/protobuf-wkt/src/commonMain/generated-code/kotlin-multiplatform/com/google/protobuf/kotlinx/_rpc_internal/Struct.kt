@@ -552,6 +552,7 @@ public fun StructInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -571,11 +572,7 @@ public fun StructInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -643,6 +640,7 @@ public fun ValueInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -651,7 +649,7 @@ public fun ValueInternal.Companion.decodeWith(
 
         when (tag.raw) {
             ValueInternalTags.NULL_VALUE -> {
-                msg.nullValue = NullValue.fromNumber(decoder.readEnum())
+                decoder.readEnum(1, unknownFields) { NullValue.fromNumber(it) }?.let { msg.nullValue = it }
             }
             ValueInternalTags.NUMBER_VALUE -> {
                 msg.numberValue = decoder.readDouble()
@@ -675,11 +673,7 @@ public fun ValueInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -743,6 +737,7 @@ public fun ListValueInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -761,11 +756,7 @@ public fun ListValueInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -814,6 +805,7 @@ public fun StructInternal.FieldsEntryInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -833,11 +825,7 @@ public fun StructInternal.FieldsEntryInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -863,13 +851,18 @@ public fun StructInternal.FieldsEntryInternal.asInternal(): StructInternal.Field
 }
 
 @InternalRpcApi
-public fun NullValue.Companion.fromNumber(number: Int): NullValue {
+public fun NullValue.Companion.fromNumberOrNull(number: Int): NullValue? {
     return when (number) {
         0 -> {
             NullValue.NULL_VALUE
         }
         else -> {
-            NullValue.UNRECOGNIZED(number)
+            null
         }
     }
+}
+
+@InternalRpcApi
+public fun NullValue.Companion.fromNumber(number: Int): NullValue {
+    return NullValue.fromNumberOrNull(number) ?: NullValue.UNRECOGNIZED(number)
 }

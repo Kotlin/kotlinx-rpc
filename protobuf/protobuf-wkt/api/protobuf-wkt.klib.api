@@ -686,19 +686,6 @@ abstract interface com.google.protobuf.kotlinx/ExtensionRangeOptions { // com.go
         open val number // com.google.protobuf.kotlinx/ExtensionRangeOptions.VerificationState.number|{}number[0]
             open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/ExtensionRangeOptions.VerificationState.number.<get-number>|<get-number>(){}[0]
 
-        final class UNRECOGNIZED : com.google.protobuf.kotlinx/ExtensionRangeOptions.VerificationState { // com.google.protobuf.kotlinx/ExtensionRangeOptions.VerificationState.UNRECOGNIZED|null[0]
-            constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/ExtensionRangeOptions.VerificationState.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-            final val number // com.google.protobuf.kotlinx/ExtensionRangeOptions.VerificationState.UNRECOGNIZED.number|{}number[0]
-                final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/ExtensionRangeOptions.VerificationState.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-            final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/ExtensionRangeOptions.VerificationState.UNRECOGNIZED.component1|component1(){}[0]
-            final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/ExtensionRangeOptions.VerificationState.UNRECOGNIZED // com.google.protobuf.kotlinx/ExtensionRangeOptions.VerificationState.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-            final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/ExtensionRangeOptions.VerificationState.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-            final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/ExtensionRangeOptions.VerificationState.UNRECOGNIZED.hashCode|hashCode(){}[0]
-            final fun toString(): kotlin/String // com.google.protobuf.kotlinx/ExtensionRangeOptions.VerificationState.UNRECOGNIZED.toString|toString(){}[0]
-        }
-
         final object Companion { // com.google.protobuf.kotlinx/ExtensionRangeOptions.VerificationState.Companion|null[0]
             final val entries // com.google.protobuf.kotlinx/ExtensionRangeOptions.VerificationState.Companion.entries|{}entries[0]
                 final fun <get-entries>(): kotlin.collections/List<com.google.protobuf.kotlinx/ExtensionRangeOptions.VerificationState> // com.google.protobuf.kotlinx/ExtensionRangeOptions.VerificationState.Companion.entries.<get-entries>|<get-entries>(){}[0]
@@ -809,19 +796,6 @@ abstract interface com.google.protobuf.kotlinx/FeatureSet { // com.google.protob
             open val number // com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature.EnforceProtoLimits.number|{}number[0]
                 open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature.EnforceProtoLimits.number.<get-number>|<get-number>(){}[0]
 
-            final class UNRECOGNIZED : com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature.EnforceProtoLimits { // com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature.EnforceProtoLimits.UNRECOGNIZED|null[0]
-                constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature.EnforceProtoLimits.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-                final val number // com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature.EnforceProtoLimits.UNRECOGNIZED.number|{}number[0]
-                    final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature.EnforceProtoLimits.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-                final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature.EnforceProtoLimits.UNRECOGNIZED.component1|component1(){}[0]
-                final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature.EnforceProtoLimits.UNRECOGNIZED // com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature.EnforceProtoLimits.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-                final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature.EnforceProtoLimits.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-                final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature.EnforceProtoLimits.UNRECOGNIZED.hashCode|hashCode(){}[0]
-                final fun toString(): kotlin/String // com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature.EnforceProtoLimits.UNRECOGNIZED.toString|toString(){}[0]
-            }
-
             final object Companion { // com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature.EnforceProtoLimits.Companion|null[0]
                 final val entries // com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature.EnforceProtoLimits.Companion.entries|{}entries[0]
                     final fun <get-entries>(): kotlin.collections/List<com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature.EnforceProtoLimits> // com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature.EnforceProtoLimits.Companion.entries.<get-entries>|<get-entries>(){}[0]
@@ -857,19 +831,6 @@ abstract interface com.google.protobuf.kotlinx/FeatureSet { // com.google.protob
         sealed class DefaultSymbolVisibility { // com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature.DefaultSymbolVisibility|null[0]
             open val number // com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature.DefaultSymbolVisibility.number|{}number[0]
                 open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature.DefaultSymbolVisibility.number.<get-number>|<get-number>(){}[0]
-
-            final class UNRECOGNIZED : com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature.DefaultSymbolVisibility { // com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature.DefaultSymbolVisibility.UNRECOGNIZED|null[0]
-                constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature.DefaultSymbolVisibility.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-                final val number // com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature.DefaultSymbolVisibility.UNRECOGNIZED.number|{}number[0]
-                    final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature.DefaultSymbolVisibility.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-                final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature.DefaultSymbolVisibility.UNRECOGNIZED.component1|component1(){}[0]
-                final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature.DefaultSymbolVisibility.UNRECOGNIZED // com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature.DefaultSymbolVisibility.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-                final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature.DefaultSymbolVisibility.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-                final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature.DefaultSymbolVisibility.UNRECOGNIZED.hashCode|hashCode(){}[0]
-                final fun toString(): kotlin/String // com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature.DefaultSymbolVisibility.UNRECOGNIZED.toString|toString(){}[0]
-            }
 
             final object Companion { // com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature.DefaultSymbolVisibility.Companion|null[0]
                 final val entries // com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature.DefaultSymbolVisibility.Companion.entries|{}entries[0]
@@ -916,19 +877,6 @@ abstract interface com.google.protobuf.kotlinx/FeatureSet { // com.google.protob
         open val number // com.google.protobuf.kotlinx/FeatureSet.EnforceNamingStyle.number|{}number[0]
             open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.EnforceNamingStyle.number.<get-number>|<get-number>(){}[0]
 
-        final class UNRECOGNIZED : com.google.protobuf.kotlinx/FeatureSet.EnforceNamingStyle { // com.google.protobuf.kotlinx/FeatureSet.EnforceNamingStyle.UNRECOGNIZED|null[0]
-            constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/FeatureSet.EnforceNamingStyle.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-            final val number // com.google.protobuf.kotlinx/FeatureSet.EnforceNamingStyle.UNRECOGNIZED.number|{}number[0]
-                final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.EnforceNamingStyle.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-            final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.EnforceNamingStyle.UNRECOGNIZED.component1|component1(){}[0]
-            final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/FeatureSet.EnforceNamingStyle.UNRECOGNIZED // com.google.protobuf.kotlinx/FeatureSet.EnforceNamingStyle.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-            final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/FeatureSet.EnforceNamingStyle.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-            final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.EnforceNamingStyle.UNRECOGNIZED.hashCode|hashCode(){}[0]
-            final fun toString(): kotlin/String // com.google.protobuf.kotlinx/FeatureSet.EnforceNamingStyle.UNRECOGNIZED.toString|toString(){}[0]
-        }
-
         final object Companion { // com.google.protobuf.kotlinx/FeatureSet.EnforceNamingStyle.Companion|null[0]
             final val entries // com.google.protobuf.kotlinx/FeatureSet.EnforceNamingStyle.Companion.entries|{}entries[0]
                 final fun <get-entries>(): kotlin.collections/List<com.google.protobuf.kotlinx/FeatureSet.EnforceNamingStyle> // com.google.protobuf.kotlinx/FeatureSet.EnforceNamingStyle.Companion.entries.<get-entries>|<get-entries>(){}[0]
@@ -963,19 +911,6 @@ abstract interface com.google.protobuf.kotlinx/FeatureSet { // com.google.protob
         open val number // com.google.protobuf.kotlinx/FeatureSet.EnumType.number|{}number[0]
             open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.EnumType.number.<get-number>|<get-number>(){}[0]
 
-        final class UNRECOGNIZED : com.google.protobuf.kotlinx/FeatureSet.EnumType { // com.google.protobuf.kotlinx/FeatureSet.EnumType.UNRECOGNIZED|null[0]
-            constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/FeatureSet.EnumType.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-            final val number // com.google.protobuf.kotlinx/FeatureSet.EnumType.UNRECOGNIZED.number|{}number[0]
-                final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.EnumType.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-            final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.EnumType.UNRECOGNIZED.component1|component1(){}[0]
-            final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/FeatureSet.EnumType.UNRECOGNIZED // com.google.protobuf.kotlinx/FeatureSet.EnumType.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-            final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/FeatureSet.EnumType.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-            final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.EnumType.UNRECOGNIZED.hashCode|hashCode(){}[0]
-            final fun toString(): kotlin/String // com.google.protobuf.kotlinx/FeatureSet.EnumType.UNRECOGNIZED.toString|toString(){}[0]
-        }
-
         final object CLOSED : com.google.protobuf.kotlinx/FeatureSet.EnumType { // com.google.protobuf.kotlinx/FeatureSet.EnumType.CLOSED|null[0]
             final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/FeatureSet.EnumType.CLOSED.equals|equals(kotlin.Any?){}[0]
             final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.EnumType.CLOSED.hashCode|hashCode(){}[0]
@@ -1003,19 +938,6 @@ abstract interface com.google.protobuf.kotlinx/FeatureSet { // com.google.protob
     sealed class FieldPresence { // com.google.protobuf.kotlinx/FeatureSet.FieldPresence|null[0]
         open val number // com.google.protobuf.kotlinx/FeatureSet.FieldPresence.number|{}number[0]
             open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.FieldPresence.number.<get-number>|<get-number>(){}[0]
-
-        final class UNRECOGNIZED : com.google.protobuf.kotlinx/FeatureSet.FieldPresence { // com.google.protobuf.kotlinx/FeatureSet.FieldPresence.UNRECOGNIZED|null[0]
-            constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/FeatureSet.FieldPresence.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-            final val number // com.google.protobuf.kotlinx/FeatureSet.FieldPresence.UNRECOGNIZED.number|{}number[0]
-                final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.FieldPresence.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-            final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.FieldPresence.UNRECOGNIZED.component1|component1(){}[0]
-            final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/FeatureSet.FieldPresence.UNRECOGNIZED // com.google.protobuf.kotlinx/FeatureSet.FieldPresence.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-            final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/FeatureSet.FieldPresence.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-            final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.FieldPresence.UNRECOGNIZED.hashCode|hashCode(){}[0]
-            final fun toString(): kotlin/String // com.google.protobuf.kotlinx/FeatureSet.FieldPresence.UNRECOGNIZED.toString|toString(){}[0]
-        }
 
         final object Companion { // com.google.protobuf.kotlinx/FeatureSet.FieldPresence.Companion|null[0]
             final val entries // com.google.protobuf.kotlinx/FeatureSet.FieldPresence.Companion.entries|{}entries[0]
@@ -1051,19 +973,6 @@ abstract interface com.google.protobuf.kotlinx/FeatureSet { // com.google.protob
         open val number // com.google.protobuf.kotlinx/FeatureSet.JsonFormat.number|{}number[0]
             open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.JsonFormat.number.<get-number>|<get-number>(){}[0]
 
-        final class UNRECOGNIZED : com.google.protobuf.kotlinx/FeatureSet.JsonFormat { // com.google.protobuf.kotlinx/FeatureSet.JsonFormat.UNRECOGNIZED|null[0]
-            constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/FeatureSet.JsonFormat.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-            final val number // com.google.protobuf.kotlinx/FeatureSet.JsonFormat.UNRECOGNIZED.number|{}number[0]
-                final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.JsonFormat.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-            final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.JsonFormat.UNRECOGNIZED.component1|component1(){}[0]
-            final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/FeatureSet.JsonFormat.UNRECOGNIZED // com.google.protobuf.kotlinx/FeatureSet.JsonFormat.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-            final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/FeatureSet.JsonFormat.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-            final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.JsonFormat.UNRECOGNIZED.hashCode|hashCode(){}[0]
-            final fun toString(): kotlin/String // com.google.protobuf.kotlinx/FeatureSet.JsonFormat.UNRECOGNIZED.toString|toString(){}[0]
-        }
-
         final object ALLOW : com.google.protobuf.kotlinx/FeatureSet.JsonFormat { // com.google.protobuf.kotlinx/FeatureSet.JsonFormat.ALLOW|null[0]
             final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/FeatureSet.JsonFormat.ALLOW.equals|equals(kotlin.Any?){}[0]
             final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.JsonFormat.ALLOW.hashCode|hashCode(){}[0]
@@ -1091,19 +1000,6 @@ abstract interface com.google.protobuf.kotlinx/FeatureSet { // com.google.protob
     sealed class MessageEncoding { // com.google.protobuf.kotlinx/FeatureSet.MessageEncoding|null[0]
         open val number // com.google.protobuf.kotlinx/FeatureSet.MessageEncoding.number|{}number[0]
             open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.MessageEncoding.number.<get-number>|<get-number>(){}[0]
-
-        final class UNRECOGNIZED : com.google.protobuf.kotlinx/FeatureSet.MessageEncoding { // com.google.protobuf.kotlinx/FeatureSet.MessageEncoding.UNRECOGNIZED|null[0]
-            constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/FeatureSet.MessageEncoding.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-            final val number // com.google.protobuf.kotlinx/FeatureSet.MessageEncoding.UNRECOGNIZED.number|{}number[0]
-                final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.MessageEncoding.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-            final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.MessageEncoding.UNRECOGNIZED.component1|component1(){}[0]
-            final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/FeatureSet.MessageEncoding.UNRECOGNIZED // com.google.protobuf.kotlinx/FeatureSet.MessageEncoding.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-            final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/FeatureSet.MessageEncoding.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-            final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.MessageEncoding.UNRECOGNIZED.hashCode|hashCode(){}[0]
-            final fun toString(): kotlin/String // com.google.protobuf.kotlinx/FeatureSet.MessageEncoding.UNRECOGNIZED.toString|toString(){}[0]
-        }
 
         final object Companion { // com.google.protobuf.kotlinx/FeatureSet.MessageEncoding.Companion|null[0]
             final val entries // com.google.protobuf.kotlinx/FeatureSet.MessageEncoding.Companion.entries|{}entries[0]
@@ -1133,19 +1029,6 @@ abstract interface com.google.protobuf.kotlinx/FeatureSet { // com.google.protob
         open val number // com.google.protobuf.kotlinx/FeatureSet.RepeatedFieldEncoding.number|{}number[0]
             open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.RepeatedFieldEncoding.number.<get-number>|<get-number>(){}[0]
 
-        final class UNRECOGNIZED : com.google.protobuf.kotlinx/FeatureSet.RepeatedFieldEncoding { // com.google.protobuf.kotlinx/FeatureSet.RepeatedFieldEncoding.UNRECOGNIZED|null[0]
-            constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/FeatureSet.RepeatedFieldEncoding.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-            final val number // com.google.protobuf.kotlinx/FeatureSet.RepeatedFieldEncoding.UNRECOGNIZED.number|{}number[0]
-                final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.RepeatedFieldEncoding.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-            final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.RepeatedFieldEncoding.UNRECOGNIZED.component1|component1(){}[0]
-            final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/FeatureSet.RepeatedFieldEncoding.UNRECOGNIZED // com.google.protobuf.kotlinx/FeatureSet.RepeatedFieldEncoding.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-            final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/FeatureSet.RepeatedFieldEncoding.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-            final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.RepeatedFieldEncoding.UNRECOGNIZED.hashCode|hashCode(){}[0]
-            final fun toString(): kotlin/String // com.google.protobuf.kotlinx/FeatureSet.RepeatedFieldEncoding.UNRECOGNIZED.toString|toString(){}[0]
-        }
-
         final object Companion { // com.google.protobuf.kotlinx/FeatureSet.RepeatedFieldEncoding.Companion|null[0]
             final val entries // com.google.protobuf.kotlinx/FeatureSet.RepeatedFieldEncoding.Companion.entries|{}entries[0]
                 final fun <get-entries>(): kotlin.collections/List<com.google.protobuf.kotlinx/FeatureSet.RepeatedFieldEncoding> // com.google.protobuf.kotlinx/FeatureSet.RepeatedFieldEncoding.Companion.entries.<get-entries>|<get-entries>(){}[0]
@@ -1173,19 +1056,6 @@ abstract interface com.google.protobuf.kotlinx/FeatureSet { // com.google.protob
     sealed class Utf8Validation { // com.google.protobuf.kotlinx/FeatureSet.Utf8Validation|null[0]
         open val number // com.google.protobuf.kotlinx/FeatureSet.Utf8Validation.number|{}number[0]
             open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.Utf8Validation.number.<get-number>|<get-number>(){}[0]
-
-        final class UNRECOGNIZED : com.google.protobuf.kotlinx/FeatureSet.Utf8Validation { // com.google.protobuf.kotlinx/FeatureSet.Utf8Validation.UNRECOGNIZED|null[0]
-            constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/FeatureSet.Utf8Validation.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-            final val number // com.google.protobuf.kotlinx/FeatureSet.Utf8Validation.UNRECOGNIZED.number|{}number[0]
-                final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.Utf8Validation.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-            final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.Utf8Validation.UNRECOGNIZED.component1|component1(){}[0]
-            final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/FeatureSet.Utf8Validation.UNRECOGNIZED // com.google.protobuf.kotlinx/FeatureSet.Utf8Validation.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-            final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/FeatureSet.Utf8Validation.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-            final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/FeatureSet.Utf8Validation.UNRECOGNIZED.hashCode|hashCode(){}[0]
-            final fun toString(): kotlin/String // com.google.protobuf.kotlinx/FeatureSet.Utf8Validation.UNRECOGNIZED.toString|toString(){}[0]
-        }
 
         final object Companion { // com.google.protobuf.kotlinx/FeatureSet.Utf8Validation.Companion|null[0]
             final val entries // com.google.protobuf.kotlinx/FeatureSet.Utf8Validation.Companion.entries|{}entries[0]
@@ -1630,19 +1500,6 @@ abstract interface com.google.protobuf.kotlinx/FieldDescriptorProto { // com.goo
         open val number // com.google.protobuf.kotlinx/FieldDescriptorProto.Label.number|{}number[0]
             open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FieldDescriptorProto.Label.number.<get-number>|<get-number>(){}[0]
 
-        final class UNRECOGNIZED : com.google.protobuf.kotlinx/FieldDescriptorProto.Label { // com.google.protobuf.kotlinx/FieldDescriptorProto.Label.UNRECOGNIZED|null[0]
-            constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/FieldDescriptorProto.Label.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-            final val number // com.google.protobuf.kotlinx/FieldDescriptorProto.Label.UNRECOGNIZED.number|{}number[0]
-                final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FieldDescriptorProto.Label.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-            final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/FieldDescriptorProto.Label.UNRECOGNIZED.component1|component1(){}[0]
-            final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/FieldDescriptorProto.Label.UNRECOGNIZED // com.google.protobuf.kotlinx/FieldDescriptorProto.Label.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-            final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/FieldDescriptorProto.Label.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-            final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/FieldDescriptorProto.Label.UNRECOGNIZED.hashCode|hashCode(){}[0]
-            final fun toString(): kotlin/String // com.google.protobuf.kotlinx/FieldDescriptorProto.Label.UNRECOGNIZED.toString|toString(){}[0]
-        }
-
         final object Companion { // com.google.protobuf.kotlinx/FieldDescriptorProto.Label.Companion|null[0]
             final val entries // com.google.protobuf.kotlinx/FieldDescriptorProto.Label.Companion.entries|{}entries[0]
                 final fun <get-entries>(): kotlin.collections/List<com.google.protobuf.kotlinx/FieldDescriptorProto.Label> // com.google.protobuf.kotlinx/FieldDescriptorProto.Label.Companion.entries.<get-entries>|<get-entries>(){}[0]
@@ -1670,19 +1527,6 @@ abstract interface com.google.protobuf.kotlinx/FieldDescriptorProto { // com.goo
     sealed class Type { // com.google.protobuf.kotlinx/FieldDescriptorProto.Type|null[0]
         open val number // com.google.protobuf.kotlinx/FieldDescriptorProto.Type.number|{}number[0]
             open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FieldDescriptorProto.Type.number.<get-number>|<get-number>(){}[0]
-
-        final class UNRECOGNIZED : com.google.protobuf.kotlinx/FieldDescriptorProto.Type { // com.google.protobuf.kotlinx/FieldDescriptorProto.Type.UNRECOGNIZED|null[0]
-            constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/FieldDescriptorProto.Type.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-            final val number // com.google.protobuf.kotlinx/FieldDescriptorProto.Type.UNRECOGNIZED.number|{}number[0]
-                final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FieldDescriptorProto.Type.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-            final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/FieldDescriptorProto.Type.UNRECOGNIZED.component1|component1(){}[0]
-            final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/FieldDescriptorProto.Type.UNRECOGNIZED // com.google.protobuf.kotlinx/FieldDescriptorProto.Type.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-            final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/FieldDescriptorProto.Type.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-            final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/FieldDescriptorProto.Type.UNRECOGNIZED.hashCode|hashCode(){}[0]
-            final fun toString(): kotlin/String // com.google.protobuf.kotlinx/FieldDescriptorProto.Type.UNRECOGNIZED.toString|toString(){}[0]
-        }
 
         final object BOOL : com.google.protobuf.kotlinx/FieldDescriptorProto.Type { // com.google.protobuf.kotlinx/FieldDescriptorProto.Type.BOOL|null[0]
             final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/FieldDescriptorProto.Type.BOOL.equals|equals(kotlin.Any?){}[0]
@@ -1998,19 +1842,6 @@ abstract interface com.google.protobuf.kotlinx/FieldOptions { // com.google.prot
         open val number // com.google.protobuf.kotlinx/FieldOptions.CType.number|{}number[0]
             open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FieldOptions.CType.number.<get-number>|<get-number>(){}[0]
 
-        final class UNRECOGNIZED : com.google.protobuf.kotlinx/FieldOptions.CType { // com.google.protobuf.kotlinx/FieldOptions.CType.UNRECOGNIZED|null[0]
-            constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/FieldOptions.CType.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-            final val number // com.google.protobuf.kotlinx/FieldOptions.CType.UNRECOGNIZED.number|{}number[0]
-                final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FieldOptions.CType.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-            final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/FieldOptions.CType.UNRECOGNIZED.component1|component1(){}[0]
-            final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/FieldOptions.CType.UNRECOGNIZED // com.google.protobuf.kotlinx/FieldOptions.CType.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-            final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/FieldOptions.CType.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-            final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/FieldOptions.CType.UNRECOGNIZED.hashCode|hashCode(){}[0]
-            final fun toString(): kotlin/String // com.google.protobuf.kotlinx/FieldOptions.CType.UNRECOGNIZED.toString|toString(){}[0]
-        }
-
         final object CORD : com.google.protobuf.kotlinx/FieldOptions.CType { // com.google.protobuf.kotlinx/FieldOptions.CType.CORD|null[0]
             final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/FieldOptions.CType.CORD.equals|equals(kotlin.Any?){}[0]
             final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/FieldOptions.CType.CORD.hashCode|hashCode(){}[0]
@@ -2038,19 +1869,6 @@ abstract interface com.google.protobuf.kotlinx/FieldOptions { // com.google.prot
     sealed class JSType { // com.google.protobuf.kotlinx/FieldOptions.JSType|null[0]
         open val number // com.google.protobuf.kotlinx/FieldOptions.JSType.number|{}number[0]
             open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FieldOptions.JSType.number.<get-number>|<get-number>(){}[0]
-
-        final class UNRECOGNIZED : com.google.protobuf.kotlinx/FieldOptions.JSType { // com.google.protobuf.kotlinx/FieldOptions.JSType.UNRECOGNIZED|null[0]
-            constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/FieldOptions.JSType.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-            final val number // com.google.protobuf.kotlinx/FieldOptions.JSType.UNRECOGNIZED.number|{}number[0]
-                final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FieldOptions.JSType.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-            final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/FieldOptions.JSType.UNRECOGNIZED.component1|component1(){}[0]
-            final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/FieldOptions.JSType.UNRECOGNIZED // com.google.protobuf.kotlinx/FieldOptions.JSType.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-            final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/FieldOptions.JSType.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-            final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/FieldOptions.JSType.UNRECOGNIZED.hashCode|hashCode(){}[0]
-            final fun toString(): kotlin/String // com.google.protobuf.kotlinx/FieldOptions.JSType.UNRECOGNIZED.toString|toString(){}[0]
-        }
 
         final object Companion { // com.google.protobuf.kotlinx/FieldOptions.JSType.Companion|null[0]
             final val entries // com.google.protobuf.kotlinx/FieldOptions.JSType.Companion.entries|{}entries[0]
@@ -2080,19 +1898,6 @@ abstract interface com.google.protobuf.kotlinx/FieldOptions { // com.google.prot
         open val number // com.google.protobuf.kotlinx/FieldOptions.OptionRetention.number|{}number[0]
             open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FieldOptions.OptionRetention.number.<get-number>|<get-number>(){}[0]
 
-        final class UNRECOGNIZED : com.google.protobuf.kotlinx/FieldOptions.OptionRetention { // com.google.protobuf.kotlinx/FieldOptions.OptionRetention.UNRECOGNIZED|null[0]
-            constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/FieldOptions.OptionRetention.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-            final val number // com.google.protobuf.kotlinx/FieldOptions.OptionRetention.UNRECOGNIZED.number|{}number[0]
-                final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FieldOptions.OptionRetention.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-            final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/FieldOptions.OptionRetention.UNRECOGNIZED.component1|component1(){}[0]
-            final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/FieldOptions.OptionRetention.UNRECOGNIZED // com.google.protobuf.kotlinx/FieldOptions.OptionRetention.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-            final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/FieldOptions.OptionRetention.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-            final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/FieldOptions.OptionRetention.UNRECOGNIZED.hashCode|hashCode(){}[0]
-            final fun toString(): kotlin/String // com.google.protobuf.kotlinx/FieldOptions.OptionRetention.UNRECOGNIZED.toString|toString(){}[0]
-        }
-
         final object Companion { // com.google.protobuf.kotlinx/FieldOptions.OptionRetention.Companion|null[0]
             final val entries // com.google.protobuf.kotlinx/FieldOptions.OptionRetention.Companion.entries|{}entries[0]
                 final fun <get-entries>(): kotlin.collections/List<com.google.protobuf.kotlinx/FieldOptions.OptionRetention> // com.google.protobuf.kotlinx/FieldOptions.OptionRetention.Companion.entries.<get-entries>|<get-entries>(){}[0]
@@ -2120,19 +1925,6 @@ abstract interface com.google.protobuf.kotlinx/FieldOptions { // com.google.prot
     sealed class OptionTargetType { // com.google.protobuf.kotlinx/FieldOptions.OptionTargetType|null[0]
         open val number // com.google.protobuf.kotlinx/FieldOptions.OptionTargetType.number|{}number[0]
             open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FieldOptions.OptionTargetType.number.<get-number>|<get-number>(){}[0]
-
-        final class UNRECOGNIZED : com.google.protobuf.kotlinx/FieldOptions.OptionTargetType { // com.google.protobuf.kotlinx/FieldOptions.OptionTargetType.UNRECOGNIZED|null[0]
-            constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/FieldOptions.OptionTargetType.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-            final val number // com.google.protobuf.kotlinx/FieldOptions.OptionTargetType.UNRECOGNIZED.number|{}number[0]
-                final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FieldOptions.OptionTargetType.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-            final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/FieldOptions.OptionTargetType.UNRECOGNIZED.component1|component1(){}[0]
-            final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/FieldOptions.OptionTargetType.UNRECOGNIZED // com.google.protobuf.kotlinx/FieldOptions.OptionTargetType.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-            final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/FieldOptions.OptionTargetType.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-            final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/FieldOptions.OptionTargetType.UNRECOGNIZED.hashCode|hashCode(){}[0]
-            final fun toString(): kotlin/String // com.google.protobuf.kotlinx/FieldOptions.OptionTargetType.UNRECOGNIZED.toString|toString(){}[0]
-        }
 
         final object Companion { // com.google.protobuf.kotlinx/FieldOptions.OptionTargetType.Companion|null[0]
             final val entries // com.google.protobuf.kotlinx/FieldOptions.OptionTargetType.Companion.entries|{}entries[0]
@@ -2504,19 +2296,6 @@ abstract interface com.google.protobuf.kotlinx/FileOptions { // com.google.proto
         open val number // com.google.protobuf.kotlinx/FileOptions.OptimizeMode.number|{}number[0]
             open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FileOptions.OptimizeMode.number.<get-number>|<get-number>(){}[0]
 
-        final class UNRECOGNIZED : com.google.protobuf.kotlinx/FileOptions.OptimizeMode { // com.google.protobuf.kotlinx/FileOptions.OptimizeMode.UNRECOGNIZED|null[0]
-            constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/FileOptions.OptimizeMode.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-            final val number // com.google.protobuf.kotlinx/FileOptions.OptimizeMode.UNRECOGNIZED.number|{}number[0]
-                final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/FileOptions.OptimizeMode.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-            final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/FileOptions.OptimizeMode.UNRECOGNIZED.component1|component1(){}[0]
-            final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/FileOptions.OptimizeMode.UNRECOGNIZED // com.google.protobuf.kotlinx/FileOptions.OptimizeMode.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-            final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/FileOptions.OptimizeMode.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-            final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/FileOptions.OptimizeMode.UNRECOGNIZED.hashCode|hashCode(){}[0]
-            final fun toString(): kotlin/String // com.google.protobuf.kotlinx/FileOptions.OptimizeMode.UNRECOGNIZED.toString|toString(){}[0]
-        }
-
         final object CODE_SIZE : com.google.protobuf.kotlinx/FileOptions.OptimizeMode { // com.google.protobuf.kotlinx/FileOptions.OptimizeMode.CODE_SIZE|null[0]
             final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/FileOptions.OptimizeMode.CODE_SIZE.equals|equals(kotlin.Any?){}[0]
             final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/FileOptions.OptimizeMode.CODE_SIZE.hashCode|hashCode(){}[0]
@@ -2646,19 +2425,6 @@ abstract interface com.google.protobuf.kotlinx/GeneratedCodeInfo { // com.google
         sealed class Semantic { // com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation.Semantic|null[0]
             open val number // com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation.Semantic.number|{}number[0]
                 open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation.Semantic.number.<get-number>|<get-number>(){}[0]
-
-            final class UNRECOGNIZED : com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation.Semantic { // com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation.Semantic.UNRECOGNIZED|null[0]
-                constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation.Semantic.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-                final val number // com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation.Semantic.UNRECOGNIZED.number|{}number[0]
-                    final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation.Semantic.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-                final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation.Semantic.UNRECOGNIZED.component1|component1(){}[0]
-                final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation.Semantic.UNRECOGNIZED // com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation.Semantic.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-                final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation.Semantic.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-                final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation.Semantic.UNRECOGNIZED.hashCode|hashCode(){}[0]
-                final fun toString(): kotlin/String // com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation.Semantic.UNRECOGNIZED.toString|toString(){}[0]
-            }
 
             final object ALIAS : com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation.Semantic { // com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation.Semantic.ALIAS|null[0]
                 final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation.Semantic.ALIAS.equals|equals(kotlin.Any?){}[0]
@@ -2969,19 +2735,6 @@ abstract interface com.google.protobuf.kotlinx/MethodOptions { // com.google.pro
     sealed class IdempotencyLevel { // com.google.protobuf.kotlinx/MethodOptions.IdempotencyLevel|null[0]
         open val number // com.google.protobuf.kotlinx/MethodOptions.IdempotencyLevel.number|{}number[0]
             open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/MethodOptions.IdempotencyLevel.number.<get-number>|<get-number>(){}[0]
-
-        final class UNRECOGNIZED : com.google.protobuf.kotlinx/MethodOptions.IdempotencyLevel { // com.google.protobuf.kotlinx/MethodOptions.IdempotencyLevel.UNRECOGNIZED|null[0]
-            constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/MethodOptions.IdempotencyLevel.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-            final val number // com.google.protobuf.kotlinx/MethodOptions.IdempotencyLevel.UNRECOGNIZED.number|{}number[0]
-                final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/MethodOptions.IdempotencyLevel.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-            final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/MethodOptions.IdempotencyLevel.UNRECOGNIZED.component1|component1(){}[0]
-            final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/MethodOptions.IdempotencyLevel.UNRECOGNIZED // com.google.protobuf.kotlinx/MethodOptions.IdempotencyLevel.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-            final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/MethodOptions.IdempotencyLevel.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-            final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/MethodOptions.IdempotencyLevel.UNRECOGNIZED.hashCode|hashCode(){}[0]
-            final fun toString(): kotlin/String // com.google.protobuf.kotlinx/MethodOptions.IdempotencyLevel.UNRECOGNIZED.toString|toString(){}[0]
-        }
 
         final object Companion { // com.google.protobuf.kotlinx/MethodOptions.IdempotencyLevel.Companion|null[0]
             final val entries // com.google.protobuf.kotlinx/MethodOptions.IdempotencyLevel.Companion.entries|{}entries[0]
@@ -3568,19 +3321,6 @@ sealed class com.google.protobuf.kotlinx/Edition { // com.google.protobuf.kotlin
     open val number // com.google.protobuf.kotlinx/Edition.number|{}number[0]
         open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/Edition.number.<get-number>|<get-number>(){}[0]
 
-    final class UNRECOGNIZED : com.google.protobuf.kotlinx/Edition { // com.google.protobuf.kotlinx/Edition.UNRECOGNIZED|null[0]
-        constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/Edition.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-        final val number // com.google.protobuf.kotlinx/Edition.UNRECOGNIZED.number|{}number[0]
-            final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/Edition.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-        final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/Edition.UNRECOGNIZED.component1|component1(){}[0]
-        final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/Edition.UNRECOGNIZED // com.google.protobuf.kotlinx/Edition.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-        final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/Edition.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-        final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/Edition.UNRECOGNIZED.hashCode|hashCode(){}[0]
-        final fun toString(): kotlin/String // com.google.protobuf.kotlinx/Edition.UNRECOGNIZED.toString|toString(){}[0]
-    }
-
     final object Companion { // com.google.protobuf.kotlinx/Edition.Companion|null[0]
         final val entries // com.google.protobuf.kotlinx/Edition.Companion.entries|{}entries[0]
             final fun <get-entries>(): kotlin.collections/List<com.google.protobuf.kotlinx/Edition> // com.google.protobuf.kotlinx/Edition.Companion.entries.<get-entries>|<get-entries>(){}[0]
@@ -3703,19 +3443,6 @@ sealed class com.google.protobuf.kotlinx/NullValue { // com.google.protobuf.kotl
 sealed class com.google.protobuf.kotlinx/SymbolVisibility { // com.google.protobuf.kotlinx/SymbolVisibility|null[0]
     open val number // com.google.protobuf.kotlinx/SymbolVisibility.number|{}number[0]
         open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/SymbolVisibility.number.<get-number>|<get-number>(){}[0]
-
-    final class UNRECOGNIZED : com.google.protobuf.kotlinx/SymbolVisibility { // com.google.protobuf.kotlinx/SymbolVisibility.UNRECOGNIZED|null[0]
-        constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/SymbolVisibility.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-        final val number // com.google.protobuf.kotlinx/SymbolVisibility.UNRECOGNIZED.number|{}number[0]
-            final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/SymbolVisibility.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-        final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/SymbolVisibility.UNRECOGNIZED.component1|component1(){}[0]
-        final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/SymbolVisibility.UNRECOGNIZED // com.google.protobuf.kotlinx/SymbolVisibility.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-        final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/SymbolVisibility.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-        final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/SymbolVisibility.UNRECOGNIZED.hashCode|hashCode(){}[0]
-        final fun toString(): kotlin/String // com.google.protobuf.kotlinx/SymbolVisibility.UNRECOGNIZED.toString|toString(){}[0]
-    }
 
     final object Companion { // com.google.protobuf.kotlinx/SymbolVisibility.Companion|null[0]
         final val entries // com.google.protobuf.kotlinx/SymbolVisibility.Companion.entries|{}entries[0]

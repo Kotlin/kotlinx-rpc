@@ -19,6 +19,10 @@ public open class ProtobufException : RuntimeException {
         @InternalRpcApi
         public fun missingRequiredField(messageName: String, fieldName: String): ProtobufException =
             ProtobufException("Message '$messageName' is missing a required field: $fieldName")
+
+        @InternalRpcApi
+        public fun unknownClosedEnumNumber(enumName: String, number: Int): ProtobufException =
+            ProtobufException("Closed enum '$enumName' has no value with number $number")
     }
 }
 

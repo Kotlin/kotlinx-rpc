@@ -242,8 +242,6 @@ interface TestAllTypesProto2 {
          */
         data object NEG: NestedEnum(number = -1)
 
-        data class UNRECOGNIZED(override val number: Int): NestedEnum(number)
-
         companion object {
             val entries: List<NestedEnum> by lazy { listOf(NEG, FOO, BAR, BAZ) }
         }
@@ -286,8 +284,6 @@ interface EnumOnlyProto2 {
         data object kFalse: Bool(number = 0)
 
         data object kTrue: Bool(number = 1)
-
-        data class UNRECOGNIZED(override val number: Int): Bool(number)
 
         companion object {
             val entries: List<Bool> by lazy { listOf(kFalse, kTrue) }
@@ -401,8 +397,6 @@ interface TestAllRequiredTypesProto2 {
          */
         data object NEG: NestedEnum(number = -1)
 
-        data class UNRECOGNIZED(override val number: Int): NestedEnum(number)
-
         companion object {
             val entries: List<NestedEnum> by lazy { listOf(NEG, FOO, BAR, BAZ) }
         }
@@ -440,8 +434,6 @@ sealed class ForeignEnumProto2(open val number: Int) {
     data object FOREIGN_BAR: ForeignEnumProto2(number = 1)
 
     data object FOREIGN_BAZ: ForeignEnumProto2(number = 2)
-
-    data class UNRECOGNIZED(override val number: Int): ForeignEnumProto2(number)
 
     companion object {
         val entries: List<ForeignEnumProto2> by lazy { listOf(FOREIGN_FOO, FOREIGN_BAR, FOREIGN_BAZ) }

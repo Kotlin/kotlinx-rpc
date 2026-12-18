@@ -10,6 +10,8 @@ import kotlinx.io.Buffer
 import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtoExtensionRegistry
+import kotlinx.protobuf.internal.IntArrayList
+import kotlinx.protobuf.internal.WireSize
 import kotlinx.protobuf.internal.encodeWire
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -345,6 +347,38 @@ class ProtoExtensionTest {
 
         assertEquals(listOf(1, 2, 3), decoded.repeatedInt32)
         assertEquals(listOf(MyEnum.ONE, MyEnum.THREE), decoded.repeatedEnum)
+    }
+
+    @Test
+    fun `test generated unpacked extension decodes packed wire format`() {
+        val buffer = Buffer()
+
+        val packedInts = IntArrayList.copyOf(listOf(1, 2))
+        val packedEnums = IntArrayList.copyOf(listOf(MyEnum.ONE.number, MyEnum.THREE.number))
+
+        encodeWire(buffer) { encoder ->
+            encoder.writePackedInt32(
+                ExtensionBase.unpackedRepeatedInt32.fieldNumber,
+                packedInts,
+                WireSize.packedInt32(packedInts),
+            )
+            encoder.writeInt32(ExtensionBase.unpackedRepeatedInt32.fieldNumber, 3)
+            encoder.writePackedEnum(
+                ExtensionBase.unpackedRepeatedEnum.fieldNumber,
+                packedEnums,
+                WireSize.packedEnum(packedEnums),
+            )
+        }
+
+        val registry = ProtoExtensionRegistry {
+            +ExtensionBase.unpackedRepeatedInt32
+            +ExtensionBase.unpackedRepeatedEnum
+        }
+        val decoded = grpcMarshallerOf<ExtensionBase>(ProtoConfig { extensionRegistry = registry })
+            .decodeFromSource(buffer)
+
+        assertEquals(listOf(1, 2, 3), decoded.unpackedRepeatedInt32)
+        assertEquals(listOf(MyEnum.ONE, MyEnum.THREE), decoded.unpackedRepeatedEnum)
     }
 
     @Test

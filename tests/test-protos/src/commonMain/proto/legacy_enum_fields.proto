@@ -1,0 +1,32 @@
+syntax = "proto2";
+
+package test.enums;
+
+import "closed_enum_definitions.proto";
+import "edition_enum_definitions.proto";
+import "open_enum_definitions.proto";
+
+message LegacyEnumFields {
+  optional LegacyClosedEnum closed = 1 [default = LEGACY_CLOSED_ENUM_ONE];
+  optional LegacyOpenEnum legacy_open = 2;
+  repeated LegacyClosedEnum expanded = 3;
+  repeated LegacyClosedEnum packed = 4 [packed = true];
+  oneof choice {
+    LegacyClosedEnum enum_case = 5;
+    string text_case = 6;
+  }
+  map<string, LegacyClosedEnum> items = 7;
+  optional EditionClosedEnum edition_closed = 8;
+  optional EditionOpenEnum edition_open = 9;
+  extensions 100 to 102;
+}
+
+message RequiredEnumField {
+  required LegacyClosedEnum value = 1;
+}
+
+extend LegacyEnumFields {
+  optional LegacyClosedEnum closed_extension = 100;
+  repeated LegacyClosedEnum expanded_extension = 101;
+  repeated LegacyClosedEnum packed_extension = 102 [packed = true];
+}
