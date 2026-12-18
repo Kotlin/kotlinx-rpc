@@ -67,9 +67,9 @@ public annotation class HasWithGrpcMarshaller
  *
  * This function resolves the marshaller associated with type [T] through the [WithGrpcMarshaller] annotation.
  *
- * If a [config] is provided, the returned marshaller will use it as the default [GrpcMarshallerConfig] for all
+ * If a [config] is provided, the returned marshaller will use it as the default configuration for all
  * encode/decode operations unless explicitly overridden.
- * If the provided [GrpcMarshallerConfig] fits the marshaller's requirements, depends on the marshaller implementation.
+ * Whether the provided configuration fits the marshaller's requirements depends on the marshaller implementation.
  *
  * Example:
  * ```kotlin
@@ -79,15 +79,14 @@ public annotation class HasWithGrpcMarshaller
  * ```
  *
  * @param T The message type for which to retrieve the marshaller. Must be annotated with [WithGrpcMarshaller].
- * @param config Optional default [GrpcMarshallerConfig] to use for encoding and decoding operations.
+ * @param config Optional default configuration to use for encoding and decoding operations.
  * @return A [GrpcMarshaller] instance for type [T].
  *
  * @see WithGrpcMarshaller
  * @see GrpcMarshaller
- * @see GrpcMarshallerConfig
  */
 public inline fun <@HasWithGrpcMarshaller reified T : Any> grpcMarshallerOf(
-    config: GrpcMarshallerConfig? = null,
+    config: Any? = null,
 ): GrpcMarshaller<T> {
     return grpcMarshallerOf(T::class, config)
 }
@@ -98,9 +97,9 @@ public inline fun <@HasWithGrpcMarshaller reified T : Any> grpcMarshallerOf(
  * This function resolves the marshaller associated with the [messageType] through the [WithGrpcMarshaller] annotation.
  * The given [messageType] must match the type argument [T].
  *
- * If a [config] is provided, the returned marshaller will use it as the default [GrpcMarshallerConfig] for all
+ * If a [config] is provided, the returned marshaller will use it as the default configuration for all
  * encode/decode operations unless explicitly overridden.
- * If the provided [GrpcMarshallerConfig] fits the marshaller's requirements, depends on the marshaller implementation.
+ * Whether the provided configuration fits the marshaller's requirements depends on the marshaller implementation.
  *
  * Example:
  * ```kotlin
@@ -112,16 +111,15 @@ public inline fun <@HasWithGrpcMarshaller reified T : Any> grpcMarshallerOf(
  * @param T The message type for which to retrieve the marshaller. Must be annotated with [WithGrpcMarshaller].
  * @param messageType The message type [KType] of [T] for which to retrieve the marshaller.
  *        Must be annotated with [WithGrpcMarshaller].
- * @param config Optional default [GrpcMarshallerConfig] to use for encoding and decoding operations.
+ * @param config Optional default configuration to use for encoding and decoding operations.
  * @return A [GrpcMarshaller] instance for type [T].
  *
  * @see WithGrpcMarshaller
  * @see GrpcMarshaller
- * @see GrpcMarshallerConfig
  */
 public fun <@HasWithGrpcMarshaller T : Any> grpcMarshallerOf(
     messageType: KType,
-    config: GrpcMarshallerConfig? = null
+    config: Any? = null
 ): GrpcMarshaller<T> {
     val classifier = messageType.classifier ?: error("Expected denotable type, found $messageType")
     val classifierClass = classifier as? KClass<*> ?: error("Expected class type, found $messageType")
@@ -135,9 +133,9 @@ public fun <@HasWithGrpcMarshaller T : Any> grpcMarshallerOf(
  *
  * This function resolves the marshaller associated with the [messageClass] through the [WithGrpcMarshaller] annotation.
  *
- * If a [config] is provided, the returned marshaller will use it as the default [GrpcMarshallerConfig] for all
+ * If a [config] is provided, the returned marshaller will use it as the default configuration for all
  * encode/decode operations unless explicitly overridden.
- * If the provided [GrpcMarshallerConfig] fits the marshaller's requirements, depends on the marshaller implementation.
+ * Whether the provided configuration fits the marshaller's requirements depends on the marshaller implementation.
  *
  * Example:
  * ```kotlin
@@ -149,16 +147,15 @@ public fun <@HasWithGrpcMarshaller T : Any> grpcMarshallerOf(
  * @param T The message type for which to retrieve the marshaller.
  * @param messageClass The message type class [T] for which to retrieve the marshaller.
  *   Must be annotated with [WithGrpcMarshaller].
- * @param config Optional default [GrpcMarshallerConfig] to use for encoding and decoding operations.
+ * @param config Optional default configuration to use for encoding and decoding operations.
  * @return A [GrpcMarshaller] instance for the [messageClass].
  *
  * @see WithGrpcMarshaller
  * @see GrpcMarshaller
- * @see GrpcMarshallerConfig
  */
 public fun <@HasWithGrpcMarshaller T : Any> grpcMarshallerOf(
     messageClass: KClass<T>,
-    config: GrpcMarshallerConfig? = null
+    config: Any? = null
 ): GrpcMarshaller<T> {
     val marshallerObj = resolveMarshaller(messageClass) ?: error(
         "No marshaller object found for ${messageClass.qualifiedName}. " +

@@ -20,7 +20,6 @@ import kotlinx.protobuf.internal.InternalPresenceObject
 import kotlinx.protobuf.internal.LongArrayList
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
-import kotlinx.protobuf.internal.ProtoGrpcMarshaller
 import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.protobuf.internal.UIntArrayList
 import kotlinx.protobuf.internal.ULongArrayList
@@ -137,9 +136,6 @@ class ComplexMessageInternal: ComplexMessage.Builder, InternalMessage(fieldsWith
             ComplexMessageInternal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<ComplexMessage>(CODEC)
 
     @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<ComplexMessage> {
@@ -1611,9 +1607,6 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesEdition2023.NestedMessage>(CODEC)
-
-        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesEdition2023.NestedMessage> {
             override val fullName: String = "protobuf_test_messages.editions.TestAllTypesEdition2023.NestedMessage"
 
@@ -3027,9 +3020,6 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesEdition2023.GroupLikeType>(CODEC)
-
-        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesEdition2023.GroupLikeType> {
             override val fullName: String = "protobuf_test_messages.editions.TestAllTypesEdition2023.GroupLikeType"
 
@@ -3135,9 +3125,6 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
             TestAllTypesEdition2023Internal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesEdition2023>(CODEC)
 
     @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<TestAllTypesEdition2023> {
@@ -3261,9 +3248,6 @@ class ForeignMessageEdition2023Internal: ForeignMessageEdition2023.Builder, Inte
     }
 
     @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<ForeignMessageEdition2023>(CODEC)
-
-    @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<ForeignMessageEdition2023> {
         override val fullName: String = "protobuf_test_messages.editions.ForeignMessageEdition2023"
 
@@ -3379,9 +3363,6 @@ class GroupLikeTypeInternal: GroupLikeType.Builder, InternalMessage(fieldsWithPr
             GroupLikeTypeInternal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<GroupLikeType>(CODEC)
 
     @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<GroupLikeType> {

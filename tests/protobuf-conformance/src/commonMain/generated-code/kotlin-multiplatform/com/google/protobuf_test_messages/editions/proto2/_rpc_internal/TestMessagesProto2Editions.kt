@@ -21,7 +21,6 @@ import kotlinx.protobuf.internal.InternalPresenceObject
 import kotlinx.protobuf.internal.LongArrayList
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
-import kotlinx.protobuf.internal.ProtoGrpcMarshaller
 import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.protobuf.internal.UIntArrayList
 import kotlinx.protobuf.internal.ULongArrayList
@@ -2206,9 +2205,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2.NestedMessage>(CODEC)
-
-        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2.NestedMessage> {
             override val fullName: String = "protobuf_test_messages.editions.proto2.TestAllTypesProto2.NestedMessage"
 
@@ -3754,9 +3750,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2.Data>(CODEC)
-
-        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2.Data> {
             override val fullName: String = "protobuf_test_messages.editions.proto2.TestAllTypesProto2.Data"
 
@@ -3899,9 +3892,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2.MultiWordGroupField>(CODEC)
-
-        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2.MultiWordGroupField> {
             override val fullName: String = "protobuf_test_messages.editions.proto2.TestAllTypesProto2.MultiWordGroupField"
 
@@ -3997,9 +3987,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
                 MessageSetCorrectInternal.decodeWith(message, decoder, config)
             }
         }
-
-        @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2.MessageSetCorrect>(CODEC)
 
         @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2.MessageSetCorrect> {
@@ -4121,9 +4108,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
                 MessageSetCorrectExtension1Internal.decodeWith(message, decoder, config)
             }
         }
-
-        @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2.MessageSetCorrectExtension1>(CODEC)
 
         @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2.MessageSetCorrectExtension1> {
@@ -4266,9 +4250,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
                 MessageSetCorrectExtension2Internal.decodeWith(message, decoder, config)
             }
         }
-
-        @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2.MessageSetCorrectExtension2>(CODEC)
 
         @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2.MessageSetCorrectExtension2> {
@@ -4429,9 +4410,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2.ExtensionWithOneof>(CODEC)
-
-        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2.ExtensionWithOneof> {
             override val fullName: String = "protobuf_test_messages.editions.proto2.TestAllTypesProto2.ExtensionWithOneof"
 
@@ -4470,9 +4448,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             TestAllTypesProto2Internal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2>(CODEC)
 
     @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2> {
@@ -4590,9 +4565,6 @@ class ForeignMessageProto2Internal: ForeignMessageProto2.Builder, InternalMessag
             ForeignMessageProto2Internal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<ForeignMessageProto2>(CODEC)
 
     @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<ForeignMessageProto2> {
@@ -4731,9 +4703,6 @@ class GroupFieldInternal: GroupField.Builder, InternalMessage(fieldsWithPresence
             GroupFieldInternal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<GroupField>(CODEC)
 
     @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<GroupField> {
@@ -5026,9 +4995,6 @@ class UnknownToTestAllTypesInternal: UnknownToTestAllTypes.Builder, InternalMess
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<UnknownToTestAllTypes.OptionalGroup>(CODEC)
-
-        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<UnknownToTestAllTypes.OptionalGroup> {
             override val fullName: String = "protobuf_test_messages.editions.proto2.UnknownToTestAllTypes.OptionalGroup"
 
@@ -5067,9 +5033,6 @@ class UnknownToTestAllTypesInternal: UnknownToTestAllTypes.Builder, InternalMess
             UnknownToTestAllTypesInternal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<UnknownToTestAllTypes>(CODEC)
 
     @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<UnknownToTestAllTypes> {
@@ -5156,9 +5119,6 @@ class NullHypothesisProto2Internal: NullHypothesisProto2.Builder, InternalMessag
     }
 
     @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<NullHypothesisProto2>(CODEC)
-
-    @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<NullHypothesisProto2> {
         override val fullName: String = "protobuf_test_messages.editions.proto2.NullHypothesisProto2"
 
@@ -5241,9 +5201,6 @@ class EnumOnlyProto2Internal: EnumOnlyProto2.Builder, InternalMessage(fieldsWith
             EnumOnlyProto2Internal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<EnumOnlyProto2>(CODEC)
 
     @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<EnumOnlyProto2> {
@@ -5361,9 +5318,6 @@ class OneStringProto2Internal: OneStringProto2.Builder, InternalMessage(fieldsWi
             OneStringProto2Internal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<OneStringProto2>(CODEC)
 
     @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<OneStringProto2> {
@@ -5508,9 +5462,6 @@ class ProtoWithKeywordsInternal: ProtoWithKeywords.Builder, InternalMessage(fiel
             ProtoWithKeywordsInternal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<ProtoWithKeywords>(CODEC)
 
     @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<ProtoWithKeywords> {
@@ -6756,9 +6707,6 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllRequiredTypesProto2.NestedMessage>(CODEC)
-
-        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllRequiredTypesProto2.NestedMessage> {
             override val fullName: String = "protobuf_test_messages.editions.proto2.TestAllRequiredTypesProto2.NestedMessage"
 
@@ -6912,9 +6860,6 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllRequiredTypesProto2.Data>(CODEC)
-
-        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllRequiredTypesProto2.Data> {
             override val fullName: String = "protobuf_test_messages.editions.proto2.TestAllRequiredTypesProto2.Data"
 
@@ -7010,9 +6955,6 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
                 MessageSetCorrectInternal.decodeWith(message, decoder, config)
             }
         }
-
-        @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllRequiredTypesProto2.MessageSetCorrect>(CODEC)
 
         @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllRequiredTypesProto2.MessageSetCorrect> {
@@ -7147,9 +7089,6 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllRequiredTypesProto2.MessageSetCorrectExtension1>(CODEC)
-
-        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllRequiredTypesProto2.MessageSetCorrectExtension1> {
             override val fullName: String = "protobuf_test_messages.editions.proto2.TestAllRequiredTypesProto2.MessageSetCorrectExtension1"
 
@@ -7282,9 +7221,6 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllRequiredTypesProto2.MessageSetCorrectExtension2>(CODEC)
-
-        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllRequiredTypesProto2.MessageSetCorrectExtension2> {
             override val fullName: String = "protobuf_test_messages.editions.proto2.TestAllRequiredTypesProto2.MessageSetCorrectExtension2"
 
@@ -7326,9 +7262,6 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
             message.checkRequiredFields()
         }
     }
-
-    @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<TestAllRequiredTypesProto2>(CODEC)
 
     @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<TestAllRequiredTypesProto2> {
@@ -7597,9 +7530,6 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestLargeOneof.A1>(CODEC)
-
-        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestLargeOneof.A1> {
             override val fullName: String = "protobuf_test_messages.editions.proto2.TestLargeOneof.A1"
 
@@ -7682,9 +7612,6 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
                 A2Internal.decodeWith(message, decoder, config)
             }
         }
-
-        @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestLargeOneof.A2>(CODEC)
 
         @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestLargeOneof.A2> {
@@ -7771,9 +7698,6 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestLargeOneof.A3>(CODEC)
-
-        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestLargeOneof.A3> {
             override val fullName: String = "protobuf_test_messages.editions.proto2.TestLargeOneof.A3"
 
@@ -7856,9 +7780,6 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
                 A4Internal.decodeWith(message, decoder, config)
             }
         }
-
-        @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestLargeOneof.A4>(CODEC)
 
         @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestLargeOneof.A4> {
@@ -7945,9 +7866,6 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestLargeOneof.A5>(CODEC)
-
-        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestLargeOneof.A5> {
             override val fullName: String = "protobuf_test_messages.editions.proto2.TestLargeOneof.A5"
 
@@ -7986,9 +7904,6 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
             TestLargeOneofInternal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<TestLargeOneof>(CODEC)
 
     @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<TestLargeOneof> {

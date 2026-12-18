@@ -4,10 +4,7 @@
 
 package kotlinx.protobuf.test
 
-import kotlinx.rpc.grpc.marshaller.encodeToBuffer
-import kotlinx.rpc.grpc.marshaller.decodeFromSource
 import kotlinx.io.Buffer
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtoExtensionRegistry
 import kotlinx.protobuf.internal.encodeWire
@@ -143,7 +140,7 @@ class ProtoExtensionTest {
         val message = completeMessage()
 
         // encoding works without extension registry
-        val plainCodec = grpcMarshallerOf<ExtensionBase>()
+        val plainCodec = ExtensionBase.codec
         val encoded = plainCodec.encodeToBuffer(message)
 
         val registry = ProtoExtensionRegistry {
@@ -157,9 +154,8 @@ class ProtoExtensionTest {
             +ExtensionBase.repeatedMsg
         }
         val config = ProtoConfig { extensionRegistry = registry }
-        val extensionCodec = grpcMarshallerOf<ExtensionBase>(config)
 
-        val decoded = extensionCodec.decodeFromSource(encoded)
+        val decoded = ExtensionBase.codec.decodeFromSource(encoded, config)
         assertEquals(message.int32, decoded.int32)
         assertEquals(message.enum, decoded.enum)
         assertEquals(message.msg, decoded.msg)
@@ -178,7 +174,7 @@ class ProtoExtensionTest {
             }
         }
 
-        val plainCodec = grpcMarshallerOf<ExtensionBase>()
+        val plainCodec = ExtensionBase.codec
         val encoded = plainCodec.encodeToBuffer(message)
 
         val registry = ProtoExtensionRegistry {
@@ -186,9 +182,8 @@ class ProtoExtensionTest {
             +ExtensionBase.subExt
         }
         val config = ProtoConfig { extensionRegistry = registry }
-        val extensionCodec = grpcMarshallerOf<ExtensionBase>(config)
 
-        val decoded = extensionCodec.decodeFromSource(encoded)
+        val decoded = ExtensionBase.codec.decodeFromSource(encoded, config)
         assertEquals(message, decoded)
         assertEquals(123, decoded.subExt.int32)
     }
@@ -198,7 +193,7 @@ class ProtoExtensionTest {
         val registry = ProtoExtensionRegistry {
             +ExtensionBase.msg
         }
-        val codec = grpcMarshallerOf<ExtensionBase>(ProtoConfig { extensionRegistry = registry })
+        val config = ProtoConfig { extensionRegistry = registry }
         val populated = ExtensionBase {
             msg = AllPrimitives {
                 int32 = 123
@@ -207,10 +202,11 @@ class ProtoExtensionTest {
             }
         }
 
-        val decodedPopulated = codec.decodeFromSource(grpcMarshallerOf<ExtensionBase>().encodeToBuffer(populated))
+        val encodedPopulated = ExtensionBase.codec.encodeToBuffer(populated)
+        val decodedPopulated = ExtensionBase.codec.decodeFromSource(encodedPopulated, config)
         assertEquals(123, decodedPopulated.msg.int32)
 
-        val decodedEmpty = codec.decodeFromSource(Buffer())
+        val decodedEmpty = ExtensionBase.codec.decodeFromSource(Buffer(), config)
         assertEquals(0, decodedEmpty.msg.int32)
         assertEquals("", decodedEmpty.msg.requiredString)
         assertByteStringContentEquals(byteArrayOf(), decodedEmpty.msg.requiredBytes)
@@ -219,7 +215,7 @@ class ProtoExtensionTest {
     @Test
     fun `test extension message decode with missing extension`() {
         val message = completeMessage()
-        val codec = grpcMarshallerOf<ExtensionBase>()
+        val codec = ExtensionBase.codec
         val encoded = codec.encodeToBuffer(message)
         val decoded = codec.decodeFromSource(encoded)
         // equals to extension message without any extension fields set
@@ -253,7 +249,7 @@ class ProtoExtensionTest {
             )
         }
 
-        val encoded = grpcMarshallerOf<ExtensionBase>().encodeToBuffer(message)
+        val encoded = ExtensionBase.codec.encodeToBuffer(message)
         val registry = ProtoExtensionRegistry {
             +ExtensionBase.string
             +ExtensionBase.msg
@@ -263,8 +259,7 @@ class ProtoExtensionTest {
             +ExtensionBase.repeatedMsg
             +ExtensionBase.repeatedSubExt
         }
-        val decoded = grpcMarshallerOf<ExtensionBase>(ProtoConfig { extensionRegistry = registry })
-            .decodeFromSource(encoded)
+        val decoded = ExtensionBase.codec.decodeFromSource(encoded, ProtoConfig { extensionRegistry = registry })
 
         assertEquals(listOf(1, 2, 3), decoded.repeatedInt32)
         assertEquals(listOf(MyEnum.ONE, MyEnum.THREE), decoded.repeatedEnum)
@@ -286,15 +281,14 @@ class ProtoExtensionTest {
             }
         }
 
-        val encoded = grpcMarshallerOf<ExtensionBase>().encodeToBuffer(message)
+        val encoded = ExtensionBase.codec.encodeToBuffer(message)
         val registry = ProtoExtensionRegistry {
             +ExtensionBase.testgroup
             with(MessageScopedExtensions) {
                 +ExtensionBase.testgroup
             }
         }
-        val decoded = grpcMarshallerOf<ExtensionBase>(ProtoConfig { extensionRegistry = registry })
-            .decodeFromSource(encoded)
+        val decoded = ExtensionBase.codec.decodeFromSource(encoded, ProtoConfig { extensionRegistry = registry })
 
         assertEquals(message.testgroup, decoded.testgroup)
         with(MessageScopedExtensions) {
@@ -310,14 +304,13 @@ class ProtoExtensionTest {
             repeatedEnum = listOf(MyEnum.ONE, MyEnum.THREE)
         }
 
-        val encoded = grpcMarshallerOf<ExtensionBase>().encodeToBuffer(message)
+        val encoded = ExtensionBase.codec.encodeToBuffer(message)
 
         val registry = ProtoExtensionRegistry {
             +ExtensionBase.repeatedInt32
             +ExtensionBase.repeatedEnum
         }
-        val decoded = grpcMarshallerOf<ExtensionBase>(ProtoConfig { extensionRegistry = registry })
-            .decodeFromSource(encoded)
+        val decoded = ExtensionBase.codec.decodeFromSource(encoded, ProtoConfig { extensionRegistry = registry })
 
         assertEquals(listOf(1, 2, 3), decoded.repeatedInt32)
         assertEquals(listOf(MyEnum.ONE, MyEnum.THREE), decoded.repeatedEnum)
@@ -340,8 +333,7 @@ class ProtoExtensionTest {
             +ExtensionBase.repeatedInt32
             +ExtensionBase.repeatedEnum
         }
-        val decoded = grpcMarshallerOf<ExtensionBase>(ProtoConfig { extensionRegistry = registry })
-            .decodeFromSource(buffer)
+        val decoded = ExtensionBase.codec.decodeFromSource(buffer, ProtoConfig { extensionRegistry = registry })
 
         assertEquals(listOf(1, 2, 3), decoded.repeatedInt32)
         assertEquals(listOf(MyEnum.ONE, MyEnum.THREE), decoded.repeatedEnum)
@@ -359,7 +351,7 @@ class ProtoExtensionTest {
             }
         }
 
-        val encoded = grpcMarshallerOf<ExtensionBase>().encodeToBuffer(message)
+        val encoded = ExtensionBase.codec.encodeToBuffer(message)
         val registry = ProtoExtensionRegistry {
             +ExtensionBase.conflicting
             with(MessageScopedExtensions) {
@@ -369,8 +361,7 @@ class ProtoExtensionTest {
                 }
             }
         }
-        val decoded = grpcMarshallerOf<ExtensionBase>(ProtoConfig { extensionRegistry = registry })
-            .decodeFromSource(encoded)
+        val decoded = ExtensionBase.codec.decodeFromSource(encoded, ProtoConfig { extensionRegistry = registry })
 
         assertEquals("apfelstrudel", decoded.conflicting)
         with(MessageScopedExtensions) {

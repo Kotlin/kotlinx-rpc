@@ -138,10 +138,6 @@ internal class RpcIrContext(
         referenceIrBuiltinClassSymbol("kotlinx.rpc.grpc.marshaller", "GrpcMarshallerResolver")
     }
 
-    val grpcMarshallerConfig by lazy {
-        referenceIrBuiltinClassSymbol("kotlinx.rpc.grpc.marshaller", "GrpcMarshallerConfig")
-    }
-
     val configuredGrpcMarshallerDelegate by lazy {
         referenceIrBuiltinClassSymbol("kotlinx.rpc.grpc.marshaller.internal", "ConfiguredGrpcMarshallerDelegate")
     }

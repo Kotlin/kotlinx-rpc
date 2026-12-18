@@ -2,47 +2,44 @@
  * Copyright 2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
+@file:OptIn(ExperimentalForeignApi::class)
+
 package kotlinx.protobuf.test
 
-import Other
-import References
+import OtherInternal
+import ReferencesInternal
+import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.cinterop.set
 import kotlinx.io.Buffer
+import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.io.readByteArray
-import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
-import kotlinx.rpc.grpc.marshaller.encodeToBuffer
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
-import kotlinx.rpc.grpc.marshaller.internal.BufferMessageReader
-import kotlinx.protobuf.ProtobufDecodingException
-import kotlinx.protobuf.internal.WireDecoder
-import kotlinx.protobuf.internal.decodeFrom
 import kotlinx.protobuf.internal.encodeWire
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtoExtensionRegistry
 import test.groups.WithGroups
+import test.groups.WithGroupsInternal
 import test.nested.NestedOuter
+import test.nested.NestedOuterInternal
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
-import kotlin.test.assertTrue
 
 class DirectWireDecoderTest {
-    private fun <M : Any> compare(message: M, marshaller: GrpcMarshaller<M>) {
-        compareBytes(marshaller.encodeToBuffer(message).readByteArray(), marshaller)
+    private fun <M : Any> compare(message: M, codec: ProtoMessageCodec<M, *>) {
+        compareBytes(codec.encodeToBuffer(message).readByteArray(), codec)
     }
 
-    private fun <M : Any> compareBytes(bytes: ByteArray, marshaller: GrpcMarshaller<M>) {
+    private fun <M : Any> compareBytes(bytes: ByteArray, codec: ProtoMessageCodec<M, *>) {
         val buffered = Buffer().apply { write(bytes) }
-        val expected = marshaller.decode(BufferMessageReader(buffered, bytes.size))
-        withReader(bytes) { reader ->
-            assertEquals(expected, marshaller.decode(reader))
-            assertEquals(bytes.size, bytes.size - reader.remaining)
+        val expected = codec.decodeFromBuffer(buffered, null)
+        withNativeBytes(bytes) { pointer ->
+            assertEquals(expected, codec.decodeFromNativeMemory(pointer, bytes.size))
         }
     }
 
     @Test
     fun populatedMessagesMatchBufferDecoding() {
-        compare(AllPrimitives {}, grpcMarshallerOf<AllPrimitives>())
+        compare(AllPrimitives {}, AllPrimitivesInternal.CODEC)
         compare(AllPrimitives {
             int32 = -123
             int64 = Long.MAX_VALUE
@@ -59,7 +56,7 @@ class DirectWireDecoderTest {
             double = -42.5
             string = "direct decoding 世界"
             bytes = byteArrayOf(0, 1, -1).asByteString()
-        }, grpcMarshallerOf<AllPrimitives>())
+        }, AllPrimitivesInternal.CODEC)
         compare(Repeated {
             listInt32 = listOf(-1, 0, 127, Int.MAX_VALUE)
             listInt32Packed = listOf(-1, 0, 128)
@@ -67,67 +64,67 @@ class DirectWireDecoderTest {
             listFixed32Packed = listOf(1u, UInt.MAX_VALUE)
             listString = listOf("one", "two")
             listMessage = listOf(Repeated.Other { a = 3 })
-        }, grpcMarshallerOf<Repeated>())
+        }, RepeatedInternal.CODEC)
         compare(TestMap {
             primitives = mapOf("one" to 1, "two" to 2)
             messages = mapOf(1 to PresenceCheck { requiredPresence = 7 })
-        }, grpcMarshallerOf<TestMap>())
+        }, TestMapInternal.CODEC)
         compare(NestedOuter {
             deep = NestedOuter.Inner.SuperInner.DuperInner.EvenMoreInner.CantBelieveItsSoInner { num = 42 }
-        }, grpcMarshallerOf<NestedOuter>())
+        }, NestedOuterInternal.CODEC)
         compare(WithGroups {
             firstgroup = WithGroups.FirstGroup { value = 23u }
             secondgroup = listOf(WithGroups.SecondGroup { value = "second" })
-        }, grpcMarshallerOf<WithGroups>())
+        }, WithGroupsInternal.CODEC)
         compare(ExtensionBase {
             int32 = 42
             string = "extension"
             repeatedInt32 = listOf(1, 2, 3)
-        }, grpcMarshallerOf<ExtensionBase>())
-        compare(UnknownFieldsAll { field1 = 1; intMissing = 99 }, grpcMarshallerOf<UnknownFieldsAll>())
+        }, ExtensionBaseInternal.CODEC)
+        compare(UnknownFieldsAll { field1 = 1; intMissing = 99 }, UnknownFieldsAllInternal.CODEC)
         compare(AllPrimitives { bytes = ByteArray(1024 * 1024) { it.toByte() }.asByteString() },
-            grpcMarshallerOf<AllPrimitives>())
+            AllPrimitivesInternal.CODEC)
     }
 
     @Test
     fun everyTestProtoMessageMatchesBufferDecoding() {
-        compareDefault(grpcMarshallerOf<Other>())
-        compareDefault(grpcMarshallerOf<References>())
-        compareDefault(grpcMarshallerOf<com.google.protobuf.kotlinx.Empty>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.AllPrimitives>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.MixedPresence>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.Nested>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.Nested.Inner1>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.Nested.Inner1.Inner11>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.Nested.Inner1.Inner12>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.Nested.Inner2>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.Nested.Inner2.Inner21>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.Nested.Inner2.Inner22>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.OneOf>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.OptionalTypes>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.Other>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.References>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.Repeated>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.TestMap>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.UnknownFieldsAll>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.UnknownFieldsSubset>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.UsingEnum>())
-        compareRequiredString(grpcMarshallerOf<to.be.imported.IWantToBeImported>(), "hello")
+        compareDefault(OtherInternal.CODEC)
+        compareDefault(ReferencesInternal.CODEC)
+        compareDefault(com.google.protobuf.kotlinx.EmptyInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.AllPrimitivesInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.MixedPresenceInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.NestedInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.NestedInternal.Inner1Internal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.NestedInternal.Inner1Internal.Inner11Internal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.NestedInternal.Inner1Internal.Inner12Internal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.NestedInternal.Inner2Internal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.NestedInternal.Inner2Internal.Inner21Internal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.NestedInternal.Inner2Internal.Inner22Internal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.OneOfInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.OptionalTypesInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.OtherInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.ReferencesInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.RepeatedInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.TestMapInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.UnknownFieldsAllInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.UnknownFieldsSubsetInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.UsingEnumInternal.CODEC)
+        compareRequiredString(to.be.imported.IWantToBeImportedInternal.CODEC, "hello")
     }
 
-    private fun <M : Any> compareDefault(marshaller: GrpcMarshaller<M>) {
-        compareBytes(byteArrayOf(), marshaller)
+    private fun <M : Any> compareDefault(codec: ProtoMessageCodec<M, *>) {
+        compareBytes(byteArrayOf(), codec)
     }
 
-    private fun <M : Any> compareRequiredString(marshaller: GrpcMarshaller<M>, value: String) {
+    private fun <M : Any> compareRequiredString(codec: ProtoMessageCodec<M, *>, value: String) {
         val wire = Buffer()
         encodeWire(wire) { it.writeString(1, value) }
-        compareBytes(wire.readByteArray(), marshaller)
+        compareBytes(wire.readByteArray(), codec)
     }
 
     @Test
     fun malformedInputHasSameExceptionType() {
-        val encoded = grpcMarshallerOf<AllPrimitives>().encodeToBuffer(AllPrimitives {
+        val encoded = AllPrimitivesInternal.CODEC.encodeToBuffer(AllPrimitives {
             int32 = 123
             string = "truncated field"
             bytes = byteArrayOf(1, 2, 3).asByteString()
@@ -138,101 +135,75 @@ class DirectWireDecoderTest {
             add(byteArrayOf(0x72, 0x01, -1)) // invalid UTF-8 string
             add(byteArrayOf(-1, -1, -1, -1, 0x1f)) // out-of-range tag
         }
-        val marshaller = grpcMarshallerOf<AllPrimitives>()
+        val codec = AllPrimitivesInternal.CODEC
         for (bytes in malformed) {
             val expected = runCatching {
-                marshaller.decode(BufferMessageReader(Buffer().apply { write(bytes) }, bytes.size))
+                codec.decodeFromSource(Buffer().apply { write(bytes) })
             }.exceptionOrNull()
-            val actual = withReader(bytes) { reader -> runCatching { marshaller.decode(reader) }.exceptionOrNull() }
+            val actual = withNativeBytes(bytes) { pointer ->
+                runCatching { codec.decodeFromNativeMemory(pointer, bytes.size) }.exceptionOrNull()
+            }
             assertEquals(expected?.let { it::class }, actual?.let { it::class }, "input size ${bytes.size}")
         }
         for (bytes in malformed.takeLast(3)) {
-            val failure = withReader(bytes) { reader -> runCatching { marshaller.decode(reader) }.exceptionOrNull() }
+            val failure = withNativeBytes(bytes) { pointer ->
+                runCatching { codec.decodeFromNativeMemory(pointer, bytes.size) }.exceptionOrNull()
+            }
             assertNotNull(failure)
         }
 
-        val nested = grpcMarshallerOf<NestedOuter>().encodeToBuffer(NestedOuter {
+        val nested = NestedOuterInternal.CODEC.encodeToBuffer(NestedOuter {
             deep = NestedOuter.Inner.SuperInner.DuperInner.EvenMoreInner.CantBelieveItsSoInner { num = 42 }
         }).readByteArray()
-        val limited = grpcMarshallerOf<NestedOuter>(ProtoConfig { recursionLimit = 0 })
+        val nestedCodec = NestedOuterInternal.CODEC
+        val config = ProtoConfig { recursionLimit = 0 }
         val bufferedFailure = runCatching {
-            limited.decode(BufferMessageReader(Buffer().apply { write(nested) }, nested.size))
+            nestedCodec.decodeFromSource(Buffer().apply { write(nested) }, config)
         }.exceptionOrNull()
-        val directFailure = withReader(nested) { reader -> runCatching { limited.decode(reader) }.exceptionOrNull() }
+        val directFailure = withNativeBytes(nested) { pointer ->
+            runCatching { nestedCodec.decodeFromNativeMemory(pointer, nested.size, config) }.exceptionOrNull()
+        }
         assertNotNull(bufferedFailure)
         assertEquals(bufferedFailure::class, directFailure?.let { it::class })
     }
 
     @Test
     fun decodedValuesOwnTheirMemory() {
-        val bytes = grpcMarshallerOf<AllPrimitives>().encodeToBuffer(AllPrimitives {
+        val bytes = AllPrimitivesInternal.CODEC.encodeToBuffer(AllPrimitives {
             string = "owned string"
             bytes = byteArrayOf(1, 2, 3).asByteString()
         }).readByteArray()
-        withReader(bytes) { reader ->
-            val decoded = grpcMarshallerOf<AllPrimitives>().decode(reader)
-            reader.overwrite()
+        withNativeBytes(bytes) { pointer ->
+            val decoded = AllPrimitivesInternal.CODEC.decodeFromNativeMemory(pointer, bytes.size)
+            for (index in bytes.indices) pointer[index] = 0
             assertEquals("owned string", decoded.string)
             assertEquals(byteArrayOf(1, 2, 3).asByteString(), decoded.bytes)
         }
-        val unknownBytes = grpcMarshallerOf<UnknownFieldsAll>().encodeToBuffer(
+        val unknownBytes = UnknownFieldsAllInternal.CODEC.encodeToBuffer(
             UnknownFieldsAll { field1 = 1; intMissing = 99 },
         ).readByteArray()
-        withReader(unknownBytes) { reader ->
-            val decoded = grpcMarshallerOf<UnknownFieldsSubset>().decode(reader)
-            reader.overwrite()
-            val roundTrip = grpcMarshallerOf<UnknownFieldsSubset>().encodeToBuffer(decoded).readByteArray()
-            assertEquals(99, grpcMarshallerOf<UnknownFieldsAll>().decode(
-                BufferMessageReader(Buffer().apply { write(roundTrip) }, roundTrip.size),
-            ).intMissing)
+        withNativeBytes(unknownBytes) { pointer ->
+            val decoded = UnknownFieldsSubsetInternal.CODEC.decodeFromNativeMemory(pointer, unknownBytes.size)
+            for (index in unknownBytes.indices) pointer[index] = 0
+            val roundTrip = UnknownFieldsSubsetInternal.CODEC.encodeToBuffer(decoded).readByteArray()
+            assertEquals(99, UnknownFieldsAllInternal.CODEC.decodeFromByteArray(roundTrip).intMissing)
         }
-        val extensionCodec = grpcMarshallerOf<ExtensionBase>(ProtoConfig {
+        val extensionCodec = ExtensionBaseInternal.CODEC
+        val config = ProtoConfig {
             extensionRegistry = ProtoExtensionRegistry {
                 +ExtensionBase.string
                 +ExtensionBase.repeatedInt32
             }
-        })
+        }
         val extensionBytes = extensionCodec.encodeToBuffer(ExtensionBase {
             string = "owned extension"
             repeatedInt32 = listOf(3, 5, 8)
-        }).readByteArray()
-        withReader(extensionBytes) { reader ->
-            val decoded = extensionCodec.decode(reader)
-            reader.overwrite()
+        }, config).readByteArray()
+        withNativeBytes(extensionBytes) { pointer ->
+            val decoded = extensionCodec.decodeFromNativeMemory(pointer, extensionBytes.size, config)
+            for (index in extensionBytes.indices) pointer[index] = 0
             assertEquals("owned extension", decoded.string)
             assertEquals(listOf(3, 5, 8), decoded.repeatedInt32)
         }
-    }
-
-    @Test
-    fun decoderCannotReadAfterScope() {
-        var escaped: WireDecoder? = null
-        withReader(byteArrayOf(0x08, 0x01)) { reader ->
-            decodeFrom(reader, ProtoConfig.DEFAULT_RECURSION_LIMIT) {
-                escaped = it
-                assertTrue(!it.readTag().isEnd)
-            }
-            assertFailsWith<ProtobufDecodingException> { escaped!!.readTag() }
-        }
-        withReader(byteArrayOf()) { reader ->
-            reader.close()
-            assertFailsWith<IllegalStateException> {
-                decodeFrom(reader, ProtoConfig.DEFAULT_RECURSION_LIMIT) { it.readTag() }
-            }
-        }
-    }
-
-    @Test
-    fun consumesWholeInput() = withReader(byteArrayOf(0x08, 0x01, 0x10, 0x02)) { reader ->
-        decodeFrom(reader, ProtoConfig.DEFAULT_RECURSION_LIMIT) { decoder ->
-            assertTrue(!decoder.readTag().isEnd)
-            assertEquals(1, decoder.readInt32())
-        }
-        assertEquals(0, reader.remaining)
-    }
-
-    private inline fun <R> withReader(bytes: ByteArray, action: (HeapReader) -> R): R {
-        val reader = HeapReader(bytes)
-        return try { action(reader) } finally { reader.close(); reader.release() }
     }
 }

@@ -10,7 +10,6 @@ import kotlinx.io.readByteArray
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtobufDecodingException
 import kotlinx.protobuf.ProtobufEncodingException
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
 import kotlinx.rpc.grpc.marshaller.GrpcMessageWriter
 import kotlinx.rpc.grpc.marshaller.decodeFromByteArray
@@ -133,7 +132,7 @@ class ProtobufGrpcMarshallerTest {
     fun unrelatedConfigUsesCodecDefaults() {
         val bytes = unknownFieldsBytes()
         val subset = ProtobufGrpcMarshaller(UnknownFieldsSubsetInternal.CODEC)
-        val unrelated = object : GrpcMarshallerConfig {}
+        val unrelated = Any()
 
         assertContentEquals(bytes, subset.encodeToByteArray(subset.decodeFromByteArray(bytes, unrelated)))
     }
@@ -173,6 +172,7 @@ class ProtobufGrpcMarshallerTest {
     }
 }
 
+/** A reader that isn't a reader type of the gRPC runtime, so the adapter reads it through its public API. */
 private class ChunkReader(private val bytes: ByteArray) : AbstractGrpcMessageReader(bytes.size) {
     override fun readByte(): Byte = recordRead(1) { bytes[size - remaining] }
 
@@ -190,6 +190,7 @@ private class ChunkReader(private val bytes: ByteArray) : AbstractGrpcMessageRea
     }
 }
 
+/** A writer that isn't a writer type of the gRPC runtime, so the adapter writes to it through its public API. */
 private open class ChunkWriter(private val bytes: ByteArray) : AbstractGrpcMessageWriter(bytes.size) {
     override fun writeByte(byte: Byte) {
         recordWrite(1) { bytes[written] = byte }

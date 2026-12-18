@@ -15,29 +15,26 @@ public final class kotlinx/rpc/grpc/marshaller/GrpcEncodedMessage$Companion {
 }
 
 public abstract interface class kotlinx/rpc/grpc/marshaller/GrpcMarshaller {
-	public abstract fun decode (Lkotlinx/rpc/grpc/marshaller/GrpcMessageReader;Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;)Ljava/lang/Object;
-	public static synthetic fun decode$default (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;Lkotlinx/rpc/grpc/marshaller/GrpcMessageReader;Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;ILjava/lang/Object;)Ljava/lang/Object;
-	public abstract fun prepare (Ljava/lang/Object;Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;)Lkotlinx/rpc/grpc/marshaller/GrpcEncodedMessage;
-	public static synthetic fun prepare$default (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;Ljava/lang/Object;Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;ILjava/lang/Object;)Lkotlinx/rpc/grpc/marshaller/GrpcEncodedMessage;
+	public abstract fun decode (Lkotlinx/rpc/grpc/marshaller/GrpcMessageReader;Ljava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun decode$default (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;Lkotlinx/rpc/grpc/marshaller/GrpcMessageReader;Ljava/lang/Object;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun prepare (Ljava/lang/Object;Ljava/lang/Object;)Lkotlinx/rpc/grpc/marshaller/GrpcEncodedMessage;
+	public static synthetic fun prepare$default (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;Ljava/lang/Object;Ljava/lang/Object;ILjava/lang/Object;)Lkotlinx/rpc/grpc/marshaller/GrpcEncodedMessage;
 }
 
 public final class kotlinx/rpc/grpc/marshaller/GrpcMarshaller$DefaultImpls {
-	public static synthetic fun decode$default (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;Lkotlinx/rpc/grpc/marshaller/GrpcMessageReader;Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;ILjava/lang/Object;)Ljava/lang/Object;
-	public static synthetic fun prepare$default (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;Ljava/lang/Object;Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;ILjava/lang/Object;)Lkotlinx/rpc/grpc/marshaller/GrpcEncodedMessage;
-}
-
-public abstract interface class kotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig {
+	public static synthetic fun decode$default (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;Lkotlinx/rpc/grpc/marshaller/GrpcMessageReader;Ljava/lang/Object;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun prepare$default (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;Ljava/lang/Object;Ljava/lang/Object;ILjava/lang/Object;)Lkotlinx/rpc/grpc/marshaller/GrpcEncodedMessage;
 }
 
 public final class kotlinx/rpc/grpc/marshaller/GrpcMarshallerHelpersKt {
-	public static final fun decodeFromByteArray (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;[BLkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;)Ljava/lang/Object;
-	public static synthetic fun decodeFromByteArray$default (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;[BLkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;ILjava/lang/Object;)Ljava/lang/Object;
-	public static final fun decodeFromSource (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;Lkotlinx/io/Source;Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;)Ljava/lang/Object;
-	public static synthetic fun decodeFromSource$default (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;Lkotlinx/io/Source;Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;ILjava/lang/Object;)Ljava/lang/Object;
-	public static final fun encodeToBuffer (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;Ljava/lang/Object;Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;)Lkotlinx/io/Buffer;
-	public static synthetic fun encodeToBuffer$default (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;Ljava/lang/Object;Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;ILjava/lang/Object;)Lkotlinx/io/Buffer;
-	public static final fun encodeToByteArray (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;Ljava/lang/Object;Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;)[B
-	public static synthetic fun encodeToByteArray$default (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;Ljava/lang/Object;Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;ILjava/lang/Object;)[B
+	public static final fun decodeFromByteArray (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;[BLjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun decodeFromByteArray$default (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;[BLjava/lang/Object;ILjava/lang/Object;)Ljava/lang/Object;
+	public static final fun decodeFromSource (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;Lkotlinx/io/Source;Ljava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun decodeFromSource$default (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;Lkotlinx/io/Source;Ljava/lang/Object;ILjava/lang/Object;)Ljava/lang/Object;
+	public static final fun encodeToBuffer (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;Ljava/lang/Object;Ljava/lang/Object;)Lkotlinx/io/Buffer;
+	public static synthetic fun encodeToBuffer$default (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;Ljava/lang/Object;Ljava/lang/Object;ILjava/lang/Object;)Lkotlinx/io/Buffer;
+	public static final fun encodeToByteArray (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;Ljava/lang/Object;Ljava/lang/Object;)[B
+	public static synthetic fun encodeToByteArray$default (Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;Ljava/lang/Object;Ljava/lang/Object;ILjava/lang/Object;)[B
 }
 
 public final class kotlinx/rpc/grpc/marshaller/GrpcMarshallerKt {
@@ -86,10 +83,10 @@ public abstract interface annotation class kotlinx/rpc/grpc/marshaller/HasWithGr
 
 public abstract class kotlinx/rpc/grpc/marshaller/StreamingGrpcMarshaller : kotlinx/rpc/grpc/marshaller/GrpcMarshaller {
 	public fun <init> ()V
-	protected abstract fun decode (Lkotlinx/io/Source;Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;)Ljava/lang/Object;
-	public final fun decode (Lkotlinx/rpc/grpc/marshaller/GrpcMessageReader;Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;)Ljava/lang/Object;
-	protected abstract fun encode (Ljava/lang/Object;Lkotlinx/io/Sink;Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;)V
-	public final fun prepare (Ljava/lang/Object;Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;)Lkotlinx/rpc/grpc/marshaller/GrpcEncodedMessage;
+	protected abstract fun decode (Lkotlinx/io/Source;Ljava/lang/Object;)Ljava/lang/Object;
+	public final fun decode (Lkotlinx/rpc/grpc/marshaller/GrpcMessageReader;Ljava/lang/Object;)Ljava/lang/Object;
+	protected abstract fun encode (Ljava/lang/Object;Lkotlinx/io/Sink;Ljava/lang/Object;)V
+	public final fun prepare (Ljava/lang/Object;Ljava/lang/Object;)Lkotlinx/rpc/grpc/marshaller/GrpcEncodedMessage;
 }
 
 public abstract interface annotation class kotlinx/rpc/grpc/marshaller/WithGrpcMarshaller : java/lang/annotation/Annotation {
@@ -97,9 +94,9 @@ public abstract interface annotation class kotlinx/rpc/grpc/marshaller/WithGrpcM
 }
 
 public final class kotlinx/rpc/grpc/marshaller/WithGrpcMarshallerKt {
-	public static final fun grpcMarshallerOf (Lkotlin/reflect/KClass;Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;)Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;
-	public static final fun grpcMarshallerOf (Lkotlin/reflect/KType;Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;)Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;
-	public static synthetic fun grpcMarshallerOf$default (Lkotlin/reflect/KClass;Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;ILjava/lang/Object;)Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;
-	public static synthetic fun grpcMarshallerOf$default (Lkotlin/reflect/KType;Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;ILjava/lang/Object;)Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;
+	public static final fun grpcMarshallerOf (Lkotlin/reflect/KClass;Ljava/lang/Object;)Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;
+	public static final fun grpcMarshallerOf (Lkotlin/reflect/KType;Ljava/lang/Object;)Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;
+	public static synthetic fun grpcMarshallerOf$default (Lkotlin/reflect/KClass;Ljava/lang/Object;ILjava/lang/Object;)Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;
+	public static synthetic fun grpcMarshallerOf$default (Lkotlin/reflect/KType;Ljava/lang/Object;ILjava/lang/Object;)Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;
 }
 

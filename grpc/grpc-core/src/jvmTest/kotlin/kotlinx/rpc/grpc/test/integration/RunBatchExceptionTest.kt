@@ -13,7 +13,6 @@ import kotlinx.rpc.grpc.GrpcStatusException
 import kotlinx.rpc.grpc.annotations.Grpc
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
 import kotlinx.rpc.test.captureStdOut
@@ -43,7 +42,7 @@ class RunBatchExceptionTest : GrpcTestBase() {
     fun `exception in response marshaller should not produce uncaught exception`() {
         val decodeAttempted = CompletableDeferred<Unit>()
         val throwingDecodeMarshaller = object : GrpcMarshaller<String> by stringMarshaller {
-            override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): String {
+            override fun decode(reader: GrpcMessageReader, config: Any?): String {
                 decodeAttempted.complete(Unit)
                 error("Simulated decode failure")
             }
@@ -78,10 +77,10 @@ class RunBatchExceptionTest : GrpcTestBase() {
         }
 
         private val stringMarshaller = object : GrpcMarshaller<String> {
-            override fun prepare(value: String, config: GrpcMarshallerConfig?): GrpcEncodedMessage =
+            override fun prepare(value: String, config: Any?): GrpcEncodedMessage =
                 GrpcEncodedMessage.of(Buffer().apply { writeString(value) })
 
-            override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): String =
+            override fun decode(reader: GrpcMessageReader, config: Any?): String =
                 reader.asSource().readString()
         }
     }

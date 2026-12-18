@@ -12,12 +12,6 @@ import kotlinx.io.unsafe.UnsafeBufferOperations
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtobufDecodingException
 import kotlinx.protobuf.ProtobufEncodingException
-import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
-import kotlinx.rpc.grpc.marshaller.GrpcMessageWriter
-import kotlinx.rpc.grpc.marshaller.internal.BufferMessageReader
-import kotlinx.rpc.grpc.marshaller.internal.BufferMessageWriter
-import kotlinx.rpc.grpc.marshaller.internal.ByteArrayMessageReader
-import kotlinx.rpc.grpc.marshaller.internal.ByteArrayMessageWriter
 
 internal fun <R> encodeWire(buffer: Buffer, block: (WireEncoder) -> R): R {
     val output = WireOutput(BufferOutputSegments(buffer, UNKNOWN_SIZE))
@@ -79,61 +73,4 @@ internal fun encodeSegments(segments: OutputSegments, size: Int, block: (WireEnc
     } finally {
         output.close()
     }
-}
-
-/**
- * Writes exactly `writer.remaining` bytes.
- * A platform can handle its own writer types and delegate all others to [encodeToCommon].
- */
-internal expect fun <T : Any> ProtoEncodedMessage<T>.encodeTo(writer: GrpcMessageWriter)
-
-/**
- * Consumes all remaining bytes of [reader].
- * A platform can handle its own reader types and delegate all others to [decodeFromCommon].
- */
-internal expect fun <T : Any> decodeFrom(
-    codec: ProtoMessageCodec<T, *>,
-    reader: GrpcMessageReader,
-    config: ProtoConfig?,
-): T
-
-internal fun <T : Any> ProtoEncodedMessage<T>.encodeToCommon(writer: GrpcMessageWriter) {
-    when (writer) {
-        is ByteArrayMessageWriter -> {
-            writer.writeDirect { array, start, end ->
-                codec.encodeToArray(value, array, start, end, config)
-            }
-        }
-
-        is BufferMessageWriter -> {
-            writer.writeDirect { buffer ->
-                codec.encodeToBuffer(value, buffer, config)
-            }
-        }
-
-        else -> {
-            codec.encodeToChunks(value, this, config)
-        }
-    }
-}
-
-internal fun <T : Any> decodeFromCommon(
-    codec: ProtoMessageCodec<T, *>,
-    reader: GrpcMessageReader,
-    config: ProtoConfig?,
-): T = when (reader) {
-    is ByteArrayMessageReader -> reader.readDirect { array, start, end ->
-        codec.decodeFromArray(array, start, end, config)
-    }
-
-    is BufferMessageReader -> reader.readDirect { buffer -> codec.decodeFromBuffer(buffer, config) }
-    else -> codec.decodeFromChunks(GrpcReaderChunkSource(reader), config)
-}
-
-private class GrpcReaderChunkSource(private val reader: GrpcMessageReader) : ProtoChunkSource {
-    override val chunkSourceName: String get() = reader::class.simpleName ?: "GrpcMessageReader"
-    override val remaining: Int get() = reader.remaining
-
-    override fun readTo(bytes: ByteArray, startIndex: Int, endIndex: Int): Unit =
-        reader.readTo(bytes, startIndex, endIndex)
 }

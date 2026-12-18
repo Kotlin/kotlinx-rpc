@@ -13,7 +13,6 @@ import kotlinx.io.writeString
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.StreamingGrpcMarshaller
 import kotlinx.rpc.grpc.marshaller.decodeFromByteArray
 import kotlinx.rpc.grpc.marshaller.decodeFromSource
@@ -179,17 +178,17 @@ class GrpcMessageTest {
 }
 
 private object StringMarshaller : GrpcMarshaller<String> {
-    override fun prepare(value: String, config: GrpcMarshallerConfig?): GrpcEncodedMessage =
+    override fun prepare(value: String, config: Any?): GrpcEncodedMessage =
         GrpcEncodedMessage.of(value.encodeToByteArray())
 
-    override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): String =
+    override fun decode(reader: GrpcMessageReader, config: Any?): String =
         reader.readByteArray().decodeToString()
 }
 
 private object StreamingStringMarshaller : StreamingGrpcMarshaller<String>() {
-    override fun encode(value: String, sink: Sink, config: GrpcMarshallerConfig?) {
+    override fun encode(value: String, sink: Sink, config: Any?) {
         sink.write(Buffer().apply { writeString(value) }, value.encodeToByteArray().size.toLong())
     }
 
-    override fun decode(source: Source, config: GrpcMarshallerConfig?): String = source.readString()
+    override fun decode(source: Source, config: Any?): String = source.readString()
 }

@@ -4,12 +4,13 @@
 
 package kotlinx.protobuf.test
 
+import codec
+import test.nested.codec
 import WithDefaults
 import doubleOrNull
 import enum1OrNull
 import enum2OrNull
 import floatOrNull
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import presence
 import stringOrNull
 import test.nested.NestedOuter
@@ -46,7 +47,7 @@ class PresenceCheckTest {
         }
         check(message)
 
-        val decoded = message.encodeDecode(grpcMarshallerOf<WithDefaults>())
+        val decoded = message.encodeDecode(WithDefaults.codec)
         check(decoded)
     }
 
@@ -65,7 +66,7 @@ class PresenceCheckTest {
         }
         val message = NestedOuter {}
         check(message)
-        val decoded = message.encodeDecode(grpcMarshallerOf<NestedOuter>())
+        val decoded = message.encodeDecode(NestedOuter.codec)
         check(decoded)
     }
 

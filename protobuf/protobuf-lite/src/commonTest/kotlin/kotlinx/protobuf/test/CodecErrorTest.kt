@@ -7,15 +7,10 @@ package kotlinx.protobuf.test
 import kotlinx.io.Buffer
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtobufDecodingException
+import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.protobuf.internal.WireSize
 import kotlinx.protobuf.internal.WireType
 import kotlinx.protobuf.internal.encodeWire
-import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
-import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
-import kotlinx.rpc.grpc.marshaller.decodeFromByteArray
-import kotlinx.rpc.grpc.marshaller.encodeToByteArray
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
-import kotlinx.rpc.grpc.marshaller.internal.ByteArrayMessageReader
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
@@ -27,33 +22,33 @@ class CodecErrorTest {
     @Test
     fun eachReaderKindHasTheSameOutcome() {
         for (case in decodeErrorCases()) {
-            val expected = case.decode(ByteArrayMessageReader(case.bytes))
+            val expected = case.decode(ReaderKind.ARRAY)
             if (case.fails) {
                 assertIs<ProtobufDecodingException>(expected.exceptionOrNull(), case.name)
             } else {
                 assertNull(expected.exceptionOrNull(), case.name)
             }
-            for (kind in readerKinds) {
-                assertSameOutcome(expected, case.decode(kind.create(case.bytes)), "${case.name}, ${kind.name}")
+            for (kind in ReaderKind.entries) {
+                assertSameOutcome(expected, case.decode(kind), "${case.name}, ${kind.name}")
             }
         }
     }
 
     @Test
     fun nestedUnknownGroupsDecodeWithAHigherRecursionLimit() {
-        val marshaller = grpcMarshallerOf<UnknownFieldsSubset>()
+        val codec = UnknownFieldsSubsetInternal.CODEC
         val bytes = nestedUnknownGroups()
-        val decoded = marshaller.decodeFromByteArray(bytes, ProtoConfig { recursionLimit = NESTED_GROUPS })
-        assertContentEquals(bytes, marshaller.encodeToByteArray(decoded))
+        val decoded = codec.decodeFromByteArray(bytes, ProtoConfig { recursionLimit = NESTED_GROUPS })
+        assertContentEquals(bytes, codec.encodeToByteArray(decoded))
     }
 
     @Test
     fun loneSurrogateEncodesAsQuestionMark() {
-        val marshaller = grpcMarshallerOf<AllPrimitives>()
+        val codec = AllPrimitivesInternal.CODEC
         val message = AllPrimitives { string = "a${0xD800.toChar()}b" }
-        val bytes = marshaller.encodeToByteArray(message)
-        assertContentEquals(marshaller.encodeToByteArray(AllPrimitives { string = "a?b" }), bytes)
-        assertEquals(bytes.size, marshaller.prepare(message).size)
+        val bytes = codec.encodeToByteArray(message)
+        assertContentEquals(codec.encodeToByteArray(AllPrimitives { string = "a?b" }), bytes)
+        assertEquals(bytes.size, codec.encodedSize(message))
     }
 
     @Test
@@ -84,10 +79,13 @@ internal class DecodeErrorCase(
     val bytes: ByteArray,
     /** `true` if the decode must throw [ProtobufDecodingException], `false` if it must complete. */
     val fails: Boolean,
-    private val marshaller: GrpcMarshaller<*>,
+    private val codec: ProtoMessageCodec<*, *>,
     private val config: ProtoConfig? = null,
 ) {
-    fun decode(reader: GrpcMessageReader): Result<Any?> = runCatching { marshaller.decode(reader, config) }
+    fun decode(kind: ReaderKind): Result<Any?> = runCatching { kind.decode(codec, bytes, config) }
+
+    fun decodeWith(decode: (ProtoMessageCodec<*, *>, ProtoConfig?) -> Any): Result<Any?> =
+        runCatching { decode(codec, config) }
 }
 
 internal fun assertSameOutcome(expected: Result<Any?>, actual: Result<Any?>, message: String) {
@@ -112,7 +110,7 @@ private fun nestedUnknownGroups(): ByteArray = ByteArray(2 * NESTED_GROUPS) {
 
 /** Malformed inputs, and each prefix of an encoded [AllPrimitives]. */
 internal fun decodeErrorCases(): List<DecodeErrorCase> = buildList {
-    val allPrimitives = grpcMarshallerOf<AllPrimitives>()
+    val allPrimitives = AllPrimitivesInternal.CODEC
     val encoded = codecCases().first().bytes
     val boundaries = fieldBoundaries(encoded)
     for (length in encoded.indices) {
@@ -129,14 +127,14 @@ internal fun decodeErrorCases(): List<DecodeErrorCase> = buildList {
         add(DecodeErrorCase(name, input, true, allPrimitives))
     }
 
-    val subset = grpcMarshallerOf<UnknownFieldsSubset>()
+    val subset = UnknownFieldsSubsetInternal.CODEC
     add(DecodeErrorCase("nested unknown groups", nestedUnknownGroups(), true, subset))
     val discard = ProtoConfig { discardUnknownFields = true }
     add(DecodeErrorCase("nested unknown groups, discarded", nestedUnknownGroups(), true, subset, discard))
 
     // Field 2 is `listFixed32Packed`, so the length must be a multiple of 4.
     val packed = bytes(0x12, 0x05, 1, 2, 3, 4, 5)
-    add(DecodeErrorCase("packed fixed32 of 5 bytes", packed, true, grpcMarshallerOf<Repeated>()))
+    add(DecodeErrorCase("packed fixed32 of 5 bytes", packed, true, RepeatedInternal.CODEC))
 }
 
 /** The prefix lengths of [bytes] that end between two fields. [bytes] must have no groups. */

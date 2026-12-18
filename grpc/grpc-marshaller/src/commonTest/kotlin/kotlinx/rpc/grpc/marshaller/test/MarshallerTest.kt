@@ -9,7 +9,6 @@ import kotlinx.rpc.grpc.marshaller.decodeFromSource
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
 import kotlinx.rpc.grpc.marshaller.GrpcMessageWriter
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
 import kotlinx.rpc.grpc.marshaller.WithGrpcMarshaller
 import kotlinx.rpc.grpc.marshaller.decodeFromByteArray
@@ -26,16 +25,16 @@ data class MyMessage(
 
 class MyGrpcMarshallerConfig(
     val appendHello: Boolean
-): GrpcMarshallerConfig
+)
 
 object MyGrpcMarshaller: GrpcMarshaller<MyMessage> {
-    override fun prepare(value: MyMessage, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
+    override fun prepare(value: MyMessage, config: Any?): GrpcEncodedMessage {
         val appendHello = (config as? MyGrpcMarshallerConfig)?.appendHello ?: false
         val text = value.value + if (appendHello) { "Hello" } else { "" }
         return GrpcEncodedMessage.of(text.encodeToByteArray())
     }
 
-    override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): MyMessage =
+    override fun decode(reader: GrpcMessageReader, config: Any?): MyMessage =
         MyMessage(reader.readByteArray().decodeToString())
 }
 
@@ -84,7 +83,7 @@ class MarshallerTest {
     @Test
     fun `decorator forwards size and configuration`() {
         val decorator = object : GrpcMarshaller<MyMessage> {
-            override fun prepare(value: MyMessage, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
+            override fun prepare(value: MyMessage, config: Any?): GrpcEncodedMessage {
                 val message = MyGrpcMarshaller.prepare(value, config)
                 return object : GrpcEncodedMessage {
                     override val size: Int = message.size
@@ -92,7 +91,7 @@ class MarshallerTest {
                 }
             }
 
-            override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): MyMessage =
+            override fun decode(reader: GrpcMessageReader, config: Any?): MyMessage =
                 MyGrpcMarshaller.decode(reader, config)
         }
 

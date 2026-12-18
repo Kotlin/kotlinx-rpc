@@ -4,14 +4,12 @@
 
 package kotlinx.rpc.grpc.test.integration
 
-import kotlinx.rpc.grpc.marshaller.encodeToBuffer
-import kotlinx.rpc.grpc.marshaller.decodeFromSource
 import kotlinx.rpc.RpcServer
 import kotlinx.rpc.grpc.annotations.Grpc
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import kotlinx.rpc.grpc.test.AllPrimitives
 import kotlinx.rpc.grpc.test.Enum
 import kotlinx.rpc.grpc.test.UnknownFieldsAll
+import kotlinx.rpc.grpc.test.codec
 import kotlinx.rpc.grpc.test.UnknownFieldsAllTestOneofCase
 import kotlinx.rpc.grpc.test.UnknownFieldsSubset
 import kotlinx.rpc.grpc.test.asInternal
@@ -110,8 +108,8 @@ class GrpcMarshallerConfigTest : GrpcTestBase() {
         assertTrue(response.asInternal()._unknownFields.size > 0)
 
         // encode and decode as UnknownFieldsAll
-        val marshaller = grpcMarshallerOf<UnknownFieldsAll>()
-        val decoded = marshaller.decodeFromSource(marshaller.encodeToBuffer(message))
+        val codec = UnknownFieldsAll.codec
+        val decoded = codec.decodeFromByteArray(codec.encodeToByteArray(message))
         // should have preserved all fields
         assertEquals(message, decoded)
     }

@@ -4,12 +4,9 @@
 
 package kotlinx.protobuf.test
 
-import kotlinx.rpc.grpc.marshaller.encodeToBuffer
-import kotlinx.rpc.grpc.marshaller.decodeFromSource
 import kotlinx.io.Buffer
 import kotlinx.io.InternalIoApi
 import kotlinx.io.readByteArray
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.internal.encodeWire
 import test.submsg.Other
@@ -23,13 +20,13 @@ import kotlin.test.assertTrue
 class UnknownFieldsTest {
 
     fun send(msg: UnknownFieldsAll): UnknownFieldsSubset {
-        val encoded = grpcMarshallerOf<UnknownFieldsAll>().encodeToBuffer(msg)
-        return grpcMarshallerOf<UnknownFieldsSubset>().decodeFromSource(encoded)
+        val encoded = UnknownFieldsAll.codec.encodeToBuffer(msg)
+        return UnknownFieldsSubset.codec.decodeFromSource(encoded)
     }
 
     fun send(msg: UnknownFieldsSubset): UnknownFieldsAll {
-        val encoded = grpcMarshallerOf<UnknownFieldsSubset>().encodeToBuffer(msg)
-        return grpcMarshallerOf<UnknownFieldsAll>().decodeFromSource(encoded)
+        val encoded = UnknownFieldsSubset.codec.encodeToBuffer(msg)
+        return UnknownFieldsAll.codec.decodeFromSource(encoded)
     }
 
     @Test
@@ -44,15 +41,15 @@ class UnknownFieldsTest {
             oneofString = "oneof value"
         }
 
-        val encoded = grpcMarshallerOf<UnknownFieldsAll>().encodeToBuffer(all)
-        val discardMarshaller = grpcMarshallerOf<UnknownFieldsSubset>(ProtoConfig { discardUnknownFields = true })
+        val encoded = UnknownFieldsAll.codec.encodeToBuffer(all)
+        val config = ProtoConfig { discardUnknownFields = true }
 
-        val subsetDiscarded = discardMarshaller.decodeFromSource(encoded)
+        val subsetDiscarded = UnknownFieldsSubset.codec.decodeFromSource(encoded, config)
         assertEquals(0L, subsetDiscarded.asInternal()._unknownFields.size)
         assertEquals(all.field1, subsetDiscarded.field1)
 
         val roundTrippedDiscarded =
-            grpcMarshallerOf<UnknownFieldsAll>().decodeFromSource(discardMarshaller.encodeToBuffer(subsetDiscarded))
+            UnknownFieldsAll.codec.decodeFromSource(UnknownFieldsSubset.codec.encodeToBuffer(subsetDiscarded, config))
         assertFalse(roundTrippedDiscarded.presence.hasIntMissing)
         assertEquals(0, roundTrippedDiscarded.intMissing)
         assertEquals(all.field1, roundTrippedDiscarded.field1)
@@ -424,14 +421,14 @@ class UnknownFieldsTest {
         val originalBytes = originalCopy.readByteArray()
 
         // decode with UnknownFieldsSubset (which doesn't know about the group fields)
-        val subset = grpcMarshallerOf<UnknownFieldsSubset>().decodeFromSource(originalBuffer)
+        val subset = UnknownFieldsSubset.codec.decodeFromSource(originalBuffer)
 
         // the unknown fields should be preserved
         val unknownFields = subset.asInternal()._unknownFields
         assertTrue(unknownFields.size > 0L, "Unknown fields should contain the group data")
 
         // re-encode and check that the buffer contains the same data
-        val reencodedBuffer = grpcMarshallerOf<UnknownFieldsSubset>().encodeToBuffer(subset)
+        val reencodedBuffer = UnknownFieldsSubset.codec.encodeToBuffer(subset)
         val reencodedBytes = reencodedBuffer.readByteArray()
 
         // the buffers should be identical
@@ -456,14 +453,14 @@ class UnknownFieldsTest {
         val unknownFieldsNested = subset.nested.asInternal()._unknownFields
         assertTrue(unknownFieldsNested.size != 0L)
 
-        val encodedSubset = grpcMarshallerOf<UnknownFieldsSubset>().encodeToBuffer(subset)
+        val encodedSubset = UnknownFieldsSubset.codec.encodeToBuffer(subset)
 
         val unknownNestedFieldsHex = unknownFieldsNested.copy().readByteArray().toHexString()
         val encodedSubsetHex = encodedSubset.buffer.copy().readByteArray().toHexString()
         assertTrue(encodedSubsetHex.endsWith(unknownNestedFieldsHex),
             "Encoded subset should end with nested unknown fields")
 
-        val all2 = grpcMarshallerOf<UnknownFieldsAll>().decodeFromSource(encodedSubset)
+        val all2 = UnknownFieldsAll.codec.decodeFromSource(encodedSubset)
         assertEquals(all, all2)
         assertEquals(all2.nested.stringMissing, "nested string")
     }

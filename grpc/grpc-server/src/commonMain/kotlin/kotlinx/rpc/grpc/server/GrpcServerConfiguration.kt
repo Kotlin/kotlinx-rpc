@@ -9,7 +9,6 @@ import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import kotlinx.rpc.grpc.annotations.GrpcDsl
 import kotlinx.rpc.grpc.internal.validateConnectionDuration
 import kotlinx.rpc.grpc.marshaller.GrpcEmptyMarshallerResolver
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver
 import kotlinx.rpc.grpc.server.internal.validateShutdownGracePeriod
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
@@ -64,8 +63,21 @@ public open class GrpcServerBaseConfiguration internal constructor() {
 
     /**
      * The configuration that the server passes to the message marshallers.
+     *
+     * It is specific to the marshaller used for a message. If the marshaller doesn't recognize the configuration
+     * type, it will be ignored.
+     *
+     * For example, protobuf messages use the `kotlinx.protobuf.ProtoConfig` class:
+     * ```
+     * marshallerConfig = ProtoConfig {
+     *     discardUnknownFields = true
+     *     extensions {
+     *         +MyMessage.myExtension
+     *     }
+     * }
+     * ```
      */
-    public var marshallerConfig: GrpcMarshallerConfig? = null
+    public var marshallerConfig: Any? = null
 
     /**
      * The maximum size, in bytes, of an inbound message.

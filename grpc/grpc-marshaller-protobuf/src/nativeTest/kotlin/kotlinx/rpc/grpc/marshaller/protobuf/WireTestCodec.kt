@@ -2,22 +2,27 @@
  * Copyright 2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
-package kotlinx.protobuf.internal
+package kotlinx.rpc.grpc.marshaller.protobuf
 
 import kotlinx.protobuf.ProtoConfig
-import kotlinx.protobuf.test.AllPrimitivesInternal
+import kotlinx.protobuf.internal.InternalMessage
+import kotlinx.protobuf.internal.ProtoMessageCodec
+import kotlinx.protobuf.internal.WireDecoder
+import kotlinx.protobuf.internal.WireEncoder
+import kotlinx.rpc.grpc.marshaller.protobuf.internal.decodeMessage
+import kotlinx.rpc.grpc.test.AllPrimitivesInternal
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
 import kotlinx.rpc.grpc.marshaller.GrpcMessageWriter
 
 internal fun encodeTo(writer: GrpcMessageWriter, block: (WireEncoder) -> Unit) {
     val codec = WireTestCodec(encode = block)
     val message = codec.newDecodeTarget()
-    ProtoEncodedMessage(codec, message, writer.remaining, null).writeTo(writer)
+    ProtobufEncodedMessage(codec, message, writer.remaining, null).writeTo(writer)
 }
 
 internal fun decodeFrom(reader: GrpcMessageReader, recursionLimit: Int, block: (WireDecoder) -> Unit) {
     val codec = WireTestCodec(decode = block)
-    decodeFrom(codec, reader, ProtoConfig { this.recursionLimit = recursionLimit })
+    decodeMessage(codec, reader, ProtoConfig { this.recursionLimit = recursionLimit })
 }
 
 private class WireTestCodec(

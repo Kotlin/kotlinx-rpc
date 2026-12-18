@@ -19,7 +19,6 @@
 
 package proto2_unittest
 
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
@@ -40,7 +39,7 @@ class MessageTest {
     // https://github.com/protocolbuffers/protobuf/blob/main/java/core/src/test/java/com/google/protobuf/MessageTest.java#testPreservesFloatingPointNegative0
     @Test
     fun testPreservesFloatingPointNegative0() {
-        val marshaller = grpcMarshallerOf<TestAllTypes>()
+        val marshaller = TestAllTypes.codec
 
         val withNegZeroFloat = TestAllTypes {
             optionalFloat = -0.0f
@@ -75,7 +74,7 @@ class MessageTest {
     @Test
     fun testSerializeRoundTrip() {
         val message = TestUtil.getAllSet()
-        val marshaller = grpcMarshallerOf<TestAllTypes>()
+        val marshaller = TestAllTypes.codec
         val decoded = TestUtil.encodeDecode(message, marshaller)
         TestUtil.assertAllFieldsSet(decoded)
     }
@@ -83,14 +82,14 @@ class MessageTest {
     @Test
     fun testEmptyMessageRoundTrip() {
         val message = TestAllTypes {}
-        val marshaller = grpcMarshallerOf<TestAllTypes>()
+        val marshaller = TestAllTypes.codec
         val decoded = TestUtil.encodeDecode(message, marshaller)
         TestUtil.assertClear(decoded)
     }
 
     @Test
     fun testPartialFieldsRoundTrip() {
-        val marshaller = grpcMarshallerOf<TestAllTypes>()
+        val marshaller = TestAllTypes.codec
 
         val partial = TestAllTypes {
             optionalInt32 = 42

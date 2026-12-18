@@ -12,7 +12,6 @@ import kotlinx.protobuf.ProtobufDecodingException
 import kotlinx.protobuf.internal.InternalMessage
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
-import kotlinx.protobuf.internal.ProtoGrpcMarshaller
 import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.protobuf.internal.WireDecoder
 import kotlinx.protobuf.internal.WireEncoder
@@ -99,9 +98,6 @@ public class DoubleValueInternal: DoubleValue.Builder, InternalMessage(fieldsWit
             DoubleValueInternal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<DoubleValue>(CODEC)
 
     @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<DoubleValue> {
@@ -194,9 +190,6 @@ public class FloatValueInternal: FloatValue.Builder, InternalMessage(fieldsWithP
     }
 
     @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<FloatValue>(CODEC)
-
-    @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<FloatValue> {
         public override val fullName: String = "google.protobuf.FloatValue"
 
@@ -285,9 +278,6 @@ public class Int64ValueInternal: Int64Value.Builder, InternalMessage(fieldsWithP
             Int64ValueInternal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<Int64Value>(CODEC)
 
     @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<Int64Value> {
@@ -380,9 +370,6 @@ public class UInt64ValueInternal: UInt64Value.Builder, InternalMessage(fieldsWit
     }
 
     @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<UInt64Value>(CODEC)
-
-    @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<UInt64Value> {
         public override val fullName: String = "google.protobuf.UInt64Value"
 
@@ -471,9 +458,6 @@ public class Int32ValueInternal: Int32Value.Builder, InternalMessage(fieldsWithP
             Int32ValueInternal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<Int32Value>(CODEC)
 
     @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<Int32Value> {
@@ -566,9 +550,6 @@ public class UInt32ValueInternal: UInt32Value.Builder, InternalMessage(fieldsWit
     }
 
     @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<UInt32Value>(CODEC)
-
-    @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<UInt32Value> {
         public override val fullName: String = "google.protobuf.UInt32Value"
 
@@ -657,9 +638,6 @@ public class BoolValueInternal: BoolValue.Builder, InternalMessage(fieldsWithPre
             BoolValueInternal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<BoolValue>(CODEC)
 
     @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<BoolValue> {
@@ -752,9 +730,6 @@ public class StringValueInternal: StringValue.Builder, InternalMessage(fieldsWit
     }
 
     @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<StringValue>(CODEC)
-
-    @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<StringValue> {
         public override val fullName: String = "google.protobuf.StringValue"
 
@@ -843,9 +818,6 @@ public class BytesValueInternal: BytesValue.Builder, InternalMessage(fieldsWithP
             BytesValueInternal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<BytesValue>(CODEC)
 
     @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<BytesValue> {

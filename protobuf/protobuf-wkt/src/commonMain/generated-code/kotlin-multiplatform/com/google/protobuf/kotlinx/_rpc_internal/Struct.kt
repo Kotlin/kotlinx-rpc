@@ -12,7 +12,6 @@ import kotlinx.protobuf.internal.InternalMessage
 import kotlinx.protobuf.internal.InternalPresenceObject
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
-import kotlinx.protobuf.internal.ProtoGrpcMarshaller
 import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.protobuf.internal.WireDecoder
 import kotlinx.protobuf.internal.WireEncoder
@@ -159,9 +158,6 @@ public class StructInternal: Struct.Builder, InternalMessage(fieldsWithPresence 
             StructInternal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<Struct>(CODEC)
 
     @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<Struct> {
@@ -410,9 +406,6 @@ public class ValueInternal: Value.Builder, InternalMessage(fieldsWithPresence = 
     }
 
     @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<Value>(CODEC)
-
-    @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<Value> {
         public override val fullName: String = "google.protobuf.Value"
 
@@ -501,9 +494,6 @@ public class ListValueInternal: ListValue.Builder, InternalMessage(fieldsWithPre
             ListValueInternal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<ListValue>(CODEC)
 
     @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<ListValue> {

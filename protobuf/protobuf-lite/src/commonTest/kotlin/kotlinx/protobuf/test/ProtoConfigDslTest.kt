@@ -4,9 +4,6 @@
 
 package kotlinx.protobuf.test
 
-import kotlinx.rpc.grpc.marshaller.encodeToBuffer
-import kotlinx.rpc.grpc.marshaller.decodeFromSource
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtoExtensionRegistry
 import test.submsg.asInternal
@@ -75,16 +72,16 @@ class ProtoConfigDslTest {
     }
 
     @Test
-    fun `DSL config works with grpcMarshallerOf for discardUnknownFields`() {
+    fun `DSL config works with the codec for discardUnknownFields`() {
         val all = UnknownFieldsAll {
             field1 = 123
             intMissing = 456
         }
 
-        val encoded = grpcMarshallerOf<UnknownFieldsAll>().encodeToBuffer(all)
-        val discardMarshaller = grpcMarshallerOf<UnknownFieldsSubset>(ProtoConfig { discardUnknownFields = true })
+        val encoded = UnknownFieldsAll.codec.encodeToBuffer(all)
+        val config = ProtoConfig { discardUnknownFields = true }
 
-        val subsetDiscarded = discardMarshaller.decodeFromSource(encoded)
+        val subsetDiscarded = UnknownFieldsSubset.codec.decodeFromSource(encoded, config)
         assertEquals(0L, subsetDiscarded.asInternal()._unknownFields.size)
         assertEquals(all.field1, subsetDiscarded.field1)
     }

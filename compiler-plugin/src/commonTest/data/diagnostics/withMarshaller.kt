@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
 // RUN_PIPELINE_TILL: FRONTEND
@@ -11,7 +11,6 @@
 import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.WithGrpcMarshaller
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
 
@@ -25,11 +24,11 @@ class Test1
 class Test2 : Test()
 
 object TestMarshaller : GrpcMarshaller<Test> {
-    override fun prepare(value: Test, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
+    override fun prepare(value: Test, config: Any?): GrpcEncodedMessage {
         error("Not implemented")
     }
 
-    override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): Test {
+    override fun decode(reader: GrpcMessageReader, config: Any?): Test {
         error("Not implemented")
     }
 }
@@ -38,11 +37,11 @@ object TestMarshaller : GrpcMarshaller<Test> {
 class Test3
 
 class TestMarshaller3 : GrpcMarshaller<Test3> {
-    override fun prepare(value: Test3, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
+    override fun prepare(value: Test3, config: Any?): GrpcEncodedMessage {
         error("Not implemented")
     }
 
-    override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): Test3 {
+    override fun decode(reader: GrpcMessageReader, config: Any?): Test3 {
         error("Not implemented")
     }
 }
@@ -55,11 +54,11 @@ object TestMarshaller4 : ATestMarshaller4(), Whatever
 interface Whatever
 
 abstract class ATestMarshaller4 : GrpcMarshaller<Test4> {
-    override fun prepare(value: Test4, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
+    override fun prepare(value: Test4, config: Any?): GrpcEncodedMessage {
         error("Not implemented")
     }
 
-    override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): Test4 {
+    override fun decode(reader: GrpcMessageReader, config: Any?): Test4 {
         error("Not implemented")
     }
 }
@@ -76,11 +75,11 @@ interface CustomMarshaller4<D> : CustomMarshaller3<D>, CustomMarshaller1<D>
 class Test8
 
 object TestMarshaller8 : CustomMarshaller4<Test8> {
-    override fun prepare(value: Test8, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
+    override fun prepare(value: Test8, config: Any?): GrpcEncodedMessage {
         error("Not implemented")
     }
 
-    override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): Test8 {
+    override fun decode(reader: GrpcMessageReader, config: Any?): Test8 {
         error("Not implemented")
     }
 }
@@ -89,11 +88,11 @@ object TestMarshaller8 : CustomMarshaller4<Test8> {
 class Test9
 
 object TestMarshaller9 : CustomMarshaller4<Test8> {
-    override fun prepare(value: Test8, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
+    override fun prepare(value: Test8, config: Any?): GrpcEncodedMessage {
         error("Not implemented")
     }
 
-    override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): Test8 {
+    override fun decode(reader: GrpcMessageReader, config: Any?): Test8 {
         error("Not implemented")
     }
 }

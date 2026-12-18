@@ -6,7 +6,6 @@ package kotlinx.protobuf
 
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 
 /**
  * Creates a [ProtoConfig] using a DSL-style builder block.
@@ -31,9 +30,8 @@ public fun ProtoConfig(builder: ProtoConfig.Builder.() -> Unit): ProtoConfig {
 /**
  * Configuration options for Protobuf message encoding and decoding.
  *
- * This class implements [GrpcMarshallerConfig] to provide Protobuf-specific configuration that controls
- * how messages are serialized and deserialized when using Protobuf marshallers generated from
- * `.proto` files using `kotlinx-rpc`.
+ * This class provides Protobuf-specific configuration that controls how messages are serialized and
+ * deserialized when using Protobuf codecs generated from `.proto` files using `kotlinx-rpc`.
  *
  * Example:
  * ```kotlin
@@ -44,10 +42,10 @@ public fun ProtoConfig(builder: ProtoConfig.Builder.() -> Unit): ProtoConfig {
  *         +MyMessage.myExtension
  *     }
  * }
- * val myMarshaller = grpcMarshallerOf<MyMessage>(config)
+ * val codec = MyMessage.codec
  *
- * // Or pass config per-operation
- * val decoded = marshaller.decodeFromSource(stream, config)
+ * // Pass config per-operation
+ * val decoded = codec.decodeFromSource(stream, config)
  * ```
  *
  * @property discardUnknownFields When `true`, unknown fields encountered during deserialization
@@ -58,16 +56,13 @@ public fun ProtoConfig(builder: ProtoConfig.Builder.() -> Unit): ProtoConfig {
  * @property extensionRegistry Registry of known protobuf extensions used during decoding.
  *   If set, extension fields matching registered descriptors are decoded.
  *   If `null` (default), extension fields are treated as unknown fields.
- *
- * @see GrpcMarshallerConfig
- * @see kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.TODO, description = "review before 1.0")
 public class ProtoConfig internal constructor(
     public val discardUnknownFields: Boolean = false,
     public val recursionLimit: Int = DEFAULT_RECURSION_LIMIT,
     public val extensionRegistry: ProtoExtensionRegistry? = null,
-) : GrpcMarshallerConfig {
+) {
     public companion object {
         /**
          * The default recursion limit for decoding nested protobuf messages.

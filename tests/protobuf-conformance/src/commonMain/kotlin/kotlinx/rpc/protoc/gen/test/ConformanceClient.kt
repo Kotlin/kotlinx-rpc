@@ -4,8 +4,6 @@
 
 package kotlinx.rpc.protoc.gen.test
 
-import kotlinx.rpc.grpc.marshaller.encodeToBuffer
-import kotlinx.rpc.grpc.marshaller.decodeFromSource
 import com.google.protobuf.conformance.ConformanceRequest
 import com.google.protobuf.conformance.ConformanceRequestInternal
 import com.google.protobuf.conformance.ConformanceRequestPayloadCase
@@ -24,8 +22,7 @@ import com.google.protobuf_test_messages.editions.proto2.TestMessagesProto2Editi
 import com.google.protobuf_test_messages.proto2.TestMessagesProto2KtExtensions
 import kotlinx.io.Buffer
 import kotlinx.io.bytestring.ByteString
-import kotlinx.io.readByteArray
-import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
+import kotlinx.protobuf.ProtoCodec
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtoExtensionRegistry
 import kotlinx.protobuf.internal.InternalMessage
@@ -111,34 +108,34 @@ internal class ConformanceClient {
     }
 
     @Suppress("UNCHECKED_CAST")
-    private fun marshallerOf(messageType: String): GrpcMarshaller<Any?>? {
-        val marshaller = when (messageType) {
+    private fun codecOf(messageType: String): ProtoCodec<Any>? {
+        val codec = when (messageType) {
             "protobuf_test_messages.proto3.TestAllTypesProto3" ->
-                com.google.protobuf_test_messages.proto3.TestAllTypesProto3Internal.MARSHALLER
+                com.google.protobuf_test_messages.proto3.TestAllTypesProto3Internal.CODEC
 
             "protobuf_test_messages.proto2.TestAllTypesProto2" ->
-                com.google.protobuf_test_messages.proto2.TestAllTypesProto2Internal.MARSHALLER
+                com.google.protobuf_test_messages.proto2.TestAllTypesProto2Internal.CODEC
 
             "protobuf_test_messages.editions.TestAllTypesEdition2023" ->
-                TestAllTypesEdition2023Internal.MARSHALLER
+                TestAllTypesEdition2023Internal.CODEC
 
             "protobuf_test_messages.editions.proto3.TestAllTypesProto3" ->
-                com.google.protobuf_test_messages.editions.proto3.TestAllTypesProto3Internal.MARSHALLER
+                com.google.protobuf_test_messages.editions.proto3.TestAllTypesProto3Internal.CODEC
 
             "protobuf_test_messages.editions.proto2.TestAllTypesProto2" ->
-                com.google.protobuf_test_messages.editions.proto2.TestAllTypesProto2Internal.MARSHALLER
+                com.google.protobuf_test_messages.editions.proto2.TestAllTypesProto2Internal.CODEC
 
             else -> return null
         }
-        return marshaller as GrpcMarshaller<Any?>
+        return codec as ProtoCodec<Any>
     }
 
     private fun doTest(request: ConformanceRequest): ConformanceResponse {
         val testMessage: InternalMessage
-        val marshaller: GrpcMarshaller<Any?>
+        val codec: ProtoCodec<Any>
         val messageType: String = request.messageType
 
-        marshaller = marshallerOf(messageType)
+        codec = codecOf(messageType)
             ?: return ConformanceResponse {
                 skipped = "Unsupported message type: $messageType"
             }
@@ -148,7 +145,7 @@ internal class ConformanceClient {
                 try {
                     val binary = request.protobufPayload
 
-                    testMessage = marshaller.decodeFromSource(binary.toByteArray().buffered(), config) as InternalMessage
+                    testMessage = codec.decodeFromSource(binary.toByteArray().buffered(), config) as InternalMessage
                 } catch (e: ProtobufException) {
                     return ConformanceResponse {
                         parseError = e.message ?: "ProtobufException with unknown message of type ${e::class.simpleName}"
@@ -173,7 +170,7 @@ internal class ConformanceClient {
             UNSPECIFIED -> error("Unspecified output format.")
 
             PROTOBUF -> {
-                val messageString = marshaller.encodeToBuffer(testMessage).readByteArray().asByteString()
+                val messageString = codec.encodeToByteArray(testMessage).asByteString()
 
                 ConformanceResponse {
                     protobufPayload = messageString
@@ -212,7 +209,7 @@ internal class ConformanceClient {
 
         dumpConfig.dumpConformanceInputFile?.let { writeFile(it, serializedInput) }
 
-        val request: ConformanceRequest = ConformanceRequestInternal.MARSHALLER
+        val request: ConformanceRequest = ConformanceRequestInternal.CODEC
             .decodeFromSource(serializedInput.buffered())
 
         // The conformance runner will request a list of failures as the first request.
@@ -220,16 +217,14 @@ internal class ConformanceClient {
         // test should return a serialized FailureSet in protobuf_payload.
         val response = if (request.messageType == "conformance.FailureSet") {
             ConformanceResponse {
-                protobufPayload = FailureSetInternal.MARSHALLER.encodeToBuffer(
-                    FailureSet {}
-                ).readByteArray().asByteString()
+                protobufPayload = FailureSetInternal.CODEC.encodeToByteArray(FailureSet {}).asByteString()
             }
         } else {
             test(request)
         }
 
-        val serializedOutput = ConformanceResponseInternal.MARSHALLER
-            .encodeToBuffer(response).readByteArray()
+        val serializedOutput = ConformanceResponseInternal.CODEC
+            .encodeToByteArray(response)
 
         dumpConfig.dumpConformanceOutputFile?.let { writeFile(it, serializedOutput) }
 
