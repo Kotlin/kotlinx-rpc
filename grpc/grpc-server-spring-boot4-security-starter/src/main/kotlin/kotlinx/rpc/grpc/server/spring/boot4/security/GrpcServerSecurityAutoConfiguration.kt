@@ -5,7 +5,6 @@
 package kotlinx.rpc.grpc.server.spring.boot4.security
 
 import kotlinx.rpc.grpc.server.spring.security7.GrpcServerSecurityInterceptor
-import kotlinx.rpc.grpc.server.spring7.GrpcServerConfigurationException
 import org.springframework.beans.factory.ObjectProvider
 import org.springframework.boot.autoconfigure.AutoConfiguration
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
@@ -18,23 +17,20 @@ import org.springframework.context.annotation.Configuration
 import org.springframework.context.annotation.Import
 import org.springframework.context.annotation.Lazy
 import org.springframework.security.authentication.AuthenticationManager
-import org.springframework.security.authentication.AuthenticationProvider
-import org.springframework.security.authentication.ProviderManager
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken
-import org.springframework.security.authentication.dao.DaoAuthenticationProvider
-import org.springframework.security.core.userdetails.UserDetailsService
-import org.springframework.security.crypto.password.PasswordEncoder
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration
+import org.springframework.security.config.annotation.authentication.configuration.EnableGlobalAuthentication
 import org.springframework.security.oauth2.jwt.JwtDecoder
+import org.springframework.security.oauth2.server.resource.authentication.BearerTokenAuthenticationToken
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationProvider
 import org.springframework.security.oauth2.server.resource.authentication.OpaqueTokenAuthenticationProvider
 import org.springframework.security.oauth2.server.resource.introspection.OpaqueTokenIntrospector
-import org.springframework.util.ClassUtils
 
 @AutoConfiguration(
     afterName = [
         "kotlinx.rpc.grpc.server.spring.boot4.GrpcServerAutoConfiguration",
         "org.springframework.boot.security.autoconfigure.SecurityAutoConfiguration",
         "org.springframework.boot.security.oauth2.server.resource.autoconfigure.OAuth2ResourceServerAutoConfiguration",
+        "org.springframework.boot.security.oauth2.server.resource.autoconfigure.servlet.OAuth2ResourceServerAutoConfiguration",
     ]
 )
 @ConditionalOnClass(GrpcServerSecurityInterceptor::class)
@@ -43,61 +39,23 @@ import org.springframework.util.ClassUtils
     matchIfMissing = true,
 )
 @EnableConfigurationProperties(GrpcServerSecurityProperties::class)
-@Import(JwtAuthenticationProviderConfiguration::class, OpaqueTokenAuthenticationProviderConfiguration::class)
+@EnableGlobalAuthentication
+@Import(
+    JwtAuthenticationProviderConfiguration::class,
+    OpaqueTokenAuthenticationProviderConfiguration::class,
+    BearerTokenGrpcServerSecurityConfiguration::class,
+    BasicGrpcServerSecurityConfiguration::class,
+)
 internal class GrpcServerSecurityAutoConfiguration {
     @Bean
     @Lazy
-    @ConditionalOnMissingBean(AuthenticationManager::class)
-    fun grpcServerAuthenticationManager(
-        authenticationProviders: ObjectProvider<AuthenticationProvider>,
-        userDetailsService: ObjectProvider<UserDetailsService>,
-        passwordEncoder: ObjectProvider<PasswordEncoder>,
-    ): AuthenticationManager {
-        val declaredProviders = authenticationProviders.orderedStream().toList()
-        val supportsPasswords = declaredProviders.any { it.supports(UsernamePasswordAuthenticationToken::class.java) }
-        val userDetailsProvider = userDetailsService.getIfUnique()
-            ?.takeUnless { supportsPasswords }
-            ?.let { userDetailsAuthenticationProvider(it, passwordEncoder.getIfUnique()) }
-        val providers = declaredProviders + listOfNotNull(userDetailsProvider)
-        if (providers.isEmpty()) {
-            val authenticationSourceMessage = if (ClassUtils.isPresent(
-                    RESOURCE_SERVER_AUTHENTICATION_PROVIDER,
-                    ClassUtils.getDefaultClassLoader(),
-                )
-            ) {
-                "Declare an AuthenticationProvider, UserDetailsService, JwtDecoder, or OpaqueTokenIntrospector bean."
-            } else {
-                "Declare an AuthenticationProvider or UserDetailsService bean. Add " +
-                    "org.springframework.security:spring-security-oauth2-resource-server to use JwtDecoder or " +
-                    "OpaqueTokenIntrospector."
-            }
-            throw GrpcServerConfigurationException(
-                "The gRPC server security has no authentication source. $authenticationSourceMessage"
-            )
-        }
-        return ProviderManager(providers)
-    }
-
-    private fun userDetailsAuthenticationProvider(
-        userDetailsService: UserDetailsService,
-        passwordEncoder: PasswordEncoder?,
-    ): DaoAuthenticationProvider = DaoAuthenticationProvider(userDetailsService).apply {
-        passwordEncoder?.let(::setPasswordEncoder)
-    }
-
-    @Bean
-    @ConditionalOnMissingBean(GrpcServerSecurityInterceptor::class)
-    fun grpcServerSecurityInterceptor(
-        authenticationManager: AuthenticationManager,
-    ): GrpcServerSecurityInterceptor = GrpcServerSecurityInterceptor(authenticationManager) {
-        httpBasic()
-        if (ClassUtils.isPresent(
-                BEARER_TOKEN_AUTHENTICATION_TOKEN,
-                ClassUtils.getDefaultClassLoader(),
-            )
-        ) {
-            bearerToken()
-        }
+    @ConditionalOnMissingBean(GrpcServerSecurity::class)
+    fun grpcServerSecurity(
+        authenticationConfiguration: AuthenticationConfiguration,
+        authenticationProviders: ObjectProvider<GrpcBearerTokenAuthenticationProvider>,
+    ): GrpcServerSecurity {
+        val parentAuthenticationManager: AuthenticationManager? = authenticationConfiguration.authenticationManager
+        return GrpcServerSecurity(authenticationProviders.orderedStream().toList(), parentAuthenticationManager)
     }
 }
 
@@ -112,7 +70,8 @@ internal class JwtAuthenticationProviderConfiguration {
     @ConditionalOnMissingBean(JwtAuthenticationProvider::class)
     fun grpcJwtAuthenticationProvider(
         jwtDecoder: JwtDecoder,
-    ): JwtAuthenticationProvider = JwtAuthenticationProvider(jwtDecoder)
+    ): GrpcBearerTokenAuthenticationProvider =
+        GrpcBearerTokenAuthenticationProvider(JwtAuthenticationProvider(jwtDecoder))
 }
 
 @Configuration(proxyBeanMethods = false)
@@ -126,11 +85,26 @@ internal class OpaqueTokenAuthenticationProviderConfiguration {
     @ConditionalOnMissingBean(OpaqueTokenAuthenticationProvider::class)
     fun grpcOpaqueTokenAuthenticationProvider(
         introspector: OpaqueTokenIntrospector,
-    ): OpaqueTokenAuthenticationProvider = OpaqueTokenAuthenticationProvider(introspector)
+    ): GrpcBearerTokenAuthenticationProvider =
+        GrpcBearerTokenAuthenticationProvider(OpaqueTokenAuthenticationProvider(introspector))
 }
 
-private const val RESOURCE_SERVER_AUTHENTICATION_PROVIDER =
-    "org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationProvider"
+@Configuration(proxyBeanMethods = false)
+@ConditionalOnClass(BearerTokenAuthenticationToken::class)
+@ConditionalOnMissingBean(GrpcServerSecurityInterceptor::class)
+internal class BearerTokenGrpcServerSecurityConfiguration {
+    @Bean
+    fun grpcServerSecurityInterceptor(security: GrpcServerSecurity): GrpcServerSecurityInterceptor =
+        security.interceptor {
+            httpBasic()
+            bearerToken()
+        }
+}
 
-private const val BEARER_TOKEN_AUTHENTICATION_TOKEN =
-    "org.springframework.security.oauth2.server.resource.authentication.BearerTokenAuthenticationToken"
+@Configuration(proxyBeanMethods = false)
+@ConditionalOnMissingBean(GrpcServerSecurityInterceptor::class)
+internal class BasicGrpcServerSecurityConfiguration {
+    @Bean
+    fun grpcServerSecurityInterceptor(security: GrpcServerSecurity): GrpcServerSecurityInterceptor =
+        security.interceptor { httpBasic() }
+}

@@ -19,9 +19,7 @@ internal fun extractBasicAuthentication(call: GrpcSecuredCall): UsernamePassword
         throw BadCredentialsException("The Basic authorization header is invalid.", cause)
     }
     val separator = decoded.indexOf(':')
-    if (separator < 0) {
-        throw BadCredentialsException("The Basic authorization header is invalid.")
-    }
+    requireCredentials(separator >= 0) { "The Basic authorization header is invalid." }
     return UsernamePasswordAuthenticationToken.unauthenticated(
         decoded.substring(0, separator),
         decoded.substring(separator + 1),
@@ -30,8 +28,6 @@ internal fun extractBasicAuthentication(call: GrpcSecuredCall): UsernamePassword
 
 internal fun authorizationHeader(call: GrpcSecuredCall): String? {
     val values = call.requestHeaders.getAll("authorization")
-    if (values.size > 1) {
-        throw BadCredentialsException("The authorization header must have one value.")
-    }
+    requireCredentials(values.size <= 1) { "The authorization header must have one value." }
     return values.singleOrNull()
 }

@@ -125,11 +125,9 @@ public class GrpcCallAuthorizationDsl internal constructor() {
         methodPattern: String,
         authorizationManager: AuthorizationManager<GrpcSecuredCall>,
     ): Unit {
-        if (methodPattern.isBlank()) {
-            throw GrpcServerConfigurationException(
-                "The method pattern of a gRPC call rule is blank. " +
-                    "Pass a full gRPC method name, for example 'package.Service/Method'."
-            )
+        requireConfiguration(methodPattern.isNotBlank()) {
+            "The method pattern of a gRPC call rule is blank. " +
+                "Pass a full gRPC method name, for example 'package.Service/Method'."
         }
         rules += GrpcCallRule(methodPattern, authorizationManager)
     }
@@ -143,8 +141,8 @@ public class GrpcCallAuthorizationDsl internal constructor() {
      * @throws GrpcServerConfigurationException if [authorities] is empty
      */
     public fun hasAnyAuthority(vararg authorities: String): AuthorizationManager<GrpcSecuredCall> {
-        if (authorities.isEmpty()) {
-            throw GrpcServerConfigurationException("A gRPC call rule must name one or more authorities or roles.")
+        requireConfiguration(authorities.isNotEmpty()) {
+            "A gRPC call rule must name one or more authorities or roles."
         }
         return AuthorityAuthorizationManager.hasAnyAuthority(*authorities)
     }
@@ -186,11 +184,10 @@ internal class GrpcCallRule(
 )
 
 internal fun servicePattern(serviceType: Class<*>): String {
-    val annotation = serviceType.getAnnotation(Grpc::class.java)
-        ?: throw GrpcServerConfigurationException(
-            "${serviceType.name} has no @Grpc annotation, so it has no gRPC service name. " +
-                "Pass a @Grpc service interface."
-        )
+    val annotation = requireConfiguration(serviceType.getAnnotation(Grpc::class.java)) {
+        "${serviceType.name} has no @Grpc annotation, so it has no gRPC service name. " +
+            "Pass a @Grpc service interface."
+    }
     val serviceName = annotation.protoServiceName.ifEmpty { serviceType.simpleName }
     val packageName = annotation.protoPackage.ifEmpty { serviceType.packageName }
     val fullName = if (packageName.isEmpty()) {

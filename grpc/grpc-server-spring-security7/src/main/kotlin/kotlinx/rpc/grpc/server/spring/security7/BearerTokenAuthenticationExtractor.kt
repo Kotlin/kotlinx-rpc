@@ -5,33 +5,27 @@
 package kotlinx.rpc.grpc.server.spring.security7
 
 import kotlinx.rpc.grpc.server.spring7.GrpcServerConfigurationException
-import org.springframework.security.authentication.BadCredentialsException
 import org.springframework.security.core.Authentication
 import org.springframework.security.oauth2.server.resource.authentication.BearerTokenAuthenticationToken
-import org.springframework.util.ClassUtils
 
-internal fun bearerTokenAuthenticationExtractor(): GrpcAuthenticationExtractor {
-    val classLoader = GrpcAuthenticationExtractor::class.java.classLoader
-    if (!ClassUtils.isPresent(BEARER_TOKEN_AUTHENTICATION_TOKEN, classLoader)) {
-        throw GrpcServerConfigurationException(
-            "Bearer token authentication requires the " +
-                "org.springframework.security:spring-security-oauth2-resource-server dependency."
-        )
-    }
-    return BearerTokenAuthenticationExtractor
+internal fun bearerTokenAuthenticationExtractor(): GrpcAuthenticationExtractor = try {
+    BearerTokenAuthenticationExtractor
+} catch (cause: NoClassDefFoundError) {
+    throw GrpcServerConfigurationException(
+        "Bearer token authentication needs the " +
+            "org.springframework.security:spring-security-oauth2-resource-server dependency.",
+        cause,
+    )
 }
 
 private object BearerTokenAuthenticationExtractor : GrpcAuthenticationExtractor {
+    private val tokenType: Class<BearerTokenAuthenticationToken> = BearerTokenAuthenticationToken::class.java
+
     override fun extract(call: GrpcSecuredCall): Authentication? {
         val value = authorizationHeader(call) ?: return null
         val token = value.takeIf { it.startsWith("Bearer ", ignoreCase = true) }?.substringAfter(' ')
             ?: return null
-        if (token.isBlank()) {
-            throw BadCredentialsException("The Bearer authorization header is invalid.")
-        }
-        return BearerTokenAuthenticationToken(token)
+        requireCredentials(token.isNotBlank()) { "The Bearer authorization header is invalid." }
+        return tokenType.cast(BearerTokenAuthenticationToken(token))
     }
 }
-
-private const val BEARER_TOKEN_AUTHENTICATION_TOKEN =
-    "org.springframework.security.oauth2.server.resource.authentication.BearerTokenAuthenticationToken"

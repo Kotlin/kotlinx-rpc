@@ -5,9 +5,13 @@
 package kotlinx.rpc.grpc.server.spring.security7
 
 import kotlinx.coroutines.ThreadContextElement
-import kotlinx.rpc.grpc.server.spring7.GrpcServerConfigurationException
+import kotlinx.coroutines.reactor.ReactorContext
+import org.springframework.security.core.context.ReactiveSecurityContextHolder
 import org.springframework.security.core.context.SecurityContext
 import org.springframework.security.core.context.SecurityContextHolder
+import reactor.core.publisher.Mono
+import reactor.util.context.Context
+import reactor.util.context.ContextView
 import kotlin.coroutines.CoroutineContext
 
 internal class SecurityContextElement(
@@ -34,41 +38,28 @@ internal fun securityContextCoroutineElement(
     coroutineContext: CoroutineContext,
 ): CoroutineContext {
     val context = SecurityContextElement(securityContext)
-    val reactorElementType = try {
-        Class.forName("kotlinx.coroutines.reactor.ReactorContext")
-    } catch (_: ClassNotFoundException) {
+    if (!ReactorSecurityContext.isAvailable) {
         return context
     }
+    return context + ReactorSecurityContext.element(securityContext, coroutineContext)
+}
 
-    return try {
-        val monoType = Class.forName("reactor.core.publisher.Mono")
-        val reactorContextType = Class.forName("reactor.util.context.Context")
-        val reactorContextViewType = Class.forName("reactor.util.context.ContextView")
-        val mono = monoType.getMethod("just", Any::class.java).invoke(null, securityContext)
-        val reactiveSecurityContextHolder = Class.forName(
-            "org.springframework.security.core.context.ReactiveSecurityContextHolder"
-        )
-        val securityReactorContext = reactiveSecurityContextHolder.getMethod("withSecurityContext", monoType)
-            .invoke(null, mono)
-        val reactorKey = reactorElementType.getField("Key").get(null)
-        val inheritedReactorElement = coroutineContext.fold(null as CoroutineContext.Element?) { existing, element ->
-            if (element.key == reactorKey) {
-                element
-            } else {
-                existing
-            }
-        }
-        val reactorContext = if (inheritedReactorElement == null) {
-            securityReactorContext
-        } else {
-            val inheritedReactorContext = reactorElementType.getMethod("getContext").invoke(inheritedReactorElement)
-            reactorContextType.getMethod("putAll", reactorContextViewType)
-                .invoke(inheritedReactorContext, securityReactorContext)
-        }
-        context + (
-            reactorElementType.getConstructor(reactorContextType).newInstance(reactorContext) as CoroutineContext
-        )
-    } catch (cause: ReflectiveOperationException) {
-        throw GrpcServerConfigurationException("The Reactor security context could not be created.", cause)
+private object ReactorSecurityContext {
+    val isAvailable: Boolean = try {
+        listOf(
+            ReactorContext::class.java,
+            Mono::class.java,
+            Context::class.java,
+            ReactiveSecurityContextHolder::class.java,
+        ).isNotEmpty()
+    } catch (_: NoClassDefFoundError) {
+        false
+    }
+
+    fun element(securityContext: SecurityContext, coroutineContext: CoroutineContext): ReactorContext {
+        val securityReactorContext: ContextView =
+            ReactiveSecurityContextHolder.withSecurityContext(Mono.just(securityContext))
+        val inheritedReactorContext = coroutineContext[ReactorContext]?.context ?: Context.empty()
+        return ReactorContext(inheritedReactorContext.putAll(securityReactorContext))
     }
 }

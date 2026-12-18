@@ -15,6 +15,8 @@ dependencies {
     api(libs.spring.security7.core)
 
     implementation(libs.coroutines.core)
+    compileOnly(libs.coroutines.reactor)
+    compileOnly(libs.reactor.core)
     compileOnly(libs.spring.security7.oauth2.resource.server)
 
     testImplementation(libs.coroutines.reactor)

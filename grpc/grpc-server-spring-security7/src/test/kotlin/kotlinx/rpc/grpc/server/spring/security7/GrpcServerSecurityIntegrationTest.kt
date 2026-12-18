@@ -74,6 +74,17 @@ class GrpcServerSecurityIntegrationTest {
     }
 
     @Test
+    suspend fun httpBasicWorksWithoutReactorOnTheClassPath(): Unit {
+        val interceptor = isolatedInterceptor("httpBasic", hideReactor = true)
+        val context = createServer(listOf(interceptor), BasicServerConfiguration::class.java, GreeterServiceImpl())
+        try {
+            assertEquals("Hello, Junie", greet(context, basicHeader("ada", "password")))
+        } finally {
+            context.close()
+        }
+    }
+
+    @Test
     fun bearerTokenRequiresOAuth2ResourceServerOnTheClassPath(): Unit {
         val classLoader = IsolatedSecurityClassLoader(javaClass.classLoader)
         val dslClass = classLoader.loadClass("kotlinx.rpc.grpc.server.spring.security7.GrpcServerSecurityDsl")
@@ -406,8 +417,8 @@ class GrpcServerSecurityIntegrationTest {
         configure: GrpcServerSecurityDsl.() -> Unit,
     ): GrpcServerSecurityInterceptor = GrpcServerSecurityInterceptor(manager, configure)
 
-    private fun isolatedInterceptor(methodName: String): GrpcServerInterceptor {
-        val classLoader = IsolatedSecurityClassLoader(javaClass.classLoader)
+    private fun isolatedInterceptor(methodName: String, hideReactor: Boolean = false): GrpcServerInterceptor {
+        val classLoader = IsolatedSecurityClassLoader(javaClass.classLoader, hideReactor)
         val interceptorClass = classLoader.loadClass(
             "kotlinx.rpc.grpc.server.spring.security7.GrpcServerSecurityInterceptor"
         )
@@ -436,11 +447,17 @@ class GrpcServerSecurityIntegrationTest {
     }
 }
 
-private class IsolatedSecurityClassLoader(parent: ClassLoader) : ClassLoader(parent) {
+private class IsolatedSecurityClassLoader(
+    parent: ClassLoader,
+    hideReactor: Boolean = false,
+) : ClassLoader(parent) {
+    private val hiddenPackages: List<String> = listOf(OAUTH2_PACKAGE) +
+        if (hideReactor) REACTOR_PACKAGES else emptyList()
+
     override fun loadClass(name: String, resolve: Boolean): Class<*> {
         val loaded = synchronized(getClassLoadingLock(name)) {
             findLoadedClass(name) ?: when {
-                name.startsWith(OAUTH2_PACKAGE) -> throw ClassNotFoundException(name)
+                hiddenPackages.any(name::startsWith) -> throw ClassNotFoundException(name)
                 name.startsWith(SECURITY_PACKAGE) -> findClass(name)
                 else -> parent.loadClass(name)
             }
@@ -460,6 +477,7 @@ private class IsolatedSecurityClassLoader(parent: ClassLoader) : ClassLoader(par
     private companion object {
         const val OAUTH2_PACKAGE: String = "org.springframework.security.oauth2."
         const val SECURITY_PACKAGE: String = "kotlinx.rpc.grpc.server.spring.security7."
+        val REACTOR_PACKAGES: List<String> = listOf("kotlinx.coroutines.reactor.", "reactor.")
     }
 }
 

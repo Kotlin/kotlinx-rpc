@@ -27,7 +27,6 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 import org.springframework.context.annotation.Bean
 import org.springframework.core.env.MapPropertySource
 import org.springframework.security.access.prepost.PreAuthorize
-import org.springframework.security.authentication.AuthenticationManager
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity
 import org.springframework.security.core.context.SecurityContextHolder
 import org.springframework.security.core.userdetails.User
@@ -191,8 +190,8 @@ class GrpcServerCallRulesTestApplication {
     fun userDetailsService(): UserDetailsService = testUsers()
 
     @Bean
-    fun grpcServerSecurityInterceptor(authenticationManager: AuthenticationManager): GrpcServerSecurityInterceptor =
-        GrpcServerSecurityInterceptor(authenticationManager) {
+    fun grpcServerSecurityInterceptor(security: GrpcServerSecurity): GrpcServerSecurityInterceptor =
+        security.interceptor {
             httpBasic()
             authorizeCalls {
                 authorize(service<GreeterService>(), hasRole("USER"))

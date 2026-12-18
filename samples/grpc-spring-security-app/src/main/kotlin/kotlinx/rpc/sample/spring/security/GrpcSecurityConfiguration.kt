@@ -4,11 +4,11 @@
 
 package kotlinx.rpc.sample.spring.security
 
+import kotlinx.rpc.grpc.server.spring.boot4.security.GrpcServerSecurity
 import kotlinx.rpc.grpc.server.spring.security7.GrpcServerSecurityInterceptor
 import kotlinx.rpc.sample.grpc.GreeterService
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
-import org.springframework.security.authentication.AuthenticationManager
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity
 import org.springframework.security.core.userdetails.User
 import org.springframework.security.core.userdetails.UserDetailsService
@@ -24,8 +24,8 @@ class GrpcSecurityConfiguration {
     )
 
     @Bean
-    fun grpcServerSecurityInterceptor(authenticationManager: AuthenticationManager): GrpcServerSecurityInterceptor =
-        GrpcServerSecurityInterceptor(authenticationManager) {
+    fun grpcServerSecurityInterceptor(security: GrpcServerSecurity): GrpcServerSecurityInterceptor =
+        security.interceptor {
             httpBasic()
             authorizeCalls {
                 authorize(service<GreeterService>(), hasRole("USER"))

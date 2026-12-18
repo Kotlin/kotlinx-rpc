@@ -12,14 +12,17 @@ import org.springframework.boot.test.context.runner.ApplicationContextRunner
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.security.authentication.AuthenticationManager
+import org.springframework.security.authentication.AuthenticationProvider
+import org.springframework.security.authentication.BadCredentialsException
+import org.springframework.security.authentication.ProviderManager
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken
+import org.springframework.security.core.Authentication
 import org.springframework.security.core.AuthenticationException
 import org.springframework.security.core.userdetails.User
 import org.springframework.security.core.userdetails.UserDetailsService
 import org.springframework.security.oauth2.jwt.Jwt
 import org.springframework.security.oauth2.jwt.JwtDecoder
 import org.springframework.security.oauth2.server.resource.authentication.BearerTokenAuthenticationToken
-import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationProvider
 import org.springframework.security.oauth2.server.resource.introspection.BadOpaqueTokenException
 import org.springframework.security.oauth2.server.resource.introspection.OpaqueTokenIntrospector
 import org.springframework.security.provisioning.InMemoryUserDetailsManager
@@ -40,7 +43,7 @@ class GrpcServerSecurityAutoConfigurationTest {
         contextRunner.withUserConfiguration(UserDetailsConfiguration::class.java).run { context ->
             assertNull(context.startupFailure)
             assertTrue(context.containsBean("grpcServerSecurityInterceptor"))
-            val authentication = context.getBean(AuthenticationManager::class.java).authenticate(
+            val authentication = context.getBean(GrpcServerSecurity::class.java).authenticationManager.authenticate(
                 UsernamePasswordAuthenticationToken.unauthenticated("ada", "password")
             )
             assertTrue(authentication.isAuthenticated)
@@ -53,7 +56,7 @@ class GrpcServerSecurityAutoConfigurationTest {
         withContextClassLoader(classLoader) {
             runner.withUserConfiguration(UserDetailsConfiguration::class.java).run { context ->
                 assertNull(context.startupFailure)
-                val authentication = context.getBean(AuthenticationManager::class.java).authenticate(
+                val authentication = context.getBean(GrpcServerSecurity::class.java).authenticationManager.authenticate(
                     UsernamePasswordAuthenticationToken.unauthenticated("ada", "password")
                 )
                 assertTrue(authentication.isAuthenticated)
@@ -77,8 +80,22 @@ class GrpcServerSecurityAutoConfigurationTest {
     fun jwtDecoderCreatesABearerAuthenticationProvider(): Unit {
         contextRunner.withUserConfiguration(JwtDecoderConfiguration::class.java).run { context ->
             assertNull(context.startupFailure)
-            assertNotNull(context.getBean(JwtAuthenticationProvider::class.java))
+            assertNotNull(context.getBean(GrpcBearerTokenAuthenticationProvider::class.java))
             assertNotNull(context.getBean(GrpcServerSecurityInterceptor::class.java))
+        }
+    }
+
+    @Test
+    fun jwtDecoderDoesNotPublishGlobalAuthenticationBeans(): Unit {
+        contextRunner.withUserConfiguration(JwtDecoderConfiguration::class.java).run { context ->
+            assertNull(context.startupFailure)
+            assertTrue(context.getBeanNamesForType(AuthenticationManager::class.java).isEmpty())
+            assertTrue(context.getBeanNamesForType(AuthenticationProvider::class.java).isEmpty())
+            val manager = context.getBean(GrpcServerSecurity::class.java).authenticationManager as ProviderManager
+            assertEquals(1, manager.providers.size)
+            assertFailsWith<AuthenticationException> {
+                manager.authenticate(UsernamePasswordAuthenticationToken.unauthenticated("ada", "password"))
+            }
         }
     }
 
@@ -88,7 +105,7 @@ class GrpcServerSecurityAutoConfigurationTest {
             .withUserConfiguration(UserDetailsConfiguration::class.java, JwtDecoderConfiguration::class.java)
             .run { context ->
                 assertNull(context.startupFailure)
-                val manager = context.getBean(AuthenticationManager::class.java)
+                val manager = context.getBean(GrpcServerSecurity::class.java).authenticationManager
                 val password = UsernamePasswordAuthenticationToken.unauthenticated("ada", "password")
                 assertEquals("ada", manager.authenticate(password).name)
                 assertEquals("ada", manager.authenticate(BearerTokenAuthenticationToken("token")).name)
@@ -100,10 +117,47 @@ class GrpcServerSecurityAutoConfigurationTest {
         contextRunner.withUserConfiguration(TwoTokenSourcesConfiguration::class.java).run { context ->
             assertNull(context.startupFailure)
             assertFailsWith<AuthenticationException> {
-                context.getBean(AuthenticationManager::class.java).authenticate(
+                context.getBean(GrpcServerSecurity::class.java).authenticationManager.authenticate(
                     UsernamePasswordAuthenticationToken.unauthenticated("ada", "password")
                 )
             }
+        }
+    }
+
+    @Test
+    fun applicationAuthenticationManagerIsTheParent(): Unit {
+        contextRunner.withUserConfiguration(ApplicationAuthenticationManagerConfiguration::class.java).run { context ->
+            assertNull(context.startupFailure)
+            val security = context.getBean(GrpcServerSecurity::class.java)
+            val manager = security.authenticationManager as ProviderManager
+            assertEquals(
+                "application",
+                manager.authenticate(UsernamePasswordAuthenticationToken.unauthenticated("ada", "password")).name,
+            )
+        }
+    }
+
+    @Test
+    fun oneApplicationAuthenticationProviderConfiguresTheParent(): Unit {
+        contextRunner.withUserConfiguration(SingleAuthenticationProviderConfiguration::class.java).run { context ->
+            assertNull(context.startupFailure)
+            val authentication = context.getBean(GrpcServerSecurity::class.java).authenticationManager.authenticate(
+                UsernamePasswordAuthenticationToken.unauthenticated("provider", "password")
+            )
+            assertEquals("provider", authentication.name)
+        }
+    }
+
+    @Test
+    fun multipleApplicationAuthenticationProvidersRequireAnExplicitManager(): Unit {
+        contextRunner.withUserConfiguration(MultipleAuthenticationProvidersConfiguration::class.java).run { context ->
+            val failure = assertNotNull(context.startupFailure)
+            assertTrue(
+                failure.causes().any {
+                    it is GrpcServerConfigurationException &&
+                        it.message.orEmpty().contains("no authentication source")
+                }
+            )
         }
     }
 
@@ -216,6 +270,41 @@ class TwoTokenSourcesConfiguration {
     fun opaqueTokenIntrospector(): OpaqueTokenIntrospector = OpaqueTokenIntrospector { token ->
         throw BadOpaqueTokenException("The token $token is not active.")
     }
+}
+
+@Configuration(proxyBeanMethods = false)
+class ApplicationAuthenticationManagerConfiguration {
+    @Bean
+    fun authenticationManager(): AuthenticationManager = AuthenticationManager {
+        UsernamePasswordAuthenticationToken.authenticated("application", null, emptyList())
+    }
+}
+
+@Configuration(proxyBeanMethods = false)
+class SingleAuthenticationProviderConfiguration {
+    @Bean
+    fun authenticationProvider(): AuthenticationProvider = testAuthenticationProvider()
+}
+
+@Configuration(proxyBeanMethods = false)
+class MultipleAuthenticationProvidersConfiguration {
+    @Bean
+    fun firstAuthenticationProvider(): AuthenticationProvider = testAuthenticationProvider()
+
+    @Bean
+    fun secondAuthenticationProvider(): AuthenticationProvider = testAuthenticationProvider()
+}
+
+private fun testAuthenticationProvider(): AuthenticationProvider = object : AuthenticationProvider {
+    override fun authenticate(authentication: Authentication): Authentication? {
+        if (authentication.principal != "provider" || authentication.credentials != "password") {
+            throw BadCredentialsException("The credentials were not accepted.")
+        }
+        return UsernamePasswordAuthenticationToken.authenticated("provider", null, emptyList())
+    }
+
+    override fun supports(authentication: Class<*>): Boolean =
+        UsernamePasswordAuthenticationToken::class.java.isAssignableFrom(authentication)
 }
 
 private fun Throwable.causes(): Sequence<Throwable> = generateSequence(this) { it.cause }

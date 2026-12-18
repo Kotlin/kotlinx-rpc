@@ -23,7 +23,6 @@ import org.springframework.core.Ordered
 import org.springframework.security.access.AccessDeniedException
 import org.springframework.security.authentication.AnonymousAuthenticationToken
 import org.springframework.security.authentication.AuthenticationManager
-import org.springframework.security.authentication.BadCredentialsException
 import org.springframework.security.authorization.AuthorizationResult
 import org.springframework.security.core.Authentication
 import org.springframework.security.core.AuthenticationException
@@ -45,7 +44,7 @@ import java.util.function.Supplier
  *    authenticated.
  * 3. It runs the later interceptors and the service function with the `SecurityContext` of the caller.
  *    `SecurityContextHolder` returns this context on every thread of the call coroutine. When
- *    `kotlinx-coroutines-reactor` is on the classpath, `ReactiveSecurityContextHolder` returns it too.
+ *    `kotlinx-coroutines-reactor` and `reactor-core` are on the classpath, `ReactiveSecurityContextHolder` returns it too.
  *
  * A call without credentials uses an anonymous authentication named `anonymousUser` with the authority
  * `ROLE_ANONYMOUS`. This authentication isn't `null`. Check its type or authority to identify an anonymous caller.
@@ -72,11 +71,9 @@ public class GrpcServerSecurityInterceptor(
     private val security: GrpcServerSecurityDsl = GrpcServerSecurityDsl().apply(configure)
 
     init {
-        if (security.extractors.isEmpty()) {
-            throw GrpcServerConfigurationException(
-                "The gRPC server security doesn't read credentials. " +
-                    "Call httpBasic(), bearerToken(), or authenticationExtractor() in the security configuration."
-            )
+        requireConfiguration(security.extractors.isNotEmpty()) {
+            "The gRPC server security doesn't read credentials. " +
+                "Call httpBasic(), bearerToken(), or authenticationExtractor() in the security configuration."
         }
     }
 
@@ -138,31 +135,23 @@ public class GrpcServerSecurityInterceptor(
             }
         }
         if (extracted == null) {
-            if (authorization != null) {
-                throw BadCredentialsException("The authorization scheme is not supported.")
-            }
+            requireCredentials(authorization == null) { "The authorization scheme is not supported." }
             return anonymousAuthentication()
         }
         return authenticationManager.authenticate(extracted).also {
-            if (!it.isAuthenticated) {
-                throw BadCredentialsException("The credentials were not accepted.")
-            }
+            requireCredentials(it.isAuthenticated) { "The credentials were not accepted." }
         }
     }
 
     private fun authorize(call: GrpcSecuredCall, authentication: Authentication): Unit {
         if (!security.hasAuthorizationRules) {
-            if (authentication is AnonymousAuthenticationToken) {
-                throw BadCredentialsException("Authentication is required.")
-            }
+            requireCredentials(authentication !is AnonymousAuthenticationToken) { "Authentication is required." }
             return
         }
 
         val rule = security.rules.firstOrNull { it.matches(call) }
         val result: AuthorizationResult? = rule?.authorizationManager?.authorize(Supplier { authentication }, call)
-        if (result?.isGranted != true) {
-            throw AccessDeniedException("Access is denied.")
-        }
+        requireAccess(result?.isGranted == true) { "Access is denied." }
     }
 
     private fun anonymousAuthentication(): Authentication = AnonymousAuthenticationToken(
