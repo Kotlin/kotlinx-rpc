@@ -8,7 +8,7 @@ import kotlinx.io.Sink
 import kotlinx.io.Source
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyMutableCollection
-import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
+import kotlinx.protobuf.internal.InternalForSubclassingProtobufApi
 
 /**
  * Encodes and decodes one generated protobuf message type.
@@ -16,7 +16,7 @@ import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
  *
  * @param T The generated protobuf message type.
  */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
 public interface ProtoCodec<T : Any> {
     /** Returns the exact size in bytes of the encoded [value]. */
     public fun encodedSize(value: T): Int

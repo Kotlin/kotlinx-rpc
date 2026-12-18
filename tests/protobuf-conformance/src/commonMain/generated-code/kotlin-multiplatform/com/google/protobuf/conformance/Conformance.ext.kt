@@ -1,4 +1,4 @@
-@file:OptIn(InternalRpcApi::class)
+@file:OptIn(InternalProtobufApi::class)
 @file:Suppress("unused")
 
 package com.google.protobuf.conformance
@@ -6,8 +6,8 @@ package com.google.protobuf.conformance
 import kotlinx.io.bytestring.ByteString
 import kotlinx.protobuf.ProtoCodec
 import kotlinx.protobuf.internal.GeneratedProtoDeclaration
-import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
-import kotlinx.rpc.internal.utils.InternalRpcApi
+import kotlinx.protobuf.internal.InternalForSubclassingProtobufApi
+import kotlinx.protobuf.internal.InternalProtobufApi
 
 /**
  * Returns the codec that encodes and decodes `TestStatus` messages.
@@ -240,7 +240,7 @@ fun JspbEncodingConfig.copy(body: JspbEncodingConfig.Builder.() -> Unit = {}): J
  * Interface providing field-presence information for [ConformanceRequest] messages.
  * Retrieve it via the [ConformanceRequest.presence] extension property.
  */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
 interface ConformanceRequestPresence {
     val hasProtobufPayload: Boolean
 
@@ -257,7 +257,7 @@ interface ConformanceRequestPresence {
  * Interface providing field-presence information for [ConformanceResponse] messages.
  * Retrieve it via the [ConformanceResponse.presence] extension property.
  */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
 interface ConformanceResponsePresence {
     val hasParseError: Boolean
 

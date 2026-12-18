@@ -1,4 +1,4 @@
-@file:OptIn(InternalRpcApi::class)
+@file:OptIn(InternalProtobufApi::class)
 @file:Suppress("ClassName")
 
 package com.google.protobuf_test_messages.edition2023
@@ -6,7 +6,7 @@ package com.google.protobuf_test_messages.edition2023
 import kotlinx.io.bytestring.ByteString
 import kotlinx.protobuf.internal.GeneratedProtoEnum
 import kotlinx.protobuf.internal.GeneratedProtoMessage
-import kotlinx.rpc.internal.utils.InternalRpcApi
+import kotlinx.protobuf.internal.InternalProtobufApi
 
 @GeneratedProtoMessage
 interface ComplexMessage {

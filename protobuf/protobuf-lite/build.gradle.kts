@@ -7,6 +7,7 @@
 import kotlinx.rpc.internal.InternalRpcApi
 import kotlinx.rpc.internal.configureLocalProtocGenDevelopmentDependency
 import kotlinx.rpc.protoc.protoImport
+import util.optInForInternalProtobufApi
 
 plugins {
     alias(libs.plugins.conventions.kmp)
@@ -19,10 +20,10 @@ kotlin {
     }
 
     sourceSets {
+        all { optInForInternalProtobufApi() }
+
         commonMain {
             dependencies {
-                api(projects.utils)
-
                 api(libs.kotlinx.io.core)
 
                 implementation(libs.kotlin.reflect)

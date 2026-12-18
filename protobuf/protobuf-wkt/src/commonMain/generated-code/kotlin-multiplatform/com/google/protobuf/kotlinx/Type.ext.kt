@@ -1,11 +1,11 @@
-@file:OptIn(InternalRpcApi::class)
+@file:OptIn(InternalProtobufApi::class)
 @file:Suppress("unused")
 
 package com.google.protobuf.kotlinx
 
 import kotlinx.protobuf.ProtoCodec
-import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
-import kotlinx.rpc.internal.utils.InternalRpcApi
+import kotlinx.protobuf.internal.InternalForSubclassingProtobufApi
+import kotlinx.protobuf.internal.InternalProtobufApi
 
 /**
  * Returns the codec that encodes and decodes `Type` messages.
@@ -126,7 +126,7 @@ public val Option.valueOrNull: Any? get() = if (this.presence.hasValue) this.val
  * Interface providing field-presence information for [Type] messages.
  * Retrieve it via the [Type.presence] extension property.
  */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
 public interface TypePresence {
     public val hasSourceContext: Boolean
 }
@@ -135,7 +135,7 @@ public interface TypePresence {
  * Interface providing field-presence information for [Enum] messages.
  * Retrieve it via the [Enum.presence] extension property.
  */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
 public interface EnumPresence {
     public val hasSourceContext: Boolean
 }
@@ -144,7 +144,7 @@ public interface EnumPresence {
  * Interface providing field-presence information for [Option] messages.
  * Retrieve it via the [Option.presence] extension property.
  */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
 public interface OptionPresence {
     public val hasValue: Boolean
 }

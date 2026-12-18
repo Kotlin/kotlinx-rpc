@@ -4,13 +4,12 @@
 
 package kotlinx.protobuf.internal
 
-import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlin.countOneBits
 
 /**
  * A fixed-sized vector of bits, allowing one to set/clear/read bits from it by a bit index.
  */
-@InternalRpcApi
+@InternalProtobufApi
 public class BitSet(public val size: Int) {
     private val data: LongArray = LongArray((size + 63) ushr 6)
 

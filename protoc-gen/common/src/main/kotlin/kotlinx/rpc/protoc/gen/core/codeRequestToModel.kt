@@ -105,9 +105,9 @@ private fun initNameTable(nameTable: FqNameTable) {
         FqName.RpcClasses.DoubleArrayList,
         FqName.RpcClasses.BooleanArrayList,
 
-        FqName.Annotations.ExperimentalRpcApi,
         FqName.Annotations.InternalRpcApi,
-        FqName.Annotations.InternalForSubclassingRpcApi,
+        FqName.Annotations.InternalProtobufApi,
+        FqName.Annotations.InternalForSubclassingProtobufApi,
         FqName.Annotations.Grpc,
         FqName.Annotations.GrpcMethod,
         FqName.Annotations.GeneratedProtoMessage,

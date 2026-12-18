@@ -5,10 +5,9 @@
 package kotlinx.protobuf.internal
 
 import kotlinx.io.bytestring.ByteString
-import kotlinx.rpc.internal.utils.InternalRpcApi
 
 /** Computes protobuf field sizes in bytes. */
-@InternalRpcApi
+@InternalProtobufApi
 public object WireSize {
     public fun tag(tag: WireTag): Int = Varint.sizeOf(UInt32(tag.raw))
 

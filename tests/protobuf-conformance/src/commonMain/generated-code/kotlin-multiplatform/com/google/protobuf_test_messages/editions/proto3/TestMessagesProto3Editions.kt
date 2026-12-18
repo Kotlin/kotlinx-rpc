@@ -1,4 +1,4 @@
-@file:OptIn(InternalRpcApi::class)
+@file:OptIn(InternalProtobufApi::class)
 @file:Suppress("ClassName")
 
 package com.google.protobuf_test_messages.editions.proto3
@@ -23,7 +23,7 @@ import com.google.protobuf.kotlinx.Value
 import kotlinx.io.bytestring.ByteString
 import kotlinx.protobuf.internal.GeneratedProtoEnum
 import kotlinx.protobuf.internal.GeneratedProtoMessage
-import kotlinx.rpc.internal.utils.InternalRpcApi
+import kotlinx.protobuf.internal.InternalProtobufApi
 
 /**
  * This proto includes every type of field in both singular and repeated

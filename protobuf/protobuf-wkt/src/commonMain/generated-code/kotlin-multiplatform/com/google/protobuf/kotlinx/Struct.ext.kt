@@ -1,12 +1,12 @@
-@file:OptIn(InternalRpcApi::class)
+@file:OptIn(InternalProtobufApi::class)
 @file:Suppress("unused")
 
 package com.google.protobuf.kotlinx
 
 import kotlinx.protobuf.ProtoCodec
 import kotlinx.protobuf.internal.GeneratedProtoDeclaration
-import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
-import kotlinx.rpc.internal.utils.InternalRpcApi
+import kotlinx.protobuf.internal.InternalForSubclassingProtobufApi
+import kotlinx.protobuf.internal.InternalProtobufApi
 
 /**
  * Returns the codec that encodes and decodes `Struct` messages.
@@ -127,7 +127,7 @@ public fun ListValue.copy(body: ListValue.Builder.() -> Unit = {}): ListValue {
  * Interface providing field-presence information for [Value] messages.
  * Retrieve it via the [Value.presence] extension property.
  */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
 public interface ValuePresence {
     public val hasNullValue: Boolean
 

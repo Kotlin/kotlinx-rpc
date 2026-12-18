@@ -50,7 +50,7 @@ class CodeGeneratorTest {
 
         table.register(superName)
         table.register(myClassName)
-        table.register(FqName.Annotations.ExperimentalRpcApi)
+        table.register(FqName.Annotations.InternalProtobufApi)
 
         val (imports, generated) = generate {
             clazz(
@@ -58,7 +58,7 @@ class CodeGeneratorTest {
                 superTypes = listOf("%T".scoped(superName)),
                 constructorArgs = listOf("val arg: %T".scoped(FqName.Implicits.String)),
                 annotations = listOf(
-                    "@%T(%T::class)".scoped(FqName.Implicits.OptIn, FqName.Annotations.ExperimentalRpcApi),
+                    "@%T(%T::class)".scoped(FqName.Implicits.OptIn, FqName.Annotations.InternalProtobufApi),
                 ),
             ) {
                 this.property(
@@ -70,7 +70,7 @@ class CodeGeneratorTest {
 
         assertEquals(
             """
-            @OptIn(ExperimentalRpcApi::class)
+            @OptIn(InternalProtobufApi::class)
             class MyClass(val arg: String): Super {
                 val myProperty: MyClass
             }
@@ -79,7 +79,7 @@ class CodeGeneratorTest {
 
         assertEquals(
             expected = setOf(
-                "kotlinx.rpc.internal.utils.ExperimentalRpcApi",
+                "kotlinx.protobuf.internal.InternalProtobufApi",
                 "com.other.Super",
             ),
             actual = imports,

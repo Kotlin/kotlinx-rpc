@@ -4,16 +4,14 @@
 
 package kotlinx.protobuf.internal
 
-import kotlinx.rpc.internal.utils.InternalRpcApi
-
-@InternalRpcApi
+@InternalProtobufApi
 public interface ProtoChunkSource {
     public val chunkSourceName: String
     public val remaining: Int
     public fun readTo(bytes: ByteArray, startIndex: Int, endIndex: Int)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public interface ProtoChunkSink {
     public val chunkSinkName: String
     public val remaining: Int

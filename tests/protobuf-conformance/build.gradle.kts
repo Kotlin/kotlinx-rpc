@@ -12,6 +12,7 @@ import kotlinx.rpc.protoc.proto
 import kotlinx.rpc.protoc.protoTasks
 import org.jetbrains.kotlin.gradle.dsl.ExplicitApiMode
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
+import util.optInForInternalProtobufApi
 import util.other.localProperties
 import util.tasks.CONFORMANCE_PB
 import util.tasks.GenerateConformanceFileDescriptorSet
@@ -36,6 +37,8 @@ kotlin {
     }
 
     sourceSets {
+        all { optInForInternalProtobufApi() }
+
         commonMain {
             dependencies {
                 implementation(libs.coroutines.core)

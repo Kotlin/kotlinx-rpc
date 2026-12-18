@@ -10,9 +10,15 @@ import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.the
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
+import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
 
 fun Project.kmp(block: KotlinMultiplatformExtension.() -> Unit) {
     configure(block)
+}
+
+fun KotlinSourceSet.optInForInternalProtobufApi() {
+    languageSettings.optIn("kotlinx.protobuf.internal.InternalProtobufApi")
+    languageSettings.optIn("kotlinx.protobuf.internal.InternalForSubclassingProtobufApi")
 }
 
 const val KOTLIN_MULTIPLATFORM_PLUGIN_ID = "org.jetbrains.kotlin.multiplatform"

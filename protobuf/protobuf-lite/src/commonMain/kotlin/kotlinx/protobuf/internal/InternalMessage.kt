@@ -5,12 +5,11 @@
 package kotlinx.protobuf.internal
 
 import kotlinx.io.Buffer
-import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
 import kotlin.reflect.cast
 
-@InternalRpcApi
+@InternalProtobufApi
 public abstract class InternalMessage(
     fieldsWithPresence: Int
 ) {
@@ -88,7 +87,7 @@ public abstract class InternalMessage(
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public class MsgFieldDelegate<T>(
     private val presenceIdx: Int? = null,
     private val defaultProvider: (() -> T)? = null
@@ -163,13 +162,13 @@ public class MsgFieldDelegate<T>(
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public class ExtensionValue(
     public val value: Any,
     public val descriptor: InternalExtensionDescriptor<*, *>
 )
 
-@InternalRpcApi
+@InternalProtobufApi
 public interface InternalPresenceObject {
     public val _message: InternalMessage
 

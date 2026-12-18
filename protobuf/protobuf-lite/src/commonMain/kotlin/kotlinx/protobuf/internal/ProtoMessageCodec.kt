@@ -11,9 +11,8 @@ import kotlinx.protobuf.ProtoCodec
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtobufDecodingException
 import kotlinx.protobuf.ProtobufEncodingException
-import kotlinx.rpc.internal.utils.InternalRpcApi
 
-@InternalRpcApi
+@InternalProtobufApi
 public abstract class ProtoMessageCodec<T : Any, I : InternalMessage> : ProtoCodec<T> {
     protected abstract fun asInternal(value: T): I
 

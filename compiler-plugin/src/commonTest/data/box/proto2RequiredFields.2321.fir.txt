@@ -1,5 +1,5 @@
 FILE: proto2RequiredFields.kt
-    @FILE:R|kotlin/OptIn|(markerClass = vararg(<getClass>(Q|kotlinx/rpc/internal/utils/InternalRpcApi|), <getClass>(Q|kotlinx/rpc/internal/utils/ExperimentalRpcApi|)))
+    @FILE:R|kotlin/OptIn|(markerClass = vararg(<getClass>(Q|kotlinx/protobuf/internal/InternalProtobufApi|)))
     package test.proto2_required_fields
 
     @R|kotlinx/protobuf/internal/GeneratedProtoMessage|() public abstract interface RequiredMessage : R|kotlin/Any| {
@@ -50,7 +50,7 @@ FILE: proto2RequiredFields.kt
                 Unit
             }
 
-        @R|kotlinx/rpc/internal/utils/InternalRpcApi|() public final fun checkRequiredFields(): R|kotlin/Unit| {
+        @R|kotlinx/protobuf/internal/InternalProtobufApi|() public final fun checkRequiredFields(): R|kotlin/Unit| {
             when () {
                 this@R|test/proto2_required_fields/RequiredMessageInternal|.R|test/proto2_required_fields/RequiredMessageInternal.presenceMask|.R|kotlin/BooleanArray.get|(Int(0)).R|kotlin/Boolean.not|() ->  {
                     throw Q|kotlinx/protobuf/ProtobufException|.R|kotlinx/protobuf/ProtobufException.Companion.missingRequiredField|(String(RequiredMessage), String(number))

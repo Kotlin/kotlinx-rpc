@@ -2,6 +2,7 @@
  * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 import util.grpc.withGrpcClientTestServer
+import util.optInForInternalProtobufApi
 
 plugins {
     alias(libs.plugins.conventions.kmp)
@@ -63,6 +64,7 @@ kotlin {
         }
 
         jvmTest {
+            optInForInternalProtobufApi()
             dependencies {
                 implementation(projects.grpc.grpcServer)
                 implementation(libs.grpc.core)

@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalRpcApi::class, InternalRpcApi::class)
+@file:OptIn(InternalProtobufApi::class, InternalForSubclassingProtobufApi::class)
 @file:Suppress("PropertyName", "CanBeVal", "ConstPropertyName", "LocalVariableName", "DuplicatedCode")
 
 package com.google.protobuf_test_messages.proto2
@@ -16,8 +16,10 @@ import kotlinx.protobuf.internal.FloatArrayList
 import kotlinx.protobuf.internal.GeneratedProtoOneOfs
 import kotlinx.protobuf.internal.IntArrayList
 import kotlinx.protobuf.internal.InternalExtensionDescriptor
+import kotlinx.protobuf.internal.InternalForSubclassingProtobufApi
 import kotlinx.protobuf.internal.InternalMessage
 import kotlinx.protobuf.internal.InternalPresenceObject
+import kotlinx.protobuf.internal.InternalProtobufApi
 import kotlinx.protobuf.internal.LongArrayList
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
@@ -31,13 +33,10 @@ import kotlinx.protobuf.internal.WireTag
 import kotlinx.protobuf.internal.WireType
 import kotlinx.protobuf.internal.mapToIntArrayList
 import kotlinx.protobuf.internal.protoToString
-import kotlinx.rpc.internal.utils.ExperimentalRpcApi
-import kotlinx.rpc.internal.utils.InternalRpcApi
 
-@InternalRpcApi
+@InternalProtobufApi
 @GeneratedProtoOneOfs(names = ["oneofField"])
 class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fieldsWithPresence = 67) {
-    @InternalRpcApi
     internal object PresenceIndices {
         const val optionalInt32: Int = 0
         const val optionalInt64: Int = 1
@@ -112,16 +111,13 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         val defaultBytes: ByteString = ByteString(0x6A, 0x6F, 0x73, 0x68, 0x75, 0x61)
     }
 
-    @InternalRpcApi
     override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     override val _unknownFields: Buffer = Buffer()
 
     private var _oneofFieldRef: Any? = null
     private var _oneofFieldNum: Long = 0L
 
-    @InternalRpcApi
     val _oneofFieldCase: TestAllTypesProto2OneofFieldCase get() = when {
         presenceMask[PresenceIndices.oneofUint32] -> TestAllTypesProto2OneofFieldCase.ONEOF_UINT32
         presenceMask[PresenceIndices.oneofNestedMessage] -> TestAllTypesProto2OneofFieldCase.ONEOF_NESTED_MESSAGE
@@ -828,7 +824,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
 
     private val _owner: TestAllTypesProto2Internal = this
 
-    @InternalRpcApi
     val _presence: TestAllTypesProto2Presence = object : TestAllTypesProto2Presence, InternalPresenceObject {
         override val _message: TestAllTypesProto2Internal get() = _owner
 
@@ -1730,7 +1725,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         return copyInternal { }
     }
 
-    @InternalRpcApi
     fun copyInternal(body: TestAllTypesProto2Internal.() -> Unit): TestAllTypesProto2Internal {
         val copy = TestAllTypesProto2Internal()
         if (presenceMask[PresenceIndices.optionalInt32]) {
@@ -2077,18 +2071,15 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class NestedMessageInternal: TestAllTypesProto2.NestedMessage.Builder, InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val a: Int = 0
             const val corecursive: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __aDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.a) { 0 }
@@ -2106,7 +2097,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
 
         private val _owner: NestedMessageInternal = this
 
-        @InternalRpcApi
         val _presence: TestAllTypesProto2Presence.NestedMessage = object : TestAllTypesProto2Presence.NestedMessage, InternalPresenceObject {
             override val _message: NestedMessageInternal get() = _owner
 
@@ -2159,7 +2149,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return copyInternal { }
         }
 
-        @InternalRpcApi
         fun copyInternal(body: NestedMessageInternal.() -> Unit): NestedMessageInternal {
             val copy = NestedMessageInternal()
             if (presenceMask[PresenceIndices.a]) {
@@ -2175,7 +2164,7 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return copy
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object CODEC: ProtoMessageCodec<TestAllTypesProto2.NestedMessage, NestedMessageInternal>() {
             override fun asInternal(
                 value: TestAllTypesProto2.NestedMessage,
@@ -2204,31 +2193,28 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2.NestedMessage> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllTypesProto2.NestedMessage"
 
             override val codec: ProtoMessageCodec<TestAllTypesProto2.NestedMessage, *> get() = CODEC
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object {
             val DEFAULT: TestAllTypesProto2.NestedMessage by lazy { NestedMessageInternal() }
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapInt32Int32EntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.key) { 0 }
@@ -2280,22 +2266,19 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapInt64Int64EntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<Long> = MsgFieldDelegate(PresenceIndices.key) { 0L }
@@ -2347,22 +2330,19 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapUint32Uint32EntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<UInt> = MsgFieldDelegate(PresenceIndices.key) { 0u }
@@ -2414,22 +2394,19 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapUint64Uint64EntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<ULong> = MsgFieldDelegate(PresenceIndices.key) { 0uL }
@@ -2481,22 +2458,19 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapSint32Sint32EntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.key) { 0 }
@@ -2548,22 +2522,19 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapSint64Sint64EntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<Long> = MsgFieldDelegate(PresenceIndices.key) { 0L }
@@ -2615,22 +2586,19 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapFixed32Fixed32EntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<UInt> = MsgFieldDelegate(PresenceIndices.key) { 0u }
@@ -2682,22 +2650,19 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapFixed64Fixed64EntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<ULong> = MsgFieldDelegate(PresenceIndices.key) { 0uL }
@@ -2749,22 +2714,19 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapSfixed32Sfixed32EntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.key) { 0 }
@@ -2816,22 +2778,19 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapSfixed64Sfixed64EntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<Long> = MsgFieldDelegate(PresenceIndices.key) { 0L }
@@ -2883,22 +2842,19 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapInt32BoolEntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.key) { 0 }
@@ -2950,22 +2906,19 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapInt32FloatEntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.key) { 0 }
@@ -3017,22 +2970,19 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapInt32DoubleEntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.key) { 0 }
@@ -3084,22 +3034,19 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapInt32NestedMessageEntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.key) { 0 }
@@ -3151,22 +3098,19 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapBoolBoolEntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<Boolean> = MsgFieldDelegate(PresenceIndices.key) { false }
@@ -3218,22 +3162,19 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapStringStringEntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<String> = MsgFieldDelegate(PresenceIndices.key) { "" }
@@ -3285,22 +3226,19 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapStringBytesEntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<String> = MsgFieldDelegate(PresenceIndices.key) { "" }
@@ -3352,22 +3290,19 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapStringNestedMessageEntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<String> = MsgFieldDelegate(PresenceIndices.key) { "" }
@@ -3419,22 +3354,19 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapStringForeignMessageEntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<String> = MsgFieldDelegate(PresenceIndices.key) { "" }
@@ -3486,22 +3418,19 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapStringNestedEnumEntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<String> = MsgFieldDelegate(PresenceIndices.key) { "" }
@@ -3553,22 +3482,19 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MapStringForeignEnumEntryInternal: InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val key: Int = 0
             const val value: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<String> = MsgFieldDelegate(PresenceIndices.key) { "" }
@@ -3620,22 +3546,19 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class DataInternal: TestAllTypesProto2.Data.Builder, InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val groupInt32: Int = 0
             const val groupUint32: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __groupInt32Delegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.groupInt32) { 0 }
@@ -3653,7 +3576,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
 
         private val _owner: DataInternal = this
 
-        @InternalRpcApi
         val _presence: TestAllTypesProto2Presence.Data = object : TestAllTypesProto2Presence.Data, InternalPresenceObject {
             override val _message: DataInternal get() = _owner
 
@@ -3706,7 +3628,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return copyInternal { }
         }
 
-        @InternalRpcApi
         fun copyInternal(body: DataInternal.() -> Unit): DataInternal {
             val copy = DataInternal()
             if (presenceMask[PresenceIndices.groupInt32]) {
@@ -3722,7 +3643,7 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return copy
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object CODEC: ProtoMessageCodec<TestAllTypesProto2.Data, DataInternal>() {
             override fun asInternal(value: TestAllTypesProto2.Data): DataInternal {
                 return value.asInternal()
@@ -3749,31 +3670,28 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2.Data> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllTypesProto2.Data"
 
             override val codec: ProtoMessageCodec<TestAllTypesProto2.Data, *> get() = CODEC
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object {
             val DEFAULT: TestAllTypesProto2.Data by lazy { DataInternal() }
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MultiWordGroupFieldInternal: TestAllTypesProto2.MultiWordGroupField.Builder, InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val groupInt32: Int = 0
             const val groupUint32: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __groupInt32Delegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.groupInt32) { 0 }
@@ -3791,7 +3709,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
 
         private val _owner: MultiWordGroupFieldInternal = this
 
-        @InternalRpcApi
         val _presence: TestAllTypesProto2Presence.MultiWordGroupField = object : TestAllTypesProto2Presence.MultiWordGroupField, InternalPresenceObject {
             override val _message: MultiWordGroupFieldInternal get() = _owner
 
@@ -3844,7 +3761,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return copyInternal { }
         }
 
-        @InternalRpcApi
         fun copyInternal(
             body: MultiWordGroupFieldInternal.() -> Unit,
         ): MultiWordGroupFieldInternal {
@@ -3862,7 +3778,7 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return copy
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object CODEC: ProtoMessageCodec<TestAllTypesProto2.MultiWordGroupField, MultiWordGroupFieldInternal>() {
             override fun asInternal(
                 value: TestAllTypesProto2.MultiWordGroupField,
@@ -3891,30 +3807,27 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2.MultiWordGroupField> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllTypesProto2.MultiWordGroupField"
 
             override val codec: ProtoMessageCodec<TestAllTypesProto2.MultiWordGroupField, *> get() = CODEC
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object {
             val DEFAULT: TestAllTypesProto2.MultiWordGroupField by lazy { MultiWordGroupFieldInternal() }
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MessageSetCorrectInternal: TestAllTypesProto2.MessageSetCorrect.Builder, InternalMessage(fieldsWithPresence = 0) {
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         private val _owner: MessageSetCorrectInternal = this
 
-        @InternalRpcApi
         val _presence: TestAllTypesProto2Presence.MessageSetCorrect = object : TestAllTypesProto2Presence.MessageSetCorrect, InternalPresenceObject {
             override val _message: MessageSetCorrectInternal get() = _owner
         }
@@ -3950,7 +3863,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return copyInternal { }
         }
 
-        @InternalRpcApi
         fun copyInternal(body: MessageSetCorrectInternal.() -> Unit): MessageSetCorrectInternal {
             val copy = MessageSetCorrectInternal()
             copy.copyExtensionsFrom(this)
@@ -3959,7 +3871,7 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return copy
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object CODEC: ProtoMessageCodec<TestAllTypesProto2.MessageSetCorrect, MessageSetCorrectInternal>() {
             override fun asInternal(
                 value: TestAllTypesProto2.MessageSetCorrect,
@@ -3988,30 +3900,27 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2.MessageSetCorrect> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllTypesProto2.MessageSetCorrect"
 
             override val codec: ProtoMessageCodec<TestAllTypesProto2.MessageSetCorrect, *> get() = CODEC
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object {
             val DEFAULT: TestAllTypesProto2.MessageSetCorrect by lazy { MessageSetCorrectInternal() }
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MessageSetCorrectExtension1Internal: TestAllTypesProto2.MessageSetCorrectExtension1.Builder, InternalMessage(fieldsWithPresence = 1) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val str: Int = 0
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __strDelegate: MsgFieldDelegate<String> = MsgFieldDelegate(PresenceIndices.str) { "" }
@@ -4023,7 +3932,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
 
         private val _owner: MessageSetCorrectExtension1Internal = this
 
-        @InternalRpcApi
         val _presence: TestAllTypesProto2Presence.MessageSetCorrectExtension1 = object : TestAllTypesProto2Presence.MessageSetCorrectExtension1, InternalPresenceObject {
             override val _message: MessageSetCorrectExtension1Internal get() = _owner
 
@@ -4066,7 +3974,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return copyInternal { }
         }
 
-        @InternalRpcApi
         fun copyInternal(
             body: MessageSetCorrectExtension1Internal.() -> Unit,
         ): MessageSetCorrectExtension1Internal {
@@ -4080,7 +3987,7 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return copy
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object CODEC: ProtoMessageCodec<TestAllTypesProto2.MessageSetCorrectExtension1, MessageSetCorrectExtension1Internal>() {
             override fun asInternal(
                 value: TestAllTypesProto2.MessageSetCorrectExtension1,
@@ -4109,31 +4016,28 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2.MessageSetCorrectExtension1> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllTypesProto2.MessageSetCorrectExtension1"
 
             override val codec: ProtoMessageCodec<TestAllTypesProto2.MessageSetCorrectExtension1, *> get() = CODEC
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object {
             val DEFAULT: TestAllTypesProto2.MessageSetCorrectExtension1 by lazy { MessageSetCorrectExtension1Internal() }
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MessageSetCorrectExtension2Internal: TestAllTypesProto2.MessageSetCorrectExtension2.Builder, InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val i: Int = 0
             const val subMsg: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __iDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.i) { 0 }
@@ -4151,7 +4055,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
 
         private val _owner: MessageSetCorrectExtension2Internal = this
 
-        @InternalRpcApi
         val _presence: TestAllTypesProto2Presence.MessageSetCorrectExtension2 = object : TestAllTypesProto2Presence.MessageSetCorrectExtension2, InternalPresenceObject {
             override val _message: MessageSetCorrectExtension2Internal get() = _owner
 
@@ -4204,7 +4107,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return copyInternal { }
         }
 
-        @InternalRpcApi
         fun copyInternal(
             body: MessageSetCorrectExtension2Internal.() -> Unit,
         ): MessageSetCorrectExtension2Internal {
@@ -4222,7 +4124,7 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return copy
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object CODEC: ProtoMessageCodec<TestAllTypesProto2.MessageSetCorrectExtension2, MessageSetCorrectExtension2Internal>() {
             override fun asInternal(
                 value: TestAllTypesProto2.MessageSetCorrectExtension2,
@@ -4251,37 +4153,33 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2.MessageSetCorrectExtension2> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllTypesProto2.MessageSetCorrectExtension2"
 
             override val codec: ProtoMessageCodec<TestAllTypesProto2.MessageSetCorrectExtension2, *> get() = CODEC
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object {
             val DEFAULT: TestAllTypesProto2.MessageSetCorrectExtension2 by lazy { MessageSetCorrectExtension2Internal() }
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     @GeneratedProtoOneOfs(names = ["oneofField"])
     class ExtensionWithOneofInternal: TestAllTypesProto2.ExtensionWithOneof.Builder, InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val a: Int = 0
             const val b: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         private var _oneofFieldNum: Int = 0
 
-        @InternalRpcApi
         val _oneofFieldCase: TestAllTypesProto2ExtensionWithOneofOneofFieldCase get() = when {
             presenceMask[PresenceIndices.a] -> TestAllTypesProto2ExtensionWithOneofOneofFieldCase.A
             presenceMask[PresenceIndices.b] -> TestAllTypesProto2ExtensionWithOneofOneofFieldCase.B
@@ -4311,7 +4209,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
 
         private val _owner: ExtensionWithOneofInternal = this
 
-        @InternalRpcApi
         val _presence: TestAllTypesProto2Presence.ExtensionWithOneof = object : TestAllTypesProto2Presence.ExtensionWithOneof, InternalPresenceObject {
             override val _message: ExtensionWithOneofInternal get() = _owner
 
@@ -4364,7 +4261,6 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return copyInternal { }
         }
 
-        @InternalRpcApi
         fun copyInternal(body: ExtensionWithOneofInternal.() -> Unit): ExtensionWithOneofInternal {
             val copy = ExtensionWithOneofInternal()
             if (presenceMask[PresenceIndices.a]) {
@@ -4380,7 +4276,7 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             return copy
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object CODEC: ProtoMessageCodec<TestAllTypesProto2.ExtensionWithOneof, ExtensionWithOneofInternal>() {
             override fun asInternal(
                 value: TestAllTypesProto2.ExtensionWithOneof,
@@ -4409,20 +4305,20 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2.ExtensionWithOneof> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllTypesProto2.ExtensionWithOneof"
 
             override val codec: ProtoMessageCodec<TestAllTypesProto2.ExtensionWithOneof, *> get() = CODEC
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object {
             val DEFAULT: TestAllTypesProto2.ExtensionWithOneof by lazy { ExtensionWithOneofInternal() }
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object CODEC: ProtoMessageCodec<TestAllTypesProto2, TestAllTypesProto2Internal>() {
         override fun asInternal(value: TestAllTypesProto2): TestAllTypesProto2Internal {
             return value.asInternal()
@@ -4449,30 +4345,27 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2> {
         override val fullName: String = "protobuf_test_messages.proto2.TestAllTypesProto2"
 
         override val codec: ProtoMessageCodec<TestAllTypesProto2, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     companion object {
         val DEFAULT: TestAllTypesProto2 by lazy { TestAllTypesProto2Internal() }
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 class ForeignMessageProto2Internal: ForeignMessageProto2.Builder, InternalMessage(fieldsWithPresence = 1) {
-    @InternalRpcApi
     internal object PresenceIndices {
         const val c: Int = 0
     }
 
-    @InternalRpcApi
     override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     override val _unknownFields: Buffer = Buffer()
 
     internal val __cDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.c) { 0 }
@@ -4484,7 +4377,6 @@ class ForeignMessageProto2Internal: ForeignMessageProto2.Builder, InternalMessag
 
     private val _owner: ForeignMessageProto2Internal = this
 
-    @InternalRpcApi
     val _presence: ForeignMessageProto2Presence = object : ForeignMessageProto2Presence, InternalPresenceObject {
         override val _message: ForeignMessageProto2Internal get() = _owner
 
@@ -4527,7 +4419,6 @@ class ForeignMessageProto2Internal: ForeignMessageProto2.Builder, InternalMessag
         return copyInternal { }
     }
 
-    @InternalRpcApi
     fun copyInternal(body: ForeignMessageProto2Internal.() -> Unit): ForeignMessageProto2Internal {
         val copy = ForeignMessageProto2Internal()
         if (presenceMask[PresenceIndices.c]) {
@@ -4539,7 +4430,7 @@ class ForeignMessageProto2Internal: ForeignMessageProto2.Builder, InternalMessag
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object CODEC: ProtoMessageCodec<ForeignMessageProto2, ForeignMessageProto2Internal>() {
         override fun asInternal(value: ForeignMessageProto2): ForeignMessageProto2Internal {
             return value.asInternal()
@@ -4566,31 +4457,28 @@ class ForeignMessageProto2Internal: ForeignMessageProto2.Builder, InternalMessag
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object DESCRIPTOR: ProtoDescriptor<ForeignMessageProto2> {
         override val fullName: String = "protobuf_test_messages.proto2.ForeignMessageProto2"
 
         override val codec: ProtoMessageCodec<ForeignMessageProto2, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     companion object {
         val DEFAULT: ForeignMessageProto2 by lazy { ForeignMessageProto2Internal() }
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 class GroupFieldInternal: GroupField.Builder, InternalMessage(fieldsWithPresence = 2) {
-    @InternalRpcApi
     internal object PresenceIndices {
         const val groupInt32: Int = 0
         const val groupUint32: Int = 1
     }
 
-    @InternalRpcApi
     override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     override val _unknownFields: Buffer = Buffer()
 
     internal val __groupInt32Delegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.groupInt32) { 0 }
@@ -4608,7 +4496,6 @@ class GroupFieldInternal: GroupField.Builder, InternalMessage(fieldsWithPresence
 
     private val _owner: GroupFieldInternal = this
 
-    @InternalRpcApi
     val _presence: GroupFieldPresence = object : GroupFieldPresence, InternalPresenceObject {
         override val _message: GroupFieldInternal get() = _owner
 
@@ -4661,7 +4548,6 @@ class GroupFieldInternal: GroupField.Builder, InternalMessage(fieldsWithPresence
         return copyInternal { }
     }
 
-    @InternalRpcApi
     fun copyInternal(body: GroupFieldInternal.() -> Unit): GroupFieldInternal {
         val copy = GroupFieldInternal()
         if (presenceMask[PresenceIndices.groupInt32]) {
@@ -4677,7 +4563,7 @@ class GroupFieldInternal: GroupField.Builder, InternalMessage(fieldsWithPresence
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object CODEC: ProtoMessageCodec<GroupField, GroupFieldInternal>() {
         override fun asInternal(value: GroupField): GroupFieldInternal {
             return value.asInternal()
@@ -4704,22 +4590,21 @@ class GroupFieldInternal: GroupField.Builder, InternalMessage(fieldsWithPresence
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object DESCRIPTOR: ProtoDescriptor<GroupField> {
         override val fullName: String = "protobuf_test_messages.proto2.GroupField"
 
         override val codec: ProtoMessageCodec<GroupField, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     companion object {
         val DEFAULT: GroupField by lazy { GroupFieldInternal() }
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 class UnknownToTestAllTypesInternal: UnknownToTestAllTypes.Builder, InternalMessage(fieldsWithPresence = 5) {
-    @InternalRpcApi
     internal object PresenceIndices {
         const val optionalInt32: Int = 0
         const val optionalString: Int = 1
@@ -4728,10 +4613,8 @@ class UnknownToTestAllTypesInternal: UnknownToTestAllTypes.Builder, InternalMess
         const val optionalBool: Int = 4
     }
 
-    @InternalRpcApi
     override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     override val _unknownFields: Buffer = Buffer()
 
     internal val __optionalInt32Delegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.optionalInt32) { 0 }
@@ -4771,7 +4654,6 @@ class UnknownToTestAllTypesInternal: UnknownToTestAllTypes.Builder, InternalMess
 
     private val _owner: UnknownToTestAllTypesInternal = this
 
-    @InternalRpcApi
     val _presence: UnknownToTestAllTypesPresence = object : UnknownToTestAllTypesPresence, InternalPresenceObject {
         override val _message: UnknownToTestAllTypesInternal get() = _owner
 
@@ -4857,7 +4739,6 @@ class UnknownToTestAllTypesInternal: UnknownToTestAllTypes.Builder, InternalMess
         return copyInternal { }
     }
 
-    @InternalRpcApi
     fun copyInternal(
         body: UnknownToTestAllTypesInternal.() -> Unit,
     ): UnknownToTestAllTypesInternal {
@@ -4888,17 +4769,14 @@ class UnknownToTestAllTypesInternal: UnknownToTestAllTypes.Builder, InternalMess
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class OptionalGroupInternal: UnknownToTestAllTypes.OptionalGroup.Builder, InternalMessage(fieldsWithPresence = 1) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val a: Int = 0
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __aDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.a) { 0 }
@@ -4910,7 +4788,6 @@ class UnknownToTestAllTypesInternal: UnknownToTestAllTypes.Builder, InternalMess
 
         private val _owner: OptionalGroupInternal = this
 
-        @InternalRpcApi
         val _presence: UnknownToTestAllTypesPresence.OptionalGroup = object : UnknownToTestAllTypesPresence.OptionalGroup, InternalPresenceObject {
             override val _message: OptionalGroupInternal get() = _owner
 
@@ -4953,7 +4830,6 @@ class UnknownToTestAllTypesInternal: UnknownToTestAllTypes.Builder, InternalMess
             return copyInternal { }
         }
 
-        @InternalRpcApi
         fun copyInternal(body: OptionalGroupInternal.() -> Unit): OptionalGroupInternal {
             val copy = OptionalGroupInternal()
             if (presenceMask[PresenceIndices.a]) {
@@ -4965,7 +4841,7 @@ class UnknownToTestAllTypesInternal: UnknownToTestAllTypes.Builder, InternalMess
             return copy
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object CODEC: ProtoMessageCodec<UnknownToTestAllTypes.OptionalGroup, OptionalGroupInternal>() {
             override fun asInternal(
                 value: UnknownToTestAllTypes.OptionalGroup,
@@ -4994,20 +4870,20 @@ class UnknownToTestAllTypesInternal: UnknownToTestAllTypes.Builder, InternalMess
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object DESCRIPTOR: ProtoDescriptor<UnknownToTestAllTypes.OptionalGroup> {
             override val fullName: String = "protobuf_test_messages.proto2.UnknownToTestAllTypes.OptionalGroup"
 
             override val codec: ProtoMessageCodec<UnknownToTestAllTypes.OptionalGroup, *> get() = CODEC
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object {
             val DEFAULT: UnknownToTestAllTypes.OptionalGroup by lazy { OptionalGroupInternal() }
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object CODEC: ProtoMessageCodec<UnknownToTestAllTypes, UnknownToTestAllTypesInternal>() {
         override fun asInternal(value: UnknownToTestAllTypes): UnknownToTestAllTypesInternal {
             return value.asInternal()
@@ -5034,25 +4910,23 @@ class UnknownToTestAllTypesInternal: UnknownToTestAllTypes.Builder, InternalMess
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object DESCRIPTOR: ProtoDescriptor<UnknownToTestAllTypes> {
         override val fullName: String = "protobuf_test_messages.proto2.UnknownToTestAllTypes"
 
         override val codec: ProtoMessageCodec<UnknownToTestAllTypes, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     companion object {
         val DEFAULT: UnknownToTestAllTypes by lazy { UnknownToTestAllTypesInternal() }
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 class NullHypothesisProto2Internal: NullHypothesisProto2.Builder, InternalMessage(fieldsWithPresence = 0) {
-    @InternalRpcApi
     override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     override val _unknownFields: Buffer = Buffer()
 
     override fun hashCode(): Int {
@@ -5083,7 +4957,6 @@ class NullHypothesisProto2Internal: NullHypothesisProto2.Builder, InternalMessag
         return copyInternal { }
     }
 
-    @InternalRpcApi
     fun copyInternal(body: NullHypothesisProto2Internal.() -> Unit): NullHypothesisProto2Internal {
         val copy = NullHypothesisProto2Internal()
         copy.apply(body)
@@ -5091,7 +4964,7 @@ class NullHypothesisProto2Internal: NullHypothesisProto2.Builder, InternalMessag
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object CODEC: ProtoMessageCodec<NullHypothesisProto2, NullHypothesisProto2Internal>() {
         override fun asInternal(value: NullHypothesisProto2): NullHypothesisProto2Internal {
             return value.asInternal()
@@ -5118,25 +4991,23 @@ class NullHypothesisProto2Internal: NullHypothesisProto2.Builder, InternalMessag
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object DESCRIPTOR: ProtoDescriptor<NullHypothesisProto2> {
         override val fullName: String = "protobuf_test_messages.proto2.NullHypothesisProto2"
 
         override val codec: ProtoMessageCodec<NullHypothesisProto2, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     companion object {
         val DEFAULT: NullHypothesisProto2 by lazy { NullHypothesisProto2Internal() }
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 class EnumOnlyProto2Internal: EnumOnlyProto2.Builder, InternalMessage(fieldsWithPresence = 0) {
-    @InternalRpcApi
     override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     override val _unknownFields: Buffer = Buffer()
 
     override fun hashCode(): Int {
@@ -5167,7 +5038,6 @@ class EnumOnlyProto2Internal: EnumOnlyProto2.Builder, InternalMessage(fieldsWith
         return copyInternal { }
     }
 
-    @InternalRpcApi
     fun copyInternal(body: EnumOnlyProto2Internal.() -> Unit): EnumOnlyProto2Internal {
         val copy = EnumOnlyProto2Internal()
         copy.apply(body)
@@ -5175,7 +5045,7 @@ class EnumOnlyProto2Internal: EnumOnlyProto2.Builder, InternalMessage(fieldsWith
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object CODEC: ProtoMessageCodec<EnumOnlyProto2, EnumOnlyProto2Internal>() {
         override fun asInternal(value: EnumOnlyProto2): EnumOnlyProto2Internal {
             return value.asInternal()
@@ -5202,30 +5072,27 @@ class EnumOnlyProto2Internal: EnumOnlyProto2.Builder, InternalMessage(fieldsWith
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object DESCRIPTOR: ProtoDescriptor<EnumOnlyProto2> {
         override val fullName: String = "protobuf_test_messages.proto2.EnumOnlyProto2"
 
         override val codec: ProtoMessageCodec<EnumOnlyProto2, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     companion object {
         val DEFAULT: EnumOnlyProto2 by lazy { EnumOnlyProto2Internal() }
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 class OneStringProto2Internal: OneStringProto2.Builder, InternalMessage(fieldsWithPresence = 1) {
-    @InternalRpcApi
     internal object PresenceIndices {
         const val data: Int = 0
     }
 
-    @InternalRpcApi
     override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     override val _unknownFields: Buffer = Buffer()
 
     internal val __dataDelegate: MsgFieldDelegate<String> = MsgFieldDelegate(PresenceIndices.data) { "" }
@@ -5237,7 +5104,6 @@ class OneStringProto2Internal: OneStringProto2.Builder, InternalMessage(fieldsWi
 
     private val _owner: OneStringProto2Internal = this
 
-    @InternalRpcApi
     val _presence: OneStringProto2Presence = object : OneStringProto2Presence, InternalPresenceObject {
         override val _message: OneStringProto2Internal get() = _owner
 
@@ -5280,7 +5146,6 @@ class OneStringProto2Internal: OneStringProto2.Builder, InternalMessage(fieldsWi
         return copyInternal { }
     }
 
-    @InternalRpcApi
     fun copyInternal(body: OneStringProto2Internal.() -> Unit): OneStringProto2Internal {
         val copy = OneStringProto2Internal()
         if (presenceMask[PresenceIndices.data]) {
@@ -5292,7 +5157,7 @@ class OneStringProto2Internal: OneStringProto2.Builder, InternalMessage(fieldsWi
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object CODEC: ProtoMessageCodec<OneStringProto2, OneStringProto2Internal>() {
         override fun asInternal(value: OneStringProto2): OneStringProto2Internal {
             return value.asInternal()
@@ -5319,31 +5184,28 @@ class OneStringProto2Internal: OneStringProto2.Builder, InternalMessage(fieldsWi
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object DESCRIPTOR: ProtoDescriptor<OneStringProto2> {
         override val fullName: String = "protobuf_test_messages.proto2.OneStringProto2"
 
         override val codec: ProtoMessageCodec<OneStringProto2, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     companion object {
         val DEFAULT: OneStringProto2 by lazy { OneStringProto2Internal() }
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 class ProtoWithKeywordsInternal: ProtoWithKeywords.Builder, InternalMessage(fieldsWithPresence = 2) {
-    @InternalRpcApi
     internal object PresenceIndices {
         const val inline: Int = 0
         const val concept: Int = 1
     }
 
-    @InternalRpcApi
     override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     override val _unknownFields: Buffer = Buffer()
 
     internal val __inlineDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.inline) { 0 }
@@ -5363,7 +5225,6 @@ class ProtoWithKeywordsInternal: ProtoWithKeywords.Builder, InternalMessage(fiel
 
     private val _owner: ProtoWithKeywordsInternal = this
 
-    @InternalRpcApi
     val _presence: ProtoWithKeywordsPresence = object : ProtoWithKeywordsPresence, InternalPresenceObject {
         override val _message: ProtoWithKeywordsInternal get() = _owner
 
@@ -5419,7 +5280,6 @@ class ProtoWithKeywordsInternal: ProtoWithKeywords.Builder, InternalMessage(fiel
         return copyInternal { }
     }
 
-    @InternalRpcApi
     fun copyInternal(body: ProtoWithKeywordsInternal.() -> Unit): ProtoWithKeywordsInternal {
         val copy = ProtoWithKeywordsInternal()
         if (presenceMask[PresenceIndices.inline]) {
@@ -5436,7 +5296,7 @@ class ProtoWithKeywordsInternal: ProtoWithKeywords.Builder, InternalMessage(fiel
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object CODEC: ProtoMessageCodec<ProtoWithKeywords, ProtoWithKeywordsInternal>() {
         override fun asInternal(value: ProtoWithKeywords): ProtoWithKeywordsInternal {
             return value.asInternal()
@@ -5463,22 +5323,21 @@ class ProtoWithKeywordsInternal: ProtoWithKeywords.Builder, InternalMessage(fiel
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object DESCRIPTOR: ProtoDescriptor<ProtoWithKeywords> {
         override val fullName: String = "protobuf_test_messages.proto2.ProtoWithKeywords"
 
         override val codec: ProtoMessageCodec<ProtoWithKeywords, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     companion object {
         val DEFAULT: ProtoWithKeywords by lazy { ProtoWithKeywordsInternal() }
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, InternalMessage(fieldsWithPresence = 39) {
-    @InternalRpcApi
     internal object PresenceIndices {
         const val requiredInt32: Int = 0
         const val requiredInt64: Int = 1
@@ -5525,10 +5384,8 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
         val defaultBytes: ByteString = ByteString(0x6A, 0x6F, 0x73, 0x68, 0x75, 0x61)
     }
 
-    @InternalRpcApi
     override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     override val _unknownFields: Buffer = Buffer()
 
     internal val __requiredInt32Delegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.requiredInt32) { 0 }
@@ -5768,7 +5625,6 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
 
     private val _owner: TestAllRequiredTypesProto2Internal = this
 
-    @InternalRpcApi
     val _presence: TestAllRequiredTypesProto2Presence = object : TestAllRequiredTypesProto2Presence, InternalPresenceObject {
         override val _message: TestAllRequiredTypesProto2Internal get() = _owner
 
@@ -6197,7 +6053,6 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
         return copyInternal { }
     }
 
-    @InternalRpcApi
     fun copyInternal(
         body: TestAllRequiredTypesProto2Internal.() -> Unit,
     ): TestAllRequiredTypesProto2Internal {
@@ -6364,7 +6219,6 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
         return copy
     }
 
-    @InternalRpcApi
     fun checkRequiredFields() {
         if (!presenceMask[PresenceIndices.requiredInt32]) {
             throw ProtobufException.missingRequiredField("TestAllRequiredTypesProto2", "requiredInt32")
@@ -6535,19 +6389,16 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class NestedMessageInternal: TestAllRequiredTypesProto2.NestedMessage.Builder, InternalMessage(fieldsWithPresence = 3) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val a: Int = 0
             const val corecursive: Int = 1
             const val optionalCorecursive: Int = 2
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __aDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.a) { 0 }
@@ -6571,7 +6422,6 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
 
         private val _owner: NestedMessageInternal = this
 
-        @InternalRpcApi
         val _presence: TestAllRequiredTypesProto2Presence.NestedMessage = object : TestAllRequiredTypesProto2Presence.NestedMessage, InternalPresenceObject {
             override val _message: NestedMessageInternal get() = _owner
 
@@ -6637,7 +6487,6 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
             return copyInternal { }
         }
 
-        @InternalRpcApi
         fun copyInternal(body: NestedMessageInternal.() -> Unit): NestedMessageInternal {
             val copy = NestedMessageInternal()
             if (presenceMask[PresenceIndices.a]) {
@@ -6657,7 +6506,6 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
             return copy
         }
 
-        @InternalRpcApi
         fun checkRequiredFields() {
             if (!presenceMask[PresenceIndices.a]) {
                 throw ProtobufException.missingRequiredField("NestedMessage", "a")
@@ -6676,7 +6524,7 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object CODEC: ProtoMessageCodec<TestAllRequiredTypesProto2.NestedMessage, NestedMessageInternal>() {
             override fun asInternal(
                 value: TestAllRequiredTypesProto2.NestedMessage,
@@ -6706,31 +6554,28 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object DESCRIPTOR: ProtoDescriptor<TestAllRequiredTypesProto2.NestedMessage> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllRequiredTypesProto2.NestedMessage"
 
             override val codec: ProtoMessageCodec<TestAllRequiredTypesProto2.NestedMessage, *> get() = CODEC
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object {
             val DEFAULT: TestAllRequiredTypesProto2.NestedMessage by lazy { NestedMessageInternal() }
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class DataInternal: TestAllRequiredTypesProto2.Data.Builder, InternalMessage(fieldsWithPresence = 2) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val groupInt32: Int = 0
             const val groupUint32: Int = 1
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __groupInt32Delegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.groupInt32) { 0 }
@@ -6748,7 +6593,6 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
 
         private val _owner: DataInternal = this
 
-        @InternalRpcApi
         val _presence: TestAllRequiredTypesProto2Presence.Data = object : TestAllRequiredTypesProto2Presence.Data, InternalPresenceObject {
             override val _message: DataInternal get() = _owner
 
@@ -6804,7 +6648,6 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
             return copyInternal { }
         }
 
-        @InternalRpcApi
         fun copyInternal(body: DataInternal.() -> Unit): DataInternal {
             val copy = DataInternal()
             if (presenceMask[PresenceIndices.groupInt32]) {
@@ -6820,7 +6663,6 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
             return copy
         }
 
-        @InternalRpcApi
         fun checkRequiredFields() {
             if (!presenceMask[PresenceIndices.groupInt32]) {
                 throw ProtobufException.missingRequiredField("Data", "groupInt32")
@@ -6831,7 +6673,7 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object CODEC: ProtoMessageCodec<TestAllRequiredTypesProto2.Data, DataInternal>() {
             override fun asInternal(value: TestAllRequiredTypesProto2.Data): DataInternal {
                 return value.asInternal()
@@ -6859,30 +6701,27 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object DESCRIPTOR: ProtoDescriptor<TestAllRequiredTypesProto2.Data> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllRequiredTypesProto2.Data"
 
             override val codec: ProtoMessageCodec<TestAllRequiredTypesProto2.Data, *> get() = CODEC
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object {
             val DEFAULT: TestAllRequiredTypesProto2.Data by lazy { DataInternal() }
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MessageSetCorrectInternal: TestAllRequiredTypesProto2.MessageSetCorrect.Builder, InternalMessage(fieldsWithPresence = 0) {
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         private val _owner: MessageSetCorrectInternal = this
 
-        @InternalRpcApi
         val _presence: TestAllRequiredTypesProto2Presence.MessageSetCorrect = object : TestAllRequiredTypesProto2Presence.MessageSetCorrect, InternalPresenceObject {
             override val _message: MessageSetCorrectInternal get() = _owner
         }
@@ -6918,7 +6757,6 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
             return copyInternal { }
         }
 
-        @InternalRpcApi
         fun copyInternal(body: MessageSetCorrectInternal.() -> Unit): MessageSetCorrectInternal {
             val copy = MessageSetCorrectInternal()
             copy.copyExtensionsFrom(this)
@@ -6927,7 +6765,7 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
             return copy
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object CODEC: ProtoMessageCodec<TestAllRequiredTypesProto2.MessageSetCorrect, MessageSetCorrectInternal>() {
             override fun asInternal(
                 value: TestAllRequiredTypesProto2.MessageSetCorrect,
@@ -6956,30 +6794,27 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object DESCRIPTOR: ProtoDescriptor<TestAllRequiredTypesProto2.MessageSetCorrect> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllRequiredTypesProto2.MessageSetCorrect"
 
             override val codec: ProtoMessageCodec<TestAllRequiredTypesProto2.MessageSetCorrect, *> get() = CODEC
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object {
             val DEFAULT: TestAllRequiredTypesProto2.MessageSetCorrect by lazy { MessageSetCorrectInternal() }
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MessageSetCorrectExtension1Internal: TestAllRequiredTypesProto2.MessageSetCorrectExtension1.Builder, InternalMessage(fieldsWithPresence = 1) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val str: Int = 0
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __strDelegate: MsgFieldDelegate<String> = MsgFieldDelegate(PresenceIndices.str) { "" }
@@ -6991,7 +6826,6 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
 
         private val _owner: MessageSetCorrectExtension1Internal = this
 
-        @InternalRpcApi
         val _presence: TestAllRequiredTypesProto2Presence.MessageSetCorrectExtension1 = object : TestAllRequiredTypesProto2Presence.MessageSetCorrectExtension1, InternalPresenceObject {
             override val _message: MessageSetCorrectExtension1Internal get() = _owner
 
@@ -7037,7 +6871,6 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
             return copyInternal { }
         }
 
-        @InternalRpcApi
         fun copyInternal(
             body: MessageSetCorrectExtension1Internal.() -> Unit,
         ): MessageSetCorrectExtension1Internal {
@@ -7051,14 +6884,13 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
             return copy
         }
 
-        @InternalRpcApi
         fun checkRequiredFields() {
             if (!presenceMask[PresenceIndices.str]) {
                 throw ProtobufException.missingRequiredField("MessageSetCorrectExtension1", "str")
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object CODEC: ProtoMessageCodec<TestAllRequiredTypesProto2.MessageSetCorrectExtension1, MessageSetCorrectExtension1Internal>() {
             override fun asInternal(
                 value: TestAllRequiredTypesProto2.MessageSetCorrectExtension1,
@@ -7088,30 +6920,27 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object DESCRIPTOR: ProtoDescriptor<TestAllRequiredTypesProto2.MessageSetCorrectExtension1> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllRequiredTypesProto2.MessageSetCorrectExtension1"
 
             override val codec: ProtoMessageCodec<TestAllRequiredTypesProto2.MessageSetCorrectExtension1, *> get() = CODEC
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object {
             val DEFAULT: TestAllRequiredTypesProto2.MessageSetCorrectExtension1 by lazy { MessageSetCorrectExtension1Internal() }
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class MessageSetCorrectExtension2Internal: TestAllRequiredTypesProto2.MessageSetCorrectExtension2.Builder, InternalMessage(fieldsWithPresence = 1) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val i: Int = 0
         }
 
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         internal val __iDelegate: MsgFieldDelegate<Int> = MsgFieldDelegate(PresenceIndices.i) { 0 }
@@ -7123,7 +6952,6 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
 
         private val _owner: MessageSetCorrectExtension2Internal = this
 
-        @InternalRpcApi
         val _presence: TestAllRequiredTypesProto2Presence.MessageSetCorrectExtension2 = object : TestAllRequiredTypesProto2Presence.MessageSetCorrectExtension2, InternalPresenceObject {
             override val _message: MessageSetCorrectExtension2Internal get() = _owner
 
@@ -7169,7 +6997,6 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
             return copyInternal { }
         }
 
-        @InternalRpcApi
         fun copyInternal(
             body: MessageSetCorrectExtension2Internal.() -> Unit,
         ): MessageSetCorrectExtension2Internal {
@@ -7183,14 +7010,13 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
             return copy
         }
 
-        @InternalRpcApi
         fun checkRequiredFields() {
             if (!presenceMask[PresenceIndices.i]) {
                 throw ProtobufException.missingRequiredField("MessageSetCorrectExtension2", "i")
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object CODEC: ProtoMessageCodec<TestAllRequiredTypesProto2.MessageSetCorrectExtension2, MessageSetCorrectExtension2Internal>() {
             override fun asInternal(
                 value: TestAllRequiredTypesProto2.MessageSetCorrectExtension2,
@@ -7220,20 +7046,20 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object DESCRIPTOR: ProtoDescriptor<TestAllRequiredTypesProto2.MessageSetCorrectExtension2> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllRequiredTypesProto2.MessageSetCorrectExtension2"
 
             override val codec: ProtoMessageCodec<TestAllRequiredTypesProto2.MessageSetCorrectExtension2, *> get() = CODEC
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object {
             val DEFAULT: TestAllRequiredTypesProto2.MessageSetCorrectExtension2 by lazy { MessageSetCorrectExtension2Internal() }
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object CODEC: ProtoMessageCodec<TestAllRequiredTypesProto2, TestAllRequiredTypesProto2Internal>() {
         override fun asInternal(
             value: TestAllRequiredTypesProto2,
@@ -7263,23 +7089,22 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object DESCRIPTOR: ProtoDescriptor<TestAllRequiredTypesProto2> {
         override val fullName: String = "protobuf_test_messages.proto2.TestAllRequiredTypesProto2"
 
         override val codec: ProtoMessageCodec<TestAllRequiredTypesProto2, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     companion object {
         val DEFAULT: TestAllRequiredTypesProto2 by lazy { TestAllRequiredTypesProto2Internal() }
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 @GeneratedProtoOneOfs(names = ["largeOneof"])
 class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWithPresence = 5) {
-    @InternalRpcApi
     internal object PresenceIndices {
         const val a1: Int = 0
         const val a2: Int = 1
@@ -7288,15 +7113,12 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
         const val a5: Int = 4
     }
 
-    @InternalRpcApi
     override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     override val _unknownFields: Buffer = Buffer()
 
     private var _largeOneofRef: Any? = null
 
-    @InternalRpcApi
     val _largeOneofCase: TestLargeOneofLargeOneofCase get() = when {
         presenceMask[PresenceIndices.a1] -> TestLargeOneofLargeOneofCase.A1
         presenceMask[PresenceIndices.a2] -> TestLargeOneofLargeOneofCase.A2
@@ -7353,7 +7175,6 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
 
     private val _owner: TestLargeOneofInternal = this
 
-    @InternalRpcApi
     val _presence: TestLargeOneofPresence = object : TestLargeOneofPresence, InternalPresenceObject {
         override val _message: TestLargeOneofInternal get() = _owner
 
@@ -7430,7 +7251,6 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
         return copyInternal { }
     }
 
-    @InternalRpcApi
     fun copyInternal(body: TestLargeOneofInternal.() -> Unit): TestLargeOneofInternal {
         val copy = TestLargeOneofInternal()
         if (presenceMask[PresenceIndices.a1]) {
@@ -7458,12 +7278,10 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class A1Internal: TestLargeOneof.A1.Builder, InternalMessage(fieldsWithPresence = 0) {
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         override fun hashCode(): Int {
@@ -7494,7 +7312,6 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
             return copyInternal { }
         }
 
-        @InternalRpcApi
         fun copyInternal(body: A1Internal.() -> Unit): A1Internal {
             val copy = A1Internal()
             copy.apply(body)
@@ -7502,7 +7319,7 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
             return copy
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object CODEC: ProtoMessageCodec<TestLargeOneof.A1, A1Internal>() {
             override fun asInternal(value: TestLargeOneof.A1): A1Internal {
                 return value.asInternal()
@@ -7529,25 +7346,23 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object DESCRIPTOR: ProtoDescriptor<TestLargeOneof.A1> {
             override val fullName: String = "protobuf_test_messages.proto2.TestLargeOneof.A1"
 
             override val codec: ProtoMessageCodec<TestLargeOneof.A1, *> get() = CODEC
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object {
             val DEFAULT: TestLargeOneof.A1 by lazy { A1Internal() }
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class A2Internal: TestLargeOneof.A2.Builder, InternalMessage(fieldsWithPresence = 0) {
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         override fun hashCode(): Int {
@@ -7578,7 +7393,6 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
             return copyInternal { }
         }
 
-        @InternalRpcApi
         fun copyInternal(body: A2Internal.() -> Unit): A2Internal {
             val copy = A2Internal()
             copy.apply(body)
@@ -7586,7 +7400,7 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
             return copy
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object CODEC: ProtoMessageCodec<TestLargeOneof.A2, A2Internal>() {
             override fun asInternal(value: TestLargeOneof.A2): A2Internal {
                 return value.asInternal()
@@ -7613,25 +7427,23 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object DESCRIPTOR: ProtoDescriptor<TestLargeOneof.A2> {
             override val fullName: String = "protobuf_test_messages.proto2.TestLargeOneof.A2"
 
             override val codec: ProtoMessageCodec<TestLargeOneof.A2, *> get() = CODEC
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object {
             val DEFAULT: TestLargeOneof.A2 by lazy { A2Internal() }
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class A3Internal: TestLargeOneof.A3.Builder, InternalMessage(fieldsWithPresence = 0) {
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         override fun hashCode(): Int {
@@ -7662,7 +7474,6 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
             return copyInternal { }
         }
 
-        @InternalRpcApi
         fun copyInternal(body: A3Internal.() -> Unit): A3Internal {
             val copy = A3Internal()
             copy.apply(body)
@@ -7670,7 +7481,7 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
             return copy
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object CODEC: ProtoMessageCodec<TestLargeOneof.A3, A3Internal>() {
             override fun asInternal(value: TestLargeOneof.A3): A3Internal {
                 return value.asInternal()
@@ -7697,25 +7508,23 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object DESCRIPTOR: ProtoDescriptor<TestLargeOneof.A3> {
             override val fullName: String = "protobuf_test_messages.proto2.TestLargeOneof.A3"
 
             override val codec: ProtoMessageCodec<TestLargeOneof.A3, *> get() = CODEC
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object {
             val DEFAULT: TestLargeOneof.A3 by lazy { A3Internal() }
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class A4Internal: TestLargeOneof.A4.Builder, InternalMessage(fieldsWithPresence = 0) {
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         override fun hashCode(): Int {
@@ -7746,7 +7555,6 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
             return copyInternal { }
         }
 
-        @InternalRpcApi
         fun copyInternal(body: A4Internal.() -> Unit): A4Internal {
             val copy = A4Internal()
             copy.apply(body)
@@ -7754,7 +7562,7 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
             return copy
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object CODEC: ProtoMessageCodec<TestLargeOneof.A4, A4Internal>() {
             override fun asInternal(value: TestLargeOneof.A4): A4Internal {
                 return value.asInternal()
@@ -7781,25 +7589,23 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object DESCRIPTOR: ProtoDescriptor<TestLargeOneof.A4> {
             override val fullName: String = "protobuf_test_messages.proto2.TestLargeOneof.A4"
 
             override val codec: ProtoMessageCodec<TestLargeOneof.A4, *> get() = CODEC
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object {
             val DEFAULT: TestLargeOneof.A4 by lazy { A4Internal() }
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     class A5Internal: TestLargeOneof.A5.Builder, InternalMessage(fieldsWithPresence = 0) {
-        @InternalRpcApi
         override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         override val _unknownFields: Buffer = Buffer()
 
         override fun hashCode(): Int {
@@ -7830,7 +7636,6 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
             return copyInternal { }
         }
 
-        @InternalRpcApi
         fun copyInternal(body: A5Internal.() -> Unit): A5Internal {
             val copy = A5Internal()
             copy.apply(body)
@@ -7838,7 +7643,7 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
             return copy
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object CODEC: ProtoMessageCodec<TestLargeOneof.A5, A5Internal>() {
             override fun asInternal(value: TestLargeOneof.A5): A5Internal {
                 return value.asInternal()
@@ -7865,20 +7670,20 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
             }
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         object DESCRIPTOR: ProtoDescriptor<TestLargeOneof.A5> {
             override val fullName: String = "protobuf_test_messages.proto2.TestLargeOneof.A5"
 
             override val codec: ProtoMessageCodec<TestLargeOneof.A5, *> get() = CODEC
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         companion object {
             val DEFAULT: TestLargeOneof.A5 by lazy { A5Internal() }
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object CODEC: ProtoMessageCodec<TestLargeOneof, TestLargeOneofInternal>() {
         override fun asInternal(value: TestLargeOneof): TestLargeOneofInternal {
             return value.asInternal()
@@ -7905,14 +7710,14 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     object DESCRIPTOR: ProtoDescriptor<TestLargeOneof> {
         override val fullName: String = "protobuf_test_messages.proto2.TestLargeOneof"
 
         override val codec: ProtoMessageCodec<TestLargeOneof, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     companion object {
         val DEFAULT: TestLargeOneof by lazy { TestLargeOneofInternal() }
     }
@@ -8351,7 +8156,7 @@ private object TestLargeOneofInternalTags {
     object A5InternalTags
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (presenceMask[TestAllTypesProto2Internal.PresenceIndices.optionalInt32]) {
         encoder.writeInt32(fieldNr = 1, value = this.optionalInt32)
@@ -9155,7 +8960,7 @@ fun TestAllTypesProto2Internal.encodeWith(encoder: WireEncoder, config: ProtoCon
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal,
     decoder: WireDecoder,
@@ -10654,12 +10459,12 @@ private fun TestAllTypesProto2Internal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2.asInternal(): TestAllTypesProto2Internal {
     return this as? TestAllTypesProto2Internal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun ForeignMessageProto2Internal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (presenceMask[ForeignMessageProto2Internal.PresenceIndices.c]) {
         encoder.writeInt32(fieldNr = 1, value = this.c)
@@ -10674,7 +10479,7 @@ fun ForeignMessageProto2Internal.encodeWith(encoder: WireEncoder, config: ProtoC
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun ForeignMessageProto2Internal.Companion.decodeWith(
     msg: ForeignMessageProto2Internal,
     decoder: WireDecoder,
@@ -10715,12 +10520,12 @@ private fun ForeignMessageProto2Internal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun ForeignMessageProto2.asInternal(): ForeignMessageProto2Internal {
     return this as? ForeignMessageProto2Internal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun GroupFieldInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (presenceMask[GroupFieldInternal.PresenceIndices.groupInt32]) {
         encoder.writeInt32(fieldNr = 122, value = this.groupInt32)
@@ -10739,7 +10544,7 @@ fun GroupFieldInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun GroupFieldInternal.Companion.decodeWith(
     msg: GroupFieldInternal,
     decoder: WireDecoder,
@@ -10787,12 +10592,12 @@ private fun GroupFieldInternal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun GroupField.asInternal(): GroupFieldInternal {
     return this as? GroupFieldInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun UnknownToTestAllTypesInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (presenceMask[UnknownToTestAllTypesInternal.PresenceIndices.optionalInt32]) {
         encoder.writeInt32(fieldNr = 1001, value = this.optionalInt32)
@@ -10829,7 +10634,7 @@ fun UnknownToTestAllTypesInternal.encodeWith(encoder: WireEncoder, config: Proto
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun UnknownToTestAllTypesInternal.Companion.decodeWith(
     msg: UnknownToTestAllTypesInternal,
     decoder: WireDecoder,
@@ -10913,12 +10718,12 @@ private fun UnknownToTestAllTypesInternal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun UnknownToTestAllTypes.asInternal(): UnknownToTestAllTypesInternal {
     return this as? UnknownToTestAllTypesInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun NullHypothesisProto2Internal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     // no fields to encode
     _extensions.forEach { (key, value) ->
@@ -10930,7 +10735,7 @@ fun NullHypothesisProto2Internal.encodeWith(encoder: WireEncoder, config: ProtoC
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun NullHypothesisProto2Internal.Companion.decodeWith(
     msg: NullHypothesisProto2Internal,
     decoder: WireDecoder,
@@ -10964,12 +10769,12 @@ private fun NullHypothesisProto2Internal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun NullHypothesisProto2.asInternal(): NullHypothesisProto2Internal {
     return this as? NullHypothesisProto2Internal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun EnumOnlyProto2Internal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     // no fields to encode
     _extensions.forEach { (key, value) ->
@@ -10981,7 +10786,7 @@ fun EnumOnlyProto2Internal.encodeWith(encoder: WireEncoder, config: ProtoConfig?
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun EnumOnlyProto2Internal.Companion.decodeWith(
     msg: EnumOnlyProto2Internal,
     decoder: WireDecoder,
@@ -11015,12 +10820,12 @@ private fun EnumOnlyProto2Internal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun EnumOnlyProto2.asInternal(): EnumOnlyProto2Internal {
     return this as? EnumOnlyProto2Internal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun OneStringProto2Internal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (presenceMask[OneStringProto2Internal.PresenceIndices.data]) {
         encoder.writeString(fieldNr = 1, value = this.data)
@@ -11035,7 +10840,7 @@ fun OneStringProto2Internal.encodeWith(encoder: WireEncoder, config: ProtoConfig
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun OneStringProto2Internal.Companion.decodeWith(
     msg: OneStringProto2Internal,
     decoder: WireDecoder,
@@ -11076,12 +10881,12 @@ private fun OneStringProto2Internal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun OneStringProto2.asInternal(): OneStringProto2Internal {
     return this as? OneStringProto2Internal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun ProtoWithKeywordsInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (presenceMask[ProtoWithKeywordsInternal.PresenceIndices.inline]) {
         encoder.writeInt32(fieldNr = 1, value = this.inline)
@@ -11106,7 +10911,7 @@ fun ProtoWithKeywordsInternal.encodeWith(encoder: WireEncoder, config: ProtoConf
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun ProtoWithKeywordsInternal.Companion.decodeWith(
     msg: ProtoWithKeywordsInternal,
     decoder: WireDecoder,
@@ -11163,12 +10968,12 @@ private fun ProtoWithKeywordsInternal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun ProtoWithKeywords.asInternal(): ProtoWithKeywordsInternal {
     return this as? ProtoWithKeywordsInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllRequiredTypesProto2Internal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (presenceMask[TestAllRequiredTypesProto2Internal.PresenceIndices.requiredInt32]) {
         encoder.writeInt32(fieldNr = 1, value = this.requiredInt32)
@@ -11335,7 +11140,7 @@ fun TestAllRequiredTypesProto2Internal.encodeWith(encoder: WireEncoder, config: 
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllRequiredTypesProto2Internal.Companion.decodeWith(
     msg: TestAllRequiredTypesProto2Internal,
     decoder: WireDecoder,
@@ -11657,12 +11462,12 @@ private fun TestAllRequiredTypesProto2Internal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllRequiredTypesProto2.asInternal(): TestAllRequiredTypesProto2Internal {
     return this as? TestAllRequiredTypesProto2Internal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestLargeOneofInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (presenceMask[TestLargeOneofInternal.PresenceIndices.a1]) {
         encoder.writeMessage(fieldNr = 1, value = this.a1.asInternal()) { encoder -> encodeWith(encoder, config) }
@@ -11693,7 +11498,7 @@ fun TestLargeOneofInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestLargeOneofInternal.Companion.decodeWith(
     msg: TestLargeOneofInternal,
     decoder: WireDecoder,
@@ -11767,12 +11572,12 @@ private fun TestLargeOneofInternal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestLargeOneof.asInternal(): TestLargeOneofInternal {
     return this as? TestLargeOneofInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.NestedMessageInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -11794,7 +11599,7 @@ fun TestAllTypesProto2Internal.NestedMessageInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.NestedMessageInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.NestedMessageInternal,
     decoder: WireDecoder,
@@ -11843,12 +11648,12 @@ private fun TestAllTypesProto2Internal.NestedMessageInternal.computeSize(): Int 
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2.NestedMessage.asInternal(): TestAllTypesProto2Internal.NestedMessageInternal {
     return this as? TestAllTypesProto2Internal.NestedMessageInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapInt32Int32EntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -11870,7 +11675,7 @@ fun TestAllTypesProto2Internal.MapInt32Int32EntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapInt32Int32EntryInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MapInt32Int32EntryInternal,
     decoder: WireDecoder,
@@ -11918,12 +11723,12 @@ private fun TestAllTypesProto2Internal.MapInt32Int32EntryInternal.computeSize():
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapInt32Int32EntryInternal.asInternal(): TestAllTypesProto2Internal.MapInt32Int32EntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapInt64Int64EntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -11945,7 +11750,7 @@ fun TestAllTypesProto2Internal.MapInt64Int64EntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapInt64Int64EntryInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MapInt64Int64EntryInternal,
     decoder: WireDecoder,
@@ -11993,12 +11798,12 @@ private fun TestAllTypesProto2Internal.MapInt64Int64EntryInternal.computeSize():
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapInt64Int64EntryInternal.asInternal(): TestAllTypesProto2Internal.MapInt64Int64EntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapUint32Uint32EntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -12020,7 +11825,7 @@ fun TestAllTypesProto2Internal.MapUint32Uint32EntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapUint32Uint32EntryInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MapUint32Uint32EntryInternal,
     decoder: WireDecoder,
@@ -12068,12 +11873,12 @@ private fun TestAllTypesProto2Internal.MapUint32Uint32EntryInternal.computeSize(
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapUint32Uint32EntryInternal.asInternal(): TestAllTypesProto2Internal.MapUint32Uint32EntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapUint64Uint64EntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -12095,7 +11900,7 @@ fun TestAllTypesProto2Internal.MapUint64Uint64EntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapUint64Uint64EntryInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MapUint64Uint64EntryInternal,
     decoder: WireDecoder,
@@ -12143,12 +11948,12 @@ private fun TestAllTypesProto2Internal.MapUint64Uint64EntryInternal.computeSize(
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapUint64Uint64EntryInternal.asInternal(): TestAllTypesProto2Internal.MapUint64Uint64EntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapSint32Sint32EntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -12170,7 +11975,7 @@ fun TestAllTypesProto2Internal.MapSint32Sint32EntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapSint32Sint32EntryInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MapSint32Sint32EntryInternal,
     decoder: WireDecoder,
@@ -12218,12 +12023,12 @@ private fun TestAllTypesProto2Internal.MapSint32Sint32EntryInternal.computeSize(
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapSint32Sint32EntryInternal.asInternal(): TestAllTypesProto2Internal.MapSint32Sint32EntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapSint64Sint64EntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -12245,7 +12050,7 @@ fun TestAllTypesProto2Internal.MapSint64Sint64EntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapSint64Sint64EntryInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MapSint64Sint64EntryInternal,
     decoder: WireDecoder,
@@ -12293,12 +12098,12 @@ private fun TestAllTypesProto2Internal.MapSint64Sint64EntryInternal.computeSize(
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapSint64Sint64EntryInternal.asInternal(): TestAllTypesProto2Internal.MapSint64Sint64EntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapFixed32Fixed32EntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -12320,7 +12125,7 @@ fun TestAllTypesProto2Internal.MapFixed32Fixed32EntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapFixed32Fixed32EntryInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MapFixed32Fixed32EntryInternal,
     decoder: WireDecoder,
@@ -12368,12 +12173,12 @@ private fun TestAllTypesProto2Internal.MapFixed32Fixed32EntryInternal.computeSiz
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapFixed32Fixed32EntryInternal.asInternal(): TestAllTypesProto2Internal.MapFixed32Fixed32EntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapFixed64Fixed64EntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -12395,7 +12200,7 @@ fun TestAllTypesProto2Internal.MapFixed64Fixed64EntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapFixed64Fixed64EntryInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MapFixed64Fixed64EntryInternal,
     decoder: WireDecoder,
@@ -12443,12 +12248,12 @@ private fun TestAllTypesProto2Internal.MapFixed64Fixed64EntryInternal.computeSiz
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapFixed64Fixed64EntryInternal.asInternal(): TestAllTypesProto2Internal.MapFixed64Fixed64EntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapSfixed32Sfixed32EntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -12470,7 +12275,7 @@ fun TestAllTypesProto2Internal.MapSfixed32Sfixed32EntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapSfixed32Sfixed32EntryInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MapSfixed32Sfixed32EntryInternal,
     decoder: WireDecoder,
@@ -12518,12 +12323,12 @@ private fun TestAllTypesProto2Internal.MapSfixed32Sfixed32EntryInternal.computeS
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapSfixed32Sfixed32EntryInternal.asInternal(): TestAllTypesProto2Internal.MapSfixed32Sfixed32EntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapSfixed64Sfixed64EntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -12545,7 +12350,7 @@ fun TestAllTypesProto2Internal.MapSfixed64Sfixed64EntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapSfixed64Sfixed64EntryInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MapSfixed64Sfixed64EntryInternal,
     decoder: WireDecoder,
@@ -12593,12 +12398,12 @@ private fun TestAllTypesProto2Internal.MapSfixed64Sfixed64EntryInternal.computeS
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapSfixed64Sfixed64EntryInternal.asInternal(): TestAllTypesProto2Internal.MapSfixed64Sfixed64EntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapInt32BoolEntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -12620,7 +12425,7 @@ fun TestAllTypesProto2Internal.MapInt32BoolEntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapInt32BoolEntryInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MapInt32BoolEntryInternal,
     decoder: WireDecoder,
@@ -12668,12 +12473,12 @@ private fun TestAllTypesProto2Internal.MapInt32BoolEntryInternal.computeSize(): 
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapInt32BoolEntryInternal.asInternal(): TestAllTypesProto2Internal.MapInt32BoolEntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapInt32FloatEntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -12695,7 +12500,7 @@ fun TestAllTypesProto2Internal.MapInt32FloatEntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapInt32FloatEntryInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MapInt32FloatEntryInternal,
     decoder: WireDecoder,
@@ -12743,12 +12548,12 @@ private fun TestAllTypesProto2Internal.MapInt32FloatEntryInternal.computeSize():
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapInt32FloatEntryInternal.asInternal(): TestAllTypesProto2Internal.MapInt32FloatEntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapInt32DoubleEntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -12770,7 +12575,7 @@ fun TestAllTypesProto2Internal.MapInt32DoubleEntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapInt32DoubleEntryInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MapInt32DoubleEntryInternal,
     decoder: WireDecoder,
@@ -12818,12 +12623,12 @@ private fun TestAllTypesProto2Internal.MapInt32DoubleEntryInternal.computeSize()
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapInt32DoubleEntryInternal.asInternal(): TestAllTypesProto2Internal.MapInt32DoubleEntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapInt32NestedMessageEntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -12845,7 +12650,7 @@ fun TestAllTypesProto2Internal.MapInt32NestedMessageEntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapInt32NestedMessageEntryInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MapInt32NestedMessageEntryInternal,
     decoder: WireDecoder,
@@ -12894,12 +12699,12 @@ private fun TestAllTypesProto2Internal.MapInt32NestedMessageEntryInternal.comput
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapInt32NestedMessageEntryInternal.asInternal(): TestAllTypesProto2Internal.MapInt32NestedMessageEntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapBoolBoolEntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -12921,7 +12726,7 @@ fun TestAllTypesProto2Internal.MapBoolBoolEntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapBoolBoolEntryInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MapBoolBoolEntryInternal,
     decoder: WireDecoder,
@@ -12969,12 +12774,12 @@ private fun TestAllTypesProto2Internal.MapBoolBoolEntryInternal.computeSize(): I
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapBoolBoolEntryInternal.asInternal(): TestAllTypesProto2Internal.MapBoolBoolEntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapStringStringEntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -12996,7 +12801,7 @@ fun TestAllTypesProto2Internal.MapStringStringEntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapStringStringEntryInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MapStringStringEntryInternal,
     decoder: WireDecoder,
@@ -13044,12 +12849,12 @@ private fun TestAllTypesProto2Internal.MapStringStringEntryInternal.computeSize(
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapStringStringEntryInternal.asInternal(): TestAllTypesProto2Internal.MapStringStringEntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapStringBytesEntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -13071,7 +12876,7 @@ fun TestAllTypesProto2Internal.MapStringBytesEntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapStringBytesEntryInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MapStringBytesEntryInternal,
     decoder: WireDecoder,
@@ -13119,12 +12924,12 @@ private fun TestAllTypesProto2Internal.MapStringBytesEntryInternal.computeSize()
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapStringBytesEntryInternal.asInternal(): TestAllTypesProto2Internal.MapStringBytesEntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapStringNestedMessageEntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -13146,7 +12951,7 @@ fun TestAllTypesProto2Internal.MapStringNestedMessageEntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapStringNestedMessageEntryInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MapStringNestedMessageEntryInternal,
     decoder: WireDecoder,
@@ -13195,12 +13000,12 @@ private fun TestAllTypesProto2Internal.MapStringNestedMessageEntryInternal.compu
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapStringNestedMessageEntryInternal.asInternal(): TestAllTypesProto2Internal.MapStringNestedMessageEntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapStringForeignMessageEntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -13222,7 +13027,7 @@ fun TestAllTypesProto2Internal.MapStringForeignMessageEntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapStringForeignMessageEntryInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MapStringForeignMessageEntryInternal,
     decoder: WireDecoder,
@@ -13271,12 +13076,12 @@ private fun TestAllTypesProto2Internal.MapStringForeignMessageEntryInternal.comp
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapStringForeignMessageEntryInternal.asInternal(): TestAllTypesProto2Internal.MapStringForeignMessageEntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapStringNestedEnumEntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -13298,7 +13103,7 @@ fun TestAllTypesProto2Internal.MapStringNestedEnumEntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapStringNestedEnumEntryInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MapStringNestedEnumEntryInternal,
     decoder: WireDecoder,
@@ -13346,12 +13151,12 @@ private fun TestAllTypesProto2Internal.MapStringNestedEnumEntryInternal.computeS
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapStringNestedEnumEntryInternal.asInternal(): TestAllTypesProto2Internal.MapStringNestedEnumEntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapStringForeignEnumEntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -13373,7 +13178,7 @@ fun TestAllTypesProto2Internal.MapStringForeignEnumEntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapStringForeignEnumEntryInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MapStringForeignEnumEntryInternal,
     decoder: WireDecoder,
@@ -13421,12 +13226,12 @@ private fun TestAllTypesProto2Internal.MapStringForeignEnumEntryInternal.compute
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MapStringForeignEnumEntryInternal.asInternal(): TestAllTypesProto2Internal.MapStringForeignEnumEntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.DataInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (presenceMask[TestAllTypesProto2Internal.DataInternal.PresenceIndices.groupInt32]) {
         encoder.writeInt32(fieldNr = 202, value = this.groupInt32)
@@ -13445,7 +13250,7 @@ fun TestAllTypesProto2Internal.DataInternal.encodeWith(encoder: WireEncoder, con
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.DataInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.DataInternal,
     decoder: WireDecoder,
@@ -13502,12 +13307,12 @@ private fun TestAllTypesProto2Internal.DataInternal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2.Data.asInternal(): TestAllTypesProto2Internal.DataInternal {
     return this as? TestAllTypesProto2Internal.DataInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MultiWordGroupFieldInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -13529,7 +13334,7 @@ fun TestAllTypesProto2Internal.MultiWordGroupFieldInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MultiWordGroupFieldInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MultiWordGroupFieldInternal,
     decoder: WireDecoder,
@@ -13586,12 +13391,12 @@ private fun TestAllTypesProto2Internal.MultiWordGroupFieldInternal.computeSize()
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2.MultiWordGroupField.asInternal(): TestAllTypesProto2Internal.MultiWordGroupFieldInternal {
     return this as? TestAllTypesProto2Internal.MultiWordGroupFieldInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MessageSetCorrectInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -13606,7 +13411,7 @@ fun TestAllTypesProto2Internal.MessageSetCorrectInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MessageSetCorrectInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MessageSetCorrectInternal,
     decoder: WireDecoder,
@@ -13650,12 +13455,12 @@ private fun TestAllTypesProto2Internal.MessageSetCorrectInternal.computeSize(): 
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2.MessageSetCorrect.asInternal(): TestAllTypesProto2Internal.MessageSetCorrectInternal {
     return this as? TestAllTypesProto2Internal.MessageSetCorrectInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MessageSetCorrectExtension1Internal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -13673,7 +13478,7 @@ fun TestAllTypesProto2Internal.MessageSetCorrectExtension1Internal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MessageSetCorrectExtension1Internal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MessageSetCorrectExtension1Internal,
     decoder: WireDecoder,
@@ -13714,12 +13519,12 @@ private fun TestAllTypesProto2Internal.MessageSetCorrectExtension1Internal.compu
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2.MessageSetCorrectExtension1.asInternal(): TestAllTypesProto2Internal.MessageSetCorrectExtension1Internal {
     return this as? TestAllTypesProto2Internal.MessageSetCorrectExtension1Internal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MessageSetCorrectExtension2Internal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -13741,7 +13546,7 @@ fun TestAllTypesProto2Internal.MessageSetCorrectExtension2Internal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.MessageSetCorrectExtension2Internal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.MessageSetCorrectExtension2Internal,
     decoder: WireDecoder,
@@ -13790,12 +13595,12 @@ private fun TestAllTypesProto2Internal.MessageSetCorrectExtension2Internal.compu
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2.MessageSetCorrectExtension2.asInternal(): TestAllTypesProto2Internal.MessageSetCorrectExtension2Internal {
     return this as? TestAllTypesProto2Internal.MessageSetCorrectExtension2Internal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.ExtensionWithOneofInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -13817,7 +13622,7 @@ fun TestAllTypesProto2Internal.ExtensionWithOneofInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2Internal.ExtensionWithOneofInternal.Companion.decodeWith(
     msg: TestAllTypesProto2Internal.ExtensionWithOneofInternal,
     decoder: WireDecoder,
@@ -13865,12 +13670,12 @@ private fun TestAllTypesProto2Internal.ExtensionWithOneofInternal.computeSize():
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2.ExtensionWithOneof.asInternal(): TestAllTypesProto2Internal.ExtensionWithOneofInternal {
     return this as? TestAllTypesProto2Internal.ExtensionWithOneofInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun UnknownToTestAllTypesInternal.OptionalGroupInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -13888,7 +13693,7 @@ fun UnknownToTestAllTypesInternal.OptionalGroupInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun UnknownToTestAllTypesInternal.OptionalGroupInternal.Companion.decodeWith(
     msg: UnknownToTestAllTypesInternal.OptionalGroupInternal,
     decoder: WireDecoder,
@@ -13938,12 +13743,12 @@ private fun UnknownToTestAllTypesInternal.OptionalGroupInternal.computeSize(): I
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun UnknownToTestAllTypes.OptionalGroup.asInternal(): UnknownToTestAllTypesInternal.OptionalGroupInternal {
     return this as? UnknownToTestAllTypesInternal.OptionalGroupInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllRequiredTypesProto2Internal.NestedMessageInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -13969,7 +13774,7 @@ fun TestAllRequiredTypesProto2Internal.NestedMessageInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllRequiredTypesProto2Internal.NestedMessageInternal.Companion.decodeWith(
     msg: TestAllRequiredTypesProto2Internal.NestedMessageInternal,
     decoder: WireDecoder,
@@ -14026,12 +13831,12 @@ private fun TestAllRequiredTypesProto2Internal.NestedMessageInternal.computeSize
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllRequiredTypesProto2.NestedMessage.asInternal(): TestAllRequiredTypesProto2Internal.NestedMessageInternal {
     return this as? TestAllRequiredTypesProto2Internal.NestedMessageInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllRequiredTypesProto2Internal.DataInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -14053,7 +13858,7 @@ fun TestAllRequiredTypesProto2Internal.DataInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllRequiredTypesProto2Internal.DataInternal.Companion.decodeWith(
     msg: TestAllRequiredTypesProto2Internal.DataInternal,
     decoder: WireDecoder,
@@ -14110,12 +13915,12 @@ private fun TestAllRequiredTypesProto2Internal.DataInternal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllRequiredTypesProto2.Data.asInternal(): TestAllRequiredTypesProto2Internal.DataInternal {
     return this as? TestAllRequiredTypesProto2Internal.DataInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllRequiredTypesProto2Internal.MessageSetCorrectInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -14130,7 +13935,7 @@ fun TestAllRequiredTypesProto2Internal.MessageSetCorrectInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllRequiredTypesProto2Internal.MessageSetCorrectInternal.Companion.decodeWith(
     msg: TestAllRequiredTypesProto2Internal.MessageSetCorrectInternal,
     decoder: WireDecoder,
@@ -14174,12 +13979,12 @@ private fun TestAllRequiredTypesProto2Internal.MessageSetCorrectInternal.compute
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllRequiredTypesProto2.MessageSetCorrect.asInternal(): TestAllRequiredTypesProto2Internal.MessageSetCorrectInternal {
     return this as? TestAllRequiredTypesProto2Internal.MessageSetCorrectInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllRequiredTypesProto2Internal.MessageSetCorrectExtension1Internal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -14197,7 +14002,7 @@ fun TestAllRequiredTypesProto2Internal.MessageSetCorrectExtension1Internal.encod
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllRequiredTypesProto2Internal.MessageSetCorrectExtension1Internal.Companion.decodeWith(
     msg: TestAllRequiredTypesProto2Internal.MessageSetCorrectExtension1Internal,
     decoder: WireDecoder,
@@ -14238,12 +14043,12 @@ private fun TestAllRequiredTypesProto2Internal.MessageSetCorrectExtension1Intern
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllRequiredTypesProto2.MessageSetCorrectExtension1.asInternal(): TestAllRequiredTypesProto2Internal.MessageSetCorrectExtension1Internal {
     return this as? TestAllRequiredTypesProto2Internal.MessageSetCorrectExtension1Internal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllRequiredTypesProto2Internal.MessageSetCorrectExtension2Internal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -14261,7 +14066,7 @@ fun TestAllRequiredTypesProto2Internal.MessageSetCorrectExtension2Internal.encod
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllRequiredTypesProto2Internal.MessageSetCorrectExtension2Internal.Companion.decodeWith(
     msg: TestAllRequiredTypesProto2Internal.MessageSetCorrectExtension2Internal,
     decoder: WireDecoder,
@@ -14302,12 +14107,12 @@ private fun TestAllRequiredTypesProto2Internal.MessageSetCorrectExtension2Intern
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllRequiredTypesProto2.MessageSetCorrectExtension2.asInternal(): TestAllRequiredTypesProto2Internal.MessageSetCorrectExtension2Internal {
     return this as? TestAllRequiredTypesProto2Internal.MessageSetCorrectExtension2Internal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestLargeOneofInternal.A1Internal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     // no fields to encode
     _extensions.forEach { (key, value) ->
@@ -14319,7 +14124,7 @@ fun TestLargeOneofInternal.A1Internal.encodeWith(encoder: WireEncoder, config: P
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestLargeOneofInternal.A1Internal.Companion.decodeWith(
     msg: TestLargeOneofInternal.A1Internal,
     decoder: WireDecoder,
@@ -14353,12 +14158,12 @@ private fun TestLargeOneofInternal.A1Internal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestLargeOneof.A1.asInternal(): TestLargeOneofInternal.A1Internal {
     return this as? TestLargeOneofInternal.A1Internal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestLargeOneofInternal.A2Internal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     // no fields to encode
     _extensions.forEach { (key, value) ->
@@ -14370,7 +14175,7 @@ fun TestLargeOneofInternal.A2Internal.encodeWith(encoder: WireEncoder, config: P
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestLargeOneofInternal.A2Internal.Companion.decodeWith(
     msg: TestLargeOneofInternal.A2Internal,
     decoder: WireDecoder,
@@ -14404,12 +14209,12 @@ private fun TestLargeOneofInternal.A2Internal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestLargeOneof.A2.asInternal(): TestLargeOneofInternal.A2Internal {
     return this as? TestLargeOneofInternal.A2Internal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestLargeOneofInternal.A3Internal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     // no fields to encode
     _extensions.forEach { (key, value) ->
@@ -14421,7 +14226,7 @@ fun TestLargeOneofInternal.A3Internal.encodeWith(encoder: WireEncoder, config: P
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestLargeOneofInternal.A3Internal.Companion.decodeWith(
     msg: TestLargeOneofInternal.A3Internal,
     decoder: WireDecoder,
@@ -14455,12 +14260,12 @@ private fun TestLargeOneofInternal.A3Internal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestLargeOneof.A3.asInternal(): TestLargeOneofInternal.A3Internal {
     return this as? TestLargeOneofInternal.A3Internal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestLargeOneofInternal.A4Internal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     // no fields to encode
     _extensions.forEach { (key, value) ->
@@ -14472,7 +14277,7 @@ fun TestLargeOneofInternal.A4Internal.encodeWith(encoder: WireEncoder, config: P
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestLargeOneofInternal.A4Internal.Companion.decodeWith(
     msg: TestLargeOneofInternal.A4Internal,
     decoder: WireDecoder,
@@ -14506,12 +14311,12 @@ private fun TestLargeOneofInternal.A4Internal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestLargeOneof.A4.asInternal(): TestLargeOneofInternal.A4Internal {
     return this as? TestLargeOneofInternal.A4Internal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestLargeOneofInternal.A5Internal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     // no fields to encode
     _extensions.forEach { (key, value) ->
@@ -14523,7 +14328,7 @@ fun TestLargeOneofInternal.A5Internal.encodeWith(encoder: WireEncoder, config: P
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestLargeOneofInternal.A5Internal.Companion.decodeWith(
     msg: TestLargeOneofInternal.A5Internal,
     decoder: WireDecoder,
@@ -14557,12 +14362,12 @@ private fun TestLargeOneofInternal.A5Internal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestLargeOneof.A5.asInternal(): TestLargeOneofInternal.A5Internal {
     return this as? TestLargeOneofInternal.A5Internal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun ForeignEnumProto2.Companion.fromNumber(number: Int): ForeignEnumProto2 {
     return when (number) {
         0 -> {
@@ -14580,7 +14385,7 @@ fun ForeignEnumProto2.Companion.fromNumber(number: Int): ForeignEnumProto2 {
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllTypesProto2.NestedEnum.Companion.fromNumber(number: Int): TestAllTypesProto2.NestedEnum {
     return when (number) {
         0 -> {
@@ -14601,7 +14406,7 @@ fun TestAllTypesProto2.NestedEnum.Companion.fromNumber(number: Int): TestAllType
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun EnumOnlyProto2.Bool.Companion.fromNumber(number: Int): EnumOnlyProto2.Bool {
     return when (number) {
         0 -> {
@@ -14616,7 +14421,7 @@ fun EnumOnlyProto2.Bool.Companion.fromNumber(number: Int): EnumOnlyProto2.Bool {
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 fun TestAllRequiredTypesProto2.NestedEnum.Companion.fromNumber(
     number: Int,
 ): TestAllRequiredTypesProto2.NestedEnum {
@@ -14639,7 +14444,7 @@ fun TestAllRequiredTypesProto2.NestedEnum.Companion.fromNumber(
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 object TestMessagesProto2KtExtensions {
     val extensionInt32: InternalExtensionDescriptor<com.google.protobuf_test_messages.proto2.TestAllTypesProto2, Int> = 
         InternalExtensionDescriptor.int32(

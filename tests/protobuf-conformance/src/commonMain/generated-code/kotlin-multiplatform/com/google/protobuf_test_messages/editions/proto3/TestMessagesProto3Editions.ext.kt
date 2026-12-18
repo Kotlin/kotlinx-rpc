@@ -1,4 +1,4 @@
-@file:OptIn(InternalRpcApi::class)
+@file:OptIn(InternalProtobufApi::class)
 @file:Suppress("unused")
 
 package com.google.protobuf_test_messages.editions.proto3
@@ -22,8 +22,8 @@ import com.google.protobuf.kotlinx.Value
 import kotlinx.io.bytestring.ByteString
 import kotlinx.protobuf.ProtoCodec
 import kotlinx.protobuf.internal.GeneratedProtoDeclaration
-import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
-import kotlinx.rpc.internal.utils.InternalRpcApi
+import kotlinx.protobuf.internal.InternalForSubclassingProtobufApi
+import kotlinx.protobuf.internal.InternalProtobufApi
 
 /**
  * Returns the codec that encodes and decodes `TestAllTypesProto3` messages.
@@ -311,7 +311,7 @@ val TestAllTypesProto3.NestedMessage.corecursiveOrNull: TestAllTypesProto3? get(
  * Interface providing field-presence information for [TestAllTypesProto3] messages.
  * Retrieve it via the [TestAllTypesProto3.presence] extension property.
  */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
 interface TestAllTypesProto3Presence {
     val hasOptionalNestedMessage: Boolean
 
@@ -375,7 +375,7 @@ interface TestAllTypesProto3Presence {
      * Interface providing field-presence information for [TestAllTypesProto3.NestedMessage] messages.
      * Retrieve it via the [TestAllTypesProto3.NestedMessage.presence] extension property.
      */
-    @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+    @SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
     interface NestedMessage {
         val hasCorecursive: Boolean
     }

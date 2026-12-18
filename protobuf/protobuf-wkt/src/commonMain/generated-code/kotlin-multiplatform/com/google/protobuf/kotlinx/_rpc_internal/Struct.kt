@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalRpcApi::class, InternalRpcApi::class)
+@file:OptIn(InternalProtobufApi::class, InternalForSubclassingProtobufApi::class)
 @file:Suppress("PropertyName", "CanBeVal", "ConstPropertyName", "LocalVariableName", "DuplicatedCode")
 
 package com.google.protobuf.kotlinx
@@ -8,8 +8,10 @@ import kotlinx.io.Buffer
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtobufDecodingException
 import kotlinx.protobuf.internal.GeneratedProtoOneOfs
+import kotlinx.protobuf.internal.InternalForSubclassingProtobufApi
 import kotlinx.protobuf.internal.InternalMessage
 import kotlinx.protobuf.internal.InternalPresenceObject
+import kotlinx.protobuf.internal.InternalProtobufApi
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
 import kotlinx.protobuf.internal.ProtoMessageCodec
@@ -18,15 +20,11 @@ import kotlinx.protobuf.internal.WireEncoder
 import kotlinx.protobuf.internal.WireSize
 import kotlinx.protobuf.internal.WireTag
 import kotlinx.protobuf.internal.WireType
-import kotlinx.rpc.internal.utils.ExperimentalRpcApi
-import kotlinx.rpc.internal.utils.InternalRpcApi
 
-@InternalRpcApi
+@InternalProtobufApi
 public class StructInternal: Struct.Builder, InternalMessage(fieldsWithPresence = 0) {
-    @InternalRpcApi
     public override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     public override val _unknownFields: Buffer = Buffer()
 
     internal val __fieldsDelegate: MsgFieldDelegate<Map<String, Value>> = MsgFieldDelegate { emptyMap() }
@@ -62,7 +60,6 @@ public class StructInternal: Struct.Builder, InternalMessage(fieldsWithPresence 
         return copyInternal { }
     }
 
-    @InternalRpcApi
     public fun copyInternal(body: StructInternal.() -> Unit): StructInternal {
         val copy = StructInternal()
         copy.fields = this.fields.mapValues { it.value.copy() }
@@ -71,17 +68,14 @@ public class StructInternal: Struct.Builder, InternalMessage(fieldsWithPresence 
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public class FieldsEntryInternal: InternalMessage(fieldsWithPresence = 1) {
-        @InternalRpcApi
         internal object PresenceIndices {
             const val value: Int = 0
         }
 
-        @InternalRpcApi
         public override val _size: Int by lazy { computeSize() }
 
-        @InternalRpcApi
         public override val _unknownFields: Buffer = Buffer()
 
         internal val __keyDelegate: MsgFieldDelegate<String> = MsgFieldDelegate { "" }
@@ -128,11 +122,11 @@ public class StructInternal: Struct.Builder, InternalMessage(fieldsWithPresence 
             return this
         }
 
-        @InternalRpcApi
+        @InternalProtobufApi
         public companion object
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public object CODEC: ProtoMessageCodec<Struct, StructInternal>() {
         public override fun asInternal(value: Struct): StructInternal {
             return value.asInternal()
@@ -159,23 +153,22 @@ public class StructInternal: Struct.Builder, InternalMessage(fieldsWithPresence 
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public object DESCRIPTOR: ProtoDescriptor<Struct> {
         public override val fullName: String = "google.protobuf.Struct"
 
         public override val codec: ProtoMessageCodec<Struct, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public companion object {
         public val DEFAULT: Struct by lazy { StructInternal() }
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 @GeneratedProtoOneOfs(names = ["kind"])
 public class ValueInternal: Value.Builder, InternalMessage(fieldsWithPresence = 6) {
-    @InternalRpcApi
     internal object PresenceIndices {
         const val nullValue: Int = 0
         const val numberValue: Int = 1
@@ -185,16 +178,13 @@ public class ValueInternal: Value.Builder, InternalMessage(fieldsWithPresence = 
         const val listValue: Int = 5
     }
 
-    @InternalRpcApi
     public override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     public override val _unknownFields: Buffer = Buffer()
 
     private var _kindRef: kotlin.Any? = null
     private var _kindNum: Long = 0L
 
-    @InternalRpcApi
     public val _kindCase: ValueKindCase get() = when {
         presenceMask[PresenceIndices.nullValue] -> ValueKindCase.NULL_VALUE
         presenceMask[PresenceIndices.numberValue] -> ValueKindCase.NUMBER_VALUE
@@ -261,7 +251,6 @@ public class ValueInternal: Value.Builder, InternalMessage(fieldsWithPresence = 
 
     private val _owner: ValueInternal = this
 
-    @InternalRpcApi
     public val _presence: ValuePresence = object : ValuePresence, InternalPresenceObject {
         public override val _message: ValueInternal get() = _owner
 
@@ -346,7 +335,6 @@ public class ValueInternal: Value.Builder, InternalMessage(fieldsWithPresence = 
         return copyInternal { }
     }
 
-    @InternalRpcApi
     public fun copyInternal(body: ValueInternal.() -> Unit): ValueInternal {
         val copy = ValueInternal()
         if (presenceMask[PresenceIndices.nullValue]) {
@@ -378,7 +366,7 @@ public class ValueInternal: Value.Builder, InternalMessage(fieldsWithPresence = 
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public object CODEC: ProtoMessageCodec<Value, ValueInternal>() {
         public override fun asInternal(value: Value): ValueInternal {
             return value.asInternal()
@@ -405,25 +393,23 @@ public class ValueInternal: Value.Builder, InternalMessage(fieldsWithPresence = 
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public object DESCRIPTOR: ProtoDescriptor<Value> {
         public override val fullName: String = "google.protobuf.Value"
 
         public override val codec: ProtoMessageCodec<Value, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public companion object {
         public val DEFAULT: Value by lazy { ValueInternal() }
     }
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public class ListValueInternal: ListValue.Builder, InternalMessage(fieldsWithPresence = 0) {
-    @InternalRpcApi
     public override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     public override val _unknownFields: Buffer = Buffer()
 
     internal val __valuesDelegate: MsgFieldDelegate<List<Value>> = MsgFieldDelegate { emptyList() }
@@ -459,7 +445,6 @@ public class ListValueInternal: ListValue.Builder, InternalMessage(fieldsWithPre
         return copyInternal { }
     }
 
-    @InternalRpcApi
     public fun copyInternal(body: ListValueInternal.() -> Unit): ListValueInternal {
         val copy = ListValueInternal()
         copy.values = this.values.map { it.copy() }
@@ -468,7 +453,7 @@ public class ListValueInternal: ListValue.Builder, InternalMessage(fieldsWithPre
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public object CODEC: ProtoMessageCodec<ListValue, ListValueInternal>() {
         public override fun asInternal(value: ListValue): ListValueInternal {
             return value.asInternal()
@@ -495,14 +480,14 @@ public class ListValueInternal: ListValue.Builder, InternalMessage(fieldsWithPre
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public object DESCRIPTOR: ProtoDescriptor<ListValue> {
         public override val fullName: String = "google.protobuf.ListValue"
 
         public override val codec: ProtoMessageCodec<ListValue, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public companion object {
         public val DEFAULT: ListValue by lazy { ListValueInternal() }
     }
@@ -529,7 +514,7 @@ private object ListValueInternalTags {
     const val VALUES: Int = (1 shl WireTag.TYPE_BITS) or WireType.LENGTH_DELIMITED
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun StructInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (this.fields.isNotEmpty()) {
         this.fields.forEach { kEntry ->
@@ -552,7 +537,7 @@ public fun StructInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?)
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun StructInternal.Companion.decodeWith(
     msg: StructInternal,
     decoder: WireDecoder,
@@ -603,12 +588,12 @@ private fun StructInternal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun Struct.asInternal(): StructInternal {
     return this as? StructInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun ValueInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (presenceMask[ValueInternal.PresenceIndices.nullValue]) {
         encoder.writeEnum(fieldNr = 1, value = this.nullValue.number)
@@ -643,7 +628,7 @@ public fun ValueInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) 
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun ValueInternal.Companion.decodeWith(
     msg: ValueInternal,
     decoder: WireDecoder,
@@ -721,12 +706,12 @@ private fun ValueInternal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun Value.asInternal(): ValueInternal {
     return this as? ValueInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun ListValueInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (this.values.isNotEmpty()) {
         this.values.forEach {
@@ -743,7 +728,7 @@ public fun ListValueInternal.encodeWith(encoder: WireEncoder, config: ProtoConfi
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun ListValueInternal.Companion.decodeWith(
     msg: ListValueInternal,
     decoder: WireDecoder,
@@ -787,12 +772,12 @@ private fun ListValueInternal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun ListValue.asInternal(): ListValueInternal {
     return this as? ListValueInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun StructInternal.FieldsEntryInternal.encodeWith(
     encoder: WireEncoder,
     config: ProtoConfig?,
@@ -814,7 +799,7 @@ public fun StructInternal.FieldsEntryInternal.encodeWith(
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun StructInternal.FieldsEntryInternal.Companion.decodeWith(
     msg: StructInternal.FieldsEntryInternal,
     decoder: WireDecoder,
@@ -863,12 +848,12 @@ private fun StructInternal.FieldsEntryInternal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun StructInternal.FieldsEntryInternal.asInternal(): StructInternal.FieldsEntryInternal {
     return this
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun NullValue.Companion.fromNumber(number: Int): NullValue {
     return when (number) {
         0 -> {

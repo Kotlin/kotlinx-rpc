@@ -48,6 +48,9 @@ class ModelToProtobufKotlinCommonGenerator(
     model: Model,
     conflictCollector: NameConflictCollector = NameConflictCollector(),
 ) : AModelToKotlinCommonGenerator(config, generatedMetadata, model, conflictCollector) {
+    override val internalApiAnnotation = FqName.Annotations.InternalProtobufApi
+    override val internalFileOptIns = listOf(internalApiAnnotation, FqName.Annotations.InternalForSubclassingProtobufApi)
+
     private val tagObjectNames: Map<FqName, FqName.Declaration> = model.files
         .flatMap { it.messageDeclarations }
         .associate { message ->
@@ -215,7 +218,7 @@ class ModelToProtobufKotlinCommonGenerator(
         }
 
         val annotations = buildList {
-            add(FqName.Annotations.InternalRpcApi.scopedAnnotation())
+            add(FqName.Annotations.InternalProtobufApi.scopedAnnotation())
 
             // @GeneratedProtoOneOfs(names = ["payload"])
             // read by the compiler plugin to declare `clear<OneOf>()` on the builder
@@ -237,7 +240,6 @@ class ModelToProtobufKotlinCommonGenerator(
             property(
                 name = "_size",
                 modifiers = "override",
-                annotations = listOf(FqName.Annotations.InternalRpcApi.scopedAnnotation()),
                 type = FqName.Implicits.Int.scoped(),
                 propertyInitializer = CodeGenerator.PropertyInitializer.DELEGATE,
                 value = "lazy { computeSize() }".scoped(),
@@ -246,7 +248,6 @@ class ModelToProtobufKotlinCommonGenerator(
             property(
                 name = "_unknownFields",
                 modifiers = "override",
-                annotations = listOf(FqName.Annotations.InternalRpcApi.scopedAnnotation()),
                 type = FqName.KotlinLibs.Buffer.scoped(),
                 value = "%T()".scoped(FqName.KotlinLibs.Buffer),
             )
@@ -392,7 +393,6 @@ class ModelToProtobufKotlinCommonGenerator(
         // maps the set presence bit of the oneof range to the case enum entry
         property(
             name = oneOf.internalCaseGetterName,
-            annotations = listOf(FqName.Annotations.InternalRpcApi.scopedAnnotation()),
             type = oneOf.caseTypeName.scoped(),
             propertyInitializer = CodeGenerator.PropertyInitializer.GETTER,
             value = "when".scoped(),
@@ -603,7 +603,7 @@ class ModelToProtobufKotlinCommonGenerator(
         clazz(
             name = "",
             modifiers = "companion",
-            annotations = listOf(FqName.Annotations.InternalRpcApi.scopedAnnotation()),
+            annotations = listOf(FqName.Annotations.InternalProtobufApi.scopedAnnotation()),
             declarationType = CodeGenerator.DeclarationType.Object
         ) {
             generateMessageDefault(declaration)
@@ -945,7 +945,6 @@ class ModelToProtobufKotlinCommonGenerator(
 
         function(
             name = "copyInternal",
-            annotations = listOf(FqName.Annotations.InternalRpcApi.scopedAnnotation()),
             args = listOf("body: %T.() -> %T".scoped(declaration.internalClassName, FqName.Implicits.Unit)),
             returnType = declaration.internalClassName.scoped(),
         ) {
@@ -1030,7 +1029,10 @@ class ModelToProtobufKotlinCommonGenerator(
             name = declaration.presenceInterfaceName.simpleName,
             declarationType = CodeGenerator.DeclarationType.Interface,
             annotations = listOf(
-                "@%T(%T::class)".scoped(FqName.Implicits.SubclassOptInRequired, FqName.Annotations.InternalForSubclassingRpcApi),
+                "@%T(%T::class)".scoped(
+                    FqName.Implicits.SubclassOptInRequired,
+                    FqName.Annotations.InternalForSubclassingProtobufApi,
+                ),
             ),
             comment = comment,
         ) {
@@ -1214,7 +1216,6 @@ class ModelToProtobufKotlinCommonGenerator(
 
         this@generateInternalPresenceObjectProperty.property(
             name = "_presence",
-            annotations = listOf(FqName.Annotations.InternalRpcApi.scopedAnnotation()),
             type = declaration.presenceInterfaceName.scoped(),
             value = "object : %T, %T".scoped(
                 declaration.presenceInterfaceName,
@@ -1252,7 +1253,6 @@ class ModelToProtobufKotlinCommonGenerator(
             name = declaration.presenceIndicesName.simpleName,
             modifiers = "internal",
             declarationType = CodeGenerator.DeclarationType.Object,
-            annotations = listOf(FqName.Annotations.InternalRpcApi.scopedAnnotation()),
         ) {
             val fieldDeclarations = declaration.actualFields.filter { it.presenceIdx != null }
             fieldDeclarations.forEachIndexed { i, field ->
@@ -1321,7 +1321,7 @@ class ModelToProtobufKotlinCommonGenerator(
 
         clazz(
             name = declaration.codecObjectName.simpleName,
-            annotations = listOf(FqName.Annotations.InternalRpcApi.scopedAnnotation()),
+            annotations = listOf(FqName.Annotations.InternalProtobufApi.scopedAnnotation()),
             declarationType = CodeGenerator.DeclarationType.Object,
             superTypes = listOf(
                 "%T<%T, %T>()".scoped(
@@ -1393,7 +1393,7 @@ class ModelToProtobufKotlinCommonGenerator(
 
         clazz(
             name = "DESCRIPTOR",
-            annotations = listOf(FqName.Annotations.InternalRpcApi.scopedAnnotation()),
+            annotations = listOf(FqName.Annotations.InternalProtobufApi.scopedAnnotation()),
             declarationType = CodeGenerator.DeclarationType.Object,
             superTypes = listOf("%T<%T>".scoped(FqName.RpcClasses.ProtoDescriptor, declaration.name)),
         ) {
@@ -1480,7 +1480,7 @@ class ModelToProtobufKotlinCommonGenerator(
         function(
             name = "decodeWith",
             args = args,
-            annotations = listOf(FqName.Annotations.InternalRpcApi.scopedAnnotation()),
+            annotations = listOf(FqName.Annotations.InternalProtobufApi.scopedAnnotation()),
             contextReceiver = declaration.internalCompanionName.scoped(),
             returnType = FqName.Implicits.Unit.scoped(),
         ) {
@@ -1771,7 +1771,7 @@ class ModelToProtobufKotlinCommonGenerator(
 
     private fun CodeGenerator.generateMessageEncoder(declaration: MessageDeclaration) = function(
         name = "encodeWith",
-        annotations = listOf(FqName.Annotations.InternalRpcApi.scopedAnnotation()),
+        annotations = listOf(FqName.Annotations.InternalProtobufApi.scopedAnnotation()),
         args = listOf(
             "encoder: %T".scoped(FqName.RpcClasses.WireEncoder),
             "config: %T?".scoped(FqName.RpcClasses.ProtoConfig),
@@ -1951,7 +1951,7 @@ class ModelToProtobufKotlinCommonGenerator(
         function(
             name = "fromNumber",
             args = listOf("number: %T".scoped(FqName.Implicits.Int)),
-            annotations = listOf(FqName.Annotations.InternalRpcApi.scopedAnnotation()),
+            annotations = listOf(FqName.Annotations.InternalProtobufApi.scopedAnnotation()),
             contextReceiver = enum.companionName.scoped(),
             returnType = enum.name.scoped(),
         ) {
@@ -1973,7 +1973,6 @@ class ModelToProtobufKotlinCommonGenerator(
      */
     private fun CodeGenerator.generateRequiredCheck(declaration: MessageDeclaration) = function(
         name = "checkRequiredFields",
-        annotations = listOf(FqName.Annotations.InternalRpcApi.scopedAnnotation()),
         returnType = FqName.Implicits.Unit.scoped(),
     ) {
         declaration.requiredFields.forEach { field ->
@@ -2077,7 +2076,7 @@ class ModelToProtobufKotlinCommonGenerator(
         // to avoid edge-cases when generating other code that uses the asInternal() extension.
         function(
             name = "asInternal",
-            annotations = listOf(FqName.Annotations.InternalRpcApi.scopedAnnotation()),
+            annotations = listOf(FqName.Annotations.InternalProtobufApi.scopedAnnotation()),
             contextReceiver = ctxReceiver.scoped(),
             returnType = declaration.internalClassName.scoped(),
         ) {
@@ -2607,7 +2606,7 @@ class ModelToProtobufKotlinCommonGenerator(
 
         clazz(
             name = fileDeclaration.internalExtensionDescriptorObject.simpleName,
-            annotations = listOf(FqName.Annotations.InternalRpcApi.scopedAnnotation()),
+            annotations = listOf(FqName.Annotations.InternalProtobufApi.scopedAnnotation()),
             declarationType = CodeGenerator.DeclarationType.Object,
         ) {
             fileDeclaration.extensions.forEach { extension ->

@@ -1,6 +1,6 @@
 FILE fqName:test.proto2_required_fields fileName:/proto2RequiredFields.kt
   annotations:
-    OptIn(markerClass = [CLASS_REFERENCE 'CLASS IR_EXTERNAL_DECLARATION_STUB ANNOTATION_CLASS name:InternalRpcApi modality:OPEN visibility:public superTypes:[kotlin.Annotation]' type=kotlin.reflect.KClass<kotlinx.rpc.internal.utils.InternalRpcApi>, CLASS_REFERENCE 'CLASS IR_EXTERNAL_DECLARATION_STUB ANNOTATION_CLASS name:ExperimentalRpcApi modality:OPEN visibility:public superTypes:[kotlin.Annotation]' type=kotlin.reflect.KClass<kotlinx.rpc.internal.utils.ExperimentalRpcApi>] type=kotlin.Array<out kotlin.reflect.KClass<out kotlin.Annotation>> varargElementType=kotlin.reflect.KClass<out kotlin.Annotation>)
+    OptIn(markerClass = [CLASS_REFERENCE 'CLASS IR_EXTERNAL_DECLARATION_STUB ANNOTATION_CLASS name:InternalProtobufApi modality:OPEN visibility:public superTypes:[kotlin.Annotation]' type=kotlin.reflect.KClass<kotlinx.protobuf.internal.InternalProtobufApi>] type=kotlin.Array<out kotlin.reflect.KClass<out kotlin.Annotation>> varargElementType=kotlin.reflect.KClass<out kotlin.Annotation>)
   CLASS CLASS name:RequiredMessageInternal modality:FINAL visibility:public superTypes:[test.proto2_required_fields.RequiredMessage.Builder]
     thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto2_required_fields.RequiredMessageInternal
     PROPERTY name:presenceMask visibility:private modality:FINAL [val]
@@ -278,7 +278,7 @@ FILE fqName:test.proto2_required_fields fileName:/proto2RequiredFields.kt
     FUN name:checkRequiredFields visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto2_required_fields.RequiredMessageInternal
       annotations:
-        InternalRpcApi
+        InternalProtobufApi
       BLOCK_BODY
         WHEN type=kotlin.Unit origin=IF
           BRANCH

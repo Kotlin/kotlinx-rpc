@@ -9,7 +9,7 @@ import kotlinx.io.bytestring.unsafe.UnsafeByteStringApi
 import kotlinx.io.bytestring.unsafe.UnsafeByteStringOperations
 import kotlinx.protobuf.internal.GeneratedProtoMessage
 import kotlinx.protobuf.internal.protoDescriptorOf
-import kotlinx.rpc.internal.utils.InternalRpcApi
+import kotlinx.protobuf.internal.InternalProtobufApi
 import kotlin.reflect.KClass
 import kotlin.reflect.KType
 
@@ -128,7 +128,7 @@ public inline fun <@GeneratedProtoMessage reified T : kotlin.Any> Any.Companion.
  * This is a helper function of the `pack(T, String)` variant to allow specifying the message class explicitly,
  * which makes it possible to use the internal [protoDescriptorOf] function.
  */
-@InternalRpcApi
+@InternalProtobufApi
 @OptIn(UnsafeByteStringApi::class)
 public fun <@GeneratedProtoMessage T : kotlin.Any> Any.Companion.pack(
     value: T,

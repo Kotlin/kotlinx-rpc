@@ -42,8 +42,9 @@ internal class ProtoDeclaration(
  * First, it generates the `@WithProtoDescriptor(MyMessageInternal.DESCRIPTOR::class)` annotation for the
  * message interface. The proto-gen plugin generates the actual descriptor as part of the internal message class.
  * ```
+ * @InternalProtobufApi
  * class MyMessageInternal : MyMessage {
- *     @InternalRpcApi
+ *     @InternalProtobufApi
  *     public object DESCRIPTOR: ProtoDescriptor<MyMessage> = ...
  * }
  * ```

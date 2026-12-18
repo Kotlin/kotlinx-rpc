@@ -4,19 +4,19 @@
 
 // RUN_PIPELINE_TILL: BACKEND
 
-@file:OptIn(kotlinx.rpc.internal.utils.InternalRpcApi::class, kotlinx.rpc.internal.utils.ExperimentalRpcApi::class)
+@file:OptIn(InternalProtobufApi::class)
 
 package test.proto2_required_fields
 
-import kotlinx.protobuf.ProtobufException
 import kotlinx.protobuf.ProtoConfig
+import kotlinx.protobuf.ProtobufException
 import kotlinx.protobuf.internal.GeneratedProtoMessage
 import kotlinx.protobuf.internal.InternalMessage
+import kotlinx.protobuf.internal.InternalProtobufApi
 import kotlinx.protobuf.internal.ProtoDescriptor
 import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.protobuf.internal.WireDecoder
 import kotlinx.protobuf.internal.WireEncoder
-import kotlinx.rpc.internal.utils.InternalRpcApi
 
 @GeneratedProtoMessage
 interface RequiredMessage {
@@ -39,7 +39,7 @@ class RequiredMessageInternal : RequiredMessage.Builder {
             presenceMask[1] = true
         }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     fun checkRequiredFields() {
         if (!presenceMask[0]) {
             throw ProtobufException.missingRequiredField("RequiredMessage", "number")
