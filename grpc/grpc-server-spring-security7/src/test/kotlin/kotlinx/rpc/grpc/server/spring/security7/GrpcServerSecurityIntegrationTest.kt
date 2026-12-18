@@ -327,11 +327,9 @@ class GrpcServerSecurityIntegrationTest {
     ): AnnotationConfigApplicationContext = AnnotationConfigApplicationContext().apply {
         beanFactory.registerSingleton(
             "grpcServerCustomizer",
-            GrpcServerCustomizer { builder ->
-                builder.configuration {
-                    port = 0
-                    interceptors.forEach { intercept(it) }
-                }
+            GrpcServerCustomizer {
+                port = 0
+                interceptors.forEach { intercept(it) }
             },
         )
         services.forEachIndexed { index, service -> beanFactory.registerSingleton("service$index", service) }
