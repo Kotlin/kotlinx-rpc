@@ -38,8 +38,12 @@ Generated code: [gRPC codegen](codegen.md) and [protoc-gen codegen](../protoc-ge
 | `grpc-server-spring-security7` | Spring Security 7 for gRPC calls: authentication, call rules, and the security context for method security. |
 | `grpc-server-spring-boot4-security-starter` | Spring Boot 4 auto-configuration for `grpc-server-spring-security7`. |
 
-Samples: [Spring Boot server](../samples/grpc-spring-boot-app/README.md) and
-[Spring Security](../samples/grpc-spring-security-app/README.md).
+Samples: [Spring Boot server](../samples/grpc-spring-boot-app/README.md).
+Spring Security samples: [basic](../samples/grpc-spring-security-app/README.md),
+[Spring MVC](../samples/grpc-spring-security-mvc-app/README.md),
+[Spring WebFlux](../samples/grpc-spring-security-webflux-app/README.md),
+[OAuth 2.0](../samples/grpc-spring-security-oauth-app/README.md), and
+[a custom interceptor](../samples/grpc-spring-security-custom-interceptor-app/README.md).
 
 ## Tests
 
