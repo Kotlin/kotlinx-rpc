@@ -230,6 +230,10 @@
             The <code>@Order</code> annotation of Spring sets the order of the interceptors.
             The interceptor with the highest precedence receives a call first.
         </p>
+        <p>
+            To authenticate calls and decide access with Spring Security, use the
+            <a href="grpc-spring-security.topic">Spring Security starter</a>.
+        </p>
     </chapter>
 
     <chapter title="Configuration in code" id="grpc-spring-customizer">
@@ -323,6 +327,10 @@
             fun grpcServerDispatcher(): GrpcServerCoroutineDispatcherProvider =
                 GrpcServerCoroutineDispatcherProvider { Dispatchers.IO }
         </code-block>
+        <p>
+            <a href="grpc-spring-security.topic" anchor="grpc-spring-security-transactions">Transactions with JPA
+            and JDBC</a> gives the rules for <code>@Transactional</code> in a service function.
+        </p>
     </chapter>
 
     <chapter title="Spring Framework without Spring Boot" id="grpc-spring-framework">
