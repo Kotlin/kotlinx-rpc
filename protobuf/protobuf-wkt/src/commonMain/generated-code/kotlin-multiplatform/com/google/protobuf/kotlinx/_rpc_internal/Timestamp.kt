@@ -11,6 +11,7 @@ import kotlinx.protobuf.internal.InternalMessage
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
 import kotlinx.protobuf.internal.ProtoGrpcMarshaller
+import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.protobuf.internal.WireDecoder
 import kotlinx.protobuf.internal.WireEncoder
 import kotlinx.protobuf.internal.WireSize
@@ -76,7 +77,7 @@ public class TimestampInternal: Timestamp.Builder, InternalMessage(fieldsWithPre
     }
 
     @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<Timestamp, TimestampInternal>() {
+    public object CODEC: ProtoMessageCodec<Timestamp, TimestampInternal>() {
         public override fun asInternal(value: Timestamp): TimestampInternal {
             return value.asInternal()
         }
@@ -103,8 +104,13 @@ public class TimestampInternal: Timestamp.Builder, InternalMessage(fieldsWithPre
     }
 
     @InternalRpcApi
+    public object MARSHALLER: ProtoGrpcMarshaller<Timestamp>(CODEC)
+
+    @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<Timestamp> {
         public override val fullName: String = "google.protobuf.Timestamp"
+
+        public override val codec: ProtoMessageCodec<Timestamp, *> get() = CODEC
     }
 
     @InternalRpcApi

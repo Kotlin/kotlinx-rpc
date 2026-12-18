@@ -12,10 +12,9 @@ import kotlinx.io.unsafe.UnsafeBufferOperations
 import kotlinx.protobuf.ProtobufDecodingException
 import kotlinx.protobuf.internal.ArrayInputSegments
 import kotlinx.protobuf.internal.BufferInputSegments
-import kotlinx.protobuf.internal.ReaderInputSegments
+import kotlinx.protobuf.internal.ChunkInputSegments
 import kotlinx.protobuf.internal.UInt64
 import kotlinx.protobuf.internal.WireInput
-import kotlinx.rpc.grpc.marshaller.internal.ByteArrayMessageReader
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
@@ -413,10 +412,10 @@ class WireInputTest {
     }
 
     @Test
-    fun readerInputSegmentsReadAllSizes() {
+    fun chunkInputSegmentsReadAllSizes() {
         for (size in listOf(0, 1, 8191, 8192, 8193, 20_000)) {
             val input = ByteArray(size) { (it % 251).toByte() }
-            WireInput(ReaderInputSegments(ByteArrayMessageReader(input)), size).use {
+            WireInput(ChunkInputSegments(ByteArrayChunkSource(input)), size).use {
                 assertContentEquals(input, it.readBytes(size))
                 assertTrue(it.isAtLimit)
                 assertFailsWith<ProtobufDecodingException> { it.readByte() }
@@ -431,7 +430,7 @@ class WireInputTest {
         for (i in 0 until 8) {
             expected = expected or ((input[8188 + i].toLong() and 0xFF) shl (8 * i))
         }
-        WireInput(ReaderInputSegments(ByteArrayMessageReader(input)), input.size).use {
+        WireInput(ChunkInputSegments(ByteArrayChunkSource(input)), input.size).use {
             it.skip(8188)
             assertEquals(expected, it.readFixed64())
             assertEquals(4, it.bytesUntilLimit)

@@ -4,11 +4,17 @@
 package com.google.protobuf_test_messages.edition2023
 
 import kotlinx.io.bytestring.ByteString
+import kotlinx.protobuf.ProtoCodec
 import kotlinx.protobuf.ProtoExtensionDescriptor
 import kotlinx.protobuf.internal.GeneratedProtoDeclaration
 import kotlinx.protobuf.internal.InternalPresenceObject
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
+
+/**
+ * Returns the codec that encodes and decodes `ComplexMessage` messages.
+ */
+val ComplexMessage.Companion.codec: ProtoCodec<ComplexMessage> get() = ComplexMessageInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -31,6 +37,11 @@ val ComplexMessage.presence: ComplexMessagePresence get() = this.asInternal()._p
  * Returns the value of the `d` field if present, otherwise null.
  */
 val ComplexMessage.dOrNull: Int? get() = if (this.presence.hasD) this.d else null
+
+/**
+ * Returns the codec that encodes and decodes `TestAllTypesEdition2023` messages.
+ */
+val TestAllTypesEdition2023.Companion.codec: ProtoCodec<TestAllTypesEdition2023> get() = TestAllTypesEdition2023Internal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -252,6 +263,11 @@ inline fun <R> TestAllTypesEdition2023.whenOneofField(
 }
 
 /**
+ * Returns the codec that encodes and decodes `ForeignMessageEdition2023` messages.
+ */
+val ForeignMessageEdition2023.Companion.codec: ProtoCodec<ForeignMessageEdition2023> get() = ForeignMessageEdition2023Internal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -276,6 +292,11 @@ val ForeignMessageEdition2023.presence: ForeignMessageEdition2023Presence get() 
 val ForeignMessageEdition2023.cOrNull: Int? get() = if (this.presence.hasC) this.c else null
 
 /**
+ * Returns the codec that encodes and decodes `GroupLikeType` messages.
+ */
+val GroupLikeType.Companion.codec: ProtoCodec<GroupLikeType> get() = GroupLikeTypeInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -296,6 +317,11 @@ val GroupLikeType.presence: GroupLikeTypePresence get() = this.asInternal()._pre
  * Returns the value of the `c` field if present, otherwise null.
  */
 val GroupLikeType.cOrNull: Int? get() = if (this.presence.hasC) this.c else null
+
+/**
+ * Returns the codec that encodes and decodes `NestedMessage` messages.
+ */
+val TestAllTypesEdition2023.NestedMessage.Companion.codec: ProtoCodec<TestAllTypesEdition2023.NestedMessage> get() = TestAllTypesEdition2023Internal.NestedMessageInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -325,6 +351,11 @@ val TestAllTypesEdition2023.NestedMessage.aOrNull: Int? get() = if (this.presenc
  * Returns the value of the `corecursive` field if present, otherwise null.
  */
 val TestAllTypesEdition2023.NestedMessage.corecursiveOrNull: TestAllTypesEdition2023? get() = if (this.presence.hasCorecursive) this.corecursive else null
+
+/**
+ * Returns the codec that encodes and decodes `GroupLikeType` messages.
+ */
+val TestAllTypesEdition2023.GroupLikeType.Companion.codec: ProtoCodec<TestAllTypesEdition2023.GroupLikeType> get() = TestAllTypesEdition2023Internal.GroupLikeTypeInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.

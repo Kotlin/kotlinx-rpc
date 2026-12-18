@@ -13,61 +13,44 @@ import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
 import kotlinx.rpc.grpc.marshaller.GrpcMessageWriter
 import kotlinx.rpc.internal.utils.InternalRpcApi
 
-/** Size-first gRPC marshaller shared by generated protobuf message marshallers. */
 @InternalRpcApi
-public abstract class ProtoGrpcMarshaller<T : Any, I : InternalMessage> : GrpcMarshaller<T> {
+// TODO: Turn it into a final class after MARSHALLER object in messages got removed.
+public open class ProtoGrpcMarshaller<T : Any>(private val codec: ProtoMessageCodec<T, *>) : GrpcMarshaller<T> {
+    public final override fun prepare(value: T, config: GrpcMarshallerConfig?): GrpcEncodedMessage =
+        ProtoEncodedMessage(codec, value, codec.encodedSize(value), config as? ProtoConfig)
 
-    /** Returns the generated internal representation of [value]. */
-    protected abstract fun asInternal(value: T): I
-
-    /** Creates an empty generated internal representation for decoding. */
-    protected abstract fun newInternal(): I
-
-    /** Encodes [message]. */
-    protected abstract fun encodeWith(message: I, encoder: WireEncoder, config: ProtoConfig?)
-
-    /** Decodes into [message]. */
-    protected abstract fun decodeWith(message: I, decoder: WireDecoder, config: ProtoConfig?)
-
-    final override fun prepare(value: T, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
-        val message = asInternal(value)
-        val protoConfig = config as? ProtoConfig
-        return ProtoEncodedMessage(message._size) { writer ->
-            encodeTo(writer) { encoder -> encodeWith(message, encoder, protoConfig) }
-        }
-    }
-
-    final override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): T {
-        val message = newInternal()
-        val protoConfig = config as? ProtoConfig
-        decodeFrom(reader, protoConfig?.recursionLimit ?: ProtoConfig.DEFAULT_RECURSION_LIMIT) { decoder ->
-            decodeWith(message, decoder, protoConfig)
-        }
-        @Suppress("UNCHECKED_CAST")
-        return message as T
-    }
+    public final override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): T =
+        decodeFrom(codec, reader, config as? ProtoConfig)
 }
 
-private class ProtoEncodedMessage(
+internal class ProtoEncodedMessage<T : Any>(
+    val codec: ProtoMessageCodec<T, *>,
+    val value: T,
     override val size: Int,
-    private val encode: (GrpcMessageWriter) -> Unit,
-) : GrpcEncodedMessage {
-    private var used: Boolean = false
+    val config: ProtoConfig?,
+) : GrpcEncodedMessage, ProtoChunkSink {
+    private lateinit var writer: GrpcMessageWriter
+
+    override val chunkSinkName: String get() = writer::class.simpleName ?: "GrpcMessageWriter"
+    override val remaining: Int get() = writer.remaining
+
+    override fun write(bytes: ByteArray, startIndex: Int, endIndex: Int): Unit =
+        writer.write(bytes, startIndex, endIndex)
 
     override fun writeTo(writer: GrpcMessageWriter) {
-        if (used) {
+        if (::writer.isInitialized) {
             throw ProtobufEncodingException(
                 "GrpcEncodedMessage.writeTo was called more than once on the same protobuf message. " +
                     "GrpcMarshaller.prepare must return a fresh GrpcEncodedMessage for each call. " +
                     "Do not cache or reuse encoded messages."
             )
         }
-        used = true
+        this.writer = writer
         if (writer.remaining != size) {
             throw ProtobufEncodingException(
                 "The writer has ${writer.remaining} bytes remaining, but the protobuf message size is $size."
             )
         }
-        encode(writer)
+        encodeTo(writer)
     }
 }

@@ -10,6 +10,7 @@ import kotlinx.protobuf.ProtobufDecodingException
 import kotlinx.protobuf.internal.InternalMessage
 import kotlinx.protobuf.internal.ProtoDescriptor
 import kotlinx.protobuf.internal.ProtoGrpcMarshaller
+import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.protobuf.internal.WireDecoder
 import kotlinx.protobuf.internal.WireEncoder
 import kotlinx.protobuf.internal.WireType
@@ -61,7 +62,7 @@ public class EmptyInternal: Empty.Builder, InternalMessage(fieldsWithPresence = 
     }
 
     @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<Empty, EmptyInternal>() {
+    public object CODEC: ProtoMessageCodec<Empty, EmptyInternal>() {
         public override fun asInternal(value: Empty): EmptyInternal {
             return value.asInternal()
         }
@@ -88,8 +89,13 @@ public class EmptyInternal: Empty.Builder, InternalMessage(fieldsWithPresence = 
     }
 
     @InternalRpcApi
+    public object MARSHALLER: ProtoGrpcMarshaller<Empty>(CODEC)
+
+    @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<Empty> {
         public override val fullName: String = "google.protobuf.Empty"
+
+        public override val codec: ProtoMessageCodec<Empty, *> get() = CODEC
     }
 
     @InternalRpcApi

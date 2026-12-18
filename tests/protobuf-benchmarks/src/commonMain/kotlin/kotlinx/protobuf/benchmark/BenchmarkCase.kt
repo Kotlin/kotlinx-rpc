@@ -6,39 +6,37 @@ package kotlinx.protobuf.benchmark
 
 import kotlinx.io.Buffer
 import kotlinx.io.bytestring.ByteString
+import kotlinx.protobuf.ProtoCodec
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
-import kotlinx.rpc.grpc.marshaller.decodeFromByteArray
-import kotlinx.rpc.grpc.marshaller.decodeFromSource
-import kotlinx.rpc.grpc.marshaller.encodeToBuffer
-import kotlinx.rpc.grpc.marshaller.encodeToByteArray
 import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 
 /**
- * One message, its marshaller, and its encoded bytes.
+ * One message, its codec and marshaller, and its encoded bytes.
  *
- * The functions are on the case, so that a benchmark can call them on a `BenchmarkCase<*>`.
+ * A benchmark can call the functions on a `BenchmarkCase<*>`.
  */
 class BenchmarkCase<T : Any>(
+    val codec: ProtoCodec<T>,
     private val marshaller: GrpcMarshaller<T>,
     private val message: T,
 ) {
-    val bytes: ByteArray = marshaller.encodeToByteArray(message)
+    val bytes: ByteArray = codec.encodeToByteArray(message)
     private val buffer: Buffer = Buffer().apply { write(bytes) }
 
-    fun encodeToByteArray(): ByteArray = marshaller.encodeToByteArray(message)
+    fun encodeToByteArray(): ByteArray = codec.encodeToByteArray(message)
 
-    fun encodeToBuffer(): Buffer = marshaller.encodeToBuffer(message)
+    fun encodeToBuffer(): Buffer = Buffer().also { codec.encodeToSink(message, it) }
 
     fun prepare(): GrpcEncodedMessage = marshaller.prepare(message)
 
     fun decode(reader: GrpcMessageReader): Any? = marshaller.decode(reader)
 
-    fun decodeFromByteArray(): Any? = marshaller.decodeFromByteArray(bytes)
+    fun decodeFromByteArray(): Any? = codec.decodeFromByteArray(bytes)
 
     // Buffer.copy() shares the segments of the buffer, so the copy doesn't copy the bytes.
-    fun decodeFromBuffer(): Any? = marshaller.decodeFromSource(buffer.copy())
+    fun decodeFromBuffer(): Any? = codec.decodeFromSource(buffer.copy())
 }
 
 const val SCALARS = "scalars"
@@ -51,21 +49,21 @@ const val TREE = "tree"
 const val LARGE = "large"
 
 fun benchmarkCase(name: String): BenchmarkCase<*> = when (name) {
-    SCALARS -> BenchmarkCase(grpcMarshallerOf<Scalars>(), scalars(1))
+    SCALARS -> BenchmarkCase(Scalars.codec, grpcMarshallerOf<Scalars>(), scalars(1))
     UNKNOWN_FIELDS -> unknownFieldsCase()
-    STRINGS -> BenchmarkCase(grpcMarshallerOf<Strings>(), strings())
-    BLOB -> BenchmarkCase(grpcMarshallerOf<Blob>(), Blob { payload = byteString(64 * 1024) })
-    PACKED -> BenchmarkCase(grpcMarshallerOf<Packed>(), packed(1_000))
-    PACKED_BOOLS -> BenchmarkCase(grpcMarshallerOf<PackedBools>(), packedBools())
-    TREE -> BenchmarkCase(grpcMarshallerOf<Tree>(), tree(depth = 5, width = 3))
-    LARGE -> BenchmarkCase(grpcMarshallerOf<Large>(), large())
+    STRINGS -> BenchmarkCase(Strings.codec, grpcMarshallerOf<Strings>(), strings())
+    BLOB -> BenchmarkCase(Blob.codec, grpcMarshallerOf<Blob>(), Blob { payload = byteString(64 * 1024) })
+    PACKED -> BenchmarkCase(Packed.codec, grpcMarshallerOf<Packed>(), packed(1_000))
+    PACKED_BOOLS -> BenchmarkCase(PackedBools.codec, grpcMarshallerOf<PackedBools>(), packedBools())
+    TREE -> BenchmarkCase(Tree.codec, grpcMarshallerOf<Tree>(), tree(depth = 5, width = 3))
+    LARGE -> BenchmarkCase(Large.codec, grpcMarshallerOf<Large>(), large())
     else -> error("Unknown benchmark case: $name")
 }
 
 private fun unknownFieldsCase(): BenchmarkCase<ScalarsSubset> {
-    val subset = grpcMarshallerOf<ScalarsSubset>()
-    val withUnknownFields = subset.decodeFromByteArray(grpcMarshallerOf<Scalars>().encodeToByteArray(scalars(1)))
-    return BenchmarkCase(subset, withUnknownFields)
+    val subset = ScalarsSubset.codec
+    val withUnknownFields = subset.decodeFromByteArray(Scalars.codec.encodeToByteArray(scalars(1)))
+    return BenchmarkCase(subset, grpcMarshallerOf<ScalarsSubset>(), withUnknownFields)
 }
 
 fun scalars(seed: Int): Scalars = Scalars {

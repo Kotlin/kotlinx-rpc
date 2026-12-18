@@ -6,7 +6,6 @@ package kotlinx.protobuf.test
 
 import kotlinx.io.Buffer
 import kotlinx.io.readByteArray
-import kotlinx.rpc.grpc.marshaller.internal.ByteArrayMessageWriter
 import kotlinx.protobuf.ProtobufEncodingException
 import kotlinx.protobuf.internal.ArrayOutputSegments
 import kotlinx.protobuf.internal.BufferOutputSegments
@@ -20,7 +19,7 @@ import kotlinx.protobuf.internal.UInt64
 import kotlinx.protobuf.internal.Utf8
 import kotlinx.protobuf.internal.Varint
 import kotlinx.protobuf.internal.WireOutput
-import kotlinx.protobuf.internal.WriterOutputSegments
+import kotlinx.protobuf.internal.ChunkOutputSegments
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
@@ -131,15 +130,15 @@ class WireOutputTest {
     }
 
     @Test
-    fun writerOutputSegmentsOverByteArrayWriter() {
+    fun chunkOutputSegmentsOverByteArraySink() {
         val expected = bytes(0xAC, 0x02, 4, 3, 2, 1)
-        val writer = ByteArrayMessageWriter(ByteArray(expected.size))
-        val output = WireOutput(WriterOutputSegments(writer))
+        val sink = ByteArrayChunkSink(ByteArray(expected.size))
+        val output = WireOutput(ChunkOutputSegments(sink))
         output.writeVarint(UInt32(300))
         output.writeFixed32(0x01020304)
         output.flush()
-        assertEquals(0, writer.remaining)
-        assertContentEquals(expected, writer.array)
+        assertEquals(0, sink.remaining)
+        assertContentEquals(expected, sink.array)
     }
 
     @Test
@@ -165,19 +164,19 @@ class WireOutputTest {
     }
 
     @Test
-    fun writerOutputSegmentsWriteMoreThanOneScratchArray() {
+    fun chunkOutputSegmentsWriteMoreThanOneScratchArray() {
         val input = ByteArray(20_000) { (it % 251).toByte() }
-        val writer = ByteArrayMessageWriter(ByteArray(input.size))
-        val output = WireOutput(WriterOutputSegments(writer))
+        val sink = ByteArrayChunkSink(ByteArray(input.size))
+        val output = WireOutput(ChunkOutputSegments(sink))
         output.writeBytes(input, 0, input.size)
         output.flush()
-        assertEquals(0, writer.remaining)
-        assertContentEquals(input, writer.array)
+        assertEquals(0, sink.remaining)
+        assertContentEquals(input, sink.array)
     }
 
     @Test
-    fun writerOutputSegmentsOverflowThrows() {
-        val output = WireOutput(WriterOutputSegments(ByteArrayMessageWriter(ByteArray(3))))
+    fun chunkOutputSegmentsOverflowThrows() {
+        val output = WireOutput(ChunkOutputSegments(ByteArrayChunkSink(ByteArray(3))))
         assertFailsWith<ProtobufEncodingException> { output.writeFixed32(1) }
     }
 

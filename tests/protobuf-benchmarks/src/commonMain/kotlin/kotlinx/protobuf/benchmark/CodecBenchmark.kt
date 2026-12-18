@@ -9,11 +9,9 @@ import kotlinx.benchmark.Param
 import kotlinx.benchmark.Scope
 import kotlinx.benchmark.Setup
 import kotlinx.benchmark.State
-import kotlinx.rpc.grpc.marshaller.encodeToByteArray
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 
 /**
- * Encodes and decodes each case with the in-memory marshaller functions.
+ * Encodes and decodes each case with the in-memory codec functions.
  *
  * `_size` is cached for each message instance, so the encode benchmarks don't count the size computation.
  * [NewMessageBenchmark] counts it.
@@ -51,12 +49,12 @@ open class CodecBenchmark {
  */
 @State(Scope.Benchmark)
 open class NewMessageBenchmark {
-    private val marshaller = grpcMarshallerOf<Scalars>()
+    private val codec = Scalars.codec
     private var seed = 0
 
     @Benchmark
     fun build(): Any = scalars(seed++)
 
     @Benchmark
-    fun buildAndEncode(): Any = marshaller.encodeToByteArray(scalars(seed++))
+    fun buildAndEncode(): Any = codec.encodeToByteArray(scalars(seed++))
 }

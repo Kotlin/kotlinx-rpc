@@ -8,6 +8,7 @@ package kotlinx.protobuf.internal
 
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.plus
+import kotlinx.protobuf.ProtoConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
 import kotlinx.rpc.grpc.marshaller.GrpcMessageWriter
 import kotlinx.rpc.grpc.marshaller.internal.NativeBufferMessageReader
@@ -15,34 +16,39 @@ import kotlinx.rpc.grpc.marshaller.internal.NativeBufferMessageWriter
 import kotlinx.rpc.grpc.marshaller.internal.UnsafeGrpcMessageReaderOperations
 import kotlinx.rpc.grpc.marshaller.internal.UnsafeGrpcMessageWriterOperations
 
-internal actual fun encodeTo(writer: GrpcMessageWriter, block: (WireEncoder) -> Unit) {
+private val EMPTY_BYTES = ByteArray(0)
+
+internal actual fun <T : Any> ProtoEncodedMessage<T>.encodeTo(writer: GrpcMessageWriter) {
     if (writer !is NativeBufferMessageWriter) {
-        encodeToCommon(writer, block)
+        encodeToCommon(writer)
         return
     }
-    val size = writer.remaining
     if (size == 0) {
-        encodeSegments(ArrayOutputSegments(ByteArray(0), 0, 0), 0, block)
+        codec.encodeToArray(value, EMPTY_BYTES, 0, 0, config)
         return
     }
     UnsafeGrpcMessageWriterOperations.writeToTail(writer, size) { pointer, start, end ->
-        encodeSegments(NativeOutputSegments((pointer + start)!!, end - start), end - start, block)
+        codec.encodeToNativeMemory(value, (pointer + start)!!, end - start, config)
         end - start
     }
 }
 
-internal actual fun decodeFrom(reader: GrpcMessageReader, recursionLimit: Int, block: (WireDecoder) -> Unit) {
+internal actual fun <T : Any> decodeFrom(
+    codec: ProtoMessageCodec<T, *>,
+    reader: GrpcMessageReader,
+    config: ProtoConfig?,
+): T {
     if (reader !is NativeBufferMessageReader) {
-        decodeFromCommon(reader, recursionLimit, block)
-        return
+        return decodeFromCommon(codec, reader, config)
     }
     if (reader.remaining == 0) {
         reader.checkOpen()
-        decodeSegments(ArrayInputSegments(ByteArray(0), 0, 0), 0, recursionLimit, block)
-        return
+        return codec.decodeFromArray(EMPTY_BYTES, 0, 0, config)
     }
+    val target = codec.newDecodeTarget()
     UnsafeGrpcMessageReaderOperations.readFromHead(reader) { pointer, start, end ->
-        decodeSegments(NativeInputSegments((pointer + start)!!, end - start), end - start, recursionLimit, block)
+        codec.decodeNativeMemoryInto(target, (pointer + start)!!, end - start, config)
         end - start
     }
+    return codec.decodedValue(target)
 }

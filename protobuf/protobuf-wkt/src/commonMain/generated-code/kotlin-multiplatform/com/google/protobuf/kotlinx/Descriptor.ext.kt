@@ -4,8 +4,14 @@
 package com.google.protobuf.kotlinx
 
 import kotlinx.io.bytestring.ByteString
+import kotlinx.protobuf.ProtoCodec
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
+
+/**
+ * Returns the codec that encodes and decodes `FileDescriptorSet` messages.
+ */
+public val FileDescriptorSet.Companion.codec: ProtoCodec<FileDescriptorSet> get() = FileDescriptorSetInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -25,6 +31,11 @@ public fun FileDescriptorSet.copy(
  * Returns the field-presence view for this [FileDescriptorSet] instance.
  */
 public val FileDescriptorSet.presence: FileDescriptorSetPresence get() = this.asInternal()._presence
+
+/**
+ * Returns the codec that encodes and decodes `FileDescriptorProto` messages.
+ */
+public val FileDescriptorProto.Companion.codec: ProtoCodec<FileDescriptorProto> get() = FileDescriptorProtoInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -76,6 +87,11 @@ public val FileDescriptorProto.syntaxOrNull: String? get() = if (this.presence.h
 public val FileDescriptorProto.editionOrNull: Edition? get() = if (this.presence.hasEdition) this.edition else null
 
 /**
+ * Returns the codec that encodes and decodes `DescriptorProto` messages.
+ */
+public val DescriptorProto.Companion.codec: ProtoCodec<DescriptorProto> get() = DescriptorProtoInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -108,6 +124,11 @@ public val DescriptorProto.optionsOrNull: MessageOptions? get() = if (this.prese
 public val DescriptorProto.visibilityOrNull: SymbolVisibility? get() = if (this.presence.hasVisibility) this.visibility else null
 
 /**
+ * Returns the codec that encodes and decodes `ExtensionRangeOptions` messages.
+ */
+public val ExtensionRangeOptions.Companion.codec: ProtoCodec<ExtensionRangeOptions> get() = ExtensionRangeOptionsInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -135,6 +156,11 @@ public val ExtensionRangeOptions.featuresOrNull: FeatureSet? get() = if (this.pr
  * Returns the value of the `verification` field if present, otherwise null.
  */
 public val ExtensionRangeOptions.verificationOrNull: ExtensionRangeOptions.VerificationState? get() = if (this.presence.hasVerification) this.verification else null
+
+/**
+ * Returns the codec that encodes and decodes `FieldDescriptorProto` messages.
+ */
+public val FieldDescriptorProto.Companion.codec: ProtoCodec<FieldDescriptorProto> get() = FieldDescriptorProtoInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -211,6 +237,11 @@ public val FieldDescriptorProto.optionsOrNull: FieldOptions? get() = if (this.pr
 public val FieldDescriptorProto.proto3OptionalOrNull: Boolean? get() = if (this.presence.hasProto3Optional) this.proto3Optional else null
 
 /**
+ * Returns the codec that encodes and decodes `OneofDescriptorProto` messages.
+ */
+public val OneofDescriptorProto.Companion.codec: ProtoCodec<OneofDescriptorProto> get() = OneofDescriptorProtoInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -238,6 +269,11 @@ public val OneofDescriptorProto.nameOrNull: String? get() = if (this.presence.ha
  * Returns the value of the `options` field if present, otherwise null.
  */
 public val OneofDescriptorProto.optionsOrNull: OneofOptions? get() = if (this.presence.hasOptions) this.options else null
+
+/**
+ * Returns the codec that encodes and decodes `EnumDescriptorProto` messages.
+ */
+public val EnumDescriptorProto.Companion.codec: ProtoCodec<EnumDescriptorProto> get() = EnumDescriptorProtoInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -274,6 +310,11 @@ public val EnumDescriptorProto.optionsOrNull: EnumOptions? get() = if (this.pres
 public val EnumDescriptorProto.visibilityOrNull: SymbolVisibility? get() = if (this.presence.hasVisibility) this.visibility else null
 
 /**
+ * Returns the codec that encodes and decodes `EnumValueDescriptorProto` messages.
+ */
+public val EnumValueDescriptorProto.Companion.codec: ProtoCodec<EnumValueDescriptorProto> get() = EnumValueDescriptorProtoInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -308,6 +349,11 @@ public val EnumValueDescriptorProto.numberOrNull: Int? get() = if (this.presence
 public val EnumValueDescriptorProto.optionsOrNull: EnumValueOptions? get() = if (this.presence.hasOptions) this.options else null
 
 /**
+ * Returns the codec that encodes and decodes `ServiceDescriptorProto` messages.
+ */
+public val ServiceDescriptorProto.Companion.codec: ProtoCodec<ServiceDescriptorProto> get() = ServiceDescriptorProtoInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -335,6 +381,11 @@ public val ServiceDescriptorProto.nameOrNull: String? get() = if (this.presence.
  * Returns the value of the `options` field if present, otherwise null.
  */
 public val ServiceDescriptorProto.optionsOrNull: ServiceOptions? get() = if (this.presence.hasOptions) this.options else null
+
+/**
+ * Returns the codec that encodes and decodes `MethodDescriptorProto` messages.
+ */
+public val MethodDescriptorProto.Companion.codec: ProtoCodec<MethodDescriptorProto> get() = MethodDescriptorProtoInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -384,6 +435,11 @@ public val MethodDescriptorProto.clientStreamingOrNull: Boolean? get() = if (thi
  * Returns the value of the `serverStreaming` field if present, otherwise null.
  */
 public val MethodDescriptorProto.serverStreamingOrNull: Boolean? get() = if (this.presence.hasServerStreaming) this.serverStreaming else null
+
+/**
+ * Returns the codec that encodes and decodes `FileOptions` messages.
+ */
+public val FileOptions.Companion.codec: ProtoCodec<FileOptions> get() = FileOptionsInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -503,6 +559,11 @@ public val FileOptions.rubyPackageOrNull: String? get() = if (this.presence.hasR
 public val FileOptions.featuresOrNull: FeatureSet? get() = if (this.presence.hasFeatures) this.features else null
 
 /**
+ * Returns the codec that encodes and decodes `MessageOptions` messages.
+ */
+public val MessageOptions.Companion.codec: ProtoCodec<MessageOptions> get() = MessageOptionsInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -548,6 +609,11 @@ public val MessageOptions.deprecatedLegacyJsonFieldConflictsOrNull: Boolean? get
  * Returns the value of the `features` field if present, otherwise null.
  */
 public val MessageOptions.featuresOrNull: FeatureSet? get() = if (this.presence.hasFeatures) this.features else null
+
+/**
+ * Returns the codec that encodes and decodes `FieldOptions` messages.
+ */
+public val FieldOptions.Companion.codec: ProtoCodec<FieldOptions> get() = FieldOptionsInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -622,6 +688,11 @@ public val FieldOptions.featuresOrNull: FeatureSet? get() = if (this.presence.ha
 public val FieldOptions.featureSupportOrNull: FieldOptions.FeatureSupport? get() = if (this.presence.hasFeatureSupport) this.featureSupport else null
 
 /**
+ * Returns the codec that encodes and decodes `OneofOptions` messages.
+ */
+public val OneofOptions.Companion.codec: ProtoCodec<OneofOptions> get() = OneofOptionsInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -642,6 +713,11 @@ public val OneofOptions.presence: OneofOptionsPresence get() = this.asInternal()
  * Returns the value of the `features` field if present, otherwise null.
  */
 public val OneofOptions.featuresOrNull: FeatureSet? get() = if (this.presence.hasFeatures) this.features else null
+
+/**
+ * Returns the codec that encodes and decodes `EnumOptions` messages.
+ */
+public val EnumOptions.Companion.codec: ProtoCodec<EnumOptions> get() = EnumOptionsInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -681,6 +757,11 @@ public val EnumOptions.deprecatedLegacyJsonFieldConflictsOrNull: Boolean? get() 
 public val EnumOptions.featuresOrNull: FeatureSet? get() = if (this.presence.hasFeatures) this.features else null
 
 /**
+ * Returns the codec that encodes and decodes `EnumValueOptions` messages.
+ */
+public val EnumValueOptions.Companion.codec: ProtoCodec<EnumValueOptions> get() = EnumValueOptionsInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -718,6 +799,11 @@ public val EnumValueOptions.debugRedactOrNull: Boolean? get() = if (this.presenc
 public val EnumValueOptions.featureSupportOrNull: FieldOptions.FeatureSupport? get() = if (this.presence.hasFeatureSupport) this.featureSupport else null
 
 /**
+ * Returns the codec that encodes and decodes `ServiceOptions` messages.
+ */
+public val ServiceOptions.Companion.codec: ProtoCodec<ServiceOptions> get() = ServiceOptionsInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -743,6 +829,11 @@ public val ServiceOptions.featuresOrNull: FeatureSet? get() = if (this.presence.
  * Returns the value of the `deprecated` field if present, otherwise null.
  */
 public val ServiceOptions.deprecatedOrNull: Boolean? get() = if (this.presence.hasDeprecated) this.deprecated else null
+
+/**
+ * Returns the codec that encodes and decodes `MethodOptions` messages.
+ */
+public val MethodOptions.Companion.codec: ProtoCodec<MethodOptions> get() = MethodOptionsInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -775,6 +866,11 @@ public val MethodOptions.idempotencyLevelOrNull: MethodOptions.IdempotencyLevel?
  * Returns the value of the `features` field if present, otherwise null.
  */
 public val MethodOptions.featuresOrNull: FeatureSet? get() = if (this.presence.hasFeatures) this.features else null
+
+/**
+ * Returns the codec that encodes and decodes `UninterpretedOption` messages.
+ */
+public val UninterpretedOption.Companion.codec: ProtoCodec<UninterpretedOption> get() = UninterpretedOptionInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -824,6 +920,11 @@ public val UninterpretedOption.stringValueOrNull: ByteString? get() = if (this.p
  * Returns the value of the `aggregateValue` field if present, otherwise null.
  */
 public val UninterpretedOption.aggregateValueOrNull: String? get() = if (this.presence.hasAggregateValue) this.aggregateValue else null
+
+/**
+ * Returns the codec that encodes and decodes `FeatureSet` messages.
+ */
+public val FeatureSet.Companion.codec: ProtoCodec<FeatureSet> get() = FeatureSetInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -888,6 +989,11 @@ public val FeatureSet.defaultSymbolVisibilityOrNull: FeatureSet.VisibilityFeatur
 public val FeatureSet.enforceProtoLimitsOrNull: FeatureSet.ProtoLimitsFeature.EnforceProtoLimits? get() = if (this.presence.hasEnforceProtoLimits) this.enforceProtoLimits else null
 
 /**
+ * Returns the codec that encodes and decodes `FeatureSetDefaults` messages.
+ */
+public val FeatureSetDefaults.Companion.codec: ProtoCodec<FeatureSetDefaults> get() = FeatureSetDefaultsInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -917,6 +1023,11 @@ public val FeatureSetDefaults.minimumEditionOrNull: Edition? get() = if (this.pr
 public val FeatureSetDefaults.maximumEditionOrNull: Edition? get() = if (this.presence.hasMaximumEdition) this.maximumEdition else null
 
 /**
+ * Returns the codec that encodes and decodes `SourceCodeInfo` messages.
+ */
+public val SourceCodeInfo.Companion.codec: ProtoCodec<SourceCodeInfo> get() = SourceCodeInfoInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -934,6 +1045,11 @@ public fun SourceCodeInfo.copy(body: SourceCodeInfo.Builder.() -> Unit = {}): So
 public val SourceCodeInfo.presence: SourceCodeInfoPresence get() = this.asInternal()._presence
 
 /**
+ * Returns the codec that encodes and decodes `GeneratedCodeInfo` messages.
+ */
+public val GeneratedCodeInfo.Companion.codec: ProtoCodec<GeneratedCodeInfo> get() = GeneratedCodeInfoInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -946,6 +1062,11 @@ public fun GeneratedCodeInfo.copy(
 ): GeneratedCodeInfo {
     return this.asInternal().copyInternal(body)
 }
+
+/**
+ * Returns the codec that encodes and decodes `ExtensionRange` messages.
+ */
+public val DescriptorProto.ExtensionRange.Companion.codec: ProtoCodec<DescriptorProto.ExtensionRange> get() = DescriptorProtoInternal.ExtensionRangeInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -982,6 +1103,11 @@ public val DescriptorProto.ExtensionRange.endOrNull: Int? get() = if (this.prese
 public val DescriptorProto.ExtensionRange.optionsOrNull: ExtensionRangeOptions? get() = if (this.presence.hasOptions) this.options else null
 
 /**
+ * Returns the codec that encodes and decodes `ReservedRange` messages.
+ */
+public val DescriptorProto.ReservedRange.Companion.codec: ProtoCodec<DescriptorProto.ReservedRange> get() = DescriptorProtoInternal.ReservedRangeInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -1009,6 +1135,11 @@ public val DescriptorProto.ReservedRange.startOrNull: Int? get() = if (this.pres
  * Returns the value of the `end` field if present, otherwise null.
  */
 public val DescriptorProto.ReservedRange.endOrNull: Int? get() = if (this.presence.hasEnd) this.end else null
+
+/**
+ * Returns the codec that encodes and decodes `Declaration` messages.
+ */
+public val ExtensionRangeOptions.Declaration.Companion.codec: ProtoCodec<ExtensionRangeOptions.Declaration> get() = ExtensionRangeOptionsInternal.DeclarationInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -1055,6 +1186,11 @@ public val ExtensionRangeOptions.Declaration.reservedOrNull: Boolean? get() = if
 public val ExtensionRangeOptions.Declaration.repeatedOrNull: Boolean? get() = if (this.presence.hasRepeated) this.repeated else null
 
 /**
+ * Returns the codec that encodes and decodes `EnumReservedRange` messages.
+ */
+public val EnumDescriptorProto.EnumReservedRange.Companion.codec: ProtoCodec<EnumDescriptorProto.EnumReservedRange> get() = EnumDescriptorProtoInternal.EnumReservedRangeInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -1084,6 +1220,11 @@ public val EnumDescriptorProto.EnumReservedRange.startOrNull: Int? get() = if (t
 public val EnumDescriptorProto.EnumReservedRange.endOrNull: Int? get() = if (this.presence.hasEnd) this.end else null
 
 /**
+ * Returns the codec that encodes and decodes `EditionDefault` messages.
+ */
+public val FieldOptions.EditionDefault.Companion.codec: ProtoCodec<FieldOptions.EditionDefault> get() = FieldOptionsInternal.EditionDefaultInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -1111,6 +1252,11 @@ public val FieldOptions.EditionDefault.editionOrNull: Edition? get() = if (this.
  * Returns the value of the `value` field if present, otherwise null.
  */
 public val FieldOptions.EditionDefault.valueOrNull: String? get() = if (this.presence.hasValue) this.value else null
+
+/**
+ * Returns the codec that encodes and decodes `FeatureSupport` messages.
+ */
+public val FieldOptions.FeatureSupport.Companion.codec: ProtoCodec<FieldOptions.FeatureSupport> get() = FieldOptionsInternal.FeatureSupportInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -1157,6 +1303,11 @@ public val FieldOptions.FeatureSupport.editionRemovedOrNull: Edition? get() = if
 public val FieldOptions.FeatureSupport.removalErrorOrNull: String? get() = if (this.presence.hasRemovalError) this.removalError else null
 
 /**
+ * Returns the codec that encodes and decodes `NamePart` messages.
+ */
+public val UninterpretedOption.NamePart.Companion.codec: ProtoCodec<UninterpretedOption.NamePart> get() = UninterpretedOptionInternal.NamePartInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -1176,6 +1327,11 @@ public fun UninterpretedOption.NamePart.copy(
 public val UninterpretedOption.NamePart.presence: UninterpretedOptionPresence.NamePart get() = this.asInternal()._presence
 
 /**
+ * Returns the codec that encodes and decodes `VisibilityFeature` messages.
+ */
+public val FeatureSet.VisibilityFeature.Companion.codec: ProtoCodec<FeatureSet.VisibilityFeature> get() = FeatureSetInternal.VisibilityFeatureInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy()
@@ -1188,6 +1344,11 @@ public fun FeatureSet.VisibilityFeature.copy(
 }
 
 /**
+ * Returns the codec that encodes and decodes `ProtoLimitsFeature` messages.
+ */
+public val FeatureSet.ProtoLimitsFeature.Companion.codec: ProtoCodec<FeatureSet.ProtoLimitsFeature> get() = FeatureSetInternal.ProtoLimitsFeatureInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy()
@@ -1198,6 +1359,11 @@ public fun FeatureSet.ProtoLimitsFeature.copy(
 ): FeatureSet.ProtoLimitsFeature {
     return this.asInternal().copyInternal(body)
 }
+
+/**
+ * Returns the codec that encodes and decodes `FeatureSetEditionDefault` messages.
+ */
+public val FeatureSetDefaults.FeatureSetEditionDefault.Companion.codec: ProtoCodec<FeatureSetDefaults.FeatureSetEditionDefault> get() = FeatureSetDefaultsInternal.FeatureSetEditionDefaultInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -1234,6 +1400,11 @@ public val FeatureSetDefaults.FeatureSetEditionDefault.overridableFeaturesOrNull
 public val FeatureSetDefaults.FeatureSetEditionDefault.fixedFeaturesOrNull: FeatureSet? get() = if (this.presence.hasFixedFeatures) this.fixedFeatures else null
 
 /**
+ * Returns the codec that encodes and decodes `Location` messages.
+ */
+public val SourceCodeInfo.Location.Companion.codec: ProtoCodec<SourceCodeInfo.Location> get() = SourceCodeInfoInternal.LocationInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -1261,6 +1432,11 @@ public val SourceCodeInfo.Location.leadingCommentsOrNull: String? get() = if (th
  * Returns the value of the `trailingComments` field if present, otherwise null.
  */
 public val SourceCodeInfo.Location.trailingCommentsOrNull: String? get() = if (this.presence.hasTrailingComments) this.trailingComments else null
+
+/**
+ * Returns the codec that encodes and decodes `Annotation` messages.
+ */
+public val GeneratedCodeInfo.Annotation.Companion.codec: ProtoCodec<GeneratedCodeInfo.Annotation> get() = GeneratedCodeInfoInternal.AnnotationInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
