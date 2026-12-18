@@ -4202,6 +4202,7 @@ fun TestAllTypesProto3Internal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -4263,13 +4264,13 @@ fun TestAllTypesProto3Internal.Companion.decodeWith(
                 decoder.readMessage(target.asInternal()) { msg, decoder -> ForeignMessageInternal.decodeWith(msg, decoder, config) }
             }
             TestAllTypesProto3InternalTags.OPTIONAL_NESTED_ENUM -> {
-                msg.optionalNestedEnum = TestAllTypesProto3.NestedEnum.fromNumber(decoder.readEnum())
+                decoder.readEnum(21, unknownFields) { TestAllTypesProto3.NestedEnum.fromNumber(it) }?.let { msg.optionalNestedEnum = it }
             }
             TestAllTypesProto3InternalTags.OPTIONAL_FOREIGN_ENUM -> {
-                msg.optionalForeignEnum = ForeignEnum.fromNumber(decoder.readEnum())
+                decoder.readEnum(22, unknownFields) { ForeignEnum.fromNumber(it) }?.let { msg.optionalForeignEnum = it }
             }
             TestAllTypesProto3InternalTags.OPTIONAL_ALIASED_ENUM -> {
-                msg.optionalAliasedEnum = TestAllTypesProto3.AliasedEnum.fromNumber(decoder.readEnum())
+                decoder.readEnum(23, unknownFields) { TestAllTypesProto3.AliasedEnum.fromNumber(it) }?.let { msg.optionalAliasedEnum = it }
             }
             TestAllTypesProto3InternalTags.OPTIONAL_STRING_PIECE -> {
                 msg.optionalStringPiece = decoder.readString()
@@ -4422,21 +4423,19 @@ fun TestAllTypesProto3Internal.Companion.decodeWith(
             }
             TestAllTypesProto3InternalTags.REPEATED_NESTED_ENUM_PACKED -> {
                 val target = msg.__repeatedNestedEnumDelegate.getOrCreate(msg) { mutableListOf() } as MutableList
-                decoder.readPackedEnum(target) { TestAllTypesProto3.NestedEnum.fromNumber(it) }
+                decoder.readPackedEnum(target, 51, unknownFields) { TestAllTypesProto3.NestedEnum.fromNumber(it) }
             }
             TestAllTypesProto3InternalTags.REPEATED_NESTED_ENUM -> {
                 val target = msg.__repeatedNestedEnumDelegate.getOrCreate(msg) { mutableListOf() } as MutableList
-                val elem = TestAllTypesProto3.NestedEnum.fromNumber(decoder.readEnum())
-                target.add(elem)
+                decoder.readEnum(51, unknownFields) { TestAllTypesProto3.NestedEnum.fromNumber(it) }?.let { target.add(it) }
             }
             TestAllTypesProto3InternalTags.REPEATED_FOREIGN_ENUM_PACKED -> {
                 val target = msg.__repeatedForeignEnumDelegate.getOrCreate(msg) { mutableListOf() } as MutableList
-                decoder.readPackedEnum(target) { ForeignEnum.fromNumber(it) }
+                decoder.readPackedEnum(target, 52, unknownFields) { ForeignEnum.fromNumber(it) }
             }
             TestAllTypesProto3InternalTags.REPEATED_FOREIGN_ENUM -> {
                 val target = msg.__repeatedForeignEnumDelegate.getOrCreate(msg) { mutableListOf() } as MutableList
-                val elem = ForeignEnum.fromNumber(decoder.readEnum())
-                target.add(elem)
+                decoder.readEnum(52, unknownFields) { ForeignEnum.fromNumber(it) }?.let { target.add(it) }
             }
             TestAllTypesProto3InternalTags.REPEATED_STRING_PIECE -> {
                 val target = msg.__repeatedStringPieceDelegate.getOrCreate(msg) { mutableListOf() } as MutableList
@@ -4567,12 +4566,11 @@ fun TestAllTypesProto3Internal.Companion.decodeWith(
             }
             TestAllTypesProto3InternalTags.PACKED_NESTED_ENUM_PACKED -> {
                 val target = msg.__packedNestedEnumDelegate.getOrCreate(msg) { mutableListOf() } as MutableList
-                decoder.readPackedEnum(target) { TestAllTypesProto3.NestedEnum.fromNumber(it) }
+                decoder.readPackedEnum(target, 88, unknownFields) { TestAllTypesProto3.NestedEnum.fromNumber(it) }
             }
             TestAllTypesProto3InternalTags.PACKED_NESTED_ENUM -> {
                 val target = msg.__packedNestedEnumDelegate.getOrCreate(msg) { mutableListOf() } as MutableList
-                val elem = TestAllTypesProto3.NestedEnum.fromNumber(decoder.readEnum())
-                target.add(elem)
+                decoder.readEnum(88, unknownFields) { TestAllTypesProto3.NestedEnum.fromNumber(it) }?.let { target.add(it) }
             }
             TestAllTypesProto3InternalTags.UNPACKED_INT32_PACKED -> {
                 val target = msg.__unpackedInt32Delegate.getOrCreate(msg) { IntArrayList() } as IntArrayList
@@ -4693,12 +4691,11 @@ fun TestAllTypesProto3Internal.Companion.decodeWith(
             }
             TestAllTypesProto3InternalTags.UNPACKED_NESTED_ENUM_PACKED -> {
                 val target = msg.__unpackedNestedEnumDelegate.getOrCreate(msg) { mutableListOf() } as MutableList
-                decoder.readPackedEnum(target) { TestAllTypesProto3.NestedEnum.fromNumber(it) }
+                decoder.readPackedEnum(target, 102, unknownFields) { TestAllTypesProto3.NestedEnum.fromNumber(it) }
             }
             TestAllTypesProto3InternalTags.UNPACKED_NESTED_ENUM -> {
                 val target = msg.__unpackedNestedEnumDelegate.getOrCreate(msg) { mutableListOf() } as MutableList
-                val elem = TestAllTypesProto3.NestedEnum.fromNumber(decoder.readEnum())
-                target.add(elem)
+                decoder.readEnum(102, unknownFields) { TestAllTypesProto3.NestedEnum.fromNumber(it) }?.let { target.add(it) }
             }
             TestAllTypesProto3InternalTags.MAP_INT32_INT32 -> {
                 val target = msg.__mapInt32Int32Delegate.getOrCreate(msg) { mutableMapOf() } as MutableMap
@@ -4859,10 +4856,10 @@ fun TestAllTypesProto3Internal.Companion.decodeWith(
                 msg.oneofDouble = decoder.readDouble()
             }
             TestAllTypesProto3InternalTags.ONEOF_ENUM -> {
-                msg.oneofEnum = TestAllTypesProto3.NestedEnum.fromNumber(decoder.readEnum())
+                decoder.readEnum(119, unknownFields) { TestAllTypesProto3.NestedEnum.fromNumber(it) }?.let { msg.oneofEnum = it }
             }
             TestAllTypesProto3InternalTags.ONEOF_NULL_VALUE -> {
-                msg.oneofNullValue = NullValue.fromNumber(decoder.readEnum())
+                decoder.readEnum(120, unknownFields) { NullValue.fromNumber(it) }?.let { msg.oneofNullValue = it }
             }
             TestAllTypesProto3InternalTags.OPTIONAL_BOOL_WRAPPER -> {
                 val target = msg.__optionalBoolWrapperDelegate.getOrCreate(msg) { BoolValueInternal() }
@@ -4979,7 +4976,7 @@ fun TestAllTypesProto3Internal.Companion.decodeWith(
                 decoder.readMessage(target.asInternal()) { msg, decoder -> ValueInternal.decodeWith(msg, decoder, config) }
             }
             TestAllTypesProto3InternalTags.OPTIONAL_NULL_VALUE -> {
-                msg.optionalNullValue = NullValue.fromNumber(decoder.readEnum())
+                decoder.readEnum(307, unknownFields) { NullValue.fromNumber(it) }?.let { msg.optionalNullValue = it }
             }
             TestAllTypesProto3InternalTags.OPTIONAL_EMPTY -> {
                 val target = msg.__optionalEmptyDelegate.getOrCreate(msg) { EmptyInternal() }
@@ -5092,11 +5089,7 @@ fun TestAllTypesProto3Internal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -5875,6 +5868,7 @@ fun ForeignMessageInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -5890,11 +5884,7 @@ fun ForeignMessageInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -5933,6 +5923,7 @@ fun NullHypothesisProto3Internal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -5945,11 +5936,7 @@ fun NullHypothesisProto3Internal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -5984,6 +5971,7 @@ fun EnumOnlyProto3Internal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -5996,11 +5984,7 @@ fun EnumOnlyProto3Internal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -6045,6 +6029,7 @@ fun TestAllTypesProto3Internal.NestedMessageInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -6064,11 +6049,7 @@ fun TestAllTypesProto3Internal.NestedMessageInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -6121,6 +6102,7 @@ fun TestAllTypesProto3Internal.MapInt32Int32EntryInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -6139,11 +6121,7 @@ fun TestAllTypesProto3Internal.MapInt32Int32EntryInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -6196,6 +6174,7 @@ fun TestAllTypesProto3Internal.MapInt64Int64EntryInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -6214,11 +6193,7 @@ fun TestAllTypesProto3Internal.MapInt64Int64EntryInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -6271,6 +6246,7 @@ fun TestAllTypesProto3Internal.MapUint32Uint32EntryInternal.Companion.decodeWith
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -6289,11 +6265,7 @@ fun TestAllTypesProto3Internal.MapUint32Uint32EntryInternal.Companion.decodeWith
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -6346,6 +6318,7 @@ fun TestAllTypesProto3Internal.MapUint64Uint64EntryInternal.Companion.decodeWith
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -6364,11 +6337,7 @@ fun TestAllTypesProto3Internal.MapUint64Uint64EntryInternal.Companion.decodeWith
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -6421,6 +6390,7 @@ fun TestAllTypesProto3Internal.MapSint32Sint32EntryInternal.Companion.decodeWith
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -6439,11 +6409,7 @@ fun TestAllTypesProto3Internal.MapSint32Sint32EntryInternal.Companion.decodeWith
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -6496,6 +6462,7 @@ fun TestAllTypesProto3Internal.MapSint64Sint64EntryInternal.Companion.decodeWith
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -6514,11 +6481,7 @@ fun TestAllTypesProto3Internal.MapSint64Sint64EntryInternal.Companion.decodeWith
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -6571,6 +6534,7 @@ fun TestAllTypesProto3Internal.MapFixed32Fixed32EntryInternal.Companion.decodeWi
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -6589,11 +6553,7 @@ fun TestAllTypesProto3Internal.MapFixed32Fixed32EntryInternal.Companion.decodeWi
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -6646,6 +6606,7 @@ fun TestAllTypesProto3Internal.MapFixed64Fixed64EntryInternal.Companion.decodeWi
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -6664,11 +6625,7 @@ fun TestAllTypesProto3Internal.MapFixed64Fixed64EntryInternal.Companion.decodeWi
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -6721,6 +6678,7 @@ fun TestAllTypesProto3Internal.MapSfixed32Sfixed32EntryInternal.Companion.decode
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -6739,11 +6697,7 @@ fun TestAllTypesProto3Internal.MapSfixed32Sfixed32EntryInternal.Companion.decode
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -6796,6 +6750,7 @@ fun TestAllTypesProto3Internal.MapSfixed64Sfixed64EntryInternal.Companion.decode
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -6814,11 +6769,7 @@ fun TestAllTypesProto3Internal.MapSfixed64Sfixed64EntryInternal.Companion.decode
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -6871,6 +6822,7 @@ fun TestAllTypesProto3Internal.MapInt32FloatEntryInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -6889,11 +6841,7 @@ fun TestAllTypesProto3Internal.MapInt32FloatEntryInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -6946,6 +6894,7 @@ fun TestAllTypesProto3Internal.MapInt32DoubleEntryInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -6964,11 +6913,7 @@ fun TestAllTypesProto3Internal.MapInt32DoubleEntryInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -7021,6 +6966,7 @@ fun TestAllTypesProto3Internal.MapBoolBoolEntryInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -7039,11 +6985,7 @@ fun TestAllTypesProto3Internal.MapBoolBoolEntryInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -7096,6 +7038,7 @@ fun TestAllTypesProto3Internal.MapStringStringEntryInternal.Companion.decodeWith
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -7114,11 +7057,7 @@ fun TestAllTypesProto3Internal.MapStringStringEntryInternal.Companion.decodeWith
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -7171,6 +7110,7 @@ fun TestAllTypesProto3Internal.MapStringBytesEntryInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -7189,11 +7129,7 @@ fun TestAllTypesProto3Internal.MapStringBytesEntryInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -7246,6 +7182,7 @@ fun TestAllTypesProto3Internal.MapStringNestedMessageEntryInternal.Companion.dec
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -7265,11 +7202,7 @@ fun TestAllTypesProto3Internal.MapStringNestedMessageEntryInternal.Companion.dec
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -7322,6 +7255,7 @@ fun TestAllTypesProto3Internal.MapStringForeignMessageEntryInternal.Companion.de
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -7341,11 +7275,7 @@ fun TestAllTypesProto3Internal.MapStringForeignMessageEntryInternal.Companion.de
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -7398,6 +7328,7 @@ fun TestAllTypesProto3Internal.MapStringNestedEnumEntryInternal.Companion.decode
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -7409,18 +7340,14 @@ fun TestAllTypesProto3Internal.MapStringNestedEnumEntryInternal.Companion.decode
                 msg.key = decoder.readString()
             }
             TestAllTypesProto3InternalTags.MapStringNestedEnumEntryInternalTags.VALUE -> {
-                msg.value = TestAllTypesProto3.NestedEnum.fromNumber(decoder.readEnum())
+                decoder.readEnum(2, unknownFields) { TestAllTypesProto3.NestedEnum.fromNumber(it) }?.let { msg.value = it }
             }
             else -> {
                 if (tag.wireType == WireType.END_GROUP) {
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -7473,6 +7400,7 @@ fun TestAllTypesProto3Internal.MapStringForeignEnumEntryInternal.Companion.decod
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -7484,18 +7412,14 @@ fun TestAllTypesProto3Internal.MapStringForeignEnumEntryInternal.Companion.decod
                 msg.key = decoder.readString()
             }
             TestAllTypesProto3InternalTags.MapStringForeignEnumEntryInternalTags.VALUE -> {
-                msg.value = ForeignEnum.fromNumber(decoder.readEnum())
+                decoder.readEnum(2, unknownFields) { ForeignEnum.fromNumber(it) }?.let { msg.value = it }
             }
             else -> {
                 if (tag.wireType == WireType.END_GROUP) {
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -7521,7 +7445,7 @@ fun TestAllTypesProto3Internal.MapStringForeignEnumEntryInternal.asInternal(): T
 }
 
 @InternalRpcApi
-fun ForeignEnum.Companion.fromNumber(number: Int): ForeignEnum {
+fun ForeignEnum.Companion.fromNumberOrNull(number: Int): ForeignEnum? {
     return when (number) {
         0 -> {
             ForeignEnum.FOREIGN_FOO
@@ -7533,13 +7457,20 @@ fun ForeignEnum.Companion.fromNumber(number: Int): ForeignEnum {
             ForeignEnum.FOREIGN_BAZ
         }
         else -> {
-            ForeignEnum.UNRECOGNIZED(number)
+            null
         }
     }
 }
 
 @InternalRpcApi
-fun TestAllTypesProto3.NestedEnum.Companion.fromNumber(number: Int): TestAllTypesProto3.NestedEnum {
+fun ForeignEnum.Companion.fromNumber(number: Int): ForeignEnum {
+    return ForeignEnum.fromNumberOrNull(number) ?: ForeignEnum.UNRECOGNIZED(number)
+}
+
+@InternalRpcApi
+fun TestAllTypesProto3.NestedEnum.Companion.fromNumberOrNull(
+    number: Int,
+): TestAllTypesProto3.NestedEnum? {
     return when (number) {
         0 -> {
             TestAllTypesProto3.NestedEnum.FOO
@@ -7554,15 +7485,20 @@ fun TestAllTypesProto3.NestedEnum.Companion.fromNumber(number: Int): TestAllType
             TestAllTypesProto3.NestedEnum.NEG
         }
         else -> {
-            TestAllTypesProto3.NestedEnum.UNRECOGNIZED(number)
+            null
         }
     }
 }
 
 @InternalRpcApi
-fun TestAllTypesProto3.AliasedEnum.Companion.fromNumber(
+fun TestAllTypesProto3.NestedEnum.Companion.fromNumber(number: Int): TestAllTypesProto3.NestedEnum {
+    return TestAllTypesProto3.NestedEnum.fromNumberOrNull(number) ?: TestAllTypesProto3.NestedEnum.UNRECOGNIZED(number)
+}
+
+@InternalRpcApi
+fun TestAllTypesProto3.AliasedEnum.Companion.fromNumberOrNull(
     number: Int,
-): TestAllTypesProto3.AliasedEnum {
+): TestAllTypesProto3.AliasedEnum? {
     return when (number) {
         0 -> {
             TestAllTypesProto3.AliasedEnum.ALIAS_FOO
@@ -7574,13 +7510,20 @@ fun TestAllTypesProto3.AliasedEnum.Companion.fromNumber(
             TestAllTypesProto3.AliasedEnum.ALIAS_BAZ
         }
         else -> {
-            TestAllTypesProto3.AliasedEnum.UNRECOGNIZED(number)
+            null
         }
     }
 }
 
 @InternalRpcApi
-fun EnumOnlyProto3.Bool.Companion.fromNumber(number: Int): EnumOnlyProto3.Bool {
+fun TestAllTypesProto3.AliasedEnum.Companion.fromNumber(
+    number: Int,
+): TestAllTypesProto3.AliasedEnum {
+    return TestAllTypesProto3.AliasedEnum.fromNumberOrNull(number) ?: TestAllTypesProto3.AliasedEnum.UNRECOGNIZED(number)
+}
+
+@InternalRpcApi
+fun EnumOnlyProto3.Bool.Companion.fromNumberOrNull(number: Int): EnumOnlyProto3.Bool? {
     return when (number) {
         0 -> {
             EnumOnlyProto3.Bool.kFalse
@@ -7589,7 +7532,12 @@ fun EnumOnlyProto3.Bool.Companion.fromNumber(number: Int): EnumOnlyProto3.Bool {
             EnumOnlyProto3.Bool.kTrue
         }
         else -> {
-            EnumOnlyProto3.Bool.UNRECOGNIZED(number)
+            null
         }
     }
+}
+
+@InternalRpcApi
+fun EnumOnlyProto3.Bool.Companion.fromNumber(number: Int): EnumOnlyProto3.Bool {
+    return EnumOnlyProto3.Bool.fromNumberOrNull(number) ?: EnumOnlyProto3.Bool.UNRECOGNIZED(number)
 }

@@ -773,6 +773,7 @@ public fun TypeInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -805,7 +806,7 @@ public fun TypeInternal.Companion.decodeWith(
                 decoder.readMessage(target.asInternal()) { msg, decoder -> SourceContextInternal.decodeWith(msg, decoder, config) }
             }
             TypeInternalTags.SYNTAX -> {
-                msg.syntax = Syntax.fromNumber(decoder.readEnum())
+                decoder.readEnum(6, unknownFields) { Syntax.fromNumber(it) }?.let { msg.syntax = it }
             }
             TypeInternalTags.EDITION -> {
                 msg.edition = decoder.readString()
@@ -815,11 +816,7 @@ public fun TypeInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -923,6 +920,7 @@ public fun FieldInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -931,10 +929,10 @@ public fun FieldInternal.Companion.decodeWith(
 
         when (tag.raw) {
             FieldInternalTags.KIND -> {
-                msg.kind = Field.Kind.fromNumber(decoder.readEnum())
+                decoder.readEnum(1, unknownFields) { Field.Kind.fromNumber(it) }?.let { msg.kind = it }
             }
             FieldInternalTags.CARDINALITY -> {
-                msg.cardinality = Field.Cardinality.fromNumber(decoder.readEnum())
+                decoder.readEnum(2, unknownFields) { Field.Cardinality.fromNumber(it) }?.let { msg.cardinality = it }
             }
             FieldInternalTags.NUMBER -> {
                 msg.number = decoder.readInt32()
@@ -968,11 +966,7 @@ public fun FieldInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -1074,6 +1068,7 @@ public fun EnumInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -1101,7 +1096,7 @@ public fun EnumInternal.Companion.decodeWith(
                 decoder.readMessage(target.asInternal()) { msg, decoder -> SourceContextInternal.decodeWith(msg, decoder, config) }
             }
             EnumInternalTags.SYNTAX -> {
-                msg.syntax = Syntax.fromNumber(decoder.readEnum())
+                decoder.readEnum(5, unknownFields) { Syntax.fromNumber(it) }?.let { msg.syntax = it }
             }
             EnumInternalTags.EDITION -> {
                 msg.edition = decoder.readString()
@@ -1111,11 +1106,7 @@ public fun EnumInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -1187,6 +1178,7 @@ public fun EnumValueInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -1211,11 +1203,7 @@ public fun EnumValueInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -1269,6 +1257,7 @@ public fun OptionInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -1288,11 +1277,7 @@ public fun OptionInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -1318,7 +1303,7 @@ public fun Option.asInternal(): OptionInternal {
 }
 
 @InternalRpcApi
-public fun Syntax.Companion.fromNumber(number: Int): Syntax {
+public fun Syntax.Companion.fromNumberOrNull(number: Int): Syntax? {
     return when (number) {
         0 -> {
             Syntax.PROTO2
@@ -1330,13 +1315,18 @@ public fun Syntax.Companion.fromNumber(number: Int): Syntax {
             Syntax.EDITIONS
         }
         else -> {
-            Syntax.UNRECOGNIZED(number)
+            null
         }
     }
 }
 
 @InternalRpcApi
-public fun Field.Kind.Companion.fromNumber(number: Int): Field.Kind {
+public fun Syntax.Companion.fromNumber(number: Int): Syntax {
+    return Syntax.fromNumberOrNull(number) ?: Syntax.UNRECOGNIZED(number)
+}
+
+@InternalRpcApi
+public fun Field.Kind.Companion.fromNumberOrNull(number: Int): Field.Kind? {
     return when (number) {
         0 -> {
             Field.Kind.TYPE_UNKNOWN
@@ -1396,13 +1386,18 @@ public fun Field.Kind.Companion.fromNumber(number: Int): Field.Kind {
             Field.Kind.TYPE_SINT64
         }
         else -> {
-            Field.Kind.UNRECOGNIZED(number)
+            null
         }
     }
 }
 
 @InternalRpcApi
-public fun Field.Cardinality.Companion.fromNumber(number: Int): Field.Cardinality {
+public fun Field.Kind.Companion.fromNumber(number: Int): Field.Kind {
+    return Field.Kind.fromNumberOrNull(number) ?: Field.Kind.UNRECOGNIZED(number)
+}
+
+@InternalRpcApi
+public fun Field.Cardinality.Companion.fromNumberOrNull(number: Int): Field.Cardinality? {
     return when (number) {
         0 -> {
             Field.Cardinality.UNKNOWN
@@ -1417,7 +1412,12 @@ public fun Field.Cardinality.Companion.fromNumber(number: Int): Field.Cardinalit
             Field.Cardinality.REPEATED
         }
         else -> {
-            Field.Cardinality.UNRECOGNIZED(number)
+            null
         }
     }
+}
+
+@InternalRpcApi
+public fun Field.Cardinality.Companion.fromNumber(number: Int): Field.Cardinality {
+    return Field.Cardinality.fromNumberOrNull(number) ?: Field.Cardinality.UNRECOGNIZED(number)
 }
