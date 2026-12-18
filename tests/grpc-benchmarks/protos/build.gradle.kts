@@ -19,6 +19,7 @@ kotlin {
         commonMain {
             dependencies {
                 api(projects.grpc.grpcCore)
+                api(projects.grpc.grpcMarshallerProtobuf)
                 api(projects.protobuf.protobuf)
             }
         }

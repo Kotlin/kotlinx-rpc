@@ -1,10 +1,11 @@
 /*
- * Copyright 2023-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
 package kotlinx.rpc.codegen.extension
 
 import kotlinx.rpc.codegen.common.ProtoClassId
+import kotlinx.rpc.codegen.common.RpcClassId
 import kotlinx.rpc.codegen.findClassCompat
 import kotlinx.rpc.codegen.findFunctionsCompat
 import org.jetbrains.kotlin.backend.common.extensions.IrPluginContext
@@ -126,6 +127,11 @@ internal class RpcIrContext(
 
     val grpcMarshaller by lazy {
         referenceIrBuiltinClassSymbol("kotlinx.rpc.grpc.marshaller", "GrpcMarshaller")
+    }
+
+    val protobufGrpcMarshaller by lazy {
+        val classId = RpcClassId.protobufGrpcMarshaller
+        referenceIrBuiltinClassSymbol(classId.packageFqName.asString(), classId.shortClassName.asString())
     }
 
     val grpcMarshallerResolver by lazy {

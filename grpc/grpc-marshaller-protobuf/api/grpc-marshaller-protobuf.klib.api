@@ -1,0 +1,11 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, linuxArm64, linuxX64, macosArm64, tvosArm64, tvosSimulatorArm64, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-protobuf>
+final object kotlinx.rpc.grpc.marshaller.protobuf/ProtobufGrpcMarshallerResolver : kotlinx.rpc.grpc.marshaller/GrpcMarshallerResolver { // kotlinx.rpc.grpc.marshaller.protobuf/ProtobufGrpcMarshallerResolver|null[0]
+    final fun resolveOrNull(kotlin.reflect/KType): kotlinx.rpc.grpc.marshaller/GrpcMarshaller<*>? // kotlinx.rpc.grpc.marshaller.protobuf/ProtobufGrpcMarshallerResolver.resolveOrNull|resolveOrNull(kotlin.reflect.KType){}[0]
+}

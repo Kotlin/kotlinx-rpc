@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
 package kotlinx.rpc.codegen.extension
@@ -52,21 +52,17 @@ private fun computeProtoDeclaration(
         "Unable to find internal message class $internalFqName of ${messageClass.fqNameWhenAvailable}"
     )
 
-    val descriptorObject = internalMessage.declarations.filterIsInstance<IrClass>()
-        .find { it.name == ProtoNames.DESCRIPTOR_NAME }
-        ?: error("Expected generated ${ProtoNames.DESCRIPTOR_NAME} class to be present in ${internalMessage.name}. " +
-                "The Proto generation plugin failed to do so.")
-
-    val marshallerObject = internalMessage.declarations.filterIsInstance<IrClass>()
-        .find { it.name == ProtoNames.MARSHALLER_NAME }
-        ?: error("Expected generated ${ProtoNames.MARSHALLER_NAME} class to be present in ${internalMessage.name}. " +
+    val nestedClasses = internalMessage.declarations.filterIsInstance<IrClass>()
+    fun generatedObject(name: Name): IrClass = nestedClasses.find { it.name == name }
+        ?: error("Expected generated $name class to be present in ${internalMessage.name}. " +
                 "The Proto generation plugin failed to do so.")
 
     val declaration = ProtoDeclaration(
         message = messageClass,
         messageInternal = internalMessage,
-        descriptor = descriptorObject,
-        marshaller = marshallerObject,
+        descriptor = generatedObject(ProtoNames.DESCRIPTOR_NAME),
+        marshaller = generatedObject(ProtoNames.MARSHALLER_NAME),
+        codec = generatedObject(ProtoNames.PROTOBUF_CODEC_NAME),
     )
     messageClass.protoDeclarationOrNull = declaration
     return declaration

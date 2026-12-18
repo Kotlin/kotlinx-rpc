@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
 // RUN_PIPELINE_TILL: BACKEND
@@ -17,6 +17,7 @@ import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.WithGrpcMarshaller
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
+import test.compiler.plugin.SimpleMessage
 
 @WithGrpcMarshaller(Custom.Companion::class)
 class Custom(val content: String) {
@@ -44,6 +45,8 @@ interface BoxService {
     fun bidiStream(flow: Flow<Message>): Flow<Message>
 
     suspend fun custom(): Custom
+
+    suspend fun protobuf(value: SimpleMessage): SimpleMessage
 }
 
 
@@ -101,6 +104,17 @@ fun box(): String {
         expectedMethodType = MethodDescriptor.MethodType.BIDI_STREAMING,
         expectedServiceName = "BoxService",
     )?.let { return "Fail: $it" }
+
+    @Suppress("UNCHECKED_CAST")
+    val protobuf = delegate.getMethodDescriptor("protobuf")!! as MethodDescriptor<SimpleMessage, SimpleMessage>
+    val message = SimpleMessage {
+        name = "request"
+        value = 42
+    }
+    val decoded = protobuf.streamRequest(message).use { protobuf.parseResponse(it) }
+    if (decoded != message) {
+        return "Fail: The Protobuf response differs from the request."
+    }
 
 
     //  test ProtoPkgService

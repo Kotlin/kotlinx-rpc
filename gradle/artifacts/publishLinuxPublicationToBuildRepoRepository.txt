@@ -10,6 +10,12 @@ org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-linuxarm64/sources.jar
 org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-linuxx64/.klib
 org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-linuxx64/javadoc.jar
 org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-linuxx64/sources.jar
+org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-protobuf-linuxarm64/.klib
+org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-protobuf-linuxarm64/javadoc.jar
+org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-protobuf-linuxarm64/sources.jar
+org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-protobuf-linuxx64/.klib
+org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-protobuf-linuxx64/javadoc.jar
+org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-protobuf-linuxx64/sources.jar
 org.jetbrains.kotlinx:kotlinx-rpc-krpc-client-linuxarm64/.klib
 org.jetbrains.kotlinx:kotlinx-rpc-krpc-client-linuxarm64/javadoc.jar
 org.jetbrains.kotlinx:kotlinx-rpc-krpc-client-linuxarm64/sources.jar

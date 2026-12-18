@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
 import util.enableContextParameters
@@ -22,6 +22,9 @@ pluginDevKit {
     testDataLibraries {
         // The project is in the root build. See tests/compiler-plugin-test-libs.
         jvm("org.jetbrains.kotlinx:compiler-plugin-test-libs:$version")
+        register("protobufGrpcMarshaller", isTransitive = false) {
+            jvm("org.jetbrains.kotlinx:grpc-marshaller-protobuf:$version")
+        }
     }
 
     versionHierarchy {
