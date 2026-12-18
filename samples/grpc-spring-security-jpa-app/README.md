@@ -20,6 +20,14 @@ role and deletes greetings with the requested name.
 The gRPC server uses a fixed thread pool with the `grpc-jpa-` prefix. The dispatcher runs both database authentication
 and the service calls. The service methods use blocking JPA operations in non-suspending `@Transactional` functions.
 
+Don't put `@Transactional` on a `suspend` function of the gRPC service. Spring binds a JPA transaction to the thread
+and commits the transaction when the function returns to Spring. A `suspend` function returns before its body ends.
+Without `kotlinx-coroutines-reactor` on the classpath, the function returns when its body suspends for the first time.
+With `kotlinx-coroutines-reactor`, the function returns before its body starts.
+
+The code after the return runs without the transaction, and Spring doesn't report an error. If the function then
+throws an exception, the rows that the function stored stay in the database.
+
 The database is in memory. Its data resets when the application stops.
 
 Call the gRPC service with `grpcurl`:
