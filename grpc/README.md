@@ -42,8 +42,9 @@ Samples: [Spring Boot server](../samples/grpc-spring-boot-app/README.md).
 Spring Security samples: [basic](../samples/grpc-spring-security-app/README.md),
 [Spring MVC](../samples/grpc-spring-security-mvc-app/README.md),
 [Spring WebFlux](../samples/grpc-spring-security-webflux-app/README.md),
-[OAuth 2.0](../samples/grpc-spring-security-oauth-app/README.md), and
-[a custom interceptor](../samples/grpc-spring-security-custom-interceptor-app/README.md).
+[OAuth 2.0](../samples/grpc-spring-security-oauth-app/README.md),
+[a custom interceptor](../samples/grpc-spring-security-custom-interceptor-app/README.md), and
+[Spring Data JPA](../samples/grpc-spring-security-jpa-app/README.md).
 
 ## Tests
 

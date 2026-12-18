@@ -17,7 +17,16 @@ For gRPC calls, the access results are:
 | No credentials | None | `UNAUTHENTICATED` | `UNAUTHENTICATED` |
 
 `GreetingService.sayGoodbye` needs the `ADMIN` role. Both the REST controller and the gRPC service call this service.
-The gRPC service switches to `Dispatchers.IO` before it calls the service.
+
+gRPC calls run on `Dispatchers.Default` unless the application has a `GrpcServerCoroutineDispatcherProvider` bean.
+The sample uses `GreetingService` as an example of blocking code, such as a JDBC query. For that reason, the gRPC
+service switches to `Dispatchers.IO` before it calls `GreetingService`.
+
+The starter sets the caller in `SecurityContextHolder` on each thread that the call runs on. `@PreAuthorize` and
+`GreetingService` get the same caller on the `Dispatchers.IO` thread.
+
+For database authentication and `@Transactional` service methods on one custom gRPC thread pool, use the
+[Spring Data JPA sample](../grpc-spring-security-jpa-app/README.md).
 
 Call the HTTP endpoint with `curl`:
 
