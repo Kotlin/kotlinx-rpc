@@ -137,7 +137,23 @@
 </tr>
 
 <tr>
+<td>grpc-server-spring-boot4-security-starter</td>
+<td>Jvm Only</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+
+<tr>
 <td>grpc-server-spring-boot4-starter</td>
+<td>Jvm Only</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+
+<tr>
+<td>grpc-server-spring-security7</td>
 <td>Jvm Only</td>
 <td>-</td>
 <td>-</td>

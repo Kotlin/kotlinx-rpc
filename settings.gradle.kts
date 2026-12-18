@@ -46,6 +46,8 @@ includePublic(":grpc:grpc-server")
 includePublic(":grpc:grpc-ktor-server")
 includePublic(":grpc:grpc-server-spring7")
 includePublic(":grpc:grpc-server-spring-boot4-starter")
+includePublic(":grpc:grpc-server-spring-security7")
+includePublic(":grpc:grpc-server-spring-boot4-security-starter")
 includePublic(":grpc:grpc-marshaller")
 includePublic(":grpc:grpc-marshaller-kotlinx-serialization")
 

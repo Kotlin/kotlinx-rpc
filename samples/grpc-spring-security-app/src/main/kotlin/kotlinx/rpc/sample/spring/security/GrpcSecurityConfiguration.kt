@@ -1,0 +1,35 @@
+/*
+ * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ */
+
+package kotlinx.rpc.sample.spring.security
+
+import kotlinx.rpc.grpc.server.spring.boot4.security.GrpcServerSecurity
+import kotlinx.rpc.grpc.server.spring.security7.GrpcServerSecurityInterceptor
+import kotlinx.rpc.sample.grpc.GreeterService
+import org.springframework.context.annotation.Bean
+import org.springframework.context.annotation.Configuration
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity
+import org.springframework.security.core.userdetails.User
+import org.springframework.security.core.userdetails.UserDetailsService
+import org.springframework.security.provisioning.InMemoryUserDetailsManager
+
+@Configuration(proxyBeanMethods = false)
+@EnableMethodSecurity
+class GrpcSecurityConfiguration {
+    @Bean
+    fun userDetailsService(): UserDetailsService = InMemoryUserDetailsManager(
+        User.withUsername("ada").password("{noop}password").roles("USER", "ADMIN").build(),
+        User.withUsername("bob").password("{noop}password").roles("USER").build(),
+    )
+
+    @Bean
+    fun grpcServerSecurityInterceptor(security: GrpcServerSecurity): GrpcServerSecurityInterceptor =
+        security.interceptor {
+            httpBasic()
+            authorizeCalls {
+                authorize(service<GreeterService>(), hasRole("USER"))
+                authorize(anyCall, denyAll)
+            }
+        }
+}

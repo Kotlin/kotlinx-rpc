@@ -1,0 +1,582 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  - Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+  -->
+
+<!DOCTYPE topic
+        SYSTEM "https://resources.jetbrains.com/writerside/1.0/xhtml-entities.dtd">
+<topic xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="https://resources.jetbrains.com/writerside/1.0/topic.v2.xsd"
+       title="Spring Security" id="grpc-spring-security">
+
+    <p>
+        The Spring Security starter authenticates each call to the gRPC server of a Spring Boot application.
+        It decides access to a call with call rules and with the method security annotations of Spring Security.
+    </p>
+    <p>
+        Full examples:
+    </p>
+    <list>
+        <li><a href="%repo-tree-path%/samples/grpc-spring-security-app">Call rules and method security</a></li>
+        <li><a href="%repo-tree-path%/samples/grpc-spring-security-mvc-app">Spring MVC</a></li>
+        <li><a href="%repo-tree-path%/samples/grpc-spring-security-webflux-app">Spring WebFlux</a></li>
+        <li><a href="%repo-tree-path%/samples/grpc-spring-security-oauth-app">OAuth 2.0</a></li>
+        <li><a href="%repo-tree-path%/samples/grpc-spring-security-custom-interceptor-app">API key credentials</a></li>
+        <li><a href="%repo-tree-path%/samples/grpc-spring-security-jpa-app">Spring Data JPA</a></li>
+    </list>
+
+    <chapter title="Dependencies" id="grpc-spring-security-dependencies">
+        <p>
+            Add the security starter and the Protobuf runtime to your project:
+        </p>
+        <code-block lang="Kotlin">
+            dependencies {
+                implementation("org.jetbrains.kotlinx:kotlinx-rpc-grpc-server-spring-boot4-security-starter:&lt;version&gt;")
+                implementation("org.jetbrains.kotlinx:kotlinx-rpc-protobuf:&lt;version&gt;")
+            }
+        </code-block>
+        <p>
+            Version to use:
+        </p>
+        <p>
+            <a href="https://redirector.kotlinlang.org/maven/kxrpc-grpc">
+                <img alt="Latest dev version"
+                     src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fredirector.kotlinlang.org%2Fmaven%2Fkxrpc-grpc%2Forg%2Fjetbrains%2Fkotlinx%2Fkotlinx-rpc-core%2Fmaven-metadata.xml&amp;query=%2F%2Fmetadata%2Fversioning%2Flatest&amp;label=Latest%20dev%20version&amp;color=forest-green&amp;cacheSeconds=60"/>
+            </a>
+        </p>
+        <list>
+            <li>
+                The security starter includes the <a href="grpc-spring-server.topic">Spring server starter</a>
+                and Spring Security 7.
+            </li>
+            <li>
+                The <a href="grpc-spring-server.topic" anchor="grpc-spring-dependencies">requirements of the
+                Spring server starter</a> apply.
+            </li>
+        </list>
+    </chapter>
+
+    <chapter title="Authentication" id="grpc-spring-security-authentication">
+        <p>
+            The starter authenticates a call with the authentication beans of the application.
+            Declare one or more of these beans:
+        </p>
+        <table>
+            <tr>
+                <td>Bean</td>
+                <td>What the starter authenticates</td>
+            </tr>
+            <tr>
+                <td><code>UserDetailsService</code></td>
+                <td>The user name and the password of a user that the service returns.</td>
+            </tr>
+            <tr>
+                <td><code>AuthenticationProvider</code></td>
+                <td>The credentials that the provider supports.</td>
+            </tr>
+            <tr>
+                <td><code>AuthenticationManager</code></td>
+                <td>The credentials that the manager supports.</td>
+            </tr>
+            <tr>
+                <td><code>JwtDecoder</code></td>
+                <td>A JWT <a anchor="grpc-spring-security-bearer">Bearer token</a>.</td>
+            </tr>
+            <tr>
+                <td><code>OpaqueTokenIntrospector</code></td>
+                <td>An opaque <a anchor="grpc-spring-security-bearer">Bearer token</a>.</td>
+            </tr>
+        </table>
+        <p>
+            For example, declare the users in memory:
+        </p>
+        <code-block lang="Kotlin">
+            @Configuration
+            class SecurityConfiguration {
+                @Bean
+                fun userDetailsService(): UserDetailsService = InMemoryUserDetailsManager(
+                    User.withUsername("ada").password("{noop}password").roles("USER", "ADMIN").build(),
+                    User.withUsername("bob").password("{noop}password").roles("USER").build(),
+                )
+            }
+        </code-block>
+        <list>
+            <li>
+                If the starter doesn't find one of these beans when it builds an interceptor,
+                the application fails to start with <code>GrpcServerConfigurationException</code>.
+            </li>
+            <li>
+                The starter doesn't use the <code>AuthenticationProvider</code> beans
+                when the application has more than one.
+                Declare an <code>AuthenticationManager</code> bean, or pass an <code>AuthenticationManager</code>
+                to <a anchor="grpc-spring-security-custom-credentials">your own interceptor</a>.
+            </li>
+            <li>
+                The starter uses only these blocking types. It doesn't use a
+                <code>ReactiveUserDetailsService</code>, <code>ReactiveAuthenticationManager</code>,
+                or <code>ReactiveJwtDecoder</code> bean.
+                In a Spring WebFlux application, declare a blocking bean for the gRPC server, as the
+                <a href="%repo-tree-path%/samples/grpc-spring-security-webflux-app">Spring WebFlux sample</a> does.
+            </li>
+            <li>
+                The <code>SecurityFilterChain</code> of the web server doesn't apply to gRPC calls.
+            </li>
+        </list>
+    </chapter>
+
+    <chapter title="Credentials and statuses" id="grpc-spring-security-statuses">
+        <p>
+            The starter adds a <code>GrpcServerSecurityInterceptor</code> bean to the server.
+            The interceptor reads the credentials from the <code>authorization</code> header of a call:
+        </p>
+        <list>
+            <li><code>authorization: Basic</code>: a user name and a password.</li>
+            <li>
+                <code>authorization: Bearer</code>: a token.
+                The interceptor reads it only with the
+                <a anchor="grpc-spring-security-bearer">resource server library</a> on the classpath.
+            </li>
+        </list>
+        <p>
+            The interceptor rejects a call that isn't authenticated.
+            It closes a rejected call with one of these statuses:
+        </p>
+        <table>
+            <tr>
+                <td>Status</td>
+                <td>Cases</td>
+            </tr>
+            <tr>
+                <td><code>UNAUTHENTICATED</code></td>
+                <td>
+                    <list>
+                        <li>The call doesn't have credentials and doesn't have access.</li>
+                        <li>The credentials are malformed.</li>
+                        <li>The application rejects the credentials.</li>
+                        <li>The <code>authorization</code> header has a scheme that the interceptor doesn't read.</li>
+                    </list>
+                </td>
+            </tr>
+            <tr>
+                <td><code>PERMISSION_DENIED</code></td>
+                <td>
+                    The caller is authenticated, and a call rule or a method security annotation denies access.
+                </td>
+            </tr>
+        </table>
+    </chapter>
+
+    <chapter title="Call rules" id="grpc-spring-security-call-rules">
+        <p>
+            To decide access by the gRPC method name, declare your own
+            <code>GrpcServerSecurityInterceptor</code> bean. It replaces the interceptor of the starter.
+            Build it with the <code>GrpcServerSecurity</code> bean. This bean uses the
+            <a anchor="grpc-spring-security-authentication">authentication beans</a> of the application:
+        </p>
+        <code-block lang="Kotlin">
+            @Bean
+            fun grpcServerSecurityInterceptor(security: GrpcServerSecurity): GrpcServerSecurityInterceptor =
+                security.interceptor {
+                    httpBasic()
+                    authorizeCalls {
+                        authorize("greeter.GreeterService/SayHello", permitAll)
+                        authorize(service&lt;GreeterService&gt;(), hasRole("USER"))
+                        authorize(anyCall, denyAll)
+                    }
+                }
+        </code-block>
+        <p>
+            The configuration selects the credentials that the interceptor reads:
+            <code>httpBasic()</code>, <code>bearerToken()</code>, or
+            <a anchor="grpc-spring-security-custom-credentials"><code>authenticationExtractor()</code></a>.
+            Without one of them, the application fails to start with
+            <code>GrpcServerConfigurationException</code>.
+        </p>
+        <p>
+            Each <code>authorize</code> call adds a rule with a pattern for the full gRPC method name:
+        </p>
+        <table>
+            <tr>
+                <td>Pattern</td>
+                <td>Matches</td>
+            </tr>
+            <tr>
+                <td><code>"greeter.GreeterService/SayHello"</code></td>
+                <td>The method <code>SayHello</code> of the service <code>greeter.GreeterService</code>.</td>
+            </tr>
+            <tr>
+                <td><code>"greeter.*"</code></td>
+                <td>
+                    Every method name that starts with <code>greeter.</code>.
+                    <code>*</code> matches any number of characters.
+                </td>
+            </tr>
+            <tr>
+                <td><code>service&lt;GreeterService&gt;()</code></td>
+                <td>Every method of the <code>@Grpc</code> service interface.</td>
+            </tr>
+            <tr>
+                <td><code>anyCall</code></td>
+                <td>Every method.</td>
+            </tr>
+        </table>
+        <p>
+            The second argument of <code>authorize</code> decides access:
+        </p>
+        <table>
+            <tr>
+                <td>Argument</td>
+                <td>Grants access to</td>
+            </tr>
+            <tr>
+                <td><code>permitAll</code></td>
+                <td>Every caller, also a caller without credentials.</td>
+            </tr>
+            <tr>
+                <td><code>authenticated</code></td>
+                <td>Every authenticated caller.</td>
+            </tr>
+            <tr>
+                <td><code>hasRole("ADMIN")</code>, <code>hasAnyRole("ADMIN", "USER")</code></td>
+                <td>
+                    A caller with one of the roles.
+                    A role name can have the <code>ROLE_</code> prefix.
+                </td>
+            </tr>
+            <tr>
+                <td><code>hasAuthority("SCOPE_read")</code>, <code>hasAnyAuthority("SCOPE_read", "SCOPE_write")</code></td>
+                <td>A caller with one of the authorities.</td>
+            </tr>
+            <tr>
+                <td><code>denyAll</code></td>
+                <td>No caller.</td>
+            </tr>
+            <tr>
+                <td>An <code>AuthorizationManager&lt;GrpcSecuredCall&gt;</code></td>
+                <td>The callers that the manager grants access to.</td>
+            </tr>
+        </table>
+        <list>
+            <li>
+                The interceptor checks the rules in the order of the <code>authorize</code> calls.
+                The first rule with a pattern that matches decides.
+            </li>
+            <li>The interceptor denies a call that doesn't match a rule.</li>
+            <li>
+                Without <code>authorizeCalls</code>, the interceptor rejects every call that isn't authenticated.
+            </li>
+            <li>
+                A call without credentials has an anonymous caller with the name <code>anonymousUser</code>
+                and the authority <code>ROLE_ANONYMOUS</code>.
+            </li>
+        </list>
+    </chapter>
+
+    <chapter title="Method security" id="grpc-spring-security-method-security">
+        <p>
+            The interceptor runs the service function with the <code>SecurityContext</code> of the caller.
+            So the method security annotations of Spring Security work on a service bean
+            and on the beans that the service calls.
+            Enable them with <code>@EnableMethodSecurity</code>:
+        </p>
+        <code-block lang="Kotlin">
+            @Configuration
+            @EnableMethodSecurity
+            class SecurityConfiguration
+
+            @Service
+            class GreeterServiceImpl : GreeterService {
+                override suspend fun sayHello(message: HelloRequest): HelloReply {
+                    val caller = SecurityContextHolder.getContext().authentication?.name
+                    return HelloReply { this.message = "Hello, ${message.name}. You are $caller" }
+                }
+
+                @PreAuthorize("hasRole('ADMIN')")
+                override suspend fun sayGoodbye(message: HelloRequest): HelloReply =
+                    HelloReply { this.message = "Goodbye, ${message.name}" }
+            }
+        </code-block>
+        <list>
+            <li>
+                <code>SecurityContextHolder</code> returns the caller on each thread that the call runs on,
+                also after <code>withContext</code> changes the dispatcher.
+            </li>
+            <li>
+                For reactive method security, use <code>@EnableReactiveMethodSecurity</code>
+                and add <code>kotlinx-coroutines-reactor</code> to the project.
+                <code>ReactiveSecurityContextHolder</code> then returns the caller too.
+            </li>
+            <li>
+                To use <code>@PostAuthorize</code> on a <code>suspend</code> function,
+                use <code>@EnableReactiveMethodSecurity</code> and add <code>kotlinx-coroutines-reactor</code>.
+                With <code>@EnableMethodSecurity</code>, the expression doesn't get the result of the function.
+            </li>
+        </list>
+    </chapter>
+
+    <chapter title="Transactions with JPA and JDBC" id="grpc-spring-security-transactions">
+        <p>
+            Spring Data JPA and JDBC block the thread, and Spring binds their transactions to the thread.
+            A service function can call such code.
+            Put <code>@Transactional</code> on a function without <code>suspend</code>,
+            and call this function from the service function:
+        </p>
+        <code-block lang="Kotlin">
+            @Service
+            class GreetingService(private val greetingRepository: GreetingRepository) {
+                @Transactional
+                @PreAuthorize("hasRole('ADMIN')")
+                fun deleteGreetings(name: String): Int {
+                    val greetings = greetingRepository.findAllByName(name)
+                    greetingRepository.deleteAll(greetings)
+                    return greetings.size
+                }
+            }
+
+            @Service
+            class GreeterServiceImpl(private val greetingService: GreetingService) : GreeterService {
+                override suspend fun sayGoodbye(message: HelloRequest): HelloReply {
+                    val count = greetingService.deleteGreetings(message.name)
+                    return HelloReply { this.message = "Deleted greetings: $count" }
+                }
+            }
+        </code-block>
+        <list>
+            <li>
+                A function without <code>suspend</code> runs on one thread from start to end,
+                so the transaction covers the whole function.
+                This is the same with and without <code>kotlinx-coroutines-reactor</code> on the classpath.
+            </li>
+            <li>
+                For a transaction in a part of a service function, use <code>TransactionTemplate.execute</code>.
+            </li>
+            <li>
+                The blocking calls use the threads of the server.
+                Set a <a anchor="grpc-spring-security-dispatcher">dispatcher for blocking code</a>.
+            </li>
+        </list>
+        <warning>
+            <p>
+                Don't put <code>@Transactional</code> on a <code>suspend</code> function
+                when the application uses Spring Data JPA or JDBC.
+                Spring ends the transaction before the function ends, or doesn't start a transaction.
+                Spring doesn't report an error.
+            </p>
+        </warning>
+        <p>
+            What Spring does with <code>@Transactional</code> on a <code>suspend</code> function
+            depends on <code>kotlinx-coroutines-reactor</code>:
+        </p>
+        <table>
+            <tr>
+                <td><code>kotlinx-coroutines-reactor</code></td>
+                <td>The function doesn't suspend</td>
+                <td>The function suspends</td>
+            </tr>
+            <tr>
+                <td>Not on the classpath</td>
+                <td>The transaction covers the whole function.</td>
+                <td>
+                    Spring commits the transaction at the first suspension.
+                    The code after the suspension runs without a transaction.
+                </td>
+            </tr>
+            <tr>
+                <td>On the classpath</td>
+                <td>The function runs without a transaction.</td>
+                <td>The function runs without a transaction.</td>
+            </tr>
+        </table>
+        <p>
+            Without a transaction, each JDBC statement and each call to a Spring Data repository commits separately.
+            If the function throws an exception after such a call, Spring doesn't roll the call back.
+        </p>
+        <p>
+            Only one case has a transaction for the whole function:
+            the function doesn't suspend, and <code>kotlinx-coroutines-reactor</code> isn't on the classpath.
+            One of these changes removes the transaction, and Spring doesn't report an error:
+        </p>
+        <list>
+            <li>
+                The function gets a call that suspends, for example <code>delay</code>.
+            </li>
+            <li>
+                A dependency adds <code>kotlinx-coroutines-reactor</code> to the classpath.
+                <a anchor="grpc-spring-security-method-security">Reactive method security</a>
+                and the <code>suspend</code> handler functions of Spring WebFlux need this library.
+            </li>
+        </list>
+    </chapter>
+
+    <chapter title="Bearer tokens" id="grpc-spring-security-bearer">
+        <p>
+            To authenticate calls with OAuth 2.0 Bearer tokens, add the resource server library of Spring Security:
+        </p>
+        <code-block lang="Kotlin">
+            dependencies {
+                implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
+            }
+        </code-block>
+        <p>
+            The application also needs a <code>JwtDecoder</code> bean for JWTs
+            or an <code>OpaqueTokenIntrospector</code> bean for opaque tokens.
+            In a Spring MVC application, Spring Boot creates the bean
+            from the <code>spring.security.oauth2.resourceserver</code> properties:
+        </p>
+        <code-block lang="properties">
+            spring.security.oauth2.resourceserver.jwt.issuer-uri=https://idp.example.com
+        </code-block>
+        <p>
+            In another application, declare the bean:
+        </p>
+        <code-block lang="Kotlin">
+            @Bean
+            fun jwtDecoder(): JwtDecoder = JwtDecoders.fromIssuerLocation("https://idp.example.com")
+        </code-block>
+        <p>
+            The interceptor of the starter then accepts the <code>authorization: Bearer</code> header.
+            Spring Security gives the caller one authority for each scope of a JWT,
+            with the <code>SCOPE_</code> prefix:
+        </p>
+        <code-block lang="Kotlin">
+            @Service
+            class GreeterServiceImpl : GreeterService {
+                @PreAuthorize("hasAuthority('SCOPE_greeter.read')")
+                override suspend fun sayHello(message: HelloRequest): HelloReply =
+                    HelloReply { this.message = "Hello, ${message.name}" }
+            }
+        </code-block>
+        <p>
+            In <a anchor="grpc-spring-security-call-rules">your own interceptor</a>,
+            call <code>bearerToken()</code> to read Bearer tokens.
+        </p>
+    </chapter>
+
+    <chapter title="Custom credentials" id="grpc-spring-security-custom-credentials">
+        <p>
+            For credentials in another format, for example an API key header,
+            implement <code>GrpcAuthenticationExtractor</code>:
+        </p>
+        <code-block lang="Kotlin">
+            class ApiKeyAuthenticationExtractor : GrpcAuthenticationExtractor {
+                override fun extract(call: GrpcSecuredCall): Authentication? {
+                    val values = call.requestHeaders.getAll("x-api-key")
+                    if (values.isEmpty()) {
+                        return null
+                    }
+                    if (values.size != 1 || values.single().isBlank()) {
+                        throw BadCredentialsException("The x-api-key header is invalid.")
+                    }
+                    return ApiKeyAuthenticationToken(values.single())
+                }
+            }
+        </code-block>
+        <list>
+            <li>
+                <code>extract</code> returns a token that isn't authenticated.
+                It returns <code>null</code> when the call doesn't have credentials in this format.
+            </li>
+            <li>
+                To reject malformed credentials, throw an <code>AuthenticationException</code>.
+                The call then gets the status <code>UNAUTHENTICATED</code>.
+            </li>
+        </list>
+        <p>
+            Register the extractor in your own <code>GrpcServerSecurityInterceptor</code> bean.
+            The <code>AuthenticationManager</code> of the interceptor must have a provider for the token:
+        </p>
+        <code-block lang="Kotlin">
+            @Bean
+            fun grpcServerSecurityInterceptor(): GrpcServerSecurityInterceptor =
+                GrpcServerSecurityInterceptor(ProviderManager(ApiKeyAuthenticationProvider())) {
+                    authenticationExtractor(ApiKeyAuthenticationExtractor())
+                    authorizeCalls {
+                        authorize("greeter.GreeterService/SayHello", permitAll)
+                        authorize("greeter.GreeterService/SayGoodbye", hasAuthority("ROLE_ADMIN"))
+                        authorize(anyCall, denyAll)
+                    }
+                }
+        </code-block>
+        <list>
+            <li>
+                An interceptor with its own <code>AuthenticationManager</code> doesn't use the
+                <a anchor="grpc-spring-security-authentication">authentication beans</a> of the application,
+                so the application can start without them.
+            </li>
+            <li>
+                With more than one extractor, the interceptor calls the extractors in the order of registration
+                and uses the first token.
+            </li>
+        </list>
+    </chapter>
+
+    <chapter title="Interceptor order" id="grpc-spring-security-order">
+        <p>
+            The security interceptor has the order value <code>-100</code>.
+        </p>
+        <list>
+            <li>
+                A <code>GrpcServerInterceptor</code> bean with a higher order value receives a call
+                after the security interceptor.
+                <code>SecurityContextHolder</code> returns the caller in this interceptor.
+            </li>
+            <li>
+                A <code>GrpcServerInterceptor</code> bean with a lower order value receives a call
+                before the security interceptor authenticates the caller.
+            </li>
+        </list>
+    </chapter>
+
+    <chapter title="Coroutine dispatcher" id="grpc-spring-security-dispatcher">
+        <p>
+            The interceptor authenticates a call on the coroutine dispatcher of the server.
+            The default dispatcher is <code>Dispatchers.Default</code>.
+            Authentication blocks a thread when it calls a database or a remote server.
+            For such an application, and for service functions that block a thread,
+            declare a <code>GrpcServerCoroutineDispatcherProvider</code> bean with a
+            <a href="grpc-spring-server.topic" anchor="grpc-spring-dispatcher">dispatcher for blocking code</a>.
+        </p>
+    </chapter>
+
+    <chapter title="Property" id="grpc-spring-security-property">
+        <p>
+            <code>kotlinx.rpc.grpc.server.security.enabled</code> sets whether the starter secures the gRPC server.
+            The default is <code>true</code>.
+            With <code>false</code>, the starter doesn't create the <code>GrpcServerSecurity</code> bean
+            and its <code>GrpcServerSecurityInterceptor</code> bean.
+        </p>
+    </chapter>
+
+    <chapter title="Spring Framework without Spring Boot" id="grpc-spring-security-framework">
+        <p>
+            For an application that uses
+            <a href="grpc-spring-server.topic" anchor="grpc-spring-framework">Spring Framework 7 without Spring Boot</a>,
+            also add the <code>kotlinx-rpc-grpc-server-spring-security7</code> artifact:
+        </p>
+        <code-block lang="Kotlin">
+            dependencies {
+                implementation("org.jetbrains.kotlinx:kotlinx-rpc-grpc-server-spring-security7:&lt;version&gt;")
+            }
+        </code-block>
+        <p>
+            Then build a <code>GrpcServerSecurityInterceptor</code> with an <code>AuthenticationManager</code>,
+            and add it with <code>intercept</code> in a <code>GrpcServerCustomizer</code> bean:
+        </p>
+        <code-block lang="Kotlin">
+            @Bean
+            fun securityCustomizer(authenticationManager: AuthenticationManager): GrpcServerCustomizer =
+                GrpcServerCustomizer {
+                    intercept(
+                        GrpcServerSecurityInterceptor(authenticationManager) {
+                            httpBasic()
+                        }
+                    )
+                }
+        </code-block>
+        <p>
+            The call rules, the method security, and the custom credentials work as with the starter.
+            The <code>GrpcServerSecurity</code> bean, the interceptor of the starter,
+            and the <code>kotlinx.rpc.grpc.server.security.enabled</code> property aren't available.
+        </p>
+    </chapter>
+</topic>
