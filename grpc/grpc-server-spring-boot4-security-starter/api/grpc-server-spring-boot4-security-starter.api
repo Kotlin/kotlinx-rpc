@@ -1,0 +1,4 @@
+public final class kotlinx/rpc/grpc/server/spring/boot4/security/GrpcServerSecurity {
+	public final fun interceptor (Lkotlin/jvm/functions/Function1;)Lkotlinx/rpc/grpc/server/spring/security7/GrpcServerSecurityInterceptor;
+}
+
