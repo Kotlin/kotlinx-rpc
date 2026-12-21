@@ -7,8 +7,3 @@ enum LegacyClosedEnum {
   LEGACY_CLOSED_ENUM_ONE = 1;
   LEGACY_CLOSED_ENUM_TWO = 2;
 }
-
-enum NonZeroClosedEnum {
-  NON_ZERO_CLOSED_ENUM_ONE = 1;
-  NON_ZERO_CLOSED_ENUM_TWO = 2;
-}

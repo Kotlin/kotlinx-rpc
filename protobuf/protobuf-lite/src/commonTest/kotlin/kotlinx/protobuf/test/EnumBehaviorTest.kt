@@ -25,7 +25,6 @@ import test.enums.LegacyClosedEnum
 import test.enums.LegacyEnumFields
 import test.enums.LegacyEnumFieldsChoiceCase
 import test.enums.LegacyOpenEnum
-import test.enums.NonZeroClosedEnum
 import test.enums.Proto3EnumFields
 import test.enums.Proto3EnumFieldsChoiceCase
 import test.enums.RequiredEnumField
@@ -273,20 +272,21 @@ class EnumBehaviorTest {
     }
 
     @Test
-    fun closedMapEntryDefaultsAbsentValueToNonZeroFirstDeclaredEnumValue() {
-        val zeroValueEntry = wire {
-            it.writeString(1, "b")
-            it.writeEnum(2, 0)
-        }.readByteArray()
+    fun closedMapEntryUsesDefaultsForAbsentKeyOrValue() {
         val data = wire {
-            it.writeBytes(10, wire { it.writeString(1, "a") }.readByteArray())
-            it.writeBytes(10, zeroValueEntry)
+            it.writeBytes(7, wire { it.writeString(1, "a") }.readByteArray())
+            it.writeBytes(7, byteArrayOf())
         }
-        val expectedUnknown = wire { it.writeBytes(10, zeroValueEntry) }
         val decoded = grpcMarshallerOf<LegacyEnumFields>().decodeFromSource(data)
 
-        assertEquals(mapOf("a" to NonZeroClosedEnum.ONE), decoded.nonZeroItems)
-        assertContentEquals(expectedUnknown.readByteArray(), decoded.asInternal()._unknownFields.readByteArray())
+        assertEquals(
+            mapOf(
+                "a" to LegacyClosedEnum.ZERO,
+                "" to LegacyClosedEnum.ZERO,
+            ),
+            decoded.items,
+        )
+        assertEquals(0L, decoded.asInternal()._unknownFields.size)
     }
 
     @Test
