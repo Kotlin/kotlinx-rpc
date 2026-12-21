@@ -40,6 +40,7 @@ import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class EnumBehaviorTest {
@@ -175,7 +176,7 @@ class EnumBehaviorTest {
             it.writeEnum(5, 42)
         })
 
-        assertEquals(LegacyEnumFieldsChoiceCase.NOT_SET, unset.choice)
+        assertNull(unset.choice)
         assertEquals(LegacyEnumFieldsChoiceCase.TEXT_CASE, text.choice)
         assertEquals("text", text.textCase)
         assertEquals(LegacyEnumFieldsChoiceCase.ENUM_CASE, number.choice)

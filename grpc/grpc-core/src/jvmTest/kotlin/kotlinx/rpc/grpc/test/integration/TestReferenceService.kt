@@ -34,6 +34,7 @@ import kotlinx.rpc.grpc.test.referenceOrNull
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 
 class ReferenceTestServiceImpl : ReferenceTestService {
     override suspend fun get(message: References): kotlinx.rpc.grpc.test.References {
@@ -278,7 +279,7 @@ class TestReferenceService : GrpcTestBase() {
         assertEquals(42, result2.innerReferences.other.field)
         assertEquals(OneOfMixedCase.ALLPRIMITIVES, result2.mixed)
         assertEquals("42", result2.allPrimitives.string)
-        assertEquals(OneOfSingleCase.NOT_SET, result2.single)
+        assertNull(result2.single)
 
         val result3 = service.oneOf(OneOf {
             int32 = 42
@@ -286,8 +287,8 @@ class TestReferenceService : GrpcTestBase() {
 
         assertEquals(OneOfPrimitivesCase.INT32, result3.primitives)
         assertEquals(42, result3.int32)
-        assertEquals(OneOfReferencesCase.NOT_SET, result3.references)
-        assertEquals(OneOfMixedCase.NOT_SET, result3.mixed)
-        assertEquals(OneOfSingleCase.NOT_SET, result3.single)
+        assertNull(result3.references)
+        assertNull(result3.mixed)
+        assertNull(result3.single)
     }
 }

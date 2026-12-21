@@ -103,9 +103,9 @@ interface Event {
     val code: Int
 }
 
-enum class EventPayloadCase { TEXT, CODE, NOT_SET }
+enum class EventPayloadCase { TEXT, CODE }
 
-val Event.payload: EventPayloadCase
+val Event.payload: EventPayloadCase?
 inline fun <R> Event.whenPayload(text: (String) -> R, code: (Int) -> R, notSet: () -> R): R
 
 // Use
@@ -115,14 +115,16 @@ val event = Event {
 }
 event.presence.hasCode                         // true
 event.whenPayload(text = { it.length }, code = { it }, notSet = { 0 })
-event.copy { clearPayload() }.payload          // EventPayloadCase.NOT_SET
+event.copy { clearPayload() }.payload          // null
 ```
 
 - Each member is a property of the message that isn't nullable, like a singular field of the same type.
   A member that isn't the active case returns the proto default of its type.
 - Each member has a `has<Member>` presence getter and a `clear<Member>()` builder function.
-- Each oneof has a `<Message><OneOf>Case` enum, a `<oneOf>` property with the active case, a `clear<OneOf>()`
-  builder function, and a `when<OneOf>` function with one branch for each case.
+- Each oneof has a `<Message><OneOf>Case` enum, a nullable `<oneOf>` property, and a `clear<OneOf>()` builder function.
+  The case property returns `null` when no member is active. The `when<OneOf>` function uses `notSet` for this case.
+- With `generateExhaustiveOneofs=false`, the case type is a sealed class and a `when` expression requires `else`.
+  The generator omits `when<OneOf>` in this mode because its parameters depend on the declared members.
 - The compiler plugin declares the `clear` functions on `Builder`, and the internal class implements them.
   The internal class has `@GeneratedProtoOneOfs(names = [...])` to give the oneof names to the compiler plugin.
 - The internal class doesn't store the active case. The members of one oneof have consecutive presence bits,
@@ -177,8 +179,9 @@ Pass options as `--<plugin>_opt=<key>=<value>`.
 | `generateComments` | `true` | Makes KDoc from the proto comments |
 | `generateFileLevelComments` | `true` | Adds the file-level proto comments |
 | `generateOptionalFieldOrNullGetters` | `false` | Adds a `<field>OrNull` getter for each field with presence, including oneof members |
-| `generateOneOfWhenFunctions` | `true` | Adds the `when<OneOf>` function for each oneof |
+| `generateOneOfWhenFunctions` | `true` | Adds the `when<OneOf>` function for each oneof in exhaustive mode |
 | `generateExhaustiveEnums` | `true` | Lets `when` expressions over generated protobuf enums omit an `else` branch. Set to `false` for published Kotlin artifacts. |
+| `generateExhaustiveOneofs` | `true` | Lets `when` expressions over generated oneof cases omit an `else` branch. Set to `false` for published Kotlin artifacts. |
 | `camelCaseNames` | `true` | Makes Kotlin names in camel case. `false` uses the proto names. |
 | `indentSize` | `4` | Indent in spaces |
 | `platform` | `jvm` | `common`, `jvm`, `android`, `js`, `native`, or `wasm` |

@@ -13,7 +13,6 @@ import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import kotlinx.rpc.grpc.test.AllPrimitives
 import kotlinx.rpc.grpc.test.Enum
 import kotlinx.rpc.grpc.test.UnknownFieldsAll
-import kotlinx.rpc.grpc.test.UnknownFieldsAllTestOneofCase
 import kotlinx.rpc.grpc.test.UnknownFieldsSubset
 import kotlinx.rpc.grpc.test.asInternal
 import kotlinx.rpc.grpc.test.presence
@@ -22,6 +21,7 @@ import kotlinx.protobuf.ProtoConfig
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 @Grpc(protoServiceName = "Service")
@@ -72,7 +72,7 @@ class GrpcMarshallerConfigTest : GrpcTestBase() {
             assertFalse(response.presence.hasIntMissing)
             assertFalse(response.presence.hasAllPrimitivesMissing)
             assertFalse(response.presence.hasEnumMissing)
-            assertEquals(UnknownFieldsAllTestOneofCase.NOT_SET, response.testOneof)
+            assertNull(response.testOneof)
         }
     }
 

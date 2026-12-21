@@ -193,7 +193,6 @@ data class OneOfDeclaration(
     val name: String,
     /** The raw lower camel-cased (or proto) name. Used for derived names like `clear<OneOf>` and `when<OneOf>`. */
     val rawName: String,
-    /** The top-level `<Message><OneOf>Case` enum class, nested message names flattened. */
     val caseTypeName: FqName.Declaration,
     val variants: List<FieldDeclaration>,
     val dec: Descriptors.OneofDescriptor,
@@ -218,25 +217,11 @@ data class OneOfDeclaration(
     val referenceSlotName: String = "_${rawName}Ref"
     val numericSlotName: String = "_${rawName}Num"
 
-    private val memberEntryNames: Map<FieldDeclaration, String> by lazy {
-        variants.associateWith { it.dec.name.uppercase() }
-    }
+    fun caseEntryName(variant: FieldDeclaration): String = variant.dec.name.uppercase()
 
-    fun caseEntryName(variant: FieldDeclaration): String = memberEntryNames.getValue(variant)
+    val notSetParameterName: String by lazy { "notSet".uniqueAgainst(variants.map { it.rawName }.toSet()) }
 
-    /**
-     * The synthetic `NOT_SET` case entry, renamed with trailing underscores
-     * if members already occupy the name (e.g. `not_set`, `not_set_`).
-     */
-    val notSetEntryName: String by lazy { NOT_SET_ENTRY_NAME.uniqueAgainst(memberEntryNames.values.toSet()) }
-
-    /** The `when<OneOf>` parameter for the [notSetEntryName] case, renamed the same way as the entry. */
-    val notSetParameterName: String by lazy { NOT_SET_PARAMETER_NAME.uniqueAgainst(variants.map { it.rawName }.toSet()) }
-
-    companion object {
-        const val NOT_SET_ENTRY_NAME = "NOT_SET"
-        const val NOT_SET_PARAMETER_NAME = "notSet"
-    }
+    val nonExhaustiveCaseName: String by lazy { "ELSE".uniqueAgainst(variants.map(::caseEntryName).toSet()) }
 }
 
 /**
