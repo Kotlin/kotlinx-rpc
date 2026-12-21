@@ -1449,17 +1449,6 @@ public final class com/google/protobuf/kotlinx/Field$Cardinality$UNKNOWN : com/g
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class com/google/protobuf/kotlinx/Field$Cardinality$UNRECOGNIZED : com/google/protobuf/kotlinx/Field$Cardinality {
-	public fun <init> (I)V
-	public final fun component1 ()I
-	public final fun copy (I)Lcom/google/protobuf/kotlinx/Field$Cardinality$UNRECOGNIZED;
-	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/Field$Cardinality$UNRECOGNIZED;IILjava/lang/Object;)Lcom/google/protobuf/kotlinx/Field$Cardinality$UNRECOGNIZED;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun getNumber ()I
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
 public final class com/google/protobuf/kotlinx/Field$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/Field;
 }
@@ -1603,17 +1592,6 @@ public final class com/google/protobuf/kotlinx/Field$Kind$TYPE_UINT64 : com/goog
 public final class com/google/protobuf/kotlinx/Field$Kind$TYPE_UNKNOWN : com/google/protobuf/kotlinx/Field$Kind {
 	public static final field INSTANCE Lcom/google/protobuf/kotlinx/Field$Kind$TYPE_UNKNOWN;
 	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class com/google/protobuf/kotlinx/Field$Kind$UNRECOGNIZED : com/google/protobuf/kotlinx/Field$Kind {
-	public fun <init> (I)V
-	public final fun component1 ()I
-	public final fun copy (I)Lcom/google/protobuf/kotlinx/Field$Kind$UNRECOGNIZED;
-	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/Field$Kind$UNRECOGNIZED;IILjava/lang/Object;)Lcom/google/protobuf/kotlinx/Field$Kind$UNRECOGNIZED;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun getNumber ()I
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -2784,17 +2762,6 @@ public final class com/google/protobuf/kotlinx/NullValue$NULL_VALUE : com/google
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class com/google/protobuf/kotlinx/NullValue$UNRECOGNIZED : com/google/protobuf/kotlinx/NullValue {
-	public fun <init> (I)V
-	public final fun component1 ()I
-	public final fun copy (I)Lcom/google/protobuf/kotlinx/NullValue$UNRECOGNIZED;
-	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/NullValue$UNRECOGNIZED;IILjava/lang/Object;)Lcom/google/protobuf/kotlinx/NullValue$UNRECOGNIZED;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun getNumber ()I
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
 public abstract interface class com/google/protobuf/kotlinx/OneofDescriptorProto : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/OneofDescriptorProto$Companion;
 	public abstract fun getName ()Ljava/lang/String;
@@ -3090,17 +3057,6 @@ public final class com/google/protobuf/kotlinx/Syntax$PROTO2 : com/google/protob
 public final class com/google/protobuf/kotlinx/Syntax$PROTO3 : com/google/protobuf/kotlinx/Syntax {
 	public static final field INSTANCE Lcom/google/protobuf/kotlinx/Syntax$PROTO3;
 	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class com/google/protobuf/kotlinx/Syntax$UNRECOGNIZED : com/google/protobuf/kotlinx/Syntax {
-	public fun <init> (I)V
-	public final fun component1 ()I
-	public final fun copy (I)Lcom/google/protobuf/kotlinx/Syntax$UNRECOGNIZED;
-	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/Syntax$UNRECOGNIZED;IILjava/lang/Object;)Lcom/google/protobuf/kotlinx/Syntax$UNRECOGNIZED;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun getNumber ()I
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }

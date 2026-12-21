@@ -103,9 +103,11 @@ public sealed class NullValue(public open val number: Int) {
      */
     public data object NULL_VALUE: NullValue(number = 0)
 
-    public data class UNRECOGNIZED(override val number: Int): NullValue(number)
+    private data class _UNRECOGNIZED(override val number: Int): NullValue(number)
 
     public companion object {
         public val entries: List<NullValue> by lazy { listOf(NULL_VALUE) }
+
+        internal fun UNRECOGNIZED(number: Int): NullValue = _UNRECOGNIZED(number)
     }
 }
