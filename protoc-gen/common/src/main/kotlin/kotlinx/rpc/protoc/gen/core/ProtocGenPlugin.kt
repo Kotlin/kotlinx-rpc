@@ -40,6 +40,7 @@ class Config(
     val protoNamesOutput: String?,
     val camelCaseNames: Boolean,
     val ignoreFiles: List<String>,
+    val generateNonExhaustiveTypes: Boolean = false,
 )
 
 abstract class ProtocGenPlugin {
@@ -51,6 +52,7 @@ abstract class ProtocGenPlugin {
         private const val GENERATE_FILE_LEVEL_COMMENTS_OPTION = "generateFileLevelComments"
         private const val GENERATE_OPTIONAL_FIELD_OR_NULL_GETTERS = "generateOptionalFieldOrNullGetters"
         private const val GENERATE_ONE_OF_WHEN_FUNCTIONS = "generateOneOfWhenFunctions"
+        private const val GENERATE_NON_EXHAUSTIVE_TYPES = "generateNonExhaustiveTypes"
         private const val INDENT_SIZE_OPTION = "indentSize"
         private const val PLATFORM_OPTION = "platform"
         private const val CAMEL_CASE_NAMES = "camelCaseNames"
@@ -85,9 +87,10 @@ abstract class ProtocGenPlugin {
     }
 
     fun run(input: CodeGeneratorRequest): CodeGeneratorResponse {
-        val parameters = input.parameter.split(",").associate {
-            it.split("=").let { (key, value) -> key to value }
-        }
+        val parameters = input.parameter.split(",").mapNotNull { parameter ->
+            val parts = parameter.split("=", limit = 2)
+            if (parts.size == 2) parts[0] to parts[1] else null
+        }.toMap()
 
         debugOutput = parameters[DEBUG_OUTPUT_OPTION]
         val explicitApiModeEnabled = parameters[EXPLICIT_API_MODE_ENABLED_OPTION]?.toBooleanStrictOrNull() ?: false
@@ -96,6 +99,7 @@ abstract class ProtocGenPlugin {
         val generateFileLevelComments = parameters[GENERATE_FILE_LEVEL_COMMENTS_OPTION]?.toBooleanStrictOrNull() ?: true
         val generateOptionalFieldOrNullGetters = parameters[GENERATE_OPTIONAL_FIELD_OR_NULL_GETTERS]?.toBooleanStrictOrNull() ?: false
         val generateOneOfWhenFunctions = parameters[GENERATE_ONE_OF_WHEN_FUNCTIONS]?.toBooleanStrictOrNull() ?: true
+        val generateNonExhaustiveTypes = parameters[GENERATE_NON_EXHAUSTIVE_TYPES]?.toBooleanStrictOrNull() ?: false
 
         val indentSize = parameters[INDENT_SIZE_OPTION]?.toIntOrNull() ?: 4
 
@@ -113,6 +117,7 @@ abstract class ProtocGenPlugin {
             generateFileLevelComments = generateFileLevelComments,
             generateOptionalFieldOrNullGetters = generateOptionalFieldOrNullGetters,
             generateOneOfWhenFunctions = generateOneOfWhenFunctions,
+            generateNonExhaustiveTypes = generateNonExhaustiveTypes,
             indentSize = indentSize,
             platform = Platform.fromString(platform),
             protoNamesOutput = protoNamesOutput,
@@ -202,7 +207,7 @@ $protoNames
 
             files
         } finally {
-            (logger as ch.qos.logback.classic.Logger).detachAndStopAllAppenders()
+            (logger as? ch.qos.logback.classic.Logger)?.detachAndStopAllAppenders()
         }
     }
 

@@ -96,8 +96,17 @@
 
     <chapter title="Enums" id="grpc-enums">
         <p>
-            Proto enums become Kotlin sealed types. Unknown values received over the wire
-            are represented as <code>UNRECOGNIZED</code>:
+            Proto enums become Kotlin sealed types. By default, open enums represent unknown values as
+            <code>UNRECOGNIZED</code>. Closed enums store unknown values in the message's unknown fields.
+        </p>
+        <p>
+            If your library exposes generated enums, enable
+            <a href="grpc-configuration.topic" anchor="grpc-buf-generate-non-exhaustive-types">
+                <code>rpc.protoc.buf.generate.nonExhaustiveTypes</code>
+            </a>.
+            A <code>when</code> expression that matches all declared entries then needs an <code>else</code> branch.
+            Open enums then use a private <code>_UNRECOGNIZED</code> subtype.
+            Use <code>number</code> to read the original value of an unknown open enum entry.
         </p>
         <code-block lang="protobuf">
             package com.example;

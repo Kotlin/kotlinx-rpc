@@ -20,6 +20,7 @@ import kotlinx.rpc.protoc.gen.core.fqName
 import kotlinx.rpc.protoc.gen.core.joinToScopedString
 import kotlinx.rpc.protoc.gen.core.merge
 import kotlinx.rpc.protoc.gen.core.model.EnumDeclaration
+import kotlinx.rpc.protoc.gen.core.model.EnumDeclaration.Companion.UNRECOGNIZED_ENTRY_NAME
 import kotlinx.rpc.protoc.gen.core.model.FieldDeclaration
 import kotlinx.rpc.protoc.gen.core.model.FieldType
 import kotlinx.rpc.protoc.gen.core.model.FileDeclaration
@@ -1794,7 +1795,7 @@ class ModelToProtobufKotlinCommonGenerator(
                 )
             }
 
-            // Open enums map unknown numbers to UNRECOGNIZED, so they never reject an entry.
+            // Open enums accept every number, so the enum value can't cause the decoder to skip the entry.
             is FieldType.Enum -> {
                 val enum = valueType.dec.value
                 val readValue = "{ %T.%F(it.readInt32()) }".scoped(enum.name, enum.fromNumberName)
@@ -2012,11 +2013,12 @@ class ModelToProtobufKotlinCommonGenerator(
         }
 
         // A closed enum value always has a known number, so the generated code never reaches this throw.
-        val unknownNumber = if (enum.isClosed) {
-            "throw %T.unknownClosedEnumNumber(\"${enum.name.simpleName}\", number)"
+        val unknownNumber = when {
+            enum.isClosed -> "throw %T.unknownClosedEnumNumber(\"${enum.name.simpleName}\", number)"
                 .scoped(FqName.RpcClasses.ProtobufException)
-        } else {
-            "%T(number)".scoped(enum.unrecognisedName)
+
+            config.generateNonExhaustiveTypes -> "%T.$UNRECOGNIZED_ENTRY_NAME(number)".scoped(enum.name)
+            else -> "%T(number)".scoped(enum.unrecognisedName)
         }
         function(
             name = enum.fromNumberName.simpleName,
@@ -2611,6 +2613,11 @@ class ModelToProtobufKotlinCommonGenerator(
 
     private fun CodeGenerator.generatePublicEnum(declaration: EnumDeclaration) {
         val entriesSorted = declaration.originalEntries.sortedBy { it.dec.number }
+        val syntheticEntryName = when {
+            config.generateNonExhaustiveTypes -> declaration.privateEnumSubtypeName()
+            !declaration.isClosed -> declaration.unrecognisedName
+            else -> null
+        }?.also(model.nameTable::register)
 
         clazz(
             name = declaration.name.simpleName,
@@ -2633,13 +2640,8 @@ class ModelToProtobufKotlinCommonGenerator(
                 )
             }
 
-            if (!declaration.isClosed) {
-                clazz(
-                    modifiers = "data",
-                    name = declaration.unrecognisedName.simpleName,
-                    constructorArgs = listOf("override val number: %T".scoped(FqName.Implicits.Int)),
-                    superTypes = listOf("%T(number)".scoped(declaration.name)),
-                )
+            syntheticEntryName?.let { name ->
+                generateSyntheticEnumEntry(declaration, name)
             }
 
             newLine()
@@ -2663,7 +2665,48 @@ class ModelToProtobufKotlinCommonGenerator(
                     propertyInitializer = CodeGenerator.PropertyInitializer.DELEGATE,
                     value = entryNamesSorted.wrapIn { entryNamesSorted -> "lazy { listOf($entryNamesSorted) }" },
                 )
+
+                if (config.generateNonExhaustiveTypes && !declaration.isClosed) {
+                    syntheticEntryName?.let { unrecognizedName ->
+                        code(
+                            "internal fun $UNRECOGNIZED_ENTRY_NAME(number: %T): %T = %T(number)"
+                                .scoped(FqName.Implicits.Int, declaration.name, unrecognizedName)
+                        )
+                    }
+                }
             }
+        }
+    }
+
+    private fun EnumDeclaration.privateEnumSubtypeName(): FqName.Declaration {
+        val entryNames = originalEntries.map { it.name.simpleName } + aliases.map { it.name.simpleName }
+        val taken = (entryNames + name.simpleName).mapTo(mutableSetOf()) { it.removeSurrounding("`").lowercase() }
+        var candidate = if (isClosed) "Else" else "_$UNRECOGNIZED_ENTRY_NAME"
+        while (candidate.lowercase() in taken) {
+            candidate += "_"
+        }
+        return name.nested(candidate)
+    }
+
+    private fun CodeGenerator.generateSyntheticEnumEntry(declaration: EnumDeclaration, name: FqName.Declaration) {
+        if (declaration.isClosed) {
+            // Generate `private data object Else : <T>(number = <default-number>)`
+            val defaultNumber = declaration.defaultEntry().dec.number
+            clazz(
+                name = name.simpleName,
+                modifiers = "private data",
+                declarationType = CodeGenerator.DeclarationType.Object,
+                superTypes = listOf("%T(number = $defaultNumber)".scoped(declaration.name)),
+            )
+        } else {
+            // Generate `[private] data class _UNRECOGNIZED(override val number: <T>): <T>(number)`
+            // where private depends on generateNonExhaustiveTypes
+            clazz(
+                name = name.simpleName,
+                modifiers = if (config.generateNonExhaustiveTypes) "private data" else "data",
+                constructorArgs = listOf("override val number: %T".scoped(FqName.Implicits.Int)),
+                superTypes = listOf("%T(number)".scoped(declaration.name)),
+            )
         }
     }
 

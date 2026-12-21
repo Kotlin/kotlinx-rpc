@@ -100,6 +100,7 @@ internal open class DefaultProtocExtension @Inject constructor(
             }
 
             defaultOptions()
+            options.put("generateNonExhaustiveTypes", buf.generate.nonExhaustiveTypes)
         }
 
         plugins.create(GRPC_KOTLIN_MULTIPLATFORM) {

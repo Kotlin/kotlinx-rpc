@@ -365,6 +365,7 @@ plugins:
       - generateOneOfWhenFunctions=true
       - indentSize=4
       - camelCaseNames=true
+      - generateNonExhaustiveTypes=false
       - explicitApiModeEnabled=false
       - platform=${PlatformOption.JVM}
   - local: [protoc-gen-grpc-kotlin-multiplatform]
@@ -449,6 +450,7 @@ plugins:
       - generateOneOfWhenFunctions=true
       - indentSize=4
       - camelCaseNames=true
+      - generateNonExhaustiveTypes=false
       - explicitApiModeEnabled=false
       - platform=${PlatformOption.JVM}
   - local: [protoc-gen-grpc-kotlin-multiplatform]
@@ -509,6 +511,7 @@ plugins:
       - generateOneOfWhenFunctions=true
       - indentSize=4
       - camelCaseNames=true
+      - generateNonExhaustiveTypes=false
       - explicitApiModeEnabled=false
       - platform=jvm
       - ignoreFiles=imported.proto
@@ -707,6 +710,7 @@ plugins:
       - generateOneOfWhenFunctions=true
       - indentSize=4
       - camelCaseNames=true
+      - generateNonExhaustiveTypes=false
       - explicitApiModeEnabled=false
       - platform=${PlatformOption.JVM}
 inputs:
@@ -763,6 +767,7 @@ plugins:
       - generateOneOfWhenFunctions=true
       - indentSize=4
       - camelCaseNames=false
+      - generateNonExhaustiveTypes=false
       - explicitApiModeEnabled=false
       - platform=${PlatformOption.JVM}
   - local: [protoc-gen-grpc-kotlin-multiplatform]

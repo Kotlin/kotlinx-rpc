@@ -300,6 +300,14 @@ public open class BufGenerateExtension @Inject internal constructor(internal val
      */
     public val oneOfWhenFunctions: Property<Boolean> = project.objects.property<Boolean>()
         .convention(true)
+
+    /**
+     * Generates Protobuf enums that need a fallback branch in a `when` expression.
+     *
+     * Default is `false`.
+     */
+    public val nonExhaustiveTypes: Property<Boolean> = project.objects.property<Boolean>()
+        .convention(false)
 }
 
 /**

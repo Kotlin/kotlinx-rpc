@@ -545,6 +545,7 @@
                             indentSize = 4
                             optionalFieldOrNullGetters = true
                             oneOfWhenFunctions = true
+                            nonExhaustiveTypes = true
                             camelCaseNames = true
 
                             comments {
@@ -609,6 +610,12 @@
                 Generates an exhaustive, typed <code>when&lt;Oneof&gt;</code> dispatch function for every
                 <code>oneof</code>, for example <code>event.whenPayload(text = { ... }, code = { ... }, notSet = { ... })</code>.
                 Default value: <code>true</code>. This is a <code>kotlinx.rpc</code>-specific option, not a Buf flag.
+            </def>
+            <def title="generate.nonExhaustiveTypes" id="grpc-buf-generate-non-exhaustive-types">
+                Requires an <code>else</code> branch when a <code>when</code> expression matches all declared
+                entries of a generated protobuf enum. This lets consumers handle entries added in later versions to
+                prevent breaking changes when adding additional enum fields.
+                Default is <code>false</code>.
             </def>
             <def title="generate.camelCaseNames" id="grpc-buf-generate-camel-case-names">
                 Controls whether generated Kotlin declaration and member names are converted to camel case.

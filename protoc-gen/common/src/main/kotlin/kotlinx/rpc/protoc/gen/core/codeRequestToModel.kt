@@ -498,9 +498,6 @@ private fun Descriptors.EnumDescriptor.toModel(comments: Comments?, nameTable: F
         deprecated = options.deprecated,
     ).also { declaration ->
         nameTable.register { declaration.companionName }
-        if (!declaration.isClosed) {
-            nameTable.register { declaration.unrecognisedName }
-        }
     }
 }
 

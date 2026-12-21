@@ -67,6 +67,8 @@ request.presence.hasTimeout  // true
 The generator emits a sealed class for each enum, with one object for each distinct declared number.
 An open enum also has an `UNRECOGNIZED` class that holds an unknown number.
 For a closed enum, the decoder stores unknown numbers in the message's unknown fields.
+With `generateNonExhaustiveTypes=true`, a `when` expression that matches the declared entries needs an `else` branch.
+In this mode, open enums use a private `_UNRECOGNIZED` subtype. Read the original number from `number`.
 
 ```kotlin
 @GeneratedProtoEnum
@@ -165,7 +167,7 @@ A function that returns a `Flow` isn't `suspend`.
 
 ## Plugin options
 
-Both plugins take the same options, as `--<plugin>_opt=<key>=<value>`:
+Pass options as `--<plugin>_opt=<key>=<value>`.
 
 | Option | Default | Effect |
 |---|---|---|
@@ -174,6 +176,7 @@ Both plugins take the same options, as `--<plugin>_opt=<key>=<value>`:
 | `generateFileLevelComments` | `true` | Adds the file-level proto comments |
 | `generateOptionalFieldOrNullGetters` | `false` | Adds a `<field>OrNull` getter for each field with presence, including oneof members |
 | `generateOneOfWhenFunctions` | `true` | Adds the `when<OneOf>` function for each oneof |
+| `generateNonExhaustiveTypes` | `false` | Makes `when` expressions over generated protobuf enums need a fallback branch. |
 | `camelCaseNames` | `true` | Makes Kotlin names in camel case. `false` uses the proto names. |
 | `indentSize` | `4` | Indent in spaces |
 | `platform` | `jvm` | `common`, `jvm`, `android`, `js`, `native`, or `wasm` |
