@@ -187,9 +187,9 @@ val TestAllTypesProto3.optionalValueOrNull: Value? get() = if (this.presence.has
 val TestAllTypesProto3.optionalEmptyOrNull: Empty? get() = if (this.presence.hasOptionalEmpty) this.optionalEmpty else null
 
 /**
- * The active case of the `oneof_field` oneof, or [TestAllTypesProto3OneofFieldCase.NOT_SET].
+ * The active case of the `oneof_field` oneof, or `null` if unset.
  */
-val TestAllTypesProto3.oneofField: TestAllTypesProto3OneofFieldCase get() = this.asInternal()._oneofFieldCase
+val TestAllTypesProto3.oneofField: TestAllTypesProto3OneofFieldCase? get() = this.asInternal()._oneofFieldCase
 
 /**
  * Exhaustive, typed dispatch on the active case of the `oneof_field` oneof.
@@ -219,7 +219,7 @@ inline fun <R> TestAllTypesProto3.whenOneofField(
         TestAllTypesProto3OneofFieldCase.ONEOF_DOUBLE -> oneofDouble(this.oneofDouble)
         TestAllTypesProto3OneofFieldCase.ONEOF_ENUM -> oneofEnum(this.oneofEnum)
         TestAllTypesProto3OneofFieldCase.ONEOF_NULL_VALUE -> oneofNullValue(this.oneofNullValue)
-        TestAllTypesProto3OneofFieldCase.NOT_SET -> notSet()
+        null -> notSet()
     }
 }
 
@@ -357,7 +357,7 @@ interface TestAllTypesProto3Presence {
 
 /**
  * Cases of the `oneof_field` oneof of [TestAllTypesProto3].
- * Retrieve the active case via the [TestAllTypesProto3.oneofField] extension property.
+ * Use [TestAllTypesProto3.oneofField] to get the active case.
  */
 @GeneratedProtoDeclaration
 enum class TestAllTypesProto3OneofFieldCase {
@@ -371,5 +371,4 @@ enum class TestAllTypesProto3OneofFieldCase {
     ONEOF_DOUBLE,
     ONEOF_ENUM,
     ONEOF_NULL_VALUE,
-    NOT_SET,
 }

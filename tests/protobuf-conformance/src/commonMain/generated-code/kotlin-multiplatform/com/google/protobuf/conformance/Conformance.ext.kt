@@ -75,9 +75,9 @@ val ConformanceRequest.textPayloadOrNull: String? get() = if (this.presence.hasT
 val ConformanceRequest.jspbEncodingOptionsOrNull: JspbEncodingConfig? get() = if (this.presence.hasJspbEncodingOptions) this.jspbEncodingOptions else null
 
 /**
- * The active case of the `payload` oneof, or [ConformanceRequestPayloadCase.NOT_SET].
+ * The active case of the `payload` oneof, or `null` if unset.
  */
-val ConformanceRequest.payload: ConformanceRequestPayloadCase get() = this.asInternal()._payloadCase
+val ConformanceRequest.payload: ConformanceRequestPayloadCase? get() = this.asInternal()._payloadCase
 
 /**
  * Exhaustive, typed dispatch on the active case of the `payload` oneof.
@@ -95,7 +95,7 @@ inline fun <R> ConformanceRequest.whenPayload(
         ConformanceRequestPayloadCase.JSON_PAYLOAD -> jsonPayload(this.jsonPayload)
         ConformanceRequestPayloadCase.JSPB_PAYLOAD -> jspbPayload(this.jspbPayload)
         ConformanceRequestPayloadCase.TEXT_PAYLOAD -> textPayload(this.textPayload)
-        ConformanceRequestPayloadCase.NOT_SET -> notSet()
+        null -> notSet()
     }
 }
 
@@ -164,9 +164,9 @@ val ConformanceResponse.jspbPayloadOrNull: String? get() = if (this.presence.has
 val ConformanceResponse.textPayloadOrNull: String? get() = if (this.presence.hasTextPayload) this.textPayload else null
 
 /**
- * The active case of the `result` oneof, or [ConformanceResponseResultCase.NOT_SET].
+ * The active case of the `result` oneof, or `null` if unset.
  */
-val ConformanceResponse.result: ConformanceResponseResultCase get() = this.asInternal()._resultCase
+val ConformanceResponse.result: ConformanceResponseResultCase? get() = this.asInternal()._resultCase
 
 /**
  * Exhaustive, typed dispatch on the active case of the `result` oneof.
@@ -194,7 +194,7 @@ inline fun <R> ConformanceResponse.whenResult(
         ConformanceResponseResultCase.SKIPPED -> skipped(this.skipped)
         ConformanceResponseResultCase.JSPB_PAYLOAD -> jspbPayload(this.jspbPayload)
         ConformanceResponseResultCase.TEXT_PAYLOAD -> textPayload(this.textPayload)
-        ConformanceResponseResultCase.NOT_SET -> notSet()
+        null -> notSet()
     }
 }
 
@@ -254,7 +254,7 @@ interface ConformanceResponsePresence {
 
 /**
  * Cases of the `payload` oneof of [ConformanceRequest].
- * Retrieve the active case via the [ConformanceRequest.payload] extension property.
+ * Use [ConformanceRequest.payload] to get the active case.
  * The payload (whether protobuf of JSON) is always for a
  * protobuf_test_messages.proto3.TestAllTypes proto (as defined in
  * src/google/protobuf/proto3_test_messages.proto).
@@ -268,12 +268,11 @@ enum class ConformanceRequestPayloadCase {
      */
     JSPB_PAYLOAD,
     TEXT_PAYLOAD,
-    NOT_SET,
 }
 
 /**
  * Cases of the `result` oneof of [ConformanceResponse].
- * Retrieve the active case via the [ConformanceResponse.result] extension property.
+ * Use [ConformanceResponse.result] to get the active case.
  */
 @GeneratedProtoDeclaration
 enum class ConformanceResponseResultCase {
@@ -329,5 +328,4 @@ enum class ConformanceResponseResultCase {
      * TEXT_FORMAT, serialize to TEXT_FORMAT and set it in this field.
      */
     TEXT_PAYLOAD,
-    NOT_SET,
 }
