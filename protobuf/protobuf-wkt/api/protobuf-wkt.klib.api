@@ -6,22 +6,6 @@
 // - Show declarations: true
 
 // Library unique name: <org.jetbrains.kotlinx:kotlinx-rpc-protobuf-wkt>
-final enum class com.google.protobuf.kotlinx/ValueKindCase : kotlin/Enum<com.google.protobuf.kotlinx/ValueKindCase> { // com.google.protobuf.kotlinx/ValueKindCase|null[0]
-    enum entry BOOL_VALUE // com.google.protobuf.kotlinx/ValueKindCase.BOOL_VALUE|null[0]
-    enum entry LIST_VALUE // com.google.protobuf.kotlinx/ValueKindCase.LIST_VALUE|null[0]
-    enum entry NOT_SET // com.google.protobuf.kotlinx/ValueKindCase.NOT_SET|null[0]
-    enum entry NULL_VALUE // com.google.protobuf.kotlinx/ValueKindCase.NULL_VALUE|null[0]
-    enum entry NUMBER_VALUE // com.google.protobuf.kotlinx/ValueKindCase.NUMBER_VALUE|null[0]
-    enum entry STRING_VALUE // com.google.protobuf.kotlinx/ValueKindCase.STRING_VALUE|null[0]
-    enum entry STRUCT_VALUE // com.google.protobuf.kotlinx/ValueKindCase.STRUCT_VALUE|null[0]
-
-    final val entries // com.google.protobuf.kotlinx/ValueKindCase.entries|#static{}entries[0]
-        final fun <get-entries>(): kotlin.enums/EnumEntries<com.google.protobuf.kotlinx/ValueKindCase> // com.google.protobuf.kotlinx/ValueKindCase.entries.<get-entries>|<get-entries>#static(){}[0]
-
-    final fun valueOf(kotlin/String): com.google.protobuf.kotlinx/ValueKindCase // com.google.protobuf.kotlinx/ValueKindCase.valueOf|valueOf#static(kotlin.String){}[0]
-    final fun values(): kotlin/Array<com.google.protobuf.kotlinx/ValueKindCase> // com.google.protobuf.kotlinx/ValueKindCase.values|values#static(){}[0]
-}
-
 abstract interface com.google.protobuf.kotlinx/Any : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/Any> { // com.google.protobuf.kotlinx/Any|null[0]
     abstract val typeUrl // com.google.protobuf.kotlinx/Any.typeUrl|{}typeUrl[0]
         abstract fun <get-typeUrl>(): kotlin/String // com.google.protobuf.kotlinx/Any.typeUrl.<get-typeUrl>|<get-typeUrl>(){}[0]
@@ -3465,6 +3449,44 @@ sealed class com.google.protobuf.kotlinx/Syntax { // com.google.protobuf.kotlinx
     }
 }
 
+sealed class com.google.protobuf.kotlinx/ValueKindCase { // com.google.protobuf.kotlinx/ValueKindCase|null[0]
+    final object BOOL_VALUE : com.google.protobuf.kotlinx/ValueKindCase { // com.google.protobuf.kotlinx/ValueKindCase.BOOL_VALUE|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/ValueKindCase.BOOL_VALUE.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/ValueKindCase.BOOL_VALUE.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.google.protobuf.kotlinx/ValueKindCase.BOOL_VALUE.toString|toString(){}[0]
+    }
+
+    final object LIST_VALUE : com.google.protobuf.kotlinx/ValueKindCase { // com.google.protobuf.kotlinx/ValueKindCase.LIST_VALUE|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/ValueKindCase.LIST_VALUE.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/ValueKindCase.LIST_VALUE.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.google.protobuf.kotlinx/ValueKindCase.LIST_VALUE.toString|toString(){}[0]
+    }
+
+    final object NULL_VALUE : com.google.protobuf.kotlinx/ValueKindCase { // com.google.protobuf.kotlinx/ValueKindCase.NULL_VALUE|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/ValueKindCase.NULL_VALUE.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/ValueKindCase.NULL_VALUE.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.google.protobuf.kotlinx/ValueKindCase.NULL_VALUE.toString|toString(){}[0]
+    }
+
+    final object NUMBER_VALUE : com.google.protobuf.kotlinx/ValueKindCase { // com.google.protobuf.kotlinx/ValueKindCase.NUMBER_VALUE|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/ValueKindCase.NUMBER_VALUE.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/ValueKindCase.NUMBER_VALUE.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.google.protobuf.kotlinx/ValueKindCase.NUMBER_VALUE.toString|toString(){}[0]
+    }
+
+    final object STRING_VALUE : com.google.protobuf.kotlinx/ValueKindCase { // com.google.protobuf.kotlinx/ValueKindCase.STRING_VALUE|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/ValueKindCase.STRING_VALUE.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/ValueKindCase.STRING_VALUE.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.google.protobuf.kotlinx/ValueKindCase.STRING_VALUE.toString|toString(){}[0]
+    }
+
+    final object STRUCT_VALUE : com.google.protobuf.kotlinx/ValueKindCase { // com.google.protobuf.kotlinx/ValueKindCase.STRUCT_VALUE|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/ValueKindCase.STRUCT_VALUE.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/ValueKindCase.STRUCT_VALUE.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.google.protobuf.kotlinx/ValueKindCase.STRUCT_VALUE.toString|toString(){}[0]
+    }
+}
+
 final val com.google.protobuf.kotlinx/aggregateValueOrNull // com.google.protobuf.kotlinx/aggregateValueOrNull|@com.google.protobuf.kotlinx.UninterpretedOption{}aggregateValueOrNull[0]
     final fun (com.google.protobuf.kotlinx/UninterpretedOption).<get-aggregateValueOrNull>(): kotlin/String? // com.google.protobuf.kotlinx/aggregateValueOrNull.<get-aggregateValueOrNull>|<get-aggregateValueOrNull>@com.google.protobuf.kotlinx.UninterpretedOption(){}[0]
 final val com.google.protobuf.kotlinx/allowAliasOrNull // com.google.protobuf.kotlinx/allowAliasOrNull|@com.google.protobuf.kotlinx.EnumOptions{}allowAliasOrNull[0]
@@ -3596,7 +3618,7 @@ final val com.google.protobuf.kotlinx/jsonNameOrNull // com.google.protobuf.kotl
 final val com.google.protobuf.kotlinx/jstypeOrNull // com.google.protobuf.kotlinx/jstypeOrNull|@com.google.protobuf.kotlinx.FieldOptions{}jstypeOrNull[0]
     final fun (com.google.protobuf.kotlinx/FieldOptions).<get-jstypeOrNull>(): com.google.protobuf.kotlinx/FieldOptions.JSType? // com.google.protobuf.kotlinx/jstypeOrNull.<get-jstypeOrNull>|<get-jstypeOrNull>@com.google.protobuf.kotlinx.FieldOptions(){}[0]
 final val com.google.protobuf.kotlinx/kind // com.google.protobuf.kotlinx/kind|@com.google.protobuf.kotlinx.Value{}kind[0]
-    final fun (com.google.protobuf.kotlinx/Value).<get-kind>(): com.google.protobuf.kotlinx/ValueKindCase // com.google.protobuf.kotlinx/kind.<get-kind>|<get-kind>@com.google.protobuf.kotlinx.Value(){}[0]
+    final fun (com.google.protobuf.kotlinx/Value).<get-kind>(): com.google.protobuf.kotlinx/ValueKindCase? // com.google.protobuf.kotlinx/kind.<get-kind>|<get-kind>@com.google.protobuf.kotlinx.Value(){}[0]
 final val com.google.protobuf.kotlinx/labelOrNull // com.google.protobuf.kotlinx/labelOrNull|@com.google.protobuf.kotlinx.FieldDescriptorProto{}labelOrNull[0]
     final fun (com.google.protobuf.kotlinx/FieldDescriptorProto).<get-labelOrNull>(): com.google.protobuf.kotlinx/FieldDescriptorProto.Label? // com.google.protobuf.kotlinx/labelOrNull.<get-labelOrNull>|<get-labelOrNull>@com.google.protobuf.kotlinx.FieldDescriptorProto(){}[0]
 final val com.google.protobuf.kotlinx/lazyOrNull // com.google.protobuf.kotlinx/lazyOrNull|@com.google.protobuf.kotlinx.FieldOptions{}lazyOrNull[0]
@@ -3901,7 +3923,6 @@ final fun <#A: kotlinx.protobuf/GeneratedProto<#A>> (com.google.protobuf.kotlinx
 final fun <#A: kotlinx.protobuf/GeneratedProto<#A>> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/unpack(kotlin.reflect/KType): #A // com.google.protobuf.kotlinx/unpack|unpack@com.google.protobuf.kotlinx.Any(kotlin.reflect.KType){0§<kotlinx.protobuf.GeneratedProto<0:0>>}[0]
 final fun <#A: kotlinx.protobuf/GeneratedProto<#A>> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/unpackOrNull(kotlin.reflect/KClass<#A>): #A? // com.google.protobuf.kotlinx/unpackOrNull|unpackOrNull@com.google.protobuf.kotlinx.Any(kotlin.reflect.KClass<0:0>){0§<kotlinx.protobuf.GeneratedProto<0:0>>}[0]
 final fun <#A: kotlinx.protobuf/GeneratedProto<#A>> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/unpackOrNull(kotlin.reflect/KType): #A? // com.google.protobuf.kotlinx/unpackOrNull|unpackOrNull@com.google.protobuf.kotlinx.Any(kotlin.reflect.KType){0§<kotlinx.protobuf.GeneratedProto<0:0>>}[0]
-final inline fun <#A: kotlin/Any?> (com.google.protobuf.kotlinx/Value).com.google.protobuf.kotlinx/whenKind(kotlin/Function1<com.google.protobuf.kotlinx/NullValue, #A>, kotlin/Function1<kotlin/Double, #A>, kotlin/Function1<kotlin/String, #A>, kotlin/Function1<kotlin/Boolean, #A>, kotlin/Function1<com.google.protobuf.kotlinx/Struct, #A>, kotlin/Function1<com.google.protobuf.kotlinx/ListValue, #A>, kotlin/Function0<#A>): #A // com.google.protobuf.kotlinx/whenKind|whenKind@com.google.protobuf.kotlinx.Value(kotlin.Function1<com.google.protobuf.kotlinx.NullValue,0:0>;kotlin.Function1<kotlin.Double,0:0>;kotlin.Function1<kotlin.String,0:0>;kotlin.Function1<kotlin.Boolean,0:0>;kotlin.Function1<com.google.protobuf.kotlinx.Struct,0:0>;kotlin.Function1<com.google.protobuf.kotlinx.ListValue,0:0>;kotlin.Function0<0:0>){0§<kotlin.Any?>}[0]
 final inline fun <#A: reified kotlinx.protobuf/GeneratedProto<#A>> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/contains(): kotlin/Boolean // com.google.protobuf.kotlinx/contains|contains@com.google.protobuf.kotlinx.Any(){0§<kotlinx.protobuf.GeneratedProto<0:0>>}[0]
 final inline fun <#A: reified kotlinx.protobuf/GeneratedProto<#A>> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/unpack(): #A // com.google.protobuf.kotlinx/unpack|unpack@com.google.protobuf.kotlinx.Any(){0§<kotlinx.protobuf.GeneratedProto<0:0>>}[0]
 final inline fun <#A: reified kotlinx.protobuf/GeneratedProto<#A>> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/unpackOrNull(): #A? // com.google.protobuf.kotlinx/unpackOrNull|unpackOrNull@com.google.protobuf.kotlinx.Any(){0§<kotlinx.protobuf.GeneratedProto<0:0>>}[0]

@@ -67,33 +67,9 @@ public val Value.structValueOrNull: Struct? get() = if (this.presence.hasStructV
 public val Value.listValueOrNull: ListValue? get() = if (this.presence.hasListValue) this.listValue else null
 
 /**
- * The active case of the `kind` oneof, or [ValueKindCase.NOT_SET].
+ * The active case of the `kind` oneof, or `null` if unset.
  */
-public val Value.kind: ValueKindCase get() = this.asInternal()._kindCase
-
-/**
- * Exhaustive, typed dispatch on the active case of the `kind` oneof.
- */
-@GeneratedProtoDeclaration
-public inline fun <R> Value.whenKind(
-    nullValue: (NullValue) -> R,
-    numberValue: (Double) -> R,
-    stringValue: (String) -> R,
-    boolValue: (Boolean) -> R,
-    structValue: (Struct) -> R,
-    listValue: (ListValue) -> R,
-    notSet: () -> R,
-): R {
-    return when (this.kind) {
-        ValueKindCase.NULL_VALUE -> nullValue(this.nullValue)
-        ValueKindCase.NUMBER_VALUE -> numberValue(this.numberValue)
-        ValueKindCase.STRING_VALUE -> stringValue(this.stringValue)
-        ValueKindCase.BOOL_VALUE -> boolValue(this.boolValue)
-        ValueKindCase.STRUCT_VALUE -> structValue(this.structValue)
-        ValueKindCase.LIST_VALUE -> listValue(this.listValue)
-        ValueKindCase.NOT_SET -> notSet()
-    }
-}
+public val Value.kind: ValueKindCase? get() = this.asInternal()._kindCase
 
 /**
  * Copies the original message, including unknown fields.
@@ -128,37 +104,43 @@ public interface ValuePresence {
 
 /**
  * Cases of the `kind` oneof of [Value].
- * Retrieve the active case via the [Value.kind] extension property.
+ * Use [Value.kind] to get the active case.
  * The kind of value.
  */
 @GeneratedProtoDeclaration
-public enum class ValueKindCase {
+public sealed class ValueKindCase {
     /**
      * Represents a JSON `null`.
      */
-    NULL_VALUE,
+    public data object NULL_VALUE: ValueKindCase()
+
     /**
      * Represents a JSON number. Must not be `NaN`, `Infinity` or
      * `-Infinity`, since those are not supported in JSON. This also cannot
      * represent large Int64 values, since JSON format generally does not
      * support them in its number type.
      */
-    NUMBER_VALUE,
+    public data object NUMBER_VALUE: ValueKindCase()
+
     /**
      * Represents a JSON string.
      */
-    STRING_VALUE,
+    public data object STRING_VALUE: ValueKindCase()
+
     /**
      * Represents a JSON boolean (`true` or `false` literal in JSON).
      */
-    BOOL_VALUE,
+    public data object BOOL_VALUE: ValueKindCase()
+
     /**
      * Represents a JSON object.
      */
-    STRUCT_VALUE,
+    public data object STRUCT_VALUE: ValueKindCase()
+
     /**
      * Represents a JSON array.
      */
-    LIST_VALUE,
-    NOT_SET,
+    public data object LIST_VALUE: ValueKindCase()
+
+    private data object ELSE: ValueKindCase()
 }

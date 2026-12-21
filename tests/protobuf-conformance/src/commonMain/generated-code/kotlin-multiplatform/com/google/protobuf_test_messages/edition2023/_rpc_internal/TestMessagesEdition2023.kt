@@ -199,7 +199,7 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
     private var _oneofFieldNum: Long = 0L
 
     @InternalRpcApi
-    val _oneofFieldCase: TestAllTypesEdition2023OneofFieldCase get() = when {
+    val _oneofFieldCase: TestAllTypesEdition2023OneofFieldCase? get() = when {
         presenceMask[PresenceIndices.oneofUint32] -> TestAllTypesEdition2023OneofFieldCase.ONEOF_UINT32
         presenceMask[PresenceIndices.oneofNestedMessage] -> TestAllTypesEdition2023OneofFieldCase.ONEOF_NESTED_MESSAGE
         presenceMask[PresenceIndices.oneofString] -> TestAllTypesEdition2023OneofFieldCase.ONEOF_STRING
@@ -209,7 +209,7 @@ class TestAllTypesEdition2023Internal: TestAllTypesEdition2023.Builder, Internal
         presenceMask[PresenceIndices.oneofFloat] -> TestAllTypesEdition2023OneofFieldCase.ONEOF_FLOAT
         presenceMask[PresenceIndices.oneofDouble] -> TestAllTypesEdition2023OneofFieldCase.ONEOF_DOUBLE
         presenceMask[PresenceIndices.oneofEnum] -> TestAllTypesEdition2023OneofFieldCase.ONEOF_ENUM
-        else -> TestAllTypesEdition2023OneofFieldCase.NOT_SET
+        else -> null
     }
 
     override fun clearOneofField() {

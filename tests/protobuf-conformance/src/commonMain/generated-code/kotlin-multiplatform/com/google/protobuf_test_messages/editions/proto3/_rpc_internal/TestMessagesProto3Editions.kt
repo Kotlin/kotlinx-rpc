@@ -117,7 +117,7 @@ class TestAllTypesProto3Internal: TestAllTypesProto3.Builder, InternalMessage(fi
     private var _oneofFieldNum: Long = 0L
 
     @InternalRpcApi
-    val _oneofFieldCase: TestAllTypesProto3OneofFieldCase get() = when {
+    val _oneofFieldCase: TestAllTypesProto3OneofFieldCase? get() = when {
         presenceMask[PresenceIndices.oneofUint32] -> TestAllTypesProto3OneofFieldCase.ONEOF_UINT32
         presenceMask[PresenceIndices.oneofNestedMessage] -> TestAllTypesProto3OneofFieldCase.ONEOF_NESTED_MESSAGE
         presenceMask[PresenceIndices.oneofString] -> TestAllTypesProto3OneofFieldCase.ONEOF_STRING
@@ -128,7 +128,7 @@ class TestAllTypesProto3Internal: TestAllTypesProto3.Builder, InternalMessage(fi
         presenceMask[PresenceIndices.oneofDouble] -> TestAllTypesProto3OneofFieldCase.ONEOF_DOUBLE
         presenceMask[PresenceIndices.oneofEnum] -> TestAllTypesProto3OneofFieldCase.ONEOF_ENUM
         presenceMask[PresenceIndices.oneofNullValue] -> TestAllTypesProto3OneofFieldCase.ONEOF_NULL_VALUE
-        else -> TestAllTypesProto3OneofFieldCase.NOT_SET
+        else -> null
     }
 
     override fun clearOneofField() {
