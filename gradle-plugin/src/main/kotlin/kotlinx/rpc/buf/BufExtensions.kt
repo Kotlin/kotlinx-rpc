@@ -276,7 +276,7 @@ public open class BufGenerateExtension @Inject internal constructor(internal val
         .convention(false)
 
     /**
-     * Option to generate an exhaustive, typed `when<OneOfName>` dispatch function for every `oneof`.
+     * Generates a typed `when<OneOfName>` function for each `oneof` if [BufCompatExtension.exhaustiveOneofs] is `true`.
      *
      * Example:
      * ```proto
@@ -355,6 +355,17 @@ public open class BufCompatExtension @Inject internal constructor(internal val p
      * Default is `true`.
      */
     public val exhaustiveEnums: Property<Boolean> = project.objects.property<Boolean>().convention(true)
+
+    /**
+     * Whether `when` expressions over generated `oneof` cases can be exhaustive without an `else` branch.
+     *
+     * For generated Protobuf sources published as Kotlin artifacts, set this option to `false`.
+     * Consumers then need an `else` branch when they match all declared cases, so new `oneof` cases
+     * don't break source or binary compatibility. The generator then omits `when<OneOfName>` functions.
+     *
+     * Default is `true`.
+     */
+    public val exhaustiveOneofs: Property<Boolean> = project.objects.property<Boolean>().convention(true)
 }
 
 /**

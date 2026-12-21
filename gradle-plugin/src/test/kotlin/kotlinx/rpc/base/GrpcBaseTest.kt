@@ -600,6 +600,7 @@ plugins:
       - indentSize=4
       - camelCaseNames=true
       - generateExhaustiveEnums=true
+      - generateExhaustiveOneofs=true
       - explicitApiModeEnabled=false
       - platform=${platformOption}
   - local: [protoc-gen-grpc-kotlin-multiplatform]

@@ -41,6 +41,7 @@ class Config(
     val camelCaseNames: Boolean,
     val ignoreFiles: List<String>,
     val generateExhaustiveEnums: Boolean = true,
+    val generateExhaustiveOneofs: Boolean = true,
 )
 
 abstract class ProtocGenPlugin {
@@ -53,6 +54,7 @@ abstract class ProtocGenPlugin {
         private const val GENERATE_OPTIONAL_FIELD_OR_NULL_GETTERS = "generateOptionalFieldOrNullGetters"
         private const val GENERATE_ONE_OF_WHEN_FUNCTIONS = "generateOneOfWhenFunctions"
         private const val GENERATE_EXHAUSTIVE_ENUMS = "generateExhaustiveEnums"
+        private const val GENERATE_EXHAUSTIVE_ONEOFS = "generateExhaustiveOneofs"
         private const val INDENT_SIZE_OPTION = "indentSize"
         private const val PLATFORM_OPTION = "platform"
         private const val CAMEL_CASE_NAMES = "camelCaseNames"
@@ -100,6 +102,7 @@ abstract class ProtocGenPlugin {
         val generateOptionalFieldOrNullGetters = parameters[GENERATE_OPTIONAL_FIELD_OR_NULL_GETTERS]?.toBooleanStrictOrNull() ?: false
         val generateOneOfWhenFunctions = parameters[GENERATE_ONE_OF_WHEN_FUNCTIONS]?.toBooleanStrictOrNull() ?: true
         val generateExhaustiveEnums = parameters[GENERATE_EXHAUSTIVE_ENUMS]?.toBooleanStrictOrNull() ?: true
+        val generateExhaustiveOneofs = parameters[GENERATE_EXHAUSTIVE_ONEOFS]?.toBooleanStrictOrNull() ?: true
 
         val indentSize = parameters[INDENT_SIZE_OPTION]?.toIntOrNull() ?: 4
 
@@ -118,6 +121,7 @@ abstract class ProtocGenPlugin {
             generateOptionalFieldOrNullGetters = generateOptionalFieldOrNullGetters,
             generateOneOfWhenFunctions = generateOneOfWhenFunctions,
             generateExhaustiveEnums = generateExhaustiveEnums,
+            generateExhaustiveOneofs = generateExhaustiveOneofs,
             indentSize = indentSize,
             platform = Platform.fromString(platform),
             protoNamesOutput = protoNamesOutput,

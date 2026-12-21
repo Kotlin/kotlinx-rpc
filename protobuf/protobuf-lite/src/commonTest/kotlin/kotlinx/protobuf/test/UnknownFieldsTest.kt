@@ -18,6 +18,7 @@ import test.submsg.encodeWith
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class UnknownFieldsTest {
@@ -60,7 +61,7 @@ class UnknownFieldsTest {
         assertFalse(roundTrippedDiscarded.presence.hasAllPrimitivesMissing)
         assertFalse(roundTrippedDiscarded.presence.hasEnumMissing)
         assertEquals(MyEnum.ZERO, roundTrippedDiscarded.enumMissing)
-        assertEquals(UnknownFieldsAllTestOneofCase.NOT_SET, roundTrippedDiscarded.testOneof)
+        assertNull(roundTrippedDiscarded.testOneof)
     }
 
     @Test
