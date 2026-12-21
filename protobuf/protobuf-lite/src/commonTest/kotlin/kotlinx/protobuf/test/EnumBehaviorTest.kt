@@ -8,8 +8,11 @@ import kotlinx.io.Buffer
 import kotlinx.io.readByteArray
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtoExtensionRegistry
+import kotlinx.protobuf.ProtobufDecodingException
 import kotlinx.protobuf.ProtobufException
 import kotlinx.protobuf.internal.WireEncoder
+import kotlinx.protobuf.internal.WireTag
+import kotlinx.protobuf.internal.WireType
 import kotlinx.protobuf.internal.encodeWire
 import kotlinx.rpc.grpc.marshaller.decodeFromSource
 import kotlinx.rpc.grpc.marshaller.encodeToBuffer
@@ -22,6 +25,7 @@ import test.enums.LegacyClosedEnum
 import test.enums.LegacyEnumFields
 import test.enums.LegacyEnumFieldsChoiceCase
 import test.enums.LegacyOpenEnum
+import test.enums.NonZeroClosedEnum
 import test.enums.Proto3EnumFields
 import test.enums.Proto3EnumFieldsChoiceCase
 import test.enums.RequiredEnumField
@@ -202,17 +206,114 @@ class EnumBehaviorTest {
     }
 
     @Test
-    fun closedMapEntryWithUnknownFieldPreservesTheEntireEntry() {
+    fun closedMapEntryDiscardsExtraUnknownFieldsAndKeepsEntry() {
         val entry = wire {
             it.writeString(1, "key")
             it.writeEnum(2, 1)
             it.writeInt32(3, 7)
         }.readByteArray()
-        val expectedUnknown = wire { it.writeBytes(7, entry) }.readByteArray()
-        val decoded = grpcMarshallerOf<LegacyEnumFields>().decodeFromSource(wire { it.writeBytes(7, entry) })
+        val configs = listOf(null, ProtoConfig { discardUnknownFields = true })
+        for (config in configs) {
+            val decoded = grpcMarshallerOf<LegacyEnumFields>(config).decodeFromSource(wire { it.writeBytes(7, entry) })
+            assertEquals(mapOf("key" to LegacyClosedEnum.ONE), decoded.items)
+            assertEquals(0L, decoded.asInternal()._unknownFields.size)
+        }
+    }
+
+    @Test
+    fun closedMapEntryRepeatedValueUsesLastValueWins() {
+        val rejectedEntry = wire {
+            it.writeString(1, "b")
+            it.writeEnum(2, 1)
+            it.writeEnum(2, 42)
+        }.readByteArray()
+        val data = wire {
+            it.writeBytes(7, wire {
+                it.writeString(1, "a")
+                it.writeEnum(2, 42)
+                it.writeEnum(2, 1)
+            }.readByteArray())
+            it.writeBytes(7, rejectedEntry)
+        }
+        val expectedUnknown = wire { it.writeBytes(7, rejectedEntry) }
+        val decoded = grpcMarshallerOf<LegacyEnumFields>().decodeFromSource(data)
+
+        assertEquals(mapOf("a" to LegacyClosedEnum.ONE), decoded.items)
+        assertContentEquals(expectedUnknown.readByteArray(), decoded.asInternal()._unknownFields.readByteArray())
+    }
+
+    @Test
+    fun closedMapEntrySkipsWireTypeMismatches() {
+        val data = wire {
+            it.writeBytes(7, wire {
+                it.writeString(1, "a")
+                it.writeString(2, "bad")
+                it.writeEnum(2, 1)
+            }.readByteArray())
+            it.writeBytes(7, wire {
+                it.writeString(1, "b")
+                it.writeString(2, "bad")
+            }.readByteArray())
+            it.writeBytes(7, wire {
+                it.writeInt32(1, 99)
+                it.writeEnum(2, 1)
+            }.readByteArray())
+        }
+        val decoded = grpcMarshallerOf<LegacyEnumFields>().decodeFromSource(data)
+
+        assertEquals(
+            mapOf(
+                "a" to LegacyClosedEnum.ONE,
+                "b" to LegacyClosedEnum.ZERO,
+                "" to LegacyClosedEnum.ONE,
+            ),
+            decoded.items,
+        )
+        assertEquals(0L, decoded.asInternal()._unknownFields.size)
+    }
+
+    @Test
+    fun closedMapEntryDefaultsAbsentValueToNonZeroFirstDeclaredEnumValue() {
+        val zeroValueEntry = wire {
+            it.writeString(1, "b")
+            it.writeEnum(2, 0)
+        }.readByteArray()
+        val data = wire {
+            it.writeBytes(10, wire { it.writeString(1, "a") }.readByteArray())
+            it.writeBytes(10, zeroValueEntry)
+        }
+        val expectedUnknown = wire { it.writeBytes(10, zeroValueEntry) }
+        val decoded = grpcMarshallerOf<LegacyEnumFields>().decodeFromSource(data)
+
+        assertEquals(mapOf("a" to NonZeroClosedEnum.ONE), decoded.nonZeroItems)
+        assertContentEquals(expectedUnknown.readByteArray(), decoded.asInternal()._unknownFields.readByteArray())
+    }
+
+    @Test
+    fun closedMapEntryPreservesNegativeUnknownEnumBytesVerbatim() {
+        val unknownEntry = wire {
+            it.writeString(1, "key")
+            it.writeEnum(2, -42)
+        }.readByteArray()
+        val expectedUnknown = wire { it.writeBytes(7, unknownEntry) }
+        val decoded = grpcMarshallerOf<LegacyEnumFields>().decodeFromSource(wire { it.writeBytes(7, unknownEntry) })
 
         assertTrue(decoded.items.isEmpty())
-        assertContentEquals(expectedUnknown, decoded.asInternal()._unknownFields.readByteArray())
+        assertContentEquals(expectedUnknown.readByteArray(), decoded.asInternal()._unknownFields.readByteArray())
+    }
+
+    @Test
+    fun unexpectedEndGroupInsideMapEntryThrows() {
+        val malformedEntry = byteArrayOf(WireTag(1, WireType.END_GROUP).raw.toByte())
+        val configs = listOf(null, ProtoConfig { discardUnknownFields = true })
+        for (config in configs) {
+            assertFailsWith<ProtobufDecodingException> {
+                grpcMarshallerOf<Proto3EnumFields>(config).decodeFromSource(wire { it.writeBytes(5, malformedEntry) })
+            }
+            assertFailsWith<ProtobufDecodingException> {
+                grpcMarshallerOf<LegacyEnumFields>(config).decodeFromSource(wire { it.writeBytes(7, malformedEntry) })
+            }
+        }
     }
 
     @Test

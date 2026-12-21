@@ -113,11 +113,15 @@ class ModelToProtobufKotlinCommonGenerator(
         val allMessages = messages + messages.flatMap(MessageDeclaration::allNestedRecursively)
         val tagNames = mutableMapOf<FqName, Map<Pair<Int, Boolean>, ScopedFormattedString>>()
         messages.forEach { message ->
-            generateMessageTagConstants(message, tagObjectNames.getValue(message.name), tagNames)
+            if (!message.isMapEntry) {
+                generateMessageTagConstants(message, tagObjectNames.getValue(message.name), tagNames)
+            }
         }
         allMessages.forEach { message ->
             generateMessageEncoder(message)
-            generateMessageDecoder(message, tagNames.getValue(message.name))
+            if (!message.isMapEntry) {
+                generateMessageDecoder(message, tagNames.getValue(message.name))
+            }
             generateInternalComputeSize(message)
             generateInternalCastExtension(message)
         }
@@ -1408,12 +1412,14 @@ class ModelToProtobufKotlinCommonGenerator(
                 }
             }
             declaration.nestedDeclarations.forEach { message ->
-                generateMessageTagConstants(
-                    message,
-                    model.nameTable.registerUnique(objectName.nested("${message.internalClassName.simpleName}Tags")),
-                    tagNames,
-                    nested = true,
-                )
+                if (!message.isMapEntry) {
+                    generateMessageTagConstants(
+                        message,
+                        model.nameTable.registerUnique(objectName.nested("${message.internalClassName.simpleName}Tags")),
+                        tagNames,
+                        nested = true,
+                    )
+                }
             }
         }
     }
@@ -1440,13 +1446,7 @@ class ModelToProtobufKotlinCommonGenerator(
             contextReceiver = declaration.internalCompanionName.scoped(),
             returnType = FqName.Implicits.Unit.scoped(),
         ) {
-            if (declaration.hasClosedEnumMapEntryValue) {
-                // WireDecoder.readMapEntry rejects an entry with unknown fields, so the entry keeps them even if the
-                // config discards unknown fields. The parent message applies the config to the rejected entry.
-                code("val unknownFields = msg._unknownFields".scoped())
-            } else {
-                code("val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }".scoped())
-            }
+            code("val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }".scoped())
             if (declaration.hasExtensionRange) {
                 code(
                     "val knownExtensions = config?.extensionRegistry?.getAllExtensionsForMessage(%T::class) ?: emptyMap()"
@@ -1626,9 +1626,6 @@ class ModelToProtobufKotlinCommonGenerator(
         }
     }
 
-    private val MessageDeclaration.hasClosedEnumMapEntryValue: Boolean
-        get() = isMapEntry && actualFields.any { it.number == 2 && (it.type as? FieldType.Enum)?.isClosed == true }
-
     private fun FieldType.Enum.decodeLookup(): ScopedFormattedString {
         val enum = dec.value
         // fromNumberOrNull returns null for an unknown number,
@@ -1731,30 +1728,87 @@ class ModelToProtobufKotlinCommonGenerator(
             }
 
             is FieldType.Map -> {
-                val entry = fieldType.entry.dec.value
-                if (entry.hasClosedEnumMapEntryValue) {
-                    scope("with(%T())".scoped(entry.internalClassName)) {
-                        val readEntry = entry.internalClassName.scoped().merge(
-                            entry.name.topLevelFP("decodeWith").scoped(),
-                        ) { internalClassName, decodeWith ->
-                            "decoder.readMapEntry(this, $fieldNumber, unknownFields) { msg, decoder -> " +
-                                "$internalClassName.$decodeWith(msg, decoder, config) }"
-                        }
-                        ifBranch(condition = readEntry, ifBlock = {
-                            code(lvalue.wrapIn { target -> "$target[key] = value" })
-                        })
+                generateDecodeMapEntry(fieldType, lvalue, fieldNumber)
+            }
+        }
+    }
+
+    private fun CodeGenerator.generateDecodeMapEntry(
+        fieldType: FieldType.Map,
+        lvalue: ScopedFormattedString,
+        fieldNumber: Int,
+    ) {
+        val keyType = fieldType.entry.key
+        val keyWireType = "%T".scoped(FqName.RpcClasses.WireType.nested(keyType.wireType.name))
+        val readKey = "{ it.read${keyType.decodeEncodeFuncName()}() }".scoped()
+
+        fun mapEntryArgs(valueType: FieldType): ScopedFormattedString {
+            val valueWireType = "%T".scoped(FqName.RpcClasses.WireType.nested(valueType.wireType.name))
+            return listOf(
+                lvalue,
+                keyWireType,
+                valueWireType,
+                keyType.defaultValue,
+                valueType.defaultValue,
+                readKey,
+            ).joinToScopedString(", ")
+        }
+
+        when (val valueType = fieldType.entry.value) {
+            // Unrecognized closed enum values reject the entry and write its original bytes to the parent's unknown fields.
+            is FieldType.Enum if valueType.isClosed -> {
+                val args = listOf(
+                    lvalue,
+                    "$fieldNumber".scoped(),
+                    keyWireType,
+                    keyType.defaultValue,
+                    valueType.defaultValue,
+                    "unknownFields".scoped(),
+                    readKey,
+                ).joinToScopedString(", ")
+                code(
+                    args.merge(valueType.decodeLookup()) { callArgs, lookup ->
+                        "decoder.readClosedEnumMapEntry($callArgs) $lookup"
                     }
-                    return
-                }
-                scope("with(%T())".scoped(fieldType.entry.dec.value.internalClassName)) {
-                    generateDecodeFieldValue(
-                        fieldType = FieldType.Message(fieldType.entry.dec),
-                        lvalue = "this".scoped(),
-                        fieldNumber = fieldNumber,
-                        isPacked = false,
-                    )
-                    code(lvalue.wrapIn { target -> "$target[key] = value" })
-                }
+                )
+            }
+
+            // Message values need a new mutable instance for each entry so repeated field 2 (value) tags merge into it.
+            is FieldType.Message -> {
+                val msg = valueType.dec.value
+                val args = listOf(
+                    lvalue,
+                    keyWireType,
+                    keyType.defaultValue,
+                    "%T()".scoped(msg.internalClassName),
+                    readKey,
+                ).joinToScopedString(", ")
+                code(
+                    args.merge(
+                        msg.internalClassName.scoped(),
+                        msg.name.topLevelFP("decodeWith").scoped(),
+                    ) { callArgs, internalClassName, decodeWith ->
+                        "decoder.readMessageMapEntry($callArgs) { msg, decoder -> " +
+                            "$internalClassName.$decodeWith(msg, decoder, config) }"
+                    }
+                )
+            }
+
+            // Open enums map unknown numbers to UNRECOGNIZED, so they never reject an entry.
+            is FieldType.Enum -> {
+                val enum = valueType.dec.value
+                val readValue = "{ %T.%F(it.readInt32()) }".scoped(enum.name, enum.fromNumberName)
+                code(mapEntryArgs(valueType).merge(readValue) { callArgs, rv -> "decoder.readMapEntry($callArgs) $rv" })
+            }
+
+            // Scalar values decode directly and replace the previous value on repeated field 2 (value) tags.
+            is FieldType.IntegralType -> {
+                val readFunc = valueType.decodeEncodeFuncName()
+                code(mapEntryArgs(valueType).wrapIn { callArgs -> "decoder.readMapEntry($callArgs) { it.read$readFunc() }" })
+            }
+
+            is FieldType.List, is FieldType.Map -> {
+                error("Map value can't be a list or map: $valueType")
             }
         }
     }

@@ -504,10 +504,6 @@ public class ListValueInternal: ListValue.Builder, InternalMessage(fieldsWithPre
 
 private object StructInternalTags {
     const val FIELDS: Int = (1 shl WireTag.TYPE_BITS) or WireType.LENGTH_DELIMITED
-    object FieldsEntryInternalTags {
-        const val KEY: Int = (1 shl WireTag.TYPE_BITS) or WireType.LENGTH_DELIMITED
-        const val VALUE: Int = (2 shl WireTag.TYPE_BITS) or WireType.LENGTH_DELIMITED
-    }
 }
 
 private object ValueInternalTags {
@@ -562,10 +558,7 @@ public fun StructInternal.Companion.decodeWith(
         when (tag.raw) {
             StructInternalTags.FIELDS -> {
                 val target = msg.__fieldsDelegate.getOrCreate(msg) { mutableMapOf() } as MutableMap
-                with(StructInternal.FieldsEntryInternal()) {
-                    decoder.readMessage(this.asInternal()) { msg, decoder -> StructInternal.FieldsEntryInternal.decodeWith(msg, decoder, config) }
-                    target[key] = value
-                }
+                decoder.readMessageMapEntry(target, WireType.LENGTH_DELIMITED, "", ValueInternal(), { it.readString() }) { msg, decoder -> ValueInternal.decodeWith(msg, decoder, config) }
             }
             else -> {
                 if (tag.wireType == WireType.END_GROUP) {
@@ -797,38 +790,6 @@ public fun StructInternal.FieldsEntryInternal.encodeWith(
     }
 
     encoder.writeRawBytes(_unknownFields)
-}
-
-@InternalRpcApi
-public fun StructInternal.FieldsEntryInternal.Companion.decodeWith(
-    msg: StructInternal.FieldsEntryInternal,
-    decoder: WireDecoder,
-    config: ProtoConfig?,
-) {
-    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
-    while (true) {
-        val tag = decoder.readTag()
-        if (tag.isEnd) {
-            break
-        }
-
-        when (tag.raw) {
-            StructInternalTags.FieldsEntryInternalTags.KEY -> {
-                msg.key = decoder.readString()
-            }
-            StructInternalTags.FieldsEntryInternalTags.VALUE -> {
-                val target = msg.__valueDelegate.getOrCreate(msg) { ValueInternal() }
-                decoder.readMessage(target.asInternal()) { msg, decoder -> ValueInternal.decodeWith(msg, decoder, config) }
-            }
-            else -> {
-                if (tag.wireType == WireType.END_GROUP) {
-                    throw ProtobufDecodingException("Unexpected END_GROUP tag.")
-                }
-
-                decoder.readUnknownField(tag, unknownFields)
-            }
-        }
-    }
 }
 
 private fun StructInternal.FieldsEntryInternal.computeSize(): Int {

@@ -18,6 +18,7 @@ message LegacyEnumFields {
   map<string, LegacyClosedEnum> items = 7;
   optional EditionClosedEnum edition_closed = 8;
   optional EditionOpenEnum edition_open = 9;
+  map<string, NonZeroClosedEnum> non_zero_items = 10;
   extensions 100 to 102;
 }
 
