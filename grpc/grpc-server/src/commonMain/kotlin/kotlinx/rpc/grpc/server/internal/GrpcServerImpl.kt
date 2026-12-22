@@ -17,14 +17,14 @@ import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.rpc.RpcServer
-import kotlinx.rpc.descriptor.RpcCallable
-import kotlinx.rpc.descriptor.flowInvokator
-import kotlinx.rpc.descriptor.serviceDescriptorOf
-import kotlinx.rpc.descriptor.unaryInvokator
-import kotlinx.rpc.grpc.annotations.Grpc
+import kotlinx.rpc.descriptor.RpcMethodDescriptor
+import kotlinx.rpc.descriptor.flowInvoker
+import kotlinx.rpc.descriptor.unaryInvoker
+import kotlinx.rpc.grpc.GrpcProtocol
+import kotlinx.rpc.grpc.GrpcService
 import kotlinx.rpc.grpc.descriptor.GrpcMethodDescriptor
 import kotlinx.rpc.grpc.descriptor.GrpcMethodType
-import kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor
+import kotlinx.rpc.grpc.internal.grpcDescriptor
 import kotlinx.rpc.grpc.descriptor.methodType
 import kotlinx.rpc.grpc.marshaller.ThrowingGrpcMarshallerResolver
 import kotlinx.rpc.grpc.marshaller.plus
@@ -59,7 +59,7 @@ private typealias ResponseType = Any
  */
 internal suspend fun serveGrpcServer(
     config: GrpcServerBaseConfiguration,
-    serviceBuilder: RpcServer.() -> Unit,
+    serviceBuilder: RpcServer<GrpcProtocol>.() -> Unit,
     shutdownSignal: GrpcServerShutdownSignal?,
     block: suspend (RunningGrpcServer) -> Unit
 ) {
@@ -124,7 +124,7 @@ internal class RunningGrpcServerImpl(
 
 private fun buildPlatformServer(
     config: GrpcServerBaseConfiguration,
-    serviceBuilder: RpcServer.() -> Unit,
+    serviceBuilder: RpcServer<GrpcProtocol>.() -> Unit,
     callHandlerScope: CoroutineScope,
 ): PlatformServer {
     val serverBuilder = ServerBuilder(config)
@@ -150,11 +150,11 @@ private class ServiceRegistrationServer(
     private val config: GrpcServerBaseConfiguration,
     private val serverBuilder: ServerBuilder<*>,
     private val callHandlerScope: CoroutineScope,
-) : RpcServer {
+) : RpcServer<GrpcProtocol>() {
 
     private val messageMarshallerResolver = config.messageMarshallerResolver + ThrowingGrpcMarshallerResolver
 
-    override fun <@Grpc Service : Any> registerService(
+    override fun <Service : GrpcService<Service>> registerService(
         serviceKClass: KClass<Service>,
         serviceFactory: () -> Service
     ) {
@@ -164,24 +164,22 @@ private class ServiceRegistrationServer(
         serverBuilder.addService(definition)
     }
 
-    override fun <@Grpc Service : Any> deregisterService(serviceKClass: KClass<Service>) {
+    override fun <Service : GrpcService<Service>> deregisterService(serviceKClass: KClass<Service>) {
         // A no-op at the moment. Will be removed with KXRPC-735
     }
 
-    private fun <@Grpc Service : Any> getDefinition(
+    private fun <Service : GrpcService<Service>> getDefinition(
         service: Service,
         serviceKClass: KClass<Service>,
     ): GrpcServerServiceDefinition {
-        @Suppress("UNCHECKED_CAST")
-        val descriptor = serviceDescriptorOf(serviceKClass) as? GrpcServiceDescriptor<Service>
-            ?: error("Service $serviceKClass is not a gRPC service")
+        val descriptor = serviceKClass.grpcDescriptor
 
         val delegate = descriptor.delegate(
             messageMarshallerResolver,
             config.marshallerConfig
         )
 
-        val methods = descriptor.callables.values.map {
+        val methods = descriptor.methods.values.map {
             @Suppress("UNCHECKED_CAST")
             val methodDescriptor = delegate.getMethodDescriptor(it.name)
                 as? GrpcMethodDescriptor<RequestType, ResponseType>
@@ -195,7 +193,7 @@ private class ServiceRegistrationServer(
     }
 }
 
-private fun <@Grpc Service : Any> RpcCallable<Service>.toDefinitionOn(
+private fun <Service : GrpcService<Service>> RpcMethodDescriptor<GrpcProtocol, Service>.toDefinitionOn(
     callHandlerScope: CoroutineScope,
     descriptor: GrpcMethodDescriptor<RequestType, ResponseType>,
     service: Service,
@@ -208,7 +206,7 @@ private fun <@Grpc Service : Any> RpcCallable<Service>.toDefinitionOn(
                 responseKType = returnType.kType,
                 interceptors = interceptors,
             ) { request ->
-                unaryInvokator.call(service, arrayOf(request)) as ResponseType
+                unaryInvoker.call(service, listOf(request)) as ResponseType
             }
         }
 
@@ -218,7 +216,7 @@ private fun <@Grpc Service : Any> RpcCallable<Service>.toDefinitionOn(
                 responseKType = returnType.kType,
                 interceptors = interceptors,
             ) { requests ->
-                unaryInvokator.call(service, arrayOf(requests)) as ResponseType
+                unaryInvoker.call(service, listOf(requests)) as ResponseType
             }
         }
 
@@ -229,7 +227,7 @@ private fun <@Grpc Service : Any> RpcCallable<Service>.toDefinitionOn(
                 interceptors = interceptors,
             ) { request ->
                 @Suppress("UNCHECKED_CAST")
-                flowInvokator.call(service, arrayOf(request)) as Flow<ResponseType>
+                flowInvoker.call(service, listOf(request)) as Flow<ResponseType>
             }
         }
 
@@ -240,7 +238,7 @@ private fun <@Grpc Service : Any> RpcCallable<Service>.toDefinitionOn(
                 interceptors = interceptors,
             ) { requests ->
                 @Suppress("UNCHECKED_CAST")
-                flowInvokator.call(service, arrayOf(requests)) as Flow<ResponseType>
+                flowInvoker.call(service, listOf(requests)) as Flow<ResponseType>
             }
         }
 

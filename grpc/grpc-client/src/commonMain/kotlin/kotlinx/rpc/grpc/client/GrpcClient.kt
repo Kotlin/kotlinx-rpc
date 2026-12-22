@@ -5,30 +5,21 @@
 
 package kotlinx.rpc.grpc.client
 
-import kotlinx.coroutines.flow.Flow
 import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyExhaustive
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
-import kotlinx.rpc.RpcCall
 import kotlinx.rpc.RpcClient
-import kotlinx.rpc.grpc.GrpcMetadata
+import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.client.internal.GrpcClientBackend
 import kotlinx.rpc.grpc.client.internal.ManagedChannel
 import kotlinx.rpc.grpc.client.internal.ManagedChannelBuilder
-import kotlinx.rpc.grpc.client.internal.bidirectionalStreamingRpc
 import kotlinx.rpc.grpc.client.internal.buildChannel
-import kotlinx.rpc.grpc.client.internal.clientStreamingRpc
-import kotlinx.rpc.grpc.client.internal.serverStreamingRpc
-import kotlinx.rpc.grpc.client.internal.unaryRpc
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcEmptyMarshallerResolver
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver
 import kotlinx.rpc.grpc.marshaller.ThrowingGrpcMarshallerResolver
 import kotlinx.rpc.grpc.marshaller.plus
-import kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate
-import kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor
-import kotlinx.rpc.grpc.descriptor.GrpcMethodDescriptor
-import kotlinx.rpc.grpc.descriptor.GrpcMethodType
-import kotlinx.rpc.grpc.descriptor.methodType
+import kotlinx.rpc.grpc.internal.GrpcServiceDelegate
 import kotlinx.rpc.grpc.internal.validateConnectionDuration
 import kotlinx.rpc.internal.utils.map.RpcInternalConcurrentHashMap
 import kotlin.time.Duration
@@ -36,22 +27,21 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
-private typealias RequestClient = Any
-
 /**
  * GrpcClient manages gRPC communication by providing implementation for making asynchronous RPC calls.
  */
+@IntentionallyExhaustive(reason = ExemptionReason.API_DESIGN)
 @IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.TODO, description = "review before 1.0")
-public class GrpcClient internal constructor(
+public sealed class GrpcClient(
     internal val channel: ManagedChannel,
     messageMarshallerResolver: GrpcMarshallerResolver = GrpcEmptyMarshallerResolver,
     internal val interceptors: List<GrpcClientInterceptor>,
     // the default call credentials that are automatically attached to all calls made with this client
     internal val callCredentials: GrpcCallCredentials,
     internal val marshallerConfig: GrpcMarshallerConfig?,
-) : RpcClient {
-    private val delegates = RpcInternalConcurrentHashMap<String, GrpcServiceDelegate>()
-    private val messageMarshallerResolver = messageMarshallerResolver + ThrowingGrpcMarshallerResolver
+) : RpcClient<GrpcProtocol>() {
+    internal val delegates = RpcInternalConcurrentHashMap<String, GrpcServiceDelegate>()
+    internal val messageMarshallerResolver = messageMarshallerResolver + ThrowingGrpcMarshallerResolver
 
     internal val backend: GrpcClientBackend = GrpcClientBackend(channel, callCredentials)
 
@@ -67,74 +57,6 @@ public class GrpcClient internal constructor(
 
     public suspend fun awaitTermination(duration: Duration = Duration.INFINITE) {
         channel.awaitTermination(duration)
-    }
-
-    override suspend fun <T> call(call: RpcCall): T = withGrpcCall(call) { methodDescriptor, request ->
-        val callOptions = GrpcCallOptions()
-        val trailers = GrpcMetadata()
-
-        return when (methodDescriptor.methodType) {
-            GrpcMethodType.UNARY -> unaryRpc(
-                descriptor = methodDescriptor,
-                request = request,
-                callOptions = callOptions,
-                headers = trailers,
-            )
-
-            GrpcMethodType.CLIENT_STREAMING -> @Suppress("UNCHECKED_CAST") clientStreamingRpc(
-                descriptor = methodDescriptor,
-                requests = request as Flow<RequestClient>,
-                callOptions = callOptions,
-                headers = trailers,
-            )
-
-            else -> error("Wrong method type ${methodDescriptor.methodType}")
-        }
-    }
-
-    override fun <T> callServerStreaming(call: RpcCall): Flow<T> = withGrpcCall(call) { methodDescriptor, request ->
-        val callOptions = GrpcCallOptions()
-        val headers = GrpcMetadata()
-
-        when (methodDescriptor.methodType) {
-            GrpcMethodType.SERVER_STREAMING -> serverStreamingRpc(
-                descriptor = methodDescriptor,
-                request = request,
-                callOptions = callOptions,
-                headers = headers,
-            )
-
-            GrpcMethodType.BIDI_STREAMING -> @Suppress("UNCHECKED_CAST") bidirectionalStreamingRpc(
-                descriptor = methodDescriptor,
-                requests = request as Flow<RequestClient>,
-                callOptions = callOptions,
-                headers = headers,
-            )
-
-            else -> error("Wrong method type ${methodDescriptor.methodType}")
-        }
-    }
-
-    private inline fun <T, R> withGrpcCall(call: RpcCall, body: (GrpcMethodDescriptor<RequestClient, T>, Any) -> R): R {
-        require(call.arguments.size <= 1) {
-            "Call parameter size must be 0 or 1, but ${call.arguments.size}"
-        }
-
-        val delegate = delegates.computeIfAbsent(call.descriptor.fqName) {
-            val grpc = call.descriptor as? GrpcServiceDescriptor<*>
-                ?: error("Expected a gRPC service")
-
-            grpc.delegate(messageMarshallerResolver, marshallerConfig)
-        }
-
-        @Suppress("UNCHECKED_CAST")
-        val methodDescriptor = delegate.getMethodDescriptor(call.callableName)
-            as? GrpcMethodDescriptor<RequestClient, T>
-            ?: error("Expected a gRPC method descriptor")
-
-        val request = call.arguments.getOrNull(0) ?: Unit
-
-        return body(methodDescriptor, request)
     }
 }
 
@@ -168,7 +90,7 @@ private fun GrpcClient(
     config: GrpcClientConfiguration,
 ): GrpcClient {
     val channel = builder.buildChannel(config)
-    return GrpcClient(
+    return GrpcClientImpl(
         channel = channel,
         messageMarshallerResolver = config.messageMarshallerResolver,
         interceptors = config.interceptors,

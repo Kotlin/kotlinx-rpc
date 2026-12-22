@@ -5,20 +5,20 @@
 // RUN_PIPELINE_TILL: BACKEND
 
 import kotlinx.coroutines.runBlocking
-import kotlinx.rpc.descriptor.serviceDescriptorOf
-import kotlinx.rpc.annotations.Rpc
+import kotlinx.rpc.descriptor
+import kotlinx.rpc.krpc.annotations.Krpc
 import kotlinx.rpc.codegen.test.TestRpcClient
-import kotlinx.rpc.internal.utils.ExperimentalRpcApi
+import kotlinx.rpc.internal.utils.DelicateRpcApi
 
-@Rpc
+@Krpc
 interface BoxService {
     suspend fun simple(): String
 }
 
-@OptIn(ExperimentalRpcApi::class)
+@OptIn(DelicateRpcApi::class)
 fun box(): String = runBlocking {
-    val descriptor = serviceDescriptorOf<BoxService>()
-    val result = descriptor.callables["simple"]?.name
+    val descriptor = BoxService::class.descriptor
+    val result = descriptor.methods["simple"]?.name
 
     if (result == "simple") "OK" else "Fail: $result"
 }

@@ -18,7 +18,6 @@ import org.gradle.api.provider.Property
 import org.gradle.kotlin.dsl.findByType
 import org.gradle.api.provider.Provider
 import org.gradle.kotlin.dsl.newInstance
-import org.gradle.kotlin.dsl.property
 import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 
@@ -34,15 +33,6 @@ internal fun Project.rpcExtension(): RpcExtension = rpcExtensionOrNull()
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.TODO, description = "review before 1.0")
 public open class RpcExtension @Inject internal constructor(objects: ObjectFactory, project: Project) {
-    /**
-     * Controls `@Rpc` [annotation type-safety](https://github.com/Kotlin/kotlinx-rpc/pull/240) compile-time checkers.
-     *
-     * CAUTION: Disabling is considered unsafe.
-     * This option is only needed to prevent cases where type-safety analysis fails and valid code can't be compiled.
-     */
-    @RpcDangerousApi
-    public val annotationTypeSafetyEnabled: Provider<Boolean> = objects.property<Boolean>().convention(true)
-
     /**
      * Strict mode settings.
      * Allows configuring the reporting state of deprecated features.

@@ -4,20 +4,18 @@
 
 package kotlinx.rpc.codegen.extension
 
-import kotlinx.rpc.codegen.common.RpcClassId
 import kotlinx.rpc.codegen.common.RpcNames
 import org.jetbrains.kotlin.cli.common.messages.CompilerMessageSeverity
 import org.jetbrains.kotlin.cli.common.messages.MessageCollector
 import org.jetbrains.kotlin.ir.declarations.IrClass
 import org.jetbrains.kotlin.ir.declarations.IrDeclaration
+import org.jetbrains.kotlin.ir.declarations.IrDeclarationOrigin
 import org.jetbrains.kotlin.ir.declarations.IrProperty
 import org.jetbrains.kotlin.ir.declarations.IrSimpleFunction
-import org.jetbrains.kotlin.ir.expressions.IrExpression
 import org.jetbrains.kotlin.ir.util.dumpKotlinLike
-import org.jetbrains.kotlin.ir.util.getAnnotation
 import org.jetbrains.kotlin.ir.util.hasDefaultValue
 import org.jetbrains.kotlin.ir.util.kotlinFqName
-import org.jetbrains.kotlin.ir.util.packageFqName
+import org.jetbrains.kotlin.utils.memoryOptimizedMap
 
 /**
  * This class scans user declared RPC service
@@ -27,18 +25,10 @@ import org.jetbrains.kotlin.ir.util.packageFqName
  * but all user-friendly errors are expected to be thrown by frontend plugins
  */
 internal object RpcDeclarationScanner {
-    fun scanServiceDeclaration(service: IrClass, ctx: RpcIrContext, logger: MessageCollector): ServiceDeclaration {
+    fun scanServiceDeclaration(service: IrClass, logger: MessageCollector): ServiceDeclaration {
         var stubClass: IrClass? = null
 
-        val grpcAnnotation = service.getAnnotation(RpcClassId.grpcAnnotation.asSingleFqName())
-        // if the protoPackage is not set by the annotation, we use the service kotlin package name
-        val protoPackage = grpcAnnotation?.arguments?.getOrNull(0)?.assertConstString()
-            ?: service.packageFqName?.asString().orEmpty()
-
-        // if the simpleServiceName is set in the @Grpc annotation, we use it instead of the service's class name
-        val simpleName = grpcAnnotation?.arguments?.getOrNull(1)?.assertConstString()
-            ?.takeIf { it.isNotBlank() }
-            ?: service.kotlinFqName.shortName().asString()
+        val simpleName = service.kotlinFqName.shortName().asString()
 
         val declarations = service.declarations.memoryOptimizedMap { declaration ->
             when (declaration) {
@@ -51,18 +41,17 @@ internal object RpcDeclarationScanner {
                         function = declaration,
                         arguments = declaration.regularParameters().memoryOptimizedMap { param ->
                             ServiceDeclaration.Method.Argument(param, param.type, param.hasDefaultValue())
-                        },
-                        ctx = ctx
+                        }
                     )
                 }
 
                 is IrProperty -> {
-                    if (declaration.isFakeOverride) {
+                    if (declaration.isFakeOverride || declaration.isGeneratedServiceProperty()) {
                         return@memoryOptimizedMap null
                     }
 
                     error(
-                        "Fields are not supported in @Rpc services, this error should be caught by frontend. " +
+                        "Fields are not supported in RPC services, this error should be caught by frontend. " +
                                 "Please report this issue to the kotlinx-rpc maintainers."
                     )
                 }
@@ -90,7 +79,6 @@ internal object RpcDeclarationScanner {
             stubClass = stubClassNotNull,
             methods = declarations.filterNotNull(),
             simpleName = simpleName,
-            protoPackage = protoPackage.trim(),
         )
     }
 }
@@ -98,11 +86,12 @@ internal object RpcDeclarationScanner {
 private fun unsupportedDeclaration(service: IrClass, declaration: IrDeclaration, logger: MessageCollector): Nothing? {
     logger.report(
         severity = CompilerMessageSeverity.LOGGING,
-        message = "Unsupported declaration in @Rpc interface ${service.name}: ${declaration.dumpKotlinLike()}",
+        message = "Unsupported declaration in RPC service ${service.name}: ${declaration.dumpKotlinLike()}",
     )
 
     return null
 }
 
-private fun IrExpression.assertConstString() = asConstValue(String::class)
-    ?: error("Expected IrConst of kind String, got ${dumpKotlinLike()}")
+private fun IrProperty.isGeneratedServiceProperty(): Boolean {
+    return origin is IrDeclarationOrigin.GeneratedByPlugin && (name == RpcNames.SERVICE_DESCRIPTOR_PROPERTY_NAME || name == RpcNames.SERVICE_FACTORY_PROPERTY_NAME)
+}

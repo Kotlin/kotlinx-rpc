@@ -23,16 +23,15 @@
         See <a href="grpc-codegen.topic"/>.
     </tip>
     <p>
-        To be able to get an instance of your service, you need to have an <code>RpcClient</code>.
-        You can call the <code>withService()</code> method on your client:
+        To get an instance of your service, call the <code>service()</code> function of an implementation of <code>RpcClient</code>:
     </p>
     <code-block lang="kotlin">
-        val rpcClient: RpcClient
+        val client: KrpcClient
 
-        val myService: MyService = rpcClient.withService&lt;MyService&gt;()
+        val myService: MyService = client.service&lt;MyService&gt;()
     </code-block>
     <tip>
-        Note that the type parameter of <code>withService</code> must be annotated with <code>@Rpc</code> annotation.
+        Note that the type parameter of <code>service</code> must be annotated with the respective RPC annotation.
     </tip>
     <p>
         Now you have your client instance that is able to send RPC requests to your server.

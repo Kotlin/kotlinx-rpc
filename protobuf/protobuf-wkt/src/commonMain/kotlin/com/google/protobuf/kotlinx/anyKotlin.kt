@@ -7,7 +7,7 @@ package com.google.protobuf.kotlinx
 import kotlinx.io.Buffer
 import kotlinx.io.bytestring.unsafe.UnsafeByteStringApi
 import kotlinx.io.bytestring.unsafe.UnsafeByteStringOperations
-import kotlinx.protobuf.internal.GeneratedProtoMessage
+import kotlinx.protobuf.GeneratedProto
 import kotlinx.protobuf.internal.protoDescriptorOf
 import kotlinx.rpc.grpc.marshaller.decodeFromSource
 import kotlinx.rpc.grpc.marshaller.encodeToByteArray
@@ -36,7 +36,7 @@ import kotlin.reflect.KType
  * @see pack
  * @see unpack
  */
-public inline fun <@GeneratedProtoMessage reified T : kotlin.Any> Any.contains(): Boolean = this.contains(T::class)
+public inline fun <reified T : GeneratedProto<T>> Any.contains(): Boolean = this.contains(T::class)
 
 /**
  * Checks if this [Any] message contains a message of the specified [messageClass] type.
@@ -59,7 +59,7 @@ public inline fun <@GeneratedProtoMessage reified T : kotlin.Any> Any.contains()
  * @see pack
  * @see unpack
  */
-public fun <@GeneratedProtoMessage T : kotlin.Any> Any.contains(messageClass: KClass<T>): Boolean {
+public fun <T : GeneratedProto<T>> Any.contains(messageClass: KClass<T>): Boolean {
     val fullName = protoDescriptorOf(messageClass).fullName
     return typeUrl.endsWith("/$fullName")
 }
@@ -85,7 +85,7 @@ public fun <@GeneratedProtoMessage T : kotlin.Any> Any.contains(messageClass: KC
  * @see pack
  * @see unpack
  */
-public fun <@GeneratedProtoMessage T : kotlin.Any> Any.contains(messageType: KType): Boolean {
+public fun <T : GeneratedProto<T>> Any.contains(messageType: KType): Boolean {
     val fullName = protoDescriptorOf<T>(messageType).fullName
     return typeUrl.endsWith("/$fullName")
 }
@@ -120,7 +120,7 @@ public fun <@GeneratedProtoMessage T : kotlin.Any> Any.contains(messageType: KTy
  * @see contains
  * @see unpack
  */
-public inline fun <@GeneratedProtoMessage reified T : kotlin.Any> Any.Companion.pack(
+public inline fun <reified T : GeneratedProto<T>> Any.Companion.pack(
     value: T,
     urlPrefix: String = "type.googleapis.com",
 ): Any {
@@ -133,7 +133,7 @@ public inline fun <@GeneratedProtoMessage reified T : kotlin.Any> Any.Companion.
  */
 @InternalRpcApi
 @OptIn(UnsafeByteStringApi::class)
-public fun <@GeneratedProtoMessage T : kotlin.Any> Any.Companion.pack(
+public fun <T : GeneratedProto<T>> Any.Companion.pack(
     value: T,
     valueClass: KClass<T>,
     urlPrefix: String = "type.googleapis.com",
@@ -172,7 +172,7 @@ public fun <@GeneratedProtoMessage T : kotlin.Any> Any.Companion.pack(
  * @see pack
  * @see contains
  */
-public inline fun <@GeneratedProtoMessage reified T : kotlin.Any> Any.unpack(): T {
+public inline fun <reified T : GeneratedProto<T>> Any.unpack(): T {
     return unpack(T::class)
 }
 
@@ -199,7 +199,7 @@ public inline fun <@GeneratedProtoMessage reified T : kotlin.Any> Any.unpack(): 
  * @see contains
  */
 @OptIn(UnsafeByteStringApi::class)
-public fun <@GeneratedProtoMessage T : kotlin.Any> Any.unpack(kClass: KClass<T>): T {
+public fun <T : GeneratedProto<T>> Any.unpack(kClass: KClass<T>): T {
     require(contains(kClass)) { "Cannot unpack Any message of type $typeUrl to ${kClass.qualifiedName}" }
     val source = Buffer().apply {
         UnsafeByteStringOperations.withByteArrayUnsafe(value) {
@@ -232,7 +232,7 @@ public fun <@GeneratedProtoMessage T : kotlin.Any> Any.unpack(kClass: KClass<T>)
  * @see contains
  */
 @OptIn(UnsafeByteStringApi::class)
-public fun <@GeneratedProtoMessage T : kotlin.Any> Any.unpack(kType: KType): T {
+public fun <T : GeneratedProto<T>> Any.unpack(kType: KType): T {
     require(contains<T>(kType)) { "Cannot unpack Any message of type $typeUrl to ${kType.classifier}" }
     val source = Buffer().apply {
         UnsafeByteStringOperations.withByteArrayUnsafe(value) {
@@ -265,7 +265,7 @@ public fun <@GeneratedProtoMessage T : kotlin.Any> Any.unpack(kType: KType): T {
  * @see contains
  * @see unpack
  */
-public inline fun <@GeneratedProtoMessage reified T : kotlin.Any> Any.unpackOrNull(): T? {
+public inline fun <reified T : GeneratedProto<T>> Any.unpackOrNull(): T? {
     return unpackOrNull(T::class)
 }
 
@@ -291,7 +291,7 @@ public inline fun <@GeneratedProtoMessage reified T : kotlin.Any> Any.unpackOrNu
  * @see contains
  * @see unpack
  */
-public fun <@GeneratedProtoMessage T : kotlin.Any> Any.unpackOrNull(kType: KType): T? {
+public fun <T : GeneratedProto<T>> Any.unpackOrNull(kType: KType): T? {
     return if (contains<T>(kType)) { unpack(kType) } else { null }
 }
 
@@ -317,6 +317,6 @@ public fun <@GeneratedProtoMessage T : kotlin.Any> Any.unpackOrNull(kType: KType
  * @see contains
  * @see unpack
  */
-public fun <@GeneratedProtoMessage T : kotlin.Any> Any.unpackOrNull(kClass: KClass<T>): T? {
+public fun <T : GeneratedProto<T>> Any.unpackOrNull(kClass: KClass<T>): T? {
     return if (contains(kClass)) { unpack(kClass) } else { null }
 }

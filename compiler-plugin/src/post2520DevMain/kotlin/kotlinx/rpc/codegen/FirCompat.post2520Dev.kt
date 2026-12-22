@@ -20,10 +20,20 @@ import org.jetbrains.kotlin.diagnostics.error1
 import org.jetbrains.kotlin.diagnostics.error2
 import org.jetbrains.kotlin.diagnostics.error3
 import org.jetbrains.kotlin.diagnostics.reportOn
+import org.jetbrains.kotlin.KtSourceElement
 import org.jetbrains.kotlin.fir.FirSession
+import org.jetbrains.kotlin.fir.extensions.FirExtensionApiInternals
+import org.jetbrains.kotlin.fir.extensions.impl.pluginTypeResolverFactory
+import org.jetbrains.kotlin.fir.extensions.typeFromQualifierParts
+import org.jetbrains.kotlin.fir.moduleData
 import org.jetbrains.kotlin.fir.resolve.fullyExpandedClassLikeType
+import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
 import org.jetbrains.kotlin.fir.types.ConeClassLikeType
+import org.jetbrains.kotlin.fir.types.ConeKotlinType
 import org.jetbrains.kotlin.name.ClassId
+import org.jetbrains.kotlin.name.Name
+
+internal actual val isRpcMetaOnNestedClassSupported: Boolean = true
 
 internal actual fun ConeClassLikeType.fullyExpandedClassIdCompat(session: FirSession): ClassId? {
     return fullyExpandedClassLikeType(session)?.lookupTag?.classId
@@ -47,4 +57,16 @@ internal actual fun <A, B, C> KtDiagnosticsContainer.error3Compat(): DiagnosticF
 context(context: DiagnosticContext)
 internal actual fun DiagnosticReporter.reportOnValueArgumentsCompat(source: AbstractKtSourceElement?, factory: KtDiagnosticFactory0) {
     reportOn(source, factory, positioningStrategyKind = PositioningStrategyKinds.VALUE_ARGUMENTS_LIST)
+}
+
+@OptIn(FirExtensionApiInternals::class)
+internal actual fun FirRegularClassSymbol.typeFromQualifierPartsCompat(
+    qualifierNames: List<Name>,
+    source: KtSourceElement,
+    session: FirSession,
+): ConeKotlinType? {
+    val resolver = moduleData.session.pluginTypeResolverFactory.getTypeResolver(this) ?: return null
+    return typeFromQualifierParts(isMarkedNullable = false, resolver, source) {
+        qualifierNames.forEach { part(it) }
+    }
 }

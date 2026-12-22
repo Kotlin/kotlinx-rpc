@@ -6,7 +6,6 @@ package kotlinx.protobuf
 
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
-import kotlinx.protobuf.internal.GeneratedProtoMessage
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlin.reflect.KClass
 
@@ -17,7 +16,7 @@ import kotlin.reflect.KClass
  * But is used by the protoc plugin to generate extension descriptors.
  */
 @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
-public interface ProtoExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any> {
+public interface ProtoExtensionDescriptor<T : GeneratedProto<T>, V : Any> {
     /** Message type that can be extended by this descriptor. */
     public val messageType: KClass<T>
 
@@ -68,7 +67,7 @@ public class ProtoExtensionRegistry internal constructor() {
     /**
      * Returns all registered extensions for [messageType], keyed by field number.
      */
-    public fun <@GeneratedProtoMessage T : Any> getAllExtensionsForMessage(
+    public fun <T : GeneratedProto<T>> getAllExtensionsForMessage(
         messageType: KClass<T>,
     ): Map<Int, ProtoExtensionDescriptor<T, *>> {
         @Suppress ("UNCHECKED_CAST")

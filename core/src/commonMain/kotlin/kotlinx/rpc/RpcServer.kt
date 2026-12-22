@@ -5,17 +5,34 @@
 
 package kotlinx.rpc
 
-import kotlinx.library.watchdog.ExemptionReason
-import kotlinx.library.watchdog.IntentionallyOpen
-import kotlinx.rpc.annotations.Rpc
+import kotlinx.rpc.internal.utils.DelicateRpcApi
 import kotlin.reflect.KClass
 
 /**
  * RpcServer is used to accept RPC messages, route them to a specific service, and process given responses.
  * Server may contain multiple services.
+ *
+ * Implemented by: each protocol. kotlinx-rpc has `KrpcServer` and `GrpcServer`.
+ *
+ * @param Protocol the protocol this server implements. Only services of that protocol can be registered.
  */
-@IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
-public interface RpcServer {
+@SubclassOptInRequired(DelicateRpcApi::class)
+public abstract class RpcServer<Protocol : RpcProtocol> {
+    /**
+     * Registers new service. Server will route all designated messages to it.
+     * Service of any type should be unique on the server, but RpcServer doesn't specify the actual retention policy.
+     *
+     * @param Service the exact type of the server to be registered.
+     * For example, for a service with `MyService` interface and `MyServiceImpl` implementation
+     * the type `MyService` should be specified explicitly.
+     * @param serviceFactory function that produces the actual implementation of the service that will handle the calls.
+     */
+    public inline fun <reified Service : RpcService<Protocol, Service>> registerService(
+        noinline serviceFactory: () -> Service,
+    ) {
+        registerService(Service::class, serviceFactory)
+    }
+
     /**
      * Registers new service. Server will route all designated messages to it.
      * Service of any type should be unique on the server, but RpcServer doesn't specify the actual retention policy.
@@ -25,10 +42,8 @@ public interface RpcServer {
      * the type `MyService` should be specified explicitly.
      * @param serviceKClass [KClass] of the [Service].
      * @param serviceFactory function that produces the actual implementation of the service that will handle the calls.
-     *
-     * @see kotlinx.rpc.annotations.CheckedTypeAnnotation
      */
-    public fun <@Rpc Service : Any> registerService(
+    public abstract fun <Service : RpcService<Protocol, Service>> registerService(
         serviceKClass: KClass<Service>,
         serviceFactory: () -> Service,
     )
@@ -40,10 +55,8 @@ public interface RpcServer {
      * For example, for a service with `MyService` interface and `MyServiceImpl` implementation
      * the type `MyService` should be specified explicitly.
      * @param serviceKClass [KClass] of the [Service].
-     *
-     * @see kotlinx.rpc.annotations.CheckedTypeAnnotation
      */
-    public fun <@Rpc Service : Any> deregisterService(
+    public abstract fun <Service : RpcService<Protocol, Service>> deregisterService(
         serviceKClass: KClass<Service>,
     )
 }
@@ -56,10 +69,16 @@ public interface RpcServer {
  * For example, for a service with `MyService` interface and `MyServiceImpl` implementation
  * the type `MyService` should be specified explicitly.
  * @param serviceFactory function that produces the actual implementation of the service that will handle the calls.
- *
- * @see kotlinx.rpc.annotations.CheckedTypeAnnotation
  */
-public inline fun <@Rpc reified Service : Any> RpcServer.registerService(
+@Deprecated(
+    "Use the member function RpcServer.registerService. " +
+        "This function will be removed in a later release.",
+    ReplaceWith("registerService<Service>(serviceFactory)"),
+)
+public inline fun <
+    reified Service : RpcService<Protocol, Service>,
+    Protocol : RpcProtocol,
+    > RpcServer<Protocol>.registerService(
     noinline serviceFactory: () -> Service,
 ) {
     registerService(Service::class, serviceFactory)

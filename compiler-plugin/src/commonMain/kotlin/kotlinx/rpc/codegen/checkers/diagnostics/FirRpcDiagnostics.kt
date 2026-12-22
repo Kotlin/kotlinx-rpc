@@ -13,18 +13,19 @@ import kotlinx.rpc.codegen.error3Compat
 import kotlinx.rpc.codegen.typeParameterError
 import org.jetbrains.kotlin.diagnostics.KtDiagnosticsContainer
 import org.jetbrains.kotlin.diagnostics.rendering.BaseDiagnosticRendererFactory
-import org.jetbrains.kotlin.fir.symbols.FirBasedSymbol
 import org.jetbrains.kotlin.fir.types.ConeClassLikeType
 import org.jetbrains.kotlin.fir.types.ConeKotlinType
 import org.jetbrains.kotlin.name.Name
 
 object FirRpcDiagnostics : KtDiagnosticsContainer() {
     val WRONG_RPC_ANNOTATION_TARGET by error1Compat<ConeKotlinType>()
-    val CHECKED_ANNOTATION_VIOLATION by error3Compat<Int, ConeKotlinType, FirBasedSymbol<*>>()
     val NON_SUSPENDING_REQUEST_WITHOUT_STREAMING_RETURN_TYPE by error0Compat()
     val AD_HOC_POLYMORPHISM_IN_RPC_SERVICE by error2Compat<Int, Name>()
     val TYPE_PARAMETERS_IN_RPC_FUNCTION by typeParameterError()
     val TYPE_PARAMETERS_IN_RPC_INTERFACE by typeParameterError()
+    val MULTIPLE_RPC_META_ANNOTATIONS_ON_INTERFACE by error0Compat()
+    val KOTLIN_VERSION_TOO_LOW by error2Compat<String, String>()
+    val CONFLICTING_GENERATED_SUPERTYPES by error3Compat<ConeKotlinType, ConeKotlinType, String>()
 
     override fun getRendererFactory(): BaseDiagnosticRendererFactory {
         return RpcDiagnosticRendererFactory

@@ -7,6 +7,7 @@ package kotlinx.rpc.codegen.checkers.diagnostics
 import kotlinx.rpc.codegen.checkers.IdentifierRegexes
 import org.jetbrains.kotlin.diagnostics.KtDiagnosticFactoryToRendererMap
 import org.jetbrains.kotlin.diagnostics.rendering.BaseDiagnosticRendererFactory
+import org.jetbrains.kotlin.diagnostics.rendering.CommonRenderers
 import org.jetbrains.kotlin.diagnostics.rendering.Renderer
 import org.jetbrains.kotlin.fir.analysis.diagnostics.FirDiagnosticRenderers
 
@@ -19,49 +20,47 @@ object RpcDiagnosticRendererFactory : BaseDiagnosticRendererFactory() {
         )
 
         map.put(
-            factory = FirRpcDiagnostics.CHECKED_ANNOTATION_VIOLATION,
-            message = "{0} type argument is marked with @{1} annotation, but inferred type is {2}. " +
-                    "Provide a type that is marked with @{1} annotation explicitly " +
-                    "or remove the annotation from the type argument declaration.",
-            rendererA = Renderer { it.indexPositionSpelled() },
-            rendererB = FirDiagnosticRenderers.RENDER_TYPE,
-            rendererC = FirDiagnosticRenderers.SYMBOL,
-        )
-
-        map.put(
             factory = FirRpcDiagnostics.NON_SUSPENDING_REQUEST_WITHOUT_STREAMING_RETURN_TYPE,
             message = "Non suspending request function is not allowed for functions that doesn't return Flow.",
         )
 
         map.put(
             factory = FirRpcDiagnostics.AD_HOC_POLYMORPHISM_IN_RPC_SERVICE,
-            message = "Ad-hoc polymorphism is not allowed in @Rpc services. Found {0} '{1}' functions.",
+            message = "Ad-hoc polymorphism is not allowed in RPC services. Found {0} '{1}' functions.",
             rendererA = Renderer { it.toString() },
             rendererB = Renderer { it.asString() },
         )
 
         map.put(
             factory = FirRpcDiagnostics.TYPE_PARAMETERS_IN_RPC_FUNCTION,
-            message = "Type parameters are not allowed in Rpc functions.",
+            message = "Type parameters are not allowed in RPC functions.",
         )
 
         map.put(
             factory = FirRpcDiagnostics.TYPE_PARAMETERS_IN_RPC_INTERFACE,
-            message = "Type parameters are not allowed in @Rpc interfaces.",
+            message = "Type parameters are not allowed in RPC services.",
+        )
+
+        map.put(
+            factory = FirRpcDiagnostics.MULTIPLE_RPC_META_ANNOTATIONS_ON_INTERFACE,
+            message = "An interface can have only one protocol annotation.",
+        )
+
+        map.put(
+            factory = FirRpcDiagnostics.KOTLIN_VERSION_TOO_LOW,
+            message = "{0} requires Kotlin {1} or later.",
+            rendererA = CommonRenderers.STRING,
+            rendererB = CommonRenderers.STRING,
+        )
+
+        map.put(
+            factory = FirRpcDiagnostics.CONFLICTING_GENERATED_SUPERTYPES,
+            message = "{0} and its supertype {1} can''t both have {2}.",
+            rendererA = FirDiagnosticRenderers.RENDER_TYPE,
+            rendererB = FirDiagnosticRenderers.RENDER_TYPE,
+            rendererC = CommonRenderers.STRING,
         )
     }
-}
-
-private fun Int.indexPositionSpelled(): String {
-    val padded = this + 1
-    val suffix = when (padded % 10) {
-        1 -> "st"
-        2 -> "nd"
-        3 -> "rd"
-        else -> "th"
-    }
-
-    return "$padded$suffix"
 }
 
 object RpcStrictModeDiagnosticRendererFactory : BaseDiagnosticRendererFactory() {
@@ -98,7 +97,7 @@ object RpcStrictModeDiagnosticRendererFactory : BaseDiagnosticRendererFactory() 
     }
 
     private fun message(entityName: String): String {
-        return "$entityName is prohibited in @Rpc services. "
+        return "$entityName is prohibited in RPC services. "
     }
 }
 

@@ -5,6 +5,7 @@
 package kotlinx.rpc.krpc.test
 
 import kotlinx.coroutines.launch
+import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlinx.rpc.krpc.KrpcTransportMessage
 import kotlinx.rpc.krpc.internal.KrpcPlugin
 import kotlinx.rpc.krpc.rpcClientConfig
@@ -16,7 +17,7 @@ import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 
 @Suppress("detekt.MaxLineLength")
-@OptIn(ExperimentalSerializationApi::class)
+@OptIn(ExperimentalSerializationApi::class, InternalRpcApi::class)
 class ProtocolTest : ProtocolTestBase() {
     @Test
     fun testHandshakeWithUpToDateEndpoints() = runTest {

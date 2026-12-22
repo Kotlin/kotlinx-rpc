@@ -9,11 +9,14 @@ import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.name.Name
 
 object RpcClassId {
-    val rpcAnnotation = ClassId(FqName("kotlinx.rpc.annotations"), Name.identifier("Rpc"))
+    val rpcMetaAnnotation = ClassId(FqName("kotlinx.rpc.annotations"), Name.identifier("RpcMeta"))
+    val krpcAnnotation = ClassId(FqName("kotlinx.rpc.krpc.annotations"), Name.identifier("Krpc"))
+
     val grpcAnnotation = ClassId(FqName("kotlinx.rpc.grpc.annotations"), Name.identifier("Grpc"))
     val grpcMethodAnnotation = ClassId(FqName("kotlinx.rpc.grpc.annotations"), Name.identifier("Grpc.Method"))
     val withGrpcMarshallerAnnotation = ClassId(FqName("kotlinx.rpc.grpc.marshaller"), Name.identifier("WithGrpcMarshaller"))
-    val checkedTypeAnnotation = ClassId(FqName("kotlinx.rpc.annotations"), Name.identifier("CheckedTypeAnnotation"))
+    val grpcMarshaller = ClassId(FqName("kotlinx.rpc.grpc.marshaller"), Name.identifier("GrpcMarshaller"))
+    val hasGrpcMarshaller = ClassId(FqName("kotlinx.rpc.grpc.marshaller"), Name.identifier("HasGrpcMarshaller"))
 
     val serializableAnnotation = ClassId(FqName("kotlinx.serialization"), Name.identifier("Serializable"))
     val serializationTransient = ClassId.topLevel(FqName("kotlinx.serialization.Transient"))
@@ -22,13 +25,22 @@ object RpcClassId {
     val sharedFlow = ClassId(FqName("kotlinx.coroutines.flow"), Name.identifier("SharedFlow"))
     val stateFlow = ClassId(FqName("kotlinx.coroutines.flow"), Name.identifier("StateFlow"))
 
-    val grpcMarshaller = ClassId(FqName("kotlinx.rpc.grpc.marshaller"), Name.identifier("GrpcMarshaller"))
+    val rpcService = ClassId(FqName("kotlinx.rpc"), Name.identifier("RpcService"))
+    val rpcServiceDescriptor = ClassId(FqName("kotlinx.rpc.descriptor"), Name.identifier("RpcServiceDescriptor"))
+
+    val rpcUnaryResponseCaller = ClassId(FqName("kotlinx.rpc"), Name.identifier("RpcUnaryResponseCaller"))
+    val rpcFlowResponseCaller = ClassId(FqName("kotlinx.rpc"), Name.identifier("RpcFlowResponseCaller"))
+
+    val rpcServiceStubFactory = ClassId(FqName("kotlinx.rpc"), Name.identifier("RpcServiceStubFactory"))
 }
 
 object RpcNames {
     val SERVICE_STUB_NAME: Name = Name.identifier("\$rpcServiceStub")
 
-    val CHECK_FOR_ARGUMENT_NAME = Name.identifier("checkFor")
+    val SERVICE_DESCRIPTOR_PROPERTY_NAME: Name = Name.identifier("descriptor")
+    val SERVICE_FACTORY_PROPERTY_NAME: Name = Name.identifier("factory")
+
+    val RPC_META_PROTOCOL_CLASS: Name = Name.identifier("protocolClass")
 }
 
 object ProtoClassId {
@@ -36,6 +48,7 @@ object ProtoClassId {
     private val packageName = FqName(INTERNAL_PACKAGE)
 
     val protoMessageAnnotation = ClassId(packageName, Name.identifier("GeneratedProtoMessage"))
+    val generatedProto = ClassId(FqName("kotlinx.protobuf"), Name.identifier("GeneratedProto"))
     val protoOneOfsAnnotation = ClassId(packageName, Name.identifier("GeneratedProtoOneOfs"))
     val protoDescriptor = ClassId(packageName, Name.identifier("ProtoDescriptor"))
     val ClassId.builderClassId: ClassId get() = createNestedClassId(ProtoNames.MESSAGE_BUILDER_NAME)

@@ -199,7 +199,7 @@
                 fun sayHello(): Unit = runBlocking {
                     val client = GrpcClient("localhost", grpcServer.port) { credentials = plaintext() }
                     try {
-                        val reply = client.withService&lt;GreeterService&gt;().sayHello(HelloRequest { name = "Ada" })
+                        val reply = client.service&lt;GreeterService&gt;().sayHello(HelloRequest { name = "Ada" })
                         assertEquals("Hello, Ada", reply.message)
                     } finally {
                         client.shutdownNow()

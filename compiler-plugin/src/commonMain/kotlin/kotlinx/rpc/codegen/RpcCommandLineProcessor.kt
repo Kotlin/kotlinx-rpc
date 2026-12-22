@@ -9,23 +9,12 @@ import org.jetbrains.kotlin.compiler.plugin.devkit.DevKitCLP
 import org.jetbrains.kotlin.config.CompilerConfiguration
 
 class RpcCommandLineProcessor : DevKitCLP {
-    override val pluginOptions = listOf(
-        RpcFirCliOptions.ANNOTATION_TYPE_SAFETY,
-    )
+    override val pluginOptions = emptyList<AbstractCliOption>()
 
     override fun processOption(
         option: AbstractCliOption,
         value: String,
         configuration: CompilerConfiguration,
     ) {
-        when (option) {
-            RpcFirCliOptions.ANNOTATION_TYPE_SAFETY -> {
-                @Suppress("NullableBooleanElvis")
-                configuration.put(
-                    RpcFirConfigurationKeys.ANNOTATION_TYPE_SAFETY,
-                    value.toBooleanStrictOrNull() ?: true,
-                )
-            }
-        }
     }
 }

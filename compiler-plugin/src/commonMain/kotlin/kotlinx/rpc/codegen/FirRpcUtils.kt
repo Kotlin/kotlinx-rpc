@@ -5,17 +5,24 @@
 package kotlinx.rpc.codegen
 
 import kotlinx.rpc.codegen.common.ProtoNames
+import kotlinx.rpc.codegen.common.RpcClassId
+import kotlinx.rpc.codegen.common.RpcNames
 import org.jetbrains.kotlin.KtSourceElement
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.declarations.FirClassLikeDeclaration
 import org.jetbrains.kotlin.fir.declarations.FirRegularClass
 import org.jetbrains.kotlin.fir.declarations.findArgumentByName
 import org.jetbrains.kotlin.fir.declarations.getDeprecationsProvider
+import org.jetbrains.kotlin.fir.declarations.getTargetType
 import org.jetbrains.kotlin.fir.declarations.processAllDeclarations
+import org.jetbrains.kotlin.fir.declarations.toAnnotationClassIdSafe
 import org.jetbrains.kotlin.fir.deserialization.toQualifiedPropertyAccessExpression
 import org.jetbrains.kotlin.fir.expressions.FirAnnotation
 import org.jetbrains.kotlin.fir.expressions.FirCall
+import org.jetbrains.kotlin.fir.expressions.FirExpression
+import org.jetbrains.kotlin.fir.expressions.FirGetClassCall
 import org.jetbrains.kotlin.fir.expressions.FirLiteralExpression
+import org.jetbrains.kotlin.fir.expressions.FirPropertyAccessExpression
 import org.jetbrains.kotlin.fir.expressions.FirVarargArgumentsExpression
 import org.jetbrains.kotlin.fir.expressions.UnresolvedExpressionTypeAccess
 import org.jetbrains.kotlin.fir.expressions.arguments
@@ -28,13 +35,17 @@ import org.jetbrains.kotlin.fir.extensions.predicateBasedProvider
 import org.jetbrains.kotlin.fir.resolve.defaultType
 import org.jetbrains.kotlin.fir.resolve.providers.symbolProvider
 import org.jetbrains.kotlin.fir.resolve.toClassSymbol
+import org.jetbrains.kotlin.fir.resolve.toRegularClassSymbol
 import org.jetbrains.kotlin.fir.symbols.FirBasedSymbol
 import org.jetbrains.kotlin.fir.symbols.SymbolInternals
 import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
 import org.jetbrains.kotlin.fir.toFirResolvedTypeRef
 import org.jetbrains.kotlin.fir.types.ConeClassLikeType
+import org.jetbrains.kotlin.fir.types.ConeErrorType
+import org.jetbrains.kotlin.fir.types.ConeKotlinType
 import org.jetbrains.kotlin.fir.types.FirTypeRef
 import org.jetbrains.kotlin.fir.types.coneTypeSafe
+import org.jetbrains.kotlin.fir.types.resolvedType
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.name.StandardClassIds
@@ -42,18 +53,48 @@ import org.jetbrains.kotlin.types.ConstantValueKind
 import kotlin.collections.plus
 import kotlin.collections.set
 
+fun FirAnnotation.protocolType(session: FirSession): ConeClassLikeType? {
+    val annotationSymbol = resolvedType.toRegularClassSymbol(session) ?: return null
+
+    val rpcMetaAnnotation = annotationSymbol.resolvedCompilerAnnotationsWithClassIds.firstOrNull {
+        it.toAnnotationClassIdSafe(session) == RpcClassId.rpcMetaAnnotation
+    } ?: return null
+
+    val argumentClass = rpcMetaAnnotation.findArgumentByName(RpcNames.RPC_META_PROTOCOL_CLASS) as? FirGetClassCall
+        ?: return null
+
+    @OptIn(UnresolvedExpressionTypeAccess::class)
+    val protocolType = when {
+        argumentClass.coneTypeOrNull != null -> argumentClass.getTargetType()
+        else -> annotationSymbol.resolveConeTypeFromArgument(argumentClass, session)
+    }
+
+    return protocolType as? ConeClassLikeType
+}
+
+private fun FirRegularClassSymbol.resolveConeTypeFromArgument(argumentClass: FirGetClassCall, session: FirSession): ConeKotlinType? {
+    val qualifierNames = argumentClass.argument.qualifierNames() ?: return null
+    val source = argumentClass.argument.source ?: return null
+    return typeFromQualifierPartsCompat(qualifierNames, source, session)?.takeUnless { it is ConeErrorType }
+}
+
+private fun FirExpression.qualifierNames(): List<Name>? {
+    if (this !is FirPropertyAccessExpression) return null
+    val receiver = explicitReceiver ?: return listOf(calleeReference.name)
+    return receiver.qualifierNames()?.plus(calleeReference.name)
+}
+
 fun FirBasedSymbol<*>.rpcAnnotationSource(
     session: FirSession,
     predicate: DeclarationPredicate,
-    classId: ClassId?,
 ): KtSourceElement? {
-    return rpcAnnotation(session, predicate, classId)?.source
+    return rpcAnnotation(session, predicate)?.source
 }
 
 fun FirBasedSymbol<*>.rpcAnnotation(
     session: FirSession,
     predicate: DeclarationPredicate,
-    classId: ClassId?,
+    classId: ClassId? = null,
 ): FirAnnotation? {
     return resolvedCompilerAnnotationsWithClassIds.rpcAnnotation(session, predicate, classId)
 }
@@ -66,7 +107,11 @@ fun FirBasedSymbol<*>.rpcAnnotation(
  * have their types resolved when declaration generation runs, the others are still `FirUserTypeRef`s.
  */
 @OptIn(UnresolvedExpressionTypeAccess::class)
-fun List<FirAnnotation>.rpcAnnotation(session: FirSession, predicate: DeclarationPredicate, classId: ClassId?): FirAnnotation? {
+fun List<FirAnnotation>.rpcAnnotation(
+    session: FirSession,
+    predicate: DeclarationPredicate,
+    classId: ClassId? = null,
+): FirAnnotation? {
     return find {
         it.coneTypeOrNull?.toClassSymbol(session)?.let { declaration ->
             session.predicateBasedProvider.matches(predicate, declaration)

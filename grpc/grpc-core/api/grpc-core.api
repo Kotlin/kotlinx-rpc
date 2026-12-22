@@ -53,6 +53,9 @@ public final class kotlinx/rpc/grpc/GrpcMetadata_jvmKt {
 	public static final fun removeBinary (Lio/grpc/Metadata;Lkotlinx/rpc/grpc/GrpcMetadataKey;Ljava/lang/Object;)Z
 }
 
+public abstract interface class kotlinx/rpc/grpc/GrpcProtocol : kotlinx/rpc/RpcProtocol {
+}
+
 public final class kotlinx/rpc/grpc/GrpcStatusCode : java/lang/Enum {
 	public static final field ABORTED Lkotlinx/rpc/grpc/GrpcStatusCode;
 	public static final field ALREADY_EXISTS Lkotlinx/rpc/grpc/GrpcStatusCode;

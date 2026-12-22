@@ -4,10 +4,9 @@
 
 package kotlinx.rpc
 
-import kotlinx.library.watchdog.ExemptionReason
-import kotlinx.library.watchdog.IntentionallyMutableCollection
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import kotlinx.rpc.descriptor.RpcServiceDescriptor
+import kotlinx.rpc.internal.utils.DelicateRpcApi
 
 /**
  * Represents a method call from an RPC service.
@@ -17,11 +16,11 @@ import kotlinx.rpc.descriptor.RpcServiceDescriptor
  * @property arguments array of arguments for the call
  * @property serviceId The id of the service that made the call.
  */
+@DelicateRpcApi
 @IntentionallyWithoutEqualsHashCodeOrToString(description = "Revisit before 1.0")
-public class RpcCall(
-    public val descriptor: RpcServiceDescriptor<*>,
+public class RpcCall<Protocol : RpcProtocol, Service : RpcService<Protocol, Service>>(
+    public val descriptor: RpcServiceDescriptor<Protocol, Service>,
     public val callableName: String,
-    @IntentionallyMutableCollection(reason = ExemptionReason.TODO, description = "review before 1.0")
-    public val arguments: Array<Any?>,
+    public val arguments: List<Any?>,
     public val serviceId: Long,
 )

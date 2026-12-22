@@ -4,7 +4,8 @@
 
 package kotlinx.rpc.grpc.annotations
 
-import kotlinx.rpc.annotations.Rpc
+import kotlinx.rpc.annotations.RpcMeta
+import kotlinx.rpc.grpc.GrpcProtocol
 
 /**
  * Marks an interface as a gRPC service definition.
@@ -31,10 +32,9 @@ import kotlinx.rpc.annotations.Rpc
  *   interface name, such as when multiple client/server interfaces map to the same proto service.
  *
  * @see Grpc.Method
- * @see kotlinx.rpc.annotations.Rpc
  */
-@Target(AnnotationTarget.CLASS, AnnotationTarget.ANNOTATION_CLASS, AnnotationTarget.TYPE_PARAMETER)
-@Rpc
+@RpcMeta(GrpcProtocol::class)
+@Target(AnnotationTarget.CLASS)
 public annotation class Grpc(
     val protoPackage: String = "",
     val protoServiceName: String = ""

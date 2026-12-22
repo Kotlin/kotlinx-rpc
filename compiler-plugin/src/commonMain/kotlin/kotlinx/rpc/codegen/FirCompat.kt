@@ -14,12 +14,12 @@ import org.jetbrains.kotlin.diagnostics.DiagnosticFactory3DelegateProvider
 import org.jetbrains.kotlin.diagnostics.DiagnosticReporter
 import org.jetbrains.kotlin.diagnostics.KtDiagnosticFactory0
 import org.jetbrains.kotlin.diagnostics.KtDiagnosticsContainer
+import org.jetbrains.kotlin.KtSourceElement
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.expressions.FirAnnotation
-import org.jetbrains.kotlin.fir.symbols.impl.FirTypeParameterSymbol
+import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
 import org.jetbrains.kotlin.fir.types.ConeClassLikeType
 import org.jetbrains.kotlin.fir.types.ConeKotlinType
-import org.jetbrains.kotlin.fir.types.ConeTypeParameterType
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.name.Name
 
@@ -38,8 +38,6 @@ internal expect fun FirAnnotation.getBooleanArgumentCompat(name: Name, session: 
  */
 internal expect fun FirAnnotation.getStringArgumentCompat(name: Name, session: FirSession): String?
 
-internal expect fun ConeTypeParameterType.typeParameterSymbolCompat(): FirTypeParameterSymbol?
-
 internal expect fun ConeClassLikeType.fullyExpandedClassIdCompat(session: FirSession): ClassId?
 
 internal expect fun FirRpcDiagnostics.typeParameterError(): DiagnosticFactory0DelegateProvider
@@ -54,3 +52,11 @@ internal expect fun <A, B, C> KtDiagnosticsContainer.error3Compat(): DiagnosticF
 
 context(context: DiagnosticContext)
 internal expect fun DiagnosticReporter.reportOnValueArgumentsCompat(source: AbstractKtSourceElement?, factory: KtDiagnosticFactory0)
+
+internal expect val isRpcMetaOnNestedClassSupported: Boolean
+
+internal expect fun FirRegularClassSymbol.typeFromQualifierPartsCompat(
+    qualifierNames: List<Name>,
+    source: KtSourceElement,
+    session: FirSession,
+): ConeKotlinType?

@@ -44,6 +44,24 @@ internal object FirGeneratedProtoMessageCompanionObjectFunctionKey : GeneratedDe
     }
 }
 
+internal object FirRpcServiceDescriptorPropertyKey : GeneratedDeclarationKey() {
+    override fun toString(): String {
+        return "FirRpcServiceDescriptorPropertyKey"
+    }
+}
+
+internal object FirRpcServiceFactoryPropertyKey : GeneratedDeclarationKey() {
+    override fun toString(): String {
+        return "FirRpcServiceFactoryPropertyKey"
+    }
+}
+
+internal val FirBasedSymbol<*>.isGeneratedRpcServiceDescriptorProperty: Boolean get() =
+    (origin as? FirDeclarationOrigin.Plugin)?.key == FirRpcServiceDescriptorPropertyKey
+
+internal val FirBasedSymbol<*>.isGeneratedRpcServiceFactoryProperty: Boolean get() =
+    (origin as? FirDeclarationOrigin.Plugin)?.key == FirRpcServiceFactoryPropertyKey
+
 internal class FirGeneratedProtoMessageBuilderKey(
     val message: FirClassSymbol<*>,
 ) : GeneratedDeclarationKey() {

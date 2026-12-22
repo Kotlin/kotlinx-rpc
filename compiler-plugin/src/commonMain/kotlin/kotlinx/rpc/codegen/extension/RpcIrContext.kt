@@ -44,8 +44,8 @@ internal class RpcIrContext(
         irBuiltIns.anyType.makeNullable()
     }
 
-    val arrayOfAnyNullable by lazy {
-        irBuiltIns.arrayClass.typeWith(anyNullable, Variance.OUT_VARIANCE)
+    val listOfAnyNullable by lazy {
+        irBuiltIns.listClass.typeWith(anyNullable, Variance.OUT_VARIANCE)
     }
 
     val kTypeClass by lazy {
@@ -60,32 +60,65 @@ internal class RpcIrContext(
         referenceIrBuiltinClassSymbol("kotlin", "Pair")
     }
 
-    val rpcClient by lazy {
-        referenceRpcIrClassSymbol("RpcClient")
+    val rpcUnaryResponseCaller by lazy {
+        referenceRpcIrClassSymbol("RpcUnaryResponseCaller")
     }
+
+    val rpcFlowResponseCaller by lazy {
+        referenceRpcIrClassSymbol("RpcFlowResponseCaller")
+    }
+
 
     val rpcCall by lazy {
         referenceRpcIrClassSymbol("RpcCall")
+    }
+
+    val rpcService by lazy {
+        referenceRpcIrClassSymbol("RpcService")
+    }
+
+    val rpcServiceStubFactory by lazy {
+        referenceRpcIrClassSymbol("RpcServiceStubFactory")
+    }
+
+    val rpcServiceStubFactoryMixed by lazy {
+        rpcServiceStubFactory.subClass("EitherResponse")
+    }
+
+    val rpcServiceStubFactoryStreaming by lazy {
+        rpcServiceStubFactory.subClass("FlowResponse")
+    }
+
+    val rpcServiceStubFactorySuspending by lazy {
+        rpcServiceStubFactory.subClass("UnaryResponse")
     }
 
     val withProtoDescriptor by lazy {
         referenceIrBuiltinClassSymbol(ProtoClassId.INTERNAL_PACKAGE, "WithProtoDescriptor")
     }
 
-    val withServiceDescriptor by lazy {
-        referenceRpcIrClassSymbol("WithServiceDescriptor", "internal")
+    val withServiceCompanion by lazy {
+        referenceRpcIrClassSymbol("WithServiceCompanion", "internal")
     }
 
     val rpcServiceDescriptor by lazy {
         referenceRpcIrClassSymbol("RpcServiceDescriptor", "descriptor")
     }
 
+    val krpcServiceDescriptor by lazy {
+        referenceIrBuiltinClassSymbol("kotlinx.rpc.krpc.internal", "KrpcServiceDescriptor")
+    }
+
+    val krpcCallableSerializers by lazy {
+        referenceIrBuiltinClassSymbol("kotlinx.rpc.krpc.internal", "KrpcCallableSerializers")
+    }
+
     val grpcServiceDescriptor by lazy {
-        referenceIrBuiltinClassSymbol("kotlinx.rpc.grpc.descriptor", "GrpcServiceDescriptor")
+        referenceIrBuiltinClassSymbol("kotlinx.rpc.grpc.internal", "GrpcServiceDescriptor")
     }
 
     val grpcServiceDelegate by lazy {
-        referenceIrBuiltinClassSymbol("kotlinx.rpc.grpc.descriptor", "GrpcServiceDelegate")
+        referenceIrBuiltinClassSymbol("kotlinx.rpc.grpc.internal", "GrpcServiceDelegate")
     }
 
     fun grpcPlatformServiceDescriptor(from: IrFile): IrClassSymbol {
@@ -157,31 +190,27 @@ internal class RpcIrContext(
     }
 
     val rpcTypeDefault by lazy {
-        referenceRpcIrClassSymbol("RpcTypeDefault", "descriptor")
+        referenceRpcIrClassSymbol("RpcTypeDefault", "internal")
     }
 
-    val rpcTypeKrpc by lazy {
-        referenceRpcIrClassSymbol("RpcTypeKrpc", "descriptor")
+    val rpcMethodDescriptor by lazy {
+        referenceRpcIrClassSymbol("RpcMethodDescriptor", "descriptor")
     }
 
-    val rpcCallable by lazy {
-        referenceRpcIrClassSymbol("RpcCallable", "descriptor")
+    val rpcMethodDescriptorDefault by lazy {
+        referenceRpcIrClassSymbol("RpcMethodDescriptorDefault", "internal")
     }
 
-    val rpcCallableDefault by lazy {
-        referenceRpcIrClassSymbol("RpcCallableDefault", "descriptor")
+    private val rpcInvoker by lazy {
+        referenceRpcIrClassSymbol("RpcInvoker", "descriptor")
     }
 
-    private val rpcInvokator by lazy {
-        referenceRpcIrClassSymbol("RpcInvokator", "descriptor")
+    val rpcInvokerUnaryResponse by lazy {
+        rpcInvoker.subClass("UnaryResponse")
     }
 
-    val rpcInvokatorUnaryResponse by lazy {
-        rpcInvokator.subClass("UnaryResponse")
-    }
-
-    val rpcInvokatorFlowResponse by lazy {
-        rpcInvokator.subClass("FlowResponse")
+    val rpcInvokerFlowResponse by lazy {
+        rpcInvoker.subClass("FlowResponse")
     }
 
     val rpcParameter by lazy {
@@ -189,7 +218,7 @@ internal class RpcIrContext(
     }
 
     val rpcParameterDefault by lazy {
-        referenceRpcIrClassSymbol("RpcParameterDefault", "descriptor")
+        referenceRpcIrClassSymbol("RpcParameterDefault", "internal")
     }
 
     fun kSerializer(from: IrFile): IrClassSymbol {
@@ -200,10 +229,6 @@ internal class RpcIrContext(
         return kSerializer(from).typeWith(anyNullable)
     }
 
-    fun kSerializerAnyNullableKClass(from: IrFile): IrType {
-        return irBuiltIns.kClassClass.typeWith(kSerializerAnyNullable(from))
-    }
-
     fun isJvmTarget(): Boolean {
         return pluginContext.platform.isJvm()
     }
@@ -211,20 +236,16 @@ internal class RpcIrContext(
     val functions = Functions()
 
     inner class Functions {
-        val rpcClientCall by lazy {
-            rpcClient.namedFunction("call")
+        val rpcUnaryResponseCallerCall by lazy {
+            rpcUnaryResponseCaller.namedFunction("callWithUnaryResponse")
         }
 
-        val rpcClientCallServerStreaming by lazy {
-            rpcClient.namedFunction("callServerStreaming")
+        val rpcFlowResponseCallerCall by lazy {
+            rpcFlowResponseCaller.namedFunction("callWithFlowResponse")
         }
 
         val typeOf by lazy {
             namedBuiltinFunction("kotlin.reflect", "typeOf")
-        }
-
-        val emptyArray by lazy {
-            namedBuiltinFunction("kotlin", "emptyArray")
         }
 
         val mapOf by lazy {
@@ -243,12 +264,8 @@ internal class RpcIrContext(
             }
         }
 
-        val mapGet by lazy {
-            irBuiltIns.mapClass.namedFunction("get")
-        }
-
-        val arrayGet by lazy {
-            irBuiltIns.arrayClass.namedFunction("get")
+        val listGet by lazy {
+            irBuiltIns.listClass.namedFunction("get")
         }
 
         val emptyMap by lazy {
@@ -313,8 +330,12 @@ internal class RpcIrContext(
             rpcServiceDescriptor.namedProperty("fqName")
         }
 
-        val rpcServiceDescriptorCallables by lazy {
-            rpcServiceDescriptor.namedProperty("callables")
+        val rpcServiceDescriptorMethods by lazy {
+            rpcServiceDescriptor.namedProperty("methods")
+        }
+
+        val krpcServiceDescriptorSerializers by lazy {
+            krpcServiceDescriptor.namedProperty("serializers")
         }
 
         val mapValues by lazy {

@@ -19,7 +19,7 @@
     <chapter title="StateFlow and SharedFlow" id="stateflow-and-sharedflow">
         <p>Deprecation level: <code>ERROR</code></p>
         <code-block lang="kotlin">
-            @Rpc
+            @Krpc
             interface Service {
                 suspend fun old(): StateFlow&lt;Int&gt; // deprecated
 
@@ -31,7 +31,7 @@
     <chapter title="Fields" id="fields">
         <p>Deprecation level: <code>ERROR</code></p>
         <code-block lang="kotlin">
-            @Rpc
+            @Krpc
             interface Service {
                 val old: Flow&lt;Int&gt; // deprecated
 
@@ -42,7 +42,7 @@
     <chapter title="Nested Flows" id="nested-flows">
         <p>Deprecation level: <code>ERROR</code></p>
         <code-block lang="kotlin">
-            @Rpc
+            @Krpc
             interface Service {
                 suspend fun old(): Flow&lt;Flow&lt;Int&gt;&gt; // deprecated
 
@@ -56,7 +56,7 @@
         <code-block lang="kotlin">
             data class SpotifyWrapped(val myMusicFlow: Flow&lt;Rap&gt;, val extra: Data)
 
-            @Rpc
+            @Krpc
             interface Service {
                 suspend fun old(): SpotifyWrapped // deprecated
 
@@ -72,7 +72,7 @@
         <code-block lang="kotlin">
             data class SpotifyWrapped(val extra: Data)
 
-            @Rpc
+            @Krpc
             interface Service {
                 suspend fun old(): Flow&lt;SpotifyWrapped&gt; // deprecated
 
@@ -101,7 +101,7 @@
             0.5.x:
         </p>
         <code-block lang="kotlin">
-            @Rpc
+            @Krpc
             interface Service {
                 suspend fun oldClient(flow: Flow&lt;Int&gt;)
                 suspend fun oldServer(): Flow&lt;Int&gt;
@@ -121,7 +121,7 @@
             0.6.x:
         </p>
         <code-block lang="kotlin">
-            @Rpc
+            @Krpc
             interface Service {
                 suspend fun newClient(flow: Flow&lt;Int&gt;)
                 fun newServer(): Flow&lt;Int&gt;

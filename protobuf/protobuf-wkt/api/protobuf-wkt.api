@@ -1,4 +1,4 @@
-public abstract interface class com/google/protobuf/kotlinx/Any {
+public abstract interface class com/google/protobuf/kotlinx/Any : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/Any$Companion;
 	public abstract fun getTypeUrl ()Ljava/lang/String;
 	public abstract fun getValue ()Lkotlinx/io/bytestring/ByteString;
@@ -18,10 +18,10 @@ public final class com/google/protobuf/kotlinx/Any$Companion {
 public final class com/google/protobuf/kotlinx/AnyKotlinKt {
 	public static final fun contains (Lcom/google/protobuf/kotlinx/Any;Lkotlin/reflect/KClass;)Z
 	public static final fun contains (Lcom/google/protobuf/kotlinx/Any;Lkotlin/reflect/KType;)Z
-	public static final fun unpack (Lcom/google/protobuf/kotlinx/Any;Lkotlin/reflect/KClass;)Ljava/lang/Object;
-	public static final fun unpack (Lcom/google/protobuf/kotlinx/Any;Lkotlin/reflect/KType;)Ljava/lang/Object;
-	public static final fun unpackOrNull (Lcom/google/protobuf/kotlinx/Any;Lkotlin/reflect/KClass;)Ljava/lang/Object;
-	public static final fun unpackOrNull (Lcom/google/protobuf/kotlinx/Any;Lkotlin/reflect/KType;)Ljava/lang/Object;
+	public static final fun unpack (Lcom/google/protobuf/kotlinx/Any;Lkotlin/reflect/KClass;)Lkotlinx/protobuf/GeneratedProto;
+	public static final fun unpack (Lcom/google/protobuf/kotlinx/Any;Lkotlin/reflect/KType;)Lkotlinx/protobuf/GeneratedProto;
+	public static final fun unpackOrNull (Lcom/google/protobuf/kotlinx/Any;Lkotlin/reflect/KClass;)Lkotlinx/protobuf/GeneratedProto;
+	public static final fun unpackOrNull (Lcom/google/protobuf/kotlinx/Any;Lkotlin/reflect/KType;)Lkotlinx/protobuf/GeneratedProto;
 }
 
 public final class com/google/protobuf/kotlinx/Any_extKt {
@@ -29,7 +29,7 @@ public final class com/google/protobuf/kotlinx/Any_extKt {
 	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/Any;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/google/protobuf/kotlinx/Any;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/Api {
+public abstract interface class com/google/protobuf/kotlinx/Api : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/Api$Companion;
 	public abstract fun getEdition ()Ljava/lang/String;
 	public abstract fun getMethods ()Ljava/util/List;
@@ -80,7 +80,7 @@ public final class com/google/protobuf/kotlinx/Api_extKt {
 	public static final fun getSourceContextOrNull (Lcom/google/protobuf/kotlinx/Api;)Lcom/google/protobuf/kotlinx/SourceContext;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/BoolValue {
+public abstract interface class com/google/protobuf/kotlinx/BoolValue : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/BoolValue$Companion;
 	public abstract fun getValue ()Z
 }
@@ -94,7 +94,7 @@ public final class com/google/protobuf/kotlinx/BoolValue$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/BoolValue;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/BytesValue {
+public abstract interface class com/google/protobuf/kotlinx/BytesValue : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/BytesValue$Companion;
 	public abstract fun getValue ()Lkotlinx/io/bytestring/ByteString;
 }
@@ -108,7 +108,7 @@ public final class com/google/protobuf/kotlinx/BytesValue$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/BytesValue;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/DescriptorProto {
+public abstract interface class com/google/protobuf/kotlinx/DescriptorProto : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/DescriptorProto$Companion;
 	public abstract fun getEnumType ()Ljava/util/List;
 	public abstract fun getExtension ()Ljava/util/List;
@@ -155,7 +155,7 @@ public final class com/google/protobuf/kotlinx/DescriptorProto$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/DescriptorProto;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/DescriptorProto$ExtensionRange {
+public abstract interface class com/google/protobuf/kotlinx/DescriptorProto$ExtensionRange : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/DescriptorProto$ExtensionRange$Companion;
 	public abstract fun getEnd ()I
 	public abstract fun getOptions ()Lcom/google/protobuf/kotlinx/ExtensionRangeOptions;
@@ -178,7 +178,7 @@ public final class com/google/protobuf/kotlinx/DescriptorProto$ExtensionRange$Co
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/DescriptorProto$ExtensionRange;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/DescriptorProto$ReservedRange {
+public abstract interface class com/google/protobuf/kotlinx/DescriptorProto$ReservedRange : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/DescriptorProto$ReservedRange$Companion;
 	public abstract fun getEnd ()I
 	public abstract fun getStart ()I
@@ -453,7 +453,7 @@ public final class com/google/protobuf/kotlinx/Descriptor_extKt {
 	public static final fun getWeakOrNull (Lcom/google/protobuf/kotlinx/FieldOptions;)Ljava/lang/Boolean;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/DoubleValue {
+public abstract interface class com/google/protobuf/kotlinx/DoubleValue : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/DoubleValue$Companion;
 	public abstract fun getValue ()D
 }
@@ -467,7 +467,7 @@ public final class com/google/protobuf/kotlinx/DoubleValue$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/DoubleValue;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/Duration {
+public abstract interface class com/google/protobuf/kotlinx/Duration : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/Duration$Companion;
 	public abstract fun getNanos ()I
 	public abstract fun getSeconds ()J
@@ -613,7 +613,7 @@ public final class com/google/protobuf/kotlinx/Edition$UNRECOGNIZED : com/google
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/Empty {
+public abstract interface class com/google/protobuf/kotlinx/Empty : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/Empty$Companion;
 }
 
@@ -629,7 +629,7 @@ public final class com/google/protobuf/kotlinx/Empty_extKt {
 	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/Empty;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/google/protobuf/kotlinx/Empty;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/Enum {
+public abstract interface class com/google/protobuf/kotlinx/Enum : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/Enum$Companion;
 	public abstract fun getEdition ()Ljava/lang/String;
 	public abstract fun getEnumvalue ()Ljava/util/List;
@@ -659,7 +659,7 @@ public final class com/google/protobuf/kotlinx/Enum$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/Enum;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/EnumDescriptorProto {
+public abstract interface class com/google/protobuf/kotlinx/EnumDescriptorProto : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/EnumDescriptorProto$Companion;
 	public abstract fun getName ()Ljava/lang/String;
 	public abstract fun getOptions ()Lcom/google/protobuf/kotlinx/EnumOptions;
@@ -691,7 +691,7 @@ public final class com/google/protobuf/kotlinx/EnumDescriptorProto$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/EnumDescriptorProto;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/EnumDescriptorProto$EnumReservedRange {
+public abstract interface class com/google/protobuf/kotlinx/EnumDescriptorProto$EnumReservedRange : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/EnumDescriptorProto$EnumReservedRange$Companion;
 	public abstract fun getEnd ()I
 	public abstract fun getStart ()I
@@ -721,7 +721,7 @@ public abstract interface class com/google/protobuf/kotlinx/EnumDescriptorProtoP
 	public abstract fun getHasStart ()Z
 }
 
-public abstract interface class com/google/protobuf/kotlinx/EnumOptions {
+public abstract interface class com/google/protobuf/kotlinx/EnumOptions : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/EnumOptions$Companion;
 	public abstract fun getAllowAlias ()Z
 	public abstract fun getDeprecated ()Z
@@ -762,7 +762,7 @@ public abstract interface class com/google/protobuf/kotlinx/EnumPresence {
 	public abstract fun getHasSourceContext ()Z
 }
 
-public abstract interface class com/google/protobuf/kotlinx/EnumValue {
+public abstract interface class com/google/protobuf/kotlinx/EnumValue : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/EnumValue$Companion;
 	public abstract fun getName ()Ljava/lang/String;
 	public abstract fun getNumber ()I
@@ -782,7 +782,7 @@ public final class com/google/protobuf/kotlinx/EnumValue$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/EnumValue;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/EnumValueDescriptorProto {
+public abstract interface class com/google/protobuf/kotlinx/EnumValueDescriptorProto : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/EnumValueDescriptorProto$Companion;
 	public abstract fun getName ()Ljava/lang/String;
 	public abstract fun getNumber ()I
@@ -811,7 +811,7 @@ public abstract interface class com/google/protobuf/kotlinx/EnumValueDescriptorP
 	public abstract fun getHasOptions ()Z
 }
 
-public abstract interface class com/google/protobuf/kotlinx/EnumValueOptions {
+public abstract interface class com/google/protobuf/kotlinx/EnumValueOptions : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/EnumValueOptions$Companion;
 	public abstract fun getDebugRedact ()Z
 	public abstract fun getDeprecated ()Z
@@ -848,7 +848,7 @@ public abstract interface class com/google/protobuf/kotlinx/EnumValueOptionsPres
 	public abstract fun getHasFeatures ()Z
 }
 
-public abstract interface class com/google/protobuf/kotlinx/ExtensionRangeOptions {
+public abstract interface class com/google/protobuf/kotlinx/ExtensionRangeOptions : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/ExtensionRangeOptions$Companion;
 	public abstract fun getDeclaration ()Ljava/util/List;
 	public abstract fun getFeatures ()Lcom/google/protobuf/kotlinx/FeatureSet;
@@ -873,7 +873,7 @@ public final class com/google/protobuf/kotlinx/ExtensionRangeOptions$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/ExtensionRangeOptions;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/ExtensionRangeOptions$Declaration {
+public abstract interface class com/google/protobuf/kotlinx/ExtensionRangeOptions$Declaration : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/ExtensionRangeOptions$Declaration$Companion;
 	public abstract fun getFullName ()Ljava/lang/String;
 	public abstract fun getNumber ()I
@@ -952,7 +952,7 @@ public abstract interface class com/google/protobuf/kotlinx/ExtensionRangeOption
 	public abstract fun getHasType ()Z
 }
 
-public abstract interface class com/google/protobuf/kotlinx/FeatureSet {
+public abstract interface class com/google/protobuf/kotlinx/FeatureSet : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/FeatureSet$Companion;
 	public abstract fun getDefaultSymbolVisibility ()Lcom/google/protobuf/kotlinx/FeatureSet$VisibilityFeature$DefaultSymbolVisibility;
 	public abstract fun getEnforceNamingStyle ()Lcom/google/protobuf/kotlinx/FeatureSet$EnforceNamingStyle;
@@ -1223,7 +1223,7 @@ public final class com/google/protobuf/kotlinx/FeatureSet$MessageEncoding$UNRECO
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/FeatureSet$ProtoLimitsFeature {
+public abstract interface class com/google/protobuf/kotlinx/FeatureSet$ProtoLimitsFeature : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/FeatureSet$ProtoLimitsFeature$Companion;
 }
 
@@ -1360,7 +1360,7 @@ public final class com/google/protobuf/kotlinx/FeatureSet$Utf8Validation$VERIFY 
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/FeatureSet$VisibilityFeature {
+public abstract interface class com/google/protobuf/kotlinx/FeatureSet$VisibilityFeature : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/FeatureSet$VisibilityFeature$Companion;
 }
 
@@ -1427,7 +1427,7 @@ public final class com/google/protobuf/kotlinx/FeatureSet$VisibilityFeature$Defa
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/FeatureSetDefaults {
+public abstract interface class com/google/protobuf/kotlinx/FeatureSetDefaults : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/FeatureSetDefaults$Companion;
 	public abstract fun getDefaults ()Ljava/util/List;
 	public abstract fun getMaximumEdition ()Lcom/google/protobuf/kotlinx/Edition;
@@ -1449,7 +1449,7 @@ public final class com/google/protobuf/kotlinx/FeatureSetDefaults$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/FeatureSetDefaults;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/FeatureSetDefaults$FeatureSetEditionDefault {
+public abstract interface class com/google/protobuf/kotlinx/FeatureSetDefaults$FeatureSetEditionDefault : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/FeatureSetDefaults$FeatureSetEditionDefault$Companion;
 	public abstract fun getEdition ()Lcom/google/protobuf/kotlinx/Edition;
 	public abstract fun getFixedFeatures ()Lcom/google/protobuf/kotlinx/FeatureSet;
@@ -1495,7 +1495,7 @@ public abstract interface class com/google/protobuf/kotlinx/FeatureSetPresence {
 	public abstract fun getHasUtf8Validation ()Z
 }
 
-public abstract interface class com/google/protobuf/kotlinx/Field {
+public abstract interface class com/google/protobuf/kotlinx/Field : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/Field$Companion;
 	public abstract fun getCardinality ()Lcom/google/protobuf/kotlinx/Field$Cardinality;
 	public abstract fun getDefaultValue ()Ljava/lang/String;
@@ -1739,7 +1739,7 @@ public final class com/google/protobuf/kotlinx/Field$Kind$UNRECOGNIZED : com/goo
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/FieldDescriptorProto {
+public abstract interface class com/google/protobuf/kotlinx/FieldDescriptorProto : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/FieldDescriptorProto$Companion;
 	public abstract fun getDefaultValue ()Ljava/lang/String;
 	public abstract fun getExtendee ()Ljava/lang/String;
@@ -1997,7 +1997,7 @@ public abstract interface class com/google/protobuf/kotlinx/FieldDescriptorProto
 	public abstract fun getHasTypeName ()Z
 }
 
-public abstract interface class com/google/protobuf/kotlinx/FieldMask {
+public abstract interface class com/google/protobuf/kotlinx/FieldMask : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/FieldMask$Companion;
 	public abstract fun getPaths ()Ljava/util/List;
 }
@@ -2016,7 +2016,7 @@ public final class com/google/protobuf/kotlinx/FieldMask_extKt {
 	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/FieldMask;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/google/protobuf/kotlinx/FieldMask;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/FieldOptions {
+public abstract interface class com/google/protobuf/kotlinx/FieldOptions : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/FieldOptions$Companion;
 	public abstract fun getCtype ()Lcom/google/protobuf/kotlinx/FieldOptions$CType;
 	public abstract fun getDebugRedact ()Z
@@ -2122,7 +2122,7 @@ public final class com/google/protobuf/kotlinx/FieldOptions$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/FieldOptions;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/FieldOptions$EditionDefault {
+public abstract interface class com/google/protobuf/kotlinx/FieldOptions$EditionDefault : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/FieldOptions$EditionDefault$Companion;
 	public abstract fun getEdition ()Lcom/google/protobuf/kotlinx/Edition;
 	public abstract fun getValue ()Ljava/lang/String;
@@ -2141,7 +2141,7 @@ public final class com/google/protobuf/kotlinx/FieldOptions$EditionDefault$Compa
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/FieldOptions$EditionDefault;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/FieldOptions$FeatureSupport {
+public abstract interface class com/google/protobuf/kotlinx/FieldOptions$FeatureSupport : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/FieldOptions$FeatureSupport$Companion;
 	public abstract fun getDeprecationWarning ()Ljava/lang/String;
 	public abstract fun getEditionDeprecated ()Lcom/google/protobuf/kotlinx/Edition;
@@ -2374,7 +2374,7 @@ public abstract interface class com/google/protobuf/kotlinx/FieldOptionsPresence
 	public abstract fun getHasRemovalError ()Z
 }
 
-public abstract interface class com/google/protobuf/kotlinx/FileDescriptorProto {
+public abstract interface class com/google/protobuf/kotlinx/FileDescriptorProto : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/FileDescriptorProto$Companion;
 	public abstract fun getDependency ()Ljava/util/List;
 	public abstract fun getEdition ()Lcom/google/protobuf/kotlinx/Edition;
@@ -2442,7 +2442,7 @@ public abstract interface class com/google/protobuf/kotlinx/FileDescriptorProtoP
 	public abstract fun getHasSyntax ()Z
 }
 
-public abstract interface class com/google/protobuf/kotlinx/FileDescriptorSet {
+public abstract interface class com/google/protobuf/kotlinx/FileDescriptorSet : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/FileDescriptorSet$Companion;
 	public abstract fun getFile ()Ljava/util/List;
 }
@@ -2459,7 +2459,7 @@ public final class com/google/protobuf/kotlinx/FileDescriptorSet$Companion {
 public abstract interface class com/google/protobuf/kotlinx/FileDescriptorSetPresence {
 }
 
-public abstract interface class com/google/protobuf/kotlinx/FileOptions {
+public abstract interface class com/google/protobuf/kotlinx/FileOptions : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/FileOptions$Companion;
 	public abstract fun getCcEnableArenas ()Z
 	public abstract fun getCcGenericServices ()Z
@@ -2618,7 +2618,7 @@ public abstract interface class com/google/protobuf/kotlinx/FileOptionsPresence 
 	public abstract fun getHasSwiftPrefix ()Z
 }
 
-public abstract interface class com/google/protobuf/kotlinx/FloatValue {
+public abstract interface class com/google/protobuf/kotlinx/FloatValue : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/FloatValue$Companion;
 	public abstract fun getValue ()F
 }
@@ -2632,12 +2632,12 @@ public final class com/google/protobuf/kotlinx/FloatValue$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/FloatValue;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/GeneratedCodeInfo {
+public abstract interface class com/google/protobuf/kotlinx/GeneratedCodeInfo : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/GeneratedCodeInfo$Companion;
 	public abstract fun getAnnotation ()Ljava/util/List;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/GeneratedCodeInfo$Annotation {
+public abstract interface class com/google/protobuf/kotlinx/GeneratedCodeInfo$Annotation : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/GeneratedCodeInfo$Annotation$Companion;
 	public abstract fun getBegin ()I
 	public abstract fun getEnd ()I
@@ -2728,7 +2728,7 @@ public abstract interface class com/google/protobuf/kotlinx/GeneratedCodeInfoPre
 	public abstract fun getHasSourceFile ()Z
 }
 
-public abstract interface class com/google/protobuf/kotlinx/Int32Value {
+public abstract interface class com/google/protobuf/kotlinx/Int32Value : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/Int32Value$Companion;
 	public abstract fun getValue ()I
 }
@@ -2742,7 +2742,7 @@ public final class com/google/protobuf/kotlinx/Int32Value$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/Int32Value;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/Int64Value {
+public abstract interface class com/google/protobuf/kotlinx/Int64Value : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/Int64Value$Companion;
 	public abstract fun getValue ()J
 }
@@ -2756,7 +2756,7 @@ public final class com/google/protobuf/kotlinx/Int64Value$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/Int64Value;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/ListValue {
+public abstract interface class com/google/protobuf/kotlinx/ListValue : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/ListValue$Companion;
 	public abstract fun getValues ()Ljava/util/List;
 }
@@ -2770,7 +2770,7 @@ public final class com/google/protobuf/kotlinx/ListValue$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/ListValue;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/MessageOptions {
+public abstract interface class com/google/protobuf/kotlinx/MessageOptions : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/MessageOptions$Companion;
 	public abstract fun getDeprecated ()Z
 	public abstract fun getDeprecatedLegacyJsonFieldConflicts ()Z
@@ -2817,7 +2817,7 @@ public abstract interface class com/google/protobuf/kotlinx/MessageOptionsPresen
 	public abstract fun getHasNoStandardDescriptorAccessor ()Z
 }
 
-public abstract interface class com/google/protobuf/kotlinx/Method {
+public abstract interface class com/google/protobuf/kotlinx/Method : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/Method$Companion;
 	public abstract fun getEdition ()Ljava/lang/String;
 	public abstract fun getName ()Ljava/lang/String;
@@ -2852,7 +2852,7 @@ public final class com/google/protobuf/kotlinx/Method$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/Method;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/MethodDescriptorProto {
+public abstract interface class com/google/protobuf/kotlinx/MethodDescriptorProto : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/MethodDescriptorProto$Companion;
 	public abstract fun getClientStreaming ()Z
 	public abstract fun getInputType ()Ljava/lang/String;
@@ -2896,7 +2896,7 @@ public abstract interface class com/google/protobuf/kotlinx/MethodDescriptorProt
 	public abstract fun getHasServerStreaming ()Z
 }
 
-public abstract interface class com/google/protobuf/kotlinx/MethodOptions {
+public abstract interface class com/google/protobuf/kotlinx/MethodOptions : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/MethodOptions$Companion;
 	public abstract fun getDeprecated ()Z
 	public abstract fun getFeatures ()Lcom/google/protobuf/kotlinx/FeatureSet;
@@ -2970,7 +2970,7 @@ public abstract interface class com/google/protobuf/kotlinx/MethodOptionsPresenc
 	public abstract fun getHasIdempotencyLevel ()Z
 }
 
-public abstract interface class com/google/protobuf/kotlinx/Mixin {
+public abstract interface class com/google/protobuf/kotlinx/Mixin : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/Mixin$Companion;
 	public abstract fun getName ()Ljava/lang/String;
 	public abstract fun getRoot ()Ljava/lang/String;
@@ -3015,7 +3015,7 @@ public final class com/google/protobuf/kotlinx/NullValue$UNRECOGNIZED : com/goog
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/OneofDescriptorProto {
+public abstract interface class com/google/protobuf/kotlinx/OneofDescriptorProto : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/OneofDescriptorProto$Companion;
 	public abstract fun getName ()Ljava/lang/String;
 	public abstract fun getOptions ()Lcom/google/protobuf/kotlinx/OneofOptions;
@@ -3039,7 +3039,7 @@ public abstract interface class com/google/protobuf/kotlinx/OneofDescriptorProto
 	public abstract fun getHasOptions ()Z
 }
 
-public abstract interface class com/google/protobuf/kotlinx/OneofOptions {
+public abstract interface class com/google/protobuf/kotlinx/OneofOptions : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/OneofOptions$Companion;
 	public abstract fun getFeatures ()Lcom/google/protobuf/kotlinx/FeatureSet;
 	public abstract fun getUninterpretedOption ()Ljava/util/List;
@@ -3061,7 +3061,7 @@ public abstract interface class com/google/protobuf/kotlinx/OneofOptionsPresence
 	public abstract fun getHasFeatures ()Z
 }
 
-public abstract interface class com/google/protobuf/kotlinx/Option {
+public abstract interface class com/google/protobuf/kotlinx/Option : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/Option$Companion;
 	public abstract fun getName ()Ljava/lang/String;
 	public abstract fun getValue ()Lcom/google/protobuf/kotlinx/Any;
@@ -3083,7 +3083,7 @@ public abstract interface class com/google/protobuf/kotlinx/OptionPresence {
 	public abstract fun getHasValue ()Z
 }
 
-public abstract interface class com/google/protobuf/kotlinx/ServiceDescriptorProto {
+public abstract interface class com/google/protobuf/kotlinx/ServiceDescriptorProto : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/ServiceDescriptorProto$Companion;
 	public abstract fun getMethod ()Ljava/util/List;
 	public abstract fun getName ()Ljava/lang/String;
@@ -3110,7 +3110,7 @@ public abstract interface class com/google/protobuf/kotlinx/ServiceDescriptorPro
 	public abstract fun getHasOptions ()Z
 }
 
-public abstract interface class com/google/protobuf/kotlinx/ServiceOptions {
+public abstract interface class com/google/protobuf/kotlinx/ServiceOptions : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/ServiceOptions$Companion;
 	public abstract fun getDeprecated ()Z
 	public abstract fun getFeatures ()Lcom/google/protobuf/kotlinx/FeatureSet;
@@ -3137,7 +3137,7 @@ public abstract interface class com/google/protobuf/kotlinx/ServiceOptionsPresen
 	public abstract fun getHasFeatures ()Z
 }
 
-public abstract interface class com/google/protobuf/kotlinx/SourceCodeInfo {
+public abstract interface class com/google/protobuf/kotlinx/SourceCodeInfo : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/SourceCodeInfo$Companion;
 	public abstract fun getLocation ()Ljava/util/List;
 }
@@ -3151,7 +3151,7 @@ public final class com/google/protobuf/kotlinx/SourceCodeInfo$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/SourceCodeInfo;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/SourceCodeInfo$Location {
+public abstract interface class com/google/protobuf/kotlinx/SourceCodeInfo$Location : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/SourceCodeInfo$Location$Companion;
 	public abstract fun getLeadingComments ()Ljava/lang/String;
 	public abstract fun getLeadingDetachedComments ()Ljava/util/List;
@@ -3187,7 +3187,7 @@ public abstract interface class com/google/protobuf/kotlinx/SourceCodeInfoPresen
 	public abstract fun getHasTrailingComments ()Z
 }
 
-public abstract interface class com/google/protobuf/kotlinx/SourceContext {
+public abstract interface class com/google/protobuf/kotlinx/SourceContext : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/SourceContext$Companion;
 	public abstract fun getFileName ()Ljava/lang/String;
 }
@@ -3206,7 +3206,7 @@ public final class com/google/protobuf/kotlinx/SourceContext_extKt {
 	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/SourceContext;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/google/protobuf/kotlinx/SourceContext;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/StringValue {
+public abstract interface class com/google/protobuf/kotlinx/StringValue : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/StringValue$Companion;
 	public abstract fun getValue ()Ljava/lang/String;
 }
@@ -3220,7 +3220,7 @@ public final class com/google/protobuf/kotlinx/StringValue$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/StringValue;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/Struct {
+public abstract interface class com/google/protobuf/kotlinx/Struct : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/Struct$Companion;
 	public abstract fun getFields ()Ljava/util/Map;
 }
@@ -3336,7 +3336,7 @@ public final class com/google/protobuf/kotlinx/Syntax$UNRECOGNIZED : com/google/
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/Timestamp {
+public abstract interface class com/google/protobuf/kotlinx/Timestamp : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/Timestamp$Companion;
 	public abstract fun getNanos ()I
 	public abstract fun getSeconds ()J
@@ -3363,7 +3363,7 @@ public final class com/google/protobuf/kotlinx/Timestamp_extKt {
 	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/Timestamp;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/google/protobuf/kotlinx/Timestamp;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/Type {
+public abstract interface class com/google/protobuf/kotlinx/Type : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/Type$Companion;
 	public abstract fun getEdition ()Ljava/lang/String;
 	public abstract fun getFields ()Ljava/util/List;
@@ -3419,7 +3419,7 @@ public final class com/google/protobuf/kotlinx/Type_extKt {
 	public static final fun getValueOrNull (Lcom/google/protobuf/kotlinx/Option;)Lcom/google/protobuf/kotlinx/Any;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/UInt32Value {
+public abstract interface class com/google/protobuf/kotlinx/UInt32Value : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/UInt32Value$Companion;
 	public abstract fun getValue-pVg5ArA ()I
 }
@@ -3433,7 +3433,7 @@ public final class com/google/protobuf/kotlinx/UInt32Value$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/UInt32Value;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/UInt64Value {
+public abstract interface class com/google/protobuf/kotlinx/UInt64Value : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/UInt64Value$Companion;
 	public abstract fun getValue-s-VKNKU ()J
 }
@@ -3447,7 +3447,7 @@ public final class com/google/protobuf/kotlinx/UInt64Value$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/UInt64Value;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/UninterpretedOption {
+public abstract interface class com/google/protobuf/kotlinx/UninterpretedOption : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/UninterpretedOption$Companion;
 	public abstract fun getAggregateValue ()Ljava/lang/String;
 	public abstract fun getDoubleValue ()D
@@ -3485,7 +3485,7 @@ public final class com/google/protobuf/kotlinx/UninterpretedOption$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/UninterpretedOption;
 }
 
-public abstract interface class com/google/protobuf/kotlinx/UninterpretedOption$NamePart {
+public abstract interface class com/google/protobuf/kotlinx/UninterpretedOption$NamePart : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/UninterpretedOption$NamePart$Companion;
 	public abstract fun getNamePart ()Ljava/lang/String;
 	public abstract fun isExtension ()Z
@@ -3518,7 +3518,7 @@ public abstract interface class com/google/protobuf/kotlinx/UninterpretedOptionP
 	public abstract fun getHasNamePart ()Z
 }
 
-public abstract interface class com/google/protobuf/kotlinx/Value {
+public abstract interface class com/google/protobuf/kotlinx/Value : kotlinx/protobuf/GeneratedProto {
 	public static final field Companion Lcom/google/protobuf/kotlinx/Value$Companion;
 	public abstract fun getBoolValue ()Z
 	public abstract fun getListValue ()Lcom/google/protobuf/kotlinx/ListValue;

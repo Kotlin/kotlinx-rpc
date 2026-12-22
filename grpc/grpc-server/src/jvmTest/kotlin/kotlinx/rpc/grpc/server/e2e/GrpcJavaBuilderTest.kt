@@ -69,8 +69,6 @@ import kotlinx.rpc.grpc.server.testing.TestServiceMethods
 import kotlinx.rpc.grpc.server.testing.assertGrpcStatus
 import kotlinx.rpc.grpc.server.testing.clientInterceptor
 import kotlinx.rpc.grpc.server.testing.useForTest
-import kotlinx.rpc.registerService
-import kotlinx.rpc.withService
 import java.io.IOException
 import java.io.InputStream
 import java.net.InetSocketAddress
@@ -598,7 +596,7 @@ class GrpcJavaBuilderTest {
         val request = SimpleRequest {
             payload = Payload { body = ByteString(*message.encodeToByteArray()) }
         }
-        return withService<TestService>().unaryCall(request).payload.body.toByteArray().decodeToString()
+        return service<TestService>().unaryCall(request).payload.body.toByteArray().decodeToString()
     }
 
     private fun echoService(): TestService = ScriptedTestService(

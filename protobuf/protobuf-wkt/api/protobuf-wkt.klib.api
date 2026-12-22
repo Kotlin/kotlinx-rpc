@@ -22,7 +22,7 @@ final enum class com.google.protobuf.kotlinx/ValueKindCase : kotlin/Enum<com.goo
     final fun values(): kotlin/Array<com.google.protobuf.kotlinx/ValueKindCase> // com.google.protobuf.kotlinx/ValueKindCase.values|values#static(){}[0]
 }
 
-abstract interface com.google.protobuf.kotlinx/Any { // com.google.protobuf.kotlinx/Any|null[0]
+abstract interface com.google.protobuf.kotlinx/Any : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/Any> { // com.google.protobuf.kotlinx/Any|null[0]
     abstract val typeUrl // com.google.protobuf.kotlinx/Any.typeUrl|{}typeUrl[0]
         abstract fun <get-typeUrl>(): kotlin/String // com.google.protobuf.kotlinx/Any.typeUrl.<get-typeUrl>|<get-typeUrl>(){}[0]
     abstract val value // com.google.protobuf.kotlinx/Any.value|{}value[0]
@@ -42,7 +42,7 @@ abstract interface com.google.protobuf.kotlinx/Any { // com.google.protobuf.kotl
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/Api { // com.google.protobuf.kotlinx/Api|null[0]
+abstract interface com.google.protobuf.kotlinx/Api : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/Api> { // com.google.protobuf.kotlinx/Api|null[0]
     abstract val edition // com.google.protobuf.kotlinx/Api.edition|{}edition[0]
         abstract fun <get-edition>(): kotlin/String // com.google.protobuf.kotlinx/Api.edition.<get-edition>|<get-edition>(){}[0]
     abstract val methods // com.google.protobuf.kotlinx/Api.methods|{}methods[0]
@@ -99,7 +99,7 @@ abstract interface com.google.protobuf.kotlinx/ApiPresence { // com.google.proto
         abstract fun <get-hasSourceContext>(): kotlin/Boolean // com.google.protobuf.kotlinx/ApiPresence.hasSourceContext.<get-hasSourceContext>|<get-hasSourceContext>(){}[0]
 }
 
-abstract interface com.google.protobuf.kotlinx/BoolValue { // com.google.protobuf.kotlinx/BoolValue|null[0]
+abstract interface com.google.protobuf.kotlinx/BoolValue : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/BoolValue> { // com.google.protobuf.kotlinx/BoolValue|null[0]
     abstract val value // com.google.protobuf.kotlinx/BoolValue.value|{}value[0]
         abstract fun <get-value>(): kotlin/Boolean // com.google.protobuf.kotlinx/BoolValue.value.<get-value>|<get-value>(){}[0]
 
@@ -114,7 +114,7 @@ abstract interface com.google.protobuf.kotlinx/BoolValue { // com.google.protobu
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/BytesValue { // com.google.protobuf.kotlinx/BytesValue|null[0]
+abstract interface com.google.protobuf.kotlinx/BytesValue : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/BytesValue> { // com.google.protobuf.kotlinx/BytesValue|null[0]
     abstract val value // com.google.protobuf.kotlinx/BytesValue.value|{}value[0]
         abstract fun <get-value>(): kotlinx.io.bytestring/ByteString // com.google.protobuf.kotlinx/BytesValue.value.<get-value>|<get-value>(){}[0]
 
@@ -129,7 +129,7 @@ abstract interface com.google.protobuf.kotlinx/BytesValue { // com.google.protob
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/DescriptorProto { // com.google.protobuf.kotlinx/DescriptorProto|null[0]
+abstract interface com.google.protobuf.kotlinx/DescriptorProto : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/DescriptorProto> { // com.google.protobuf.kotlinx/DescriptorProto|null[0]
     abstract val enumType // com.google.protobuf.kotlinx/DescriptorProto.enumType|{}enumType[0]
         abstract fun <get-enumType>(): kotlin.collections/List<com.google.protobuf.kotlinx/EnumDescriptorProto> // com.google.protobuf.kotlinx/DescriptorProto.enumType.<get-enumType>|<get-enumType>(){}[0]
     abstract val extension // com.google.protobuf.kotlinx/DescriptorProto.extension|{}extension[0]
@@ -193,7 +193,7 @@ abstract interface com.google.protobuf.kotlinx/DescriptorProto { // com.google.p
         abstract fun clearVisibility() // com.google.protobuf.kotlinx/DescriptorProto.Builder.clearVisibility|clearVisibility(){}[0]
     }
 
-    abstract interface ExtensionRange { // com.google.protobuf.kotlinx/DescriptorProto.ExtensionRange|null[0]
+    abstract interface ExtensionRange : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/DescriptorProto.ExtensionRange> { // com.google.protobuf.kotlinx/DescriptorProto.ExtensionRange|null[0]
         abstract val end // com.google.protobuf.kotlinx/DescriptorProto.ExtensionRange.end|{}end[0]
             abstract fun <get-end>(): kotlin/Int // com.google.protobuf.kotlinx/DescriptorProto.ExtensionRange.end.<get-end>|<get-end>(){}[0]
         abstract val options // com.google.protobuf.kotlinx/DescriptorProto.ExtensionRange.options|{}options[0]
@@ -222,7 +222,7 @@ abstract interface com.google.protobuf.kotlinx/DescriptorProto { // com.google.p
         }
     }
 
-    abstract interface ReservedRange { // com.google.protobuf.kotlinx/DescriptorProto.ReservedRange|null[0]
+    abstract interface ReservedRange : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/DescriptorProto.ReservedRange> { // com.google.protobuf.kotlinx/DescriptorProto.ReservedRange|null[0]
         abstract val end // com.google.protobuf.kotlinx/DescriptorProto.ReservedRange.end|{}end[0]
             abstract fun <get-end>(): kotlin/Int // com.google.protobuf.kotlinx/DescriptorProto.ReservedRange.end.<get-end>|<get-end>(){}[0]
         abstract val start // com.google.protobuf.kotlinx/DescriptorProto.ReservedRange.start|{}start[0]
@@ -275,7 +275,7 @@ abstract interface com.google.protobuf.kotlinx/DescriptorProtoPresence { // com.
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/DoubleValue { // com.google.protobuf.kotlinx/DoubleValue|null[0]
+abstract interface com.google.protobuf.kotlinx/DoubleValue : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/DoubleValue> { // com.google.protobuf.kotlinx/DoubleValue|null[0]
     abstract val value // com.google.protobuf.kotlinx/DoubleValue.value|{}value[0]
         abstract fun <get-value>(): kotlin/Double // com.google.protobuf.kotlinx/DoubleValue.value.<get-value>|<get-value>(){}[0]
 
@@ -290,7 +290,7 @@ abstract interface com.google.protobuf.kotlinx/DoubleValue { // com.google.proto
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/Duration { // com.google.protobuf.kotlinx/Duration|null[0]
+abstract interface com.google.protobuf.kotlinx/Duration : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/Duration> { // com.google.protobuf.kotlinx/Duration|null[0]
     abstract val nanos // com.google.protobuf.kotlinx/Duration.nanos|{}nanos[0]
         abstract fun <get-nanos>(): kotlin/Int // com.google.protobuf.kotlinx/Duration.nanos.<get-nanos>|<get-nanos>(){}[0]
     abstract val seconds // com.google.protobuf.kotlinx/Duration.seconds|{}seconds[0]
@@ -310,7 +310,7 @@ abstract interface com.google.protobuf.kotlinx/Duration { // com.google.protobuf
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/Empty { // com.google.protobuf.kotlinx/Empty|null[0]
+abstract interface com.google.protobuf.kotlinx/Empty : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/Empty> { // com.google.protobuf.kotlinx/Empty|null[0]
     abstract interface Builder : com.google.protobuf.kotlinx/Empty // com.google.protobuf.kotlinx/Empty.Builder|null[0]
 
     final object Companion { // com.google.protobuf.kotlinx/Empty.Companion|null[0]
@@ -318,7 +318,7 @@ abstract interface com.google.protobuf.kotlinx/Empty { // com.google.protobuf.ko
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/Enum { // com.google.protobuf.kotlinx/Enum|null[0]
+abstract interface com.google.protobuf.kotlinx/Enum : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/Enum> { // com.google.protobuf.kotlinx/Enum|null[0]
     abstract val edition // com.google.protobuf.kotlinx/Enum.edition|{}edition[0]
         abstract fun <get-edition>(): kotlin/String // com.google.protobuf.kotlinx/Enum.edition.<get-edition>|<get-edition>(){}[0]
     abstract val enumvalue // com.google.protobuf.kotlinx/Enum.enumvalue|{}enumvalue[0]
@@ -360,7 +360,7 @@ abstract interface com.google.protobuf.kotlinx/Enum { // com.google.protobuf.kot
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/EnumDescriptorProto { // com.google.protobuf.kotlinx/EnumDescriptorProto|null[0]
+abstract interface com.google.protobuf.kotlinx/EnumDescriptorProto : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/EnumDescriptorProto> { // com.google.protobuf.kotlinx/EnumDescriptorProto|null[0]
     abstract val name // com.google.protobuf.kotlinx/EnumDescriptorProto.name|{}name[0]
         abstract fun <get-name>(): kotlin/String // com.google.protobuf.kotlinx/EnumDescriptorProto.name.<get-name>|<get-name>(){}[0]
     abstract val options // com.google.protobuf.kotlinx/EnumDescriptorProto.options|{}options[0]
@@ -399,7 +399,7 @@ abstract interface com.google.protobuf.kotlinx/EnumDescriptorProto { // com.goog
         abstract fun clearVisibility() // com.google.protobuf.kotlinx/EnumDescriptorProto.Builder.clearVisibility|clearVisibility(){}[0]
     }
 
-    abstract interface EnumReservedRange { // com.google.protobuf.kotlinx/EnumDescriptorProto.EnumReservedRange|null[0]
+    abstract interface EnumReservedRange : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/EnumDescriptorProto.EnumReservedRange> { // com.google.protobuf.kotlinx/EnumDescriptorProto.EnumReservedRange|null[0]
         abstract val end // com.google.protobuf.kotlinx/EnumDescriptorProto.EnumReservedRange.end|{}end[0]
             abstract fun <get-end>(): kotlin/Int // com.google.protobuf.kotlinx/EnumDescriptorProto.EnumReservedRange.end.<get-end>|<get-end>(){}[0]
         abstract val start // com.google.protobuf.kotlinx/EnumDescriptorProto.EnumReservedRange.start|{}start[0]
@@ -443,7 +443,7 @@ abstract interface com.google.protobuf.kotlinx/EnumDescriptorProtoPresence { // 
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/EnumOptions { // com.google.protobuf.kotlinx/EnumOptions|null[0]
+abstract interface com.google.protobuf.kotlinx/EnumOptions : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/EnumOptions> { // com.google.protobuf.kotlinx/EnumOptions|null[0]
     abstract val allowAlias // com.google.protobuf.kotlinx/EnumOptions.allowAlias|{}allowAlias[0]
         abstract fun <get-allowAlias>(): kotlin/Boolean // com.google.protobuf.kotlinx/EnumOptions.allowAlias.<get-allowAlias>|<get-allowAlias>(){}[0]
     abstract val deprecated // com.google.protobuf.kotlinx/EnumOptions.deprecated|{}deprecated[0]
@@ -499,7 +499,7 @@ abstract interface com.google.protobuf.kotlinx/EnumPresence { // com.google.prot
         abstract fun <get-hasSourceContext>(): kotlin/Boolean // com.google.protobuf.kotlinx/EnumPresence.hasSourceContext.<get-hasSourceContext>|<get-hasSourceContext>(){}[0]
 }
 
-abstract interface com.google.protobuf.kotlinx/EnumValue { // com.google.protobuf.kotlinx/EnumValue|null[0]
+abstract interface com.google.protobuf.kotlinx/EnumValue : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/EnumValue> { // com.google.protobuf.kotlinx/EnumValue|null[0]
     abstract val name // com.google.protobuf.kotlinx/EnumValue.name|{}name[0]
         abstract fun <get-name>(): kotlin/String // com.google.protobuf.kotlinx/EnumValue.name.<get-name>|<get-name>(){}[0]
     abstract val number // com.google.protobuf.kotlinx/EnumValue.number|{}number[0]
@@ -524,7 +524,7 @@ abstract interface com.google.protobuf.kotlinx/EnumValue { // com.google.protobu
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/EnumValueDescriptorProto { // com.google.protobuf.kotlinx/EnumValueDescriptorProto|null[0]
+abstract interface com.google.protobuf.kotlinx/EnumValueDescriptorProto : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/EnumValueDescriptorProto> { // com.google.protobuf.kotlinx/EnumValueDescriptorProto|null[0]
     abstract val name // com.google.protobuf.kotlinx/EnumValueDescriptorProto.name|{}name[0]
         abstract fun <get-name>(): kotlin/String // com.google.protobuf.kotlinx/EnumValueDescriptorProto.name.<get-name>|<get-name>(){}[0]
     abstract val number // com.google.protobuf.kotlinx/EnumValueDescriptorProto.number|{}number[0]
@@ -562,7 +562,7 @@ abstract interface com.google.protobuf.kotlinx/EnumValueDescriptorProtoPresence 
         abstract fun <get-hasOptions>(): kotlin/Boolean // com.google.protobuf.kotlinx/EnumValueDescriptorProtoPresence.hasOptions.<get-hasOptions>|<get-hasOptions>(){}[0]
 }
 
-abstract interface com.google.protobuf.kotlinx/EnumValueOptions { // com.google.protobuf.kotlinx/EnumValueOptions|null[0]
+abstract interface com.google.protobuf.kotlinx/EnumValueOptions : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/EnumValueOptions> { // com.google.protobuf.kotlinx/EnumValueOptions|null[0]
     abstract val debugRedact // com.google.protobuf.kotlinx/EnumValueOptions.debugRedact|{}debugRedact[0]
         abstract fun <get-debugRedact>(): kotlin/Boolean // com.google.protobuf.kotlinx/EnumValueOptions.debugRedact.<get-debugRedact>|<get-debugRedact>(){}[0]
     abstract val deprecated // com.google.protobuf.kotlinx/EnumValueOptions.deprecated|{}deprecated[0]
@@ -613,7 +613,7 @@ abstract interface com.google.protobuf.kotlinx/EnumValueOptionsPresence { // com
         abstract fun <get-hasFeatures>(): kotlin/Boolean // com.google.protobuf.kotlinx/EnumValueOptionsPresence.hasFeatures.<get-hasFeatures>|<get-hasFeatures>(){}[0]
 }
 
-abstract interface com.google.protobuf.kotlinx/ExtensionRangeOptions { // com.google.protobuf.kotlinx/ExtensionRangeOptions|null[0]
+abstract interface com.google.protobuf.kotlinx/ExtensionRangeOptions : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/ExtensionRangeOptions> { // com.google.protobuf.kotlinx/ExtensionRangeOptions|null[0]
     abstract val declaration // com.google.protobuf.kotlinx/ExtensionRangeOptions.declaration|{}declaration[0]
         abstract fun <get-declaration>(): kotlin.collections/List<com.google.protobuf.kotlinx/ExtensionRangeOptions.Declaration> // com.google.protobuf.kotlinx/ExtensionRangeOptions.declaration.<get-declaration>|<get-declaration>(){}[0]
     abstract val features // com.google.protobuf.kotlinx/ExtensionRangeOptions.features|{}features[0]
@@ -641,7 +641,7 @@ abstract interface com.google.protobuf.kotlinx/ExtensionRangeOptions { // com.go
         abstract fun clearVerification() // com.google.protobuf.kotlinx/ExtensionRangeOptions.Builder.clearVerification|clearVerification(){}[0]
     }
 
-    abstract interface Declaration { // com.google.protobuf.kotlinx/ExtensionRangeOptions.Declaration|null[0]
+    abstract interface Declaration : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/ExtensionRangeOptions.Declaration> { // com.google.protobuf.kotlinx/ExtensionRangeOptions.Declaration|null[0]
         abstract val fullName // com.google.protobuf.kotlinx/ExtensionRangeOptions.Declaration.fullName|{}fullName[0]
             abstract fun <get-fullName>(): kotlin/String // com.google.protobuf.kotlinx/ExtensionRangeOptions.Declaration.fullName.<get-fullName>|<get-fullName>(){}[0]
         abstract val number // com.google.protobuf.kotlinx/ExtensionRangeOptions.Declaration.number|{}number[0]
@@ -742,7 +742,7 @@ abstract interface com.google.protobuf.kotlinx/ExtensionRangeOptionsPresence { /
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/FeatureSet { // com.google.protobuf.kotlinx/FeatureSet|null[0]
+abstract interface com.google.protobuf.kotlinx/FeatureSet : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/FeatureSet> { // com.google.protobuf.kotlinx/FeatureSet|null[0]
     abstract val defaultSymbolVisibility // com.google.protobuf.kotlinx/FeatureSet.defaultSymbolVisibility|{}defaultSymbolVisibility[0]
         abstract fun <get-defaultSymbolVisibility>(): com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature.DefaultSymbolVisibility // com.google.protobuf.kotlinx/FeatureSet.defaultSymbolVisibility.<get-defaultSymbolVisibility>|<get-defaultSymbolVisibility>(){}[0]
     abstract val enforceNamingStyle // com.google.protobuf.kotlinx/FeatureSet.enforceNamingStyle|{}enforceNamingStyle[0]
@@ -802,7 +802,7 @@ abstract interface com.google.protobuf.kotlinx/FeatureSet { // com.google.protob
         abstract fun clearUtf8Validation() // com.google.protobuf.kotlinx/FeatureSet.Builder.clearUtf8Validation|clearUtf8Validation(){}[0]
     }
 
-    abstract interface ProtoLimitsFeature { // com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature|null[0]
+    abstract interface ProtoLimitsFeature : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature> { // com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature|null[0]
         abstract interface Builder : com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature // com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature.Builder|null[0]
 
         sealed class EnforceProtoLimits { // com.google.protobuf.kotlinx/FeatureSet.ProtoLimitsFeature.EnforceProtoLimits|null[0]
@@ -851,7 +851,7 @@ abstract interface com.google.protobuf.kotlinx/FeatureSet { // com.google.protob
         }
     }
 
-    abstract interface VisibilityFeature { // com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature|null[0]
+    abstract interface VisibilityFeature : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature> { // com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature|null[0]
         abstract interface Builder : com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature // com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature.Builder|null[0]
 
         sealed class DefaultSymbolVisibility { // com.google.protobuf.kotlinx/FeatureSet.VisibilityFeature.DefaultSymbolVisibility|null[0]
@@ -1216,7 +1216,7 @@ abstract interface com.google.protobuf.kotlinx/FeatureSet { // com.google.protob
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/FeatureSetDefaults { // com.google.protobuf.kotlinx/FeatureSetDefaults|null[0]
+abstract interface com.google.protobuf.kotlinx/FeatureSetDefaults : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/FeatureSetDefaults> { // com.google.protobuf.kotlinx/FeatureSetDefaults|null[0]
     abstract val defaults // com.google.protobuf.kotlinx/FeatureSetDefaults.defaults|{}defaults[0]
         abstract fun <get-defaults>(): kotlin.collections/List<com.google.protobuf.kotlinx/FeatureSetDefaults.FeatureSetEditionDefault> // com.google.protobuf.kotlinx/FeatureSetDefaults.defaults.<get-defaults>|<get-defaults>(){}[0]
     abstract val maximumEdition // com.google.protobuf.kotlinx/FeatureSetDefaults.maximumEdition|{}maximumEdition[0]
@@ -1239,7 +1239,7 @@ abstract interface com.google.protobuf.kotlinx/FeatureSetDefaults { // com.googl
         abstract fun clearMinimumEdition() // com.google.protobuf.kotlinx/FeatureSetDefaults.Builder.clearMinimumEdition|clearMinimumEdition(){}[0]
     }
 
-    abstract interface FeatureSetEditionDefault { // com.google.protobuf.kotlinx/FeatureSetDefaults.FeatureSetEditionDefault|null[0]
+    abstract interface FeatureSetEditionDefault : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/FeatureSetDefaults.FeatureSetEditionDefault> { // com.google.protobuf.kotlinx/FeatureSetDefaults.FeatureSetEditionDefault|null[0]
         abstract val edition // com.google.protobuf.kotlinx/FeatureSetDefaults.FeatureSetEditionDefault.edition|{}edition[0]
             abstract fun <get-edition>(): com.google.protobuf.kotlinx/Edition // com.google.protobuf.kotlinx/FeatureSetDefaults.FeatureSetEditionDefault.edition.<get-edition>|<get-edition>(){}[0]
         abstract val fixedFeatures // com.google.protobuf.kotlinx/FeatureSetDefaults.FeatureSetEditionDefault.fixedFeatures|{}fixedFeatures[0]
@@ -1310,7 +1310,7 @@ abstract interface com.google.protobuf.kotlinx/FeatureSetPresence { // com.googl
         abstract fun <get-hasUtf8Validation>(): kotlin/Boolean // com.google.protobuf.kotlinx/FeatureSetPresence.hasUtf8Validation.<get-hasUtf8Validation>|<get-hasUtf8Validation>(){}[0]
 }
 
-abstract interface com.google.protobuf.kotlinx/Field { // com.google.protobuf.kotlinx/Field|null[0]
+abstract interface com.google.protobuf.kotlinx/Field : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/Field> { // com.google.protobuf.kotlinx/Field|null[0]
     abstract val cardinality // com.google.protobuf.kotlinx/Field.cardinality|{}cardinality[0]
         abstract fun <get-cardinality>(): com.google.protobuf.kotlinx/Field.Cardinality // com.google.protobuf.kotlinx/Field.cardinality.<get-cardinality>|<get-cardinality>(){}[0]
     abstract val defaultValue // com.google.protobuf.kotlinx/Field.defaultValue|{}defaultValue[0]
@@ -1554,7 +1554,7 @@ abstract interface com.google.protobuf.kotlinx/Field { // com.google.protobuf.ko
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/FieldDescriptorProto { // com.google.protobuf.kotlinx/FieldDescriptorProto|null[0]
+abstract interface com.google.protobuf.kotlinx/FieldDescriptorProto : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/FieldDescriptorProto> { // com.google.protobuf.kotlinx/FieldDescriptorProto|null[0]
     abstract val defaultValue // com.google.protobuf.kotlinx/FieldDescriptorProto.defaultValue|{}defaultValue[0]
         abstract fun <get-defaultValue>(): kotlin/String // com.google.protobuf.kotlinx/FieldDescriptorProto.defaultValue.<get-defaultValue>|<get-defaultValue>(){}[0]
     abstract val extendee // com.google.protobuf.kotlinx/FieldDescriptorProto.extendee|{}extendee[0]
@@ -1828,7 +1828,7 @@ abstract interface com.google.protobuf.kotlinx/FieldDescriptorProtoPresence { //
         abstract fun <get-hasTypeName>(): kotlin/Boolean // com.google.protobuf.kotlinx/FieldDescriptorProtoPresence.hasTypeName.<get-hasTypeName>|<get-hasTypeName>(){}[0]
 }
 
-abstract interface com.google.protobuf.kotlinx/FieldMask { // com.google.protobuf.kotlinx/FieldMask|null[0]
+abstract interface com.google.protobuf.kotlinx/FieldMask : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/FieldMask> { // com.google.protobuf.kotlinx/FieldMask|null[0]
     abstract val paths // com.google.protobuf.kotlinx/FieldMask.paths|{}paths[0]
         abstract fun <get-paths>(): kotlin.collections/List<kotlin/String> // com.google.protobuf.kotlinx/FieldMask.paths.<get-paths>|<get-paths>(){}[0]
 
@@ -1843,7 +1843,7 @@ abstract interface com.google.protobuf.kotlinx/FieldMask { // com.google.protobu
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/FieldOptions { // com.google.protobuf.kotlinx/FieldOptions|null[0]
+abstract interface com.google.protobuf.kotlinx/FieldOptions : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/FieldOptions> { // com.google.protobuf.kotlinx/FieldOptions|null[0]
     abstract val ctype // com.google.protobuf.kotlinx/FieldOptions.ctype|{}ctype[0]
         abstract fun <get-ctype>(): com.google.protobuf.kotlinx/FieldOptions.CType // com.google.protobuf.kotlinx/FieldOptions.ctype.<get-ctype>|<get-ctype>(){}[0]
     abstract val debugRedact // com.google.protobuf.kotlinx/FieldOptions.debugRedact|{}debugRedact[0]
@@ -1930,7 +1930,7 @@ abstract interface com.google.protobuf.kotlinx/FieldOptions { // com.google.prot
         abstract fun clearWeak() // com.google.protobuf.kotlinx/FieldOptions.Builder.clearWeak|clearWeak(){}[0]
     }
 
-    abstract interface EditionDefault { // com.google.protobuf.kotlinx/FieldOptions.EditionDefault|null[0]
+    abstract interface EditionDefault : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/FieldOptions.EditionDefault> { // com.google.protobuf.kotlinx/FieldOptions.EditionDefault|null[0]
         abstract val edition // com.google.protobuf.kotlinx/FieldOptions.EditionDefault.edition|{}edition[0]
             abstract fun <get-edition>(): com.google.protobuf.kotlinx/Edition // com.google.protobuf.kotlinx/FieldOptions.EditionDefault.edition.<get-edition>|<get-edition>(){}[0]
         abstract val value // com.google.protobuf.kotlinx/FieldOptions.EditionDefault.value|{}value[0]
@@ -1953,7 +1953,7 @@ abstract interface com.google.protobuf.kotlinx/FieldOptions { // com.google.prot
         }
     }
 
-    abstract interface FeatureSupport { // com.google.protobuf.kotlinx/FieldOptions.FeatureSupport|null[0]
+    abstract interface FeatureSupport : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/FieldOptions.FeatureSupport> { // com.google.protobuf.kotlinx/FieldOptions.FeatureSupport|null[0]
         abstract val deprecationWarning // com.google.protobuf.kotlinx/FieldOptions.FeatureSupport.deprecationWarning|{}deprecationWarning[0]
             abstract fun <get-deprecationWarning>(): kotlin/String // com.google.protobuf.kotlinx/FieldOptions.FeatureSupport.deprecationWarning.<get-deprecationWarning>|<get-deprecationWarning>(){}[0]
         abstract val editionDeprecated // com.google.protobuf.kotlinx/FieldOptions.FeatureSupport.editionDeprecated|{}editionDeprecated[0]
@@ -2250,7 +2250,7 @@ abstract interface com.google.protobuf.kotlinx/FieldOptionsPresence { // com.goo
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/FileDescriptorProto { // com.google.protobuf.kotlinx/FileDescriptorProto|null[0]
+abstract interface com.google.protobuf.kotlinx/FileDescriptorProto : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/FileDescriptorProto> { // com.google.protobuf.kotlinx/FileDescriptorProto|null[0]
     abstract val dependency // com.google.protobuf.kotlinx/FileDescriptorProto.dependency|{}dependency[0]
         abstract fun <get-dependency>(): kotlin.collections/List<kotlin/String> // com.google.protobuf.kotlinx/FileDescriptorProto.dependency.<get-dependency>|<get-dependency>(){}[0]
     abstract val edition // com.google.protobuf.kotlinx/FileDescriptorProto.edition|{}edition[0]
@@ -2352,7 +2352,7 @@ abstract interface com.google.protobuf.kotlinx/FileDescriptorProtoPresence { // 
         abstract fun <get-hasSyntax>(): kotlin/Boolean // com.google.protobuf.kotlinx/FileDescriptorProtoPresence.hasSyntax.<get-hasSyntax>|<get-hasSyntax>(){}[0]
 }
 
-abstract interface com.google.protobuf.kotlinx/FileDescriptorSet { // com.google.protobuf.kotlinx/FileDescriptorSet|null[0]
+abstract interface com.google.protobuf.kotlinx/FileDescriptorSet : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/FileDescriptorSet> { // com.google.protobuf.kotlinx/FileDescriptorSet|null[0]
     abstract val file // com.google.protobuf.kotlinx/FileDescriptorSet.file|{}file[0]
         abstract fun <get-file>(): kotlin.collections/List<com.google.protobuf.kotlinx/FileDescriptorProto> // com.google.protobuf.kotlinx/FileDescriptorSet.file.<get-file>|<get-file>(){}[0]
 
@@ -2369,7 +2369,7 @@ abstract interface com.google.protobuf.kotlinx/FileDescriptorSet { // com.google
 
 abstract interface com.google.protobuf.kotlinx/FileDescriptorSetPresence // com.google.protobuf.kotlinx/FileDescriptorSetPresence|null[0]
 
-abstract interface com.google.protobuf.kotlinx/FileOptions { // com.google.protobuf.kotlinx/FileOptions|null[0]
+abstract interface com.google.protobuf.kotlinx/FileOptions : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/FileOptions> { // com.google.protobuf.kotlinx/FileOptions|null[0]
     abstract val ccEnableArenas // com.google.protobuf.kotlinx/FileOptions.ccEnableArenas|{}ccEnableArenas[0]
         abstract fun <get-ccEnableArenas>(): kotlin/Boolean // com.google.protobuf.kotlinx/FileOptions.ccEnableArenas.<get-ccEnableArenas>|<get-ccEnableArenas>(){}[0]
     abstract val ccGenericServices // com.google.protobuf.kotlinx/FileOptions.ccGenericServices|{}ccGenericServices[0]
@@ -2589,7 +2589,7 @@ abstract interface com.google.protobuf.kotlinx/FileOptionsPresence { // com.goog
         abstract fun <get-hasSwiftPrefix>(): kotlin/Boolean // com.google.protobuf.kotlinx/FileOptionsPresence.hasSwiftPrefix.<get-hasSwiftPrefix>|<get-hasSwiftPrefix>(){}[0]
 }
 
-abstract interface com.google.protobuf.kotlinx/FloatValue { // com.google.protobuf.kotlinx/FloatValue|null[0]
+abstract interface com.google.protobuf.kotlinx/FloatValue : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/FloatValue> { // com.google.protobuf.kotlinx/FloatValue|null[0]
     abstract val value // com.google.protobuf.kotlinx/FloatValue.value|{}value[0]
         abstract fun <get-value>(): kotlin/Float // com.google.protobuf.kotlinx/FloatValue.value.<get-value>|<get-value>(){}[0]
 
@@ -2604,11 +2604,11 @@ abstract interface com.google.protobuf.kotlinx/FloatValue { // com.google.protob
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/GeneratedCodeInfo { // com.google.protobuf.kotlinx/GeneratedCodeInfo|null[0]
+abstract interface com.google.protobuf.kotlinx/GeneratedCodeInfo : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/GeneratedCodeInfo> { // com.google.protobuf.kotlinx/GeneratedCodeInfo|null[0]
     abstract val annotation // com.google.protobuf.kotlinx/GeneratedCodeInfo.annotation|{}annotation[0]
         abstract fun <get-annotation>(): kotlin.collections/List<com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation> // com.google.protobuf.kotlinx/GeneratedCodeInfo.annotation.<get-annotation>|<get-annotation>(){}[0]
 
-    abstract interface Annotation { // com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation|null[0]
+    abstract interface Annotation : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation> { // com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation|null[0]
         abstract val begin // com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation.begin|{}begin[0]
             abstract fun <get-begin>(): kotlin/Int // com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation.begin.<get-begin>|<get-begin>(){}[0]
         abstract val end // com.google.protobuf.kotlinx/GeneratedCodeInfo.Annotation.end|{}end[0]
@@ -2713,7 +2713,7 @@ abstract interface com.google.protobuf.kotlinx/GeneratedCodeInfoPresence { // co
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/Int32Value { // com.google.protobuf.kotlinx/Int32Value|null[0]
+abstract interface com.google.protobuf.kotlinx/Int32Value : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/Int32Value> { // com.google.protobuf.kotlinx/Int32Value|null[0]
     abstract val value // com.google.protobuf.kotlinx/Int32Value.value|{}value[0]
         abstract fun <get-value>(): kotlin/Int // com.google.protobuf.kotlinx/Int32Value.value.<get-value>|<get-value>(){}[0]
 
@@ -2728,7 +2728,7 @@ abstract interface com.google.protobuf.kotlinx/Int32Value { // com.google.protob
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/Int64Value { // com.google.protobuf.kotlinx/Int64Value|null[0]
+abstract interface com.google.protobuf.kotlinx/Int64Value : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/Int64Value> { // com.google.protobuf.kotlinx/Int64Value|null[0]
     abstract val value // com.google.protobuf.kotlinx/Int64Value.value|{}value[0]
         abstract fun <get-value>(): kotlin/Long // com.google.protobuf.kotlinx/Int64Value.value.<get-value>|<get-value>(){}[0]
 
@@ -2743,7 +2743,7 @@ abstract interface com.google.protobuf.kotlinx/Int64Value { // com.google.protob
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/ListValue { // com.google.protobuf.kotlinx/ListValue|null[0]
+abstract interface com.google.protobuf.kotlinx/ListValue : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/ListValue> { // com.google.protobuf.kotlinx/ListValue|null[0]
     abstract val values // com.google.protobuf.kotlinx/ListValue.values|{}values[0]
         abstract fun <get-values>(): kotlin.collections/List<com.google.protobuf.kotlinx/Value> // com.google.protobuf.kotlinx/ListValue.values.<get-values>|<get-values>(){}[0]
 
@@ -2758,7 +2758,7 @@ abstract interface com.google.protobuf.kotlinx/ListValue { // com.google.protobu
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/MessageOptions { // com.google.protobuf.kotlinx/MessageOptions|null[0]
+abstract interface com.google.protobuf.kotlinx/MessageOptions : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/MessageOptions> { // com.google.protobuf.kotlinx/MessageOptions|null[0]
     abstract val deprecated // com.google.protobuf.kotlinx/MessageOptions.deprecated|{}deprecated[0]
         abstract fun <get-deprecated>(): kotlin/Boolean // com.google.protobuf.kotlinx/MessageOptions.deprecated.<get-deprecated>|<get-deprecated>(){}[0]
     abstract val deprecatedLegacyJsonFieldConflicts // com.google.protobuf.kotlinx/MessageOptions.deprecatedLegacyJsonFieldConflicts|{}deprecatedLegacyJsonFieldConflicts[0]
@@ -2825,7 +2825,7 @@ abstract interface com.google.protobuf.kotlinx/MessageOptionsPresence { // com.g
         abstract fun <get-hasNoStandardDescriptorAccessor>(): kotlin/Boolean // com.google.protobuf.kotlinx/MessageOptionsPresence.hasNoStandardDescriptorAccessor.<get-hasNoStandardDescriptorAccessor>|<get-hasNoStandardDescriptorAccessor>(){}[0]
 }
 
-abstract interface com.google.protobuf.kotlinx/Method { // com.google.protobuf.kotlinx/Method|null[0]
+abstract interface com.google.protobuf.kotlinx/Method : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/Method> { // com.google.protobuf.kotlinx/Method|null[0]
     abstract val edition // com.google.protobuf.kotlinx/Method.edition|{}edition[0]
         abstract fun <get-edition>(): kotlin/String // com.google.protobuf.kotlinx/Method.edition.<get-edition>|<get-edition>(){}[0]
     abstract val name // com.google.protobuf.kotlinx/Method.name|{}name[0]
@@ -2875,7 +2875,7 @@ abstract interface com.google.protobuf.kotlinx/Method { // com.google.protobuf.k
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/MethodDescriptorProto { // com.google.protobuf.kotlinx/MethodDescriptorProto|null[0]
+abstract interface com.google.protobuf.kotlinx/MethodDescriptorProto : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/MethodDescriptorProto> { // com.google.protobuf.kotlinx/MethodDescriptorProto|null[0]
     abstract val clientStreaming // com.google.protobuf.kotlinx/MethodDescriptorProto.clientStreaming|{}clientStreaming[0]
         abstract fun <get-clientStreaming>(): kotlin/Boolean // com.google.protobuf.kotlinx/MethodDescriptorProto.clientStreaming.<get-clientStreaming>|<get-clientStreaming>(){}[0]
     abstract val inputType // com.google.protobuf.kotlinx/MethodDescriptorProto.inputType|{}inputType[0]
@@ -2937,7 +2937,7 @@ abstract interface com.google.protobuf.kotlinx/MethodDescriptorProtoPresence { /
         abstract fun <get-hasServerStreaming>(): kotlin/Boolean // com.google.protobuf.kotlinx/MethodDescriptorProtoPresence.hasServerStreaming.<get-hasServerStreaming>|<get-hasServerStreaming>(){}[0]
 }
 
-abstract interface com.google.protobuf.kotlinx/MethodOptions { // com.google.protobuf.kotlinx/MethodOptions|null[0]
+abstract interface com.google.protobuf.kotlinx/MethodOptions : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/MethodOptions> { // com.google.protobuf.kotlinx/MethodOptions|null[0]
     abstract val deprecated // com.google.protobuf.kotlinx/MethodOptions.deprecated|{}deprecated[0]
         abstract fun <get-deprecated>(): kotlin/Boolean // com.google.protobuf.kotlinx/MethodOptions.deprecated.<get-deprecated>|<get-deprecated>(){}[0]
     abstract val features // com.google.protobuf.kotlinx/MethodOptions.features|{}features[0]
@@ -3021,7 +3021,7 @@ abstract interface com.google.protobuf.kotlinx/MethodOptionsPresence { // com.go
         abstract fun <get-hasIdempotencyLevel>(): kotlin/Boolean // com.google.protobuf.kotlinx/MethodOptionsPresence.hasIdempotencyLevel.<get-hasIdempotencyLevel>|<get-hasIdempotencyLevel>(){}[0]
 }
 
-abstract interface com.google.protobuf.kotlinx/Mixin { // com.google.protobuf.kotlinx/Mixin|null[0]
+abstract interface com.google.protobuf.kotlinx/Mixin : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/Mixin> { // com.google.protobuf.kotlinx/Mixin|null[0]
     abstract val name // com.google.protobuf.kotlinx/Mixin.name|{}name[0]
         abstract fun <get-name>(): kotlin/String // com.google.protobuf.kotlinx/Mixin.name.<get-name>|<get-name>(){}[0]
     abstract val root // com.google.protobuf.kotlinx/Mixin.root|{}root[0]
@@ -3041,7 +3041,7 @@ abstract interface com.google.protobuf.kotlinx/Mixin { // com.google.protobuf.ko
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/OneofDescriptorProto { // com.google.protobuf.kotlinx/OneofDescriptorProto|null[0]
+abstract interface com.google.protobuf.kotlinx/OneofDescriptorProto : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/OneofDescriptorProto> { // com.google.protobuf.kotlinx/OneofDescriptorProto|null[0]
     abstract val name // com.google.protobuf.kotlinx/OneofDescriptorProto.name|{}name[0]
         abstract fun <get-name>(): kotlin/String // com.google.protobuf.kotlinx/OneofDescriptorProto.name.<get-name>|<get-name>(){}[0]
     abstract val options // com.google.protobuf.kotlinx/OneofDescriptorProto.options|{}options[0]
@@ -3071,7 +3071,7 @@ abstract interface com.google.protobuf.kotlinx/OneofDescriptorProtoPresence { //
         abstract fun <get-hasOptions>(): kotlin/Boolean // com.google.protobuf.kotlinx/OneofDescriptorProtoPresence.hasOptions.<get-hasOptions>|<get-hasOptions>(){}[0]
 }
 
-abstract interface com.google.protobuf.kotlinx/OneofOptions { // com.google.protobuf.kotlinx/OneofOptions|null[0]
+abstract interface com.google.protobuf.kotlinx/OneofOptions : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/OneofOptions> { // com.google.protobuf.kotlinx/OneofOptions|null[0]
     abstract val features // com.google.protobuf.kotlinx/OneofOptions.features|{}features[0]
         abstract fun <get-features>(): com.google.protobuf.kotlinx/FeatureSet // com.google.protobuf.kotlinx/OneofOptions.features.<get-features>|<get-features>(){}[0]
     abstract val uninterpretedOption // com.google.protobuf.kotlinx/OneofOptions.uninterpretedOption|{}uninterpretedOption[0]
@@ -3098,7 +3098,7 @@ abstract interface com.google.protobuf.kotlinx/OneofOptionsPresence { // com.goo
         abstract fun <get-hasFeatures>(): kotlin/Boolean // com.google.protobuf.kotlinx/OneofOptionsPresence.hasFeatures.<get-hasFeatures>|<get-hasFeatures>(){}[0]
 }
 
-abstract interface com.google.protobuf.kotlinx/Option { // com.google.protobuf.kotlinx/Option|null[0]
+abstract interface com.google.protobuf.kotlinx/Option : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/Option> { // com.google.protobuf.kotlinx/Option|null[0]
     abstract val name // com.google.protobuf.kotlinx/Option.name|{}name[0]
         abstract fun <get-name>(): kotlin/String // com.google.protobuf.kotlinx/Option.name.<get-name>|<get-name>(){}[0]
     abstract val value // com.google.protobuf.kotlinx/Option.value|{}value[0]
@@ -3125,7 +3125,7 @@ abstract interface com.google.protobuf.kotlinx/OptionPresence { // com.google.pr
         abstract fun <get-hasValue>(): kotlin/Boolean // com.google.protobuf.kotlinx/OptionPresence.hasValue.<get-hasValue>|<get-hasValue>(){}[0]
 }
 
-abstract interface com.google.protobuf.kotlinx/ServiceDescriptorProto { // com.google.protobuf.kotlinx/ServiceDescriptorProto|null[0]
+abstract interface com.google.protobuf.kotlinx/ServiceDescriptorProto : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/ServiceDescriptorProto> { // com.google.protobuf.kotlinx/ServiceDescriptorProto|null[0]
     abstract val method // com.google.protobuf.kotlinx/ServiceDescriptorProto.method|{}method[0]
         abstract fun <get-method>(): kotlin.collections/List<com.google.protobuf.kotlinx/MethodDescriptorProto> // com.google.protobuf.kotlinx/ServiceDescriptorProto.method.<get-method>|<get-method>(){}[0]
     abstract val name // com.google.protobuf.kotlinx/ServiceDescriptorProto.name|{}name[0]
@@ -3160,7 +3160,7 @@ abstract interface com.google.protobuf.kotlinx/ServiceDescriptorProtoPresence { 
         abstract fun <get-hasOptions>(): kotlin/Boolean // com.google.protobuf.kotlinx/ServiceDescriptorProtoPresence.hasOptions.<get-hasOptions>|<get-hasOptions>(){}[0]
 }
 
-abstract interface com.google.protobuf.kotlinx/ServiceOptions { // com.google.protobuf.kotlinx/ServiceOptions|null[0]
+abstract interface com.google.protobuf.kotlinx/ServiceOptions : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/ServiceOptions> { // com.google.protobuf.kotlinx/ServiceOptions|null[0]
     abstract val deprecated // com.google.protobuf.kotlinx/ServiceOptions.deprecated|{}deprecated[0]
         abstract fun <get-deprecated>(): kotlin/Boolean // com.google.protobuf.kotlinx/ServiceOptions.deprecated.<get-deprecated>|<get-deprecated>(){}[0]
     abstract val features // com.google.protobuf.kotlinx/ServiceOptions.features|{}features[0]
@@ -3195,7 +3195,7 @@ abstract interface com.google.protobuf.kotlinx/ServiceOptionsPresence { // com.g
         abstract fun <get-hasFeatures>(): kotlin/Boolean // com.google.protobuf.kotlinx/ServiceOptionsPresence.hasFeatures.<get-hasFeatures>|<get-hasFeatures>(){}[0]
 }
 
-abstract interface com.google.protobuf.kotlinx/SourceCodeInfo { // com.google.protobuf.kotlinx/SourceCodeInfo|null[0]
+abstract interface com.google.protobuf.kotlinx/SourceCodeInfo : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/SourceCodeInfo> { // com.google.protobuf.kotlinx/SourceCodeInfo|null[0]
     abstract val location // com.google.protobuf.kotlinx/SourceCodeInfo.location|{}location[0]
         abstract fun <get-location>(): kotlin.collections/List<com.google.protobuf.kotlinx/SourceCodeInfo.Location> // com.google.protobuf.kotlinx/SourceCodeInfo.location.<get-location>|<get-location>(){}[0]
 
@@ -3205,7 +3205,7 @@ abstract interface com.google.protobuf.kotlinx/SourceCodeInfo { // com.google.pr
             abstract fun <set-location>(kotlin.collections/List<com.google.protobuf.kotlinx/SourceCodeInfo.Location>) // com.google.protobuf.kotlinx/SourceCodeInfo.Builder.location.<set-location>|<set-location>(kotlin.collections.List<com.google.protobuf.kotlinx.SourceCodeInfo.Location>){}[0]
     }
 
-    abstract interface Location { // com.google.protobuf.kotlinx/SourceCodeInfo.Location|null[0]
+    abstract interface Location : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/SourceCodeInfo.Location> { // com.google.protobuf.kotlinx/SourceCodeInfo.Location|null[0]
         abstract val leadingComments // com.google.protobuf.kotlinx/SourceCodeInfo.Location.leadingComments|{}leadingComments[0]
             abstract fun <get-leadingComments>(): kotlin/String // com.google.protobuf.kotlinx/SourceCodeInfo.Location.leadingComments.<get-leadingComments>|<get-leadingComments>(){}[0]
         abstract val leadingDetachedComments // com.google.protobuf.kotlinx/SourceCodeInfo.Location.leadingDetachedComments|{}leadingDetachedComments[0]
@@ -3257,7 +3257,7 @@ abstract interface com.google.protobuf.kotlinx/SourceCodeInfoPresence { // com.g
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/SourceContext { // com.google.protobuf.kotlinx/SourceContext|null[0]
+abstract interface com.google.protobuf.kotlinx/SourceContext : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/SourceContext> { // com.google.protobuf.kotlinx/SourceContext|null[0]
     abstract val fileName // com.google.protobuf.kotlinx/SourceContext.fileName|{}fileName[0]
         abstract fun <get-fileName>(): kotlin/String // com.google.protobuf.kotlinx/SourceContext.fileName.<get-fileName>|<get-fileName>(){}[0]
 
@@ -3272,7 +3272,7 @@ abstract interface com.google.protobuf.kotlinx/SourceContext { // com.google.pro
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/StringValue { // com.google.protobuf.kotlinx/StringValue|null[0]
+abstract interface com.google.protobuf.kotlinx/StringValue : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/StringValue> { // com.google.protobuf.kotlinx/StringValue|null[0]
     abstract val value // com.google.protobuf.kotlinx/StringValue.value|{}value[0]
         abstract fun <get-value>(): kotlin/String // com.google.protobuf.kotlinx/StringValue.value.<get-value>|<get-value>(){}[0]
 
@@ -3287,7 +3287,7 @@ abstract interface com.google.protobuf.kotlinx/StringValue { // com.google.proto
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/Struct { // com.google.protobuf.kotlinx/Struct|null[0]
+abstract interface com.google.protobuf.kotlinx/Struct : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/Struct> { // com.google.protobuf.kotlinx/Struct|null[0]
     abstract val fields // com.google.protobuf.kotlinx/Struct.fields|{}fields[0]
         abstract fun <get-fields>(): kotlin.collections/Map<kotlin/String, com.google.protobuf.kotlinx/Value> // com.google.protobuf.kotlinx/Struct.fields.<get-fields>|<get-fields>(){}[0]
 
@@ -3302,7 +3302,7 @@ abstract interface com.google.protobuf.kotlinx/Struct { // com.google.protobuf.k
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/Timestamp { // com.google.protobuf.kotlinx/Timestamp|null[0]
+abstract interface com.google.protobuf.kotlinx/Timestamp : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/Timestamp> { // com.google.protobuf.kotlinx/Timestamp|null[0]
     abstract val nanos // com.google.protobuf.kotlinx/Timestamp.nanos|{}nanos[0]
         abstract fun <get-nanos>(): kotlin/Int // com.google.protobuf.kotlinx/Timestamp.nanos.<get-nanos>|<get-nanos>(){}[0]
     abstract val seconds // com.google.protobuf.kotlinx/Timestamp.seconds|{}seconds[0]
@@ -3322,7 +3322,7 @@ abstract interface com.google.protobuf.kotlinx/Timestamp { // com.google.protobu
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/Type { // com.google.protobuf.kotlinx/Type|null[0]
+abstract interface com.google.protobuf.kotlinx/Type : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/Type> { // com.google.protobuf.kotlinx/Type|null[0]
     abstract val edition // com.google.protobuf.kotlinx/Type.edition|{}edition[0]
         abstract fun <get-edition>(): kotlin/String // com.google.protobuf.kotlinx/Type.edition.<get-edition>|<get-edition>(){}[0]
     abstract val fields // com.google.protobuf.kotlinx/Type.fields|{}fields[0]
@@ -3374,7 +3374,7 @@ abstract interface com.google.protobuf.kotlinx/TypePresence { // com.google.prot
         abstract fun <get-hasSourceContext>(): kotlin/Boolean // com.google.protobuf.kotlinx/TypePresence.hasSourceContext.<get-hasSourceContext>|<get-hasSourceContext>(){}[0]
 }
 
-abstract interface com.google.protobuf.kotlinx/UInt32Value { // com.google.protobuf.kotlinx/UInt32Value|null[0]
+abstract interface com.google.protobuf.kotlinx/UInt32Value : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/UInt32Value> { // com.google.protobuf.kotlinx/UInt32Value|null[0]
     abstract val value // com.google.protobuf.kotlinx/UInt32Value.value|{}value[0]
         abstract fun <get-value>(): kotlin/UInt // com.google.protobuf.kotlinx/UInt32Value.value.<get-value>|<get-value>(){}[0]
 
@@ -3389,7 +3389,7 @@ abstract interface com.google.protobuf.kotlinx/UInt32Value { // com.google.proto
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/UInt64Value { // com.google.protobuf.kotlinx/UInt64Value|null[0]
+abstract interface com.google.protobuf.kotlinx/UInt64Value : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/UInt64Value> { // com.google.protobuf.kotlinx/UInt64Value|null[0]
     abstract val value // com.google.protobuf.kotlinx/UInt64Value.value|{}value[0]
         abstract fun <get-value>(): kotlin/ULong // com.google.protobuf.kotlinx/UInt64Value.value.<get-value>|<get-value>(){}[0]
 
@@ -3404,7 +3404,7 @@ abstract interface com.google.protobuf.kotlinx/UInt64Value { // com.google.proto
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/UninterpretedOption { // com.google.protobuf.kotlinx/UninterpretedOption|null[0]
+abstract interface com.google.protobuf.kotlinx/UninterpretedOption : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/UninterpretedOption> { // com.google.protobuf.kotlinx/UninterpretedOption|null[0]
     abstract val aggregateValue // com.google.protobuf.kotlinx/UninterpretedOption.aggregateValue|{}aggregateValue[0]
         abstract fun <get-aggregateValue>(): kotlin/String // com.google.protobuf.kotlinx/UninterpretedOption.aggregateValue.<get-aggregateValue>|<get-aggregateValue>(){}[0]
     abstract val doubleValue // com.google.protobuf.kotlinx/UninterpretedOption.doubleValue|{}doubleValue[0]
@@ -3451,7 +3451,7 @@ abstract interface com.google.protobuf.kotlinx/UninterpretedOption { // com.goog
         abstract fun clearStringValue() // com.google.protobuf.kotlinx/UninterpretedOption.Builder.clearStringValue|clearStringValue(){}[0]
     }
 
-    abstract interface NamePart { // com.google.protobuf.kotlinx/UninterpretedOption.NamePart|null[0]
+    abstract interface NamePart : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/UninterpretedOption.NamePart> { // com.google.protobuf.kotlinx/UninterpretedOption.NamePart|null[0]
         abstract val isExtension // com.google.protobuf.kotlinx/UninterpretedOption.NamePart.isExtension|{}isExtension[0]
             abstract fun <get-isExtension>(): kotlin/Boolean // com.google.protobuf.kotlinx/UninterpretedOption.NamePart.isExtension.<get-isExtension>|<get-isExtension>(){}[0]
         abstract val namePart // com.google.protobuf.kotlinx/UninterpretedOption.NamePart.namePart|{}namePart[0]
@@ -3501,7 +3501,7 @@ abstract interface com.google.protobuf.kotlinx/UninterpretedOptionPresence { // 
     }
 }
 
-abstract interface com.google.protobuf.kotlinx/Value { // com.google.protobuf.kotlinx/Value|null[0]
+abstract interface com.google.protobuf.kotlinx/Value : kotlinx.protobuf/GeneratedProto<com.google.protobuf.kotlinx/Value> { // com.google.protobuf.kotlinx/Value|null[0]
     abstract val boolValue // com.google.protobuf.kotlinx/Value.boolValue|{}boolValue[0]
         abstract fun <get-boolValue>(): kotlin/Boolean // com.google.protobuf.kotlinx/Value.boolValue.<get-boolValue>|<get-boolValue>(){}[0]
     abstract val listValue // com.google.protobuf.kotlinx/Value.listValue|{}listValue[0]
@@ -4212,14 +4212,14 @@ final fun (com.google.protobuf.kotlinx/UninterpretedOption.NamePart).com.google.
 final fun (com.google.protobuf.kotlinx/Value).com.google.protobuf.kotlinx/copy(kotlin/Function1<com.google.protobuf.kotlinx/Value.Builder, kotlin/Unit> = ...): com.google.protobuf.kotlinx/Value // com.google.protobuf.kotlinx/copy|copy@com.google.protobuf.kotlinx.Value(kotlin.Function1<com.google.protobuf.kotlinx.Value.Builder,kotlin.Unit>){}[0]
 final fun (kotlin.time/Duration).com.google.protobuf.kotlinx/toProtobufDuration(): com.google.protobuf.kotlinx/Duration // com.google.protobuf.kotlinx/toProtobufDuration|toProtobufDuration@kotlin.time.Duration(){}[0]
 final fun (kotlin.time/Instant).com.google.protobuf.kotlinx/toTimestamp(): com.google.protobuf.kotlinx/Timestamp // com.google.protobuf.kotlinx/toTimestamp|toTimestamp@kotlin.time.Instant(){}[0]
-final fun <#A: kotlin/Any> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/contains(kotlin.reflect/KClass<#A>): kotlin/Boolean // com.google.protobuf.kotlinx/contains|contains@com.google.protobuf.kotlinx.Any(kotlin.reflect.KClass<0:0>){0§<kotlin.Any>}[0]
-final fun <#A: kotlin/Any> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/contains(kotlin.reflect/KType): kotlin/Boolean // com.google.protobuf.kotlinx/contains|contains@com.google.protobuf.kotlinx.Any(kotlin.reflect.KType){0§<kotlin.Any>}[0]
-final fun <#A: kotlin/Any> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/unpack(kotlin.reflect/KClass<#A>): #A // com.google.protobuf.kotlinx/unpack|unpack@com.google.protobuf.kotlinx.Any(kotlin.reflect.KClass<0:0>){0§<kotlin.Any>}[0]
-final fun <#A: kotlin/Any> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/unpack(kotlin.reflect/KType): #A // com.google.protobuf.kotlinx/unpack|unpack@com.google.protobuf.kotlinx.Any(kotlin.reflect.KType){0§<kotlin.Any>}[0]
-final fun <#A: kotlin/Any> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/unpackOrNull(kotlin.reflect/KClass<#A>): #A? // com.google.protobuf.kotlinx/unpackOrNull|unpackOrNull@com.google.protobuf.kotlinx.Any(kotlin.reflect.KClass<0:0>){0§<kotlin.Any>}[0]
-final fun <#A: kotlin/Any> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/unpackOrNull(kotlin.reflect/KType): #A? // com.google.protobuf.kotlinx/unpackOrNull|unpackOrNull@com.google.protobuf.kotlinx.Any(kotlin.reflect.KType){0§<kotlin.Any>}[0]
+final fun <#A: kotlinx.protobuf/GeneratedProto<#A>> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/contains(kotlin.reflect/KClass<#A>): kotlin/Boolean // com.google.protobuf.kotlinx/contains|contains@com.google.protobuf.kotlinx.Any(kotlin.reflect.KClass<0:0>){0§<kotlinx.protobuf.GeneratedProto<0:0>>}[0]
+final fun <#A: kotlinx.protobuf/GeneratedProto<#A>> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/contains(kotlin.reflect/KType): kotlin/Boolean // com.google.protobuf.kotlinx/contains|contains@com.google.protobuf.kotlinx.Any(kotlin.reflect.KType){0§<kotlinx.protobuf.GeneratedProto<0:0>>}[0]
+final fun <#A: kotlinx.protobuf/GeneratedProto<#A>> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/unpack(kotlin.reflect/KClass<#A>): #A // com.google.protobuf.kotlinx/unpack|unpack@com.google.protobuf.kotlinx.Any(kotlin.reflect.KClass<0:0>){0§<kotlinx.protobuf.GeneratedProto<0:0>>}[0]
+final fun <#A: kotlinx.protobuf/GeneratedProto<#A>> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/unpack(kotlin.reflect/KType): #A // com.google.protobuf.kotlinx/unpack|unpack@com.google.protobuf.kotlinx.Any(kotlin.reflect.KType){0§<kotlinx.protobuf.GeneratedProto<0:0>>}[0]
+final fun <#A: kotlinx.protobuf/GeneratedProto<#A>> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/unpackOrNull(kotlin.reflect/KClass<#A>): #A? // com.google.protobuf.kotlinx/unpackOrNull|unpackOrNull@com.google.protobuf.kotlinx.Any(kotlin.reflect.KClass<0:0>){0§<kotlinx.protobuf.GeneratedProto<0:0>>}[0]
+final fun <#A: kotlinx.protobuf/GeneratedProto<#A>> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/unpackOrNull(kotlin.reflect/KType): #A? // com.google.protobuf.kotlinx/unpackOrNull|unpackOrNull@com.google.protobuf.kotlinx.Any(kotlin.reflect.KType){0§<kotlinx.protobuf.GeneratedProto<0:0>>}[0]
 final inline fun <#A: kotlin/Any?> (com.google.protobuf.kotlinx/Value).com.google.protobuf.kotlinx/whenKind(kotlin/Function1<com.google.protobuf.kotlinx/NullValue, #A>, kotlin/Function1<kotlin/Double, #A>, kotlin/Function1<kotlin/String, #A>, kotlin/Function1<kotlin/Boolean, #A>, kotlin/Function1<com.google.protobuf.kotlinx/Struct, #A>, kotlin/Function1<com.google.protobuf.kotlinx/ListValue, #A>, kotlin/Function0<#A>): #A // com.google.protobuf.kotlinx/whenKind|whenKind@com.google.protobuf.kotlinx.Value(kotlin.Function1<com.google.protobuf.kotlinx.NullValue,0:0>;kotlin.Function1<kotlin.Double,0:0>;kotlin.Function1<kotlin.String,0:0>;kotlin.Function1<kotlin.Boolean,0:0>;kotlin.Function1<com.google.protobuf.kotlinx.Struct,0:0>;kotlin.Function1<com.google.protobuf.kotlinx.ListValue,0:0>;kotlin.Function0<0:0>){0§<kotlin.Any?>}[0]
-final inline fun <#A: reified kotlin/Any> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/contains(): kotlin/Boolean // com.google.protobuf.kotlinx/contains|contains@com.google.protobuf.kotlinx.Any(){0§<kotlin.Any>}[0]
-final inline fun <#A: reified kotlin/Any> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/unpack(): #A // com.google.protobuf.kotlinx/unpack|unpack@com.google.protobuf.kotlinx.Any(){0§<kotlin.Any>}[0]
-final inline fun <#A: reified kotlin/Any> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/unpackOrNull(): #A? // com.google.protobuf.kotlinx/unpackOrNull|unpackOrNull@com.google.protobuf.kotlinx.Any(){0§<kotlin.Any>}[0]
-final inline fun <#A: reified kotlin/Any> (com.google.protobuf.kotlinx/Any.Companion).com.google.protobuf.kotlinx/pack(#A, kotlin/String = ...): com.google.protobuf.kotlinx/Any // com.google.protobuf.kotlinx/pack|pack@com.google.protobuf.kotlinx.Any.Companion(0:0;kotlin.String){0§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlinx.protobuf/GeneratedProto<#A>> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/contains(): kotlin/Boolean // com.google.protobuf.kotlinx/contains|contains@com.google.protobuf.kotlinx.Any(){0§<kotlinx.protobuf.GeneratedProto<0:0>>}[0]
+final inline fun <#A: reified kotlinx.protobuf/GeneratedProto<#A>> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/unpack(): #A // com.google.protobuf.kotlinx/unpack|unpack@com.google.protobuf.kotlinx.Any(){0§<kotlinx.protobuf.GeneratedProto<0:0>>}[0]
+final inline fun <#A: reified kotlinx.protobuf/GeneratedProto<#A>> (com.google.protobuf.kotlinx/Any).com.google.protobuf.kotlinx/unpackOrNull(): #A? // com.google.protobuf.kotlinx/unpackOrNull|unpackOrNull@com.google.protobuf.kotlinx.Any(){0§<kotlinx.protobuf.GeneratedProto<0:0>>}[0]
+final inline fun <#A: reified kotlinx.protobuf/GeneratedProto<#A>> (com.google.protobuf.kotlinx/Any.Companion).com.google.protobuf.kotlinx/pack(#A, kotlin/String = ...): com.google.protobuf.kotlinx/Any // com.google.protobuf.kotlinx/pack|pack@com.google.protobuf.kotlinx.Any.Companion(0:0;kotlin.String){0§<kotlinx.protobuf.GeneratedProto<0:0>>}[0]

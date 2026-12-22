@@ -36,8 +36,6 @@ import kotlinx.rpc.grpc.server.testing.ServerCallObserver
 import kotlinx.rpc.grpc.server.testing.TestServiceMethods
 import kotlinx.rpc.grpc.server.testing.withServerClient
 import kotlinx.rpc.grpc.statusCode
-import kotlinx.rpc.registerService
-import kotlinx.rpc.withService
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.test.Test
@@ -295,7 +293,7 @@ class ServerServeLifecycleTest {
             withServerClient(port.await()) { client ->
                 coroutineScope {
                     val response = async {
-                        runCatching { client.withService<TestService>().unaryCall(SimpleRequest {}) }
+                        runCatching { client.service<TestService>().unaryCall(SimpleRequest {}) }
                     }
                     try {
                         enteredHandler.await()

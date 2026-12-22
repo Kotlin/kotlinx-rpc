@@ -1,3 +1,6 @@
+public abstract interface class kotlinx/protobuf/GeneratedProto : kotlinx/rpc/grpc/marshaller/HasGrpcMarshaller {
+}
+
 public final class kotlinx/protobuf/ProtoConfig : kotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig {
 	public static final field Companion Lkotlinx/protobuf/ProtoConfig$Companion;
 	public static final field DEFAULT_RECURSION_LIMIT I

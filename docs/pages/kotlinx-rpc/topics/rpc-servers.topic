@@ -24,7 +24,7 @@
     </p>
 
     <code-block lang="kotlin">
-        val server: RpcServer
+        val server: KrpcServer
 
         server.registerService&lt;MyService&gt; { MyServiceImpl() }
     </code-block>
@@ -38,9 +38,5 @@
             // Wrong! Should be `MyService` as type argument
             server.registerService&lt;MyServiceImpl&gt; { MyServiceImpl() }
         </code-block>
-
-        <p>
-            See <a href="annotation-type-safety.topic"/> for more details.
-        </p>
     </note>
 </topic>

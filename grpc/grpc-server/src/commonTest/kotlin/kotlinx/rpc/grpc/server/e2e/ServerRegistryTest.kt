@@ -21,7 +21,6 @@ import kotlinx.rpc.grpc.server.testing.assertGrpcStatus
 import kotlinx.rpc.grpc.server.testing.grpcServerTest
 import kotlinx.rpc.grpc.server.testing.rawMethod
 import kotlinx.rpc.grpc.statusCode
-import kotlinx.rpc.registerService
 import kotlin.reflect.typeOf
 import kotlin.test.Test
 import kotlin.test.assertContentEquals

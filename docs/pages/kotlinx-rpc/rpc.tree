@@ -18,7 +18,6 @@
         <toc-element topic="service-descriptors.topic"/>
         <toc-element topic="rpc-clients.topic"/>
         <toc-element topic="rpc-servers.topic"/>
-        <toc-element topic="annotation-type-safety.topic"/>
     </toc-element>
     <toc-element toc-title="Protocols">
         <toc-element toc-title="kRPC">

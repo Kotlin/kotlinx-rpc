@@ -26,8 +26,6 @@ import kotlinx.rpc.grpc.server.testing.ScriptedTestServiceBuilder
 import kotlinx.rpc.grpc.server.testing.assertGrpcStatus
 import kotlinx.rpc.grpc.server.testing.withServerClient
 import kotlinx.rpc.grpc.server.testing.zeros
-import kotlinx.rpc.registerService
-import kotlinx.rpc.withService
 import kotlin.coroutines.ContinuationInterceptor
 import kotlin.coroutines.CoroutineContext
 import kotlin.test.Test
@@ -63,9 +61,9 @@ class ServerDefinitionTest {
             }
         }.serve { server ->
             withServerClient(server.port) { client ->
-                assertEquals(Empty {}, client.withService<UnimplementedService>().unimplementedCall(Empty {}))
+                assertEquals(Empty {}, client.service<UnimplementedService>().unimplementedCall(Empty {}))
                 assertGrpcStatus(GrpcStatusCode.UNIMPLEMENTED) {
-                    client.withService<TestService>().unaryCall(SimpleRequest {})
+                    client.service<TestService>().unaryCall(SimpleRequest {})
                 }
             }
         }
@@ -78,7 +76,7 @@ class ServerDefinitionTest {
         }.serve { server ->
             withServerClient(server.port) { client ->
                 assertGrpcStatus(GrpcStatusCode.UNIMPLEMENTED) {
-                    client.withService<TestService>().unaryCall(SimpleRequest {})
+                    client.service<TestService>().unaryCall(SimpleRequest {})
                 }
             }
         }
@@ -138,7 +136,7 @@ class ServerDefinitionTest {
                 assertEquals(name, blockContext[CoroutineName])
 
                 withServerClient(server.port) { client ->
-                    client.withService<TestService>().unaryCall(SimpleRequest {})
+                    client.service<TestService>().unaryCall(SimpleRequest {})
                 }
                 val rpcContext = handlerContext.await()
                 assertSame(dispatcher, rpcContext[ContinuationInterceptor])
@@ -190,7 +188,7 @@ class ServerDefinitionTest {
 
     private suspend fun assertUnaryResponse(port: Int, size: Int) {
         withServerClient(port) { client ->
-            val response = client.withService<TestService>().unaryCall(SimpleRequest {})
+            val response = client.service<TestService>().unaryCall(SimpleRequest {})
             assertEquals(zeros(size), response.payload)
         }
     }

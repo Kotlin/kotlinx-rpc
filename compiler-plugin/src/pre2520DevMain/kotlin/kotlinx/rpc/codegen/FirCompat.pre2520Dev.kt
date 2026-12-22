@@ -20,11 +20,33 @@ import org.jetbrains.kotlin.diagnostics.error1
 import org.jetbrains.kotlin.diagnostics.error2
 import org.jetbrains.kotlin.diagnostics.error3
 import org.jetbrains.kotlin.diagnostics.reportOn
+import org.jetbrains.kotlin.KtSourceElement
 import org.jetbrains.kotlin.fir.FirSession
+import org.jetbrains.kotlin.fir.declarations.FirClass
+import org.jetbrains.kotlin.fir.declarations.FirTypeAlias
+import org.jetbrains.kotlin.fir.extensions.FirSupertypeGenerationExtension
+import org.jetbrains.kotlin.fir.extensions.typeFromQualifierParts
+import org.jetbrains.kotlin.fir.resolve.ScopeSession
+import org.jetbrains.kotlin.fir.resolve.SupertypeSupplier
+import org.jetbrains.kotlin.fir.resolve.TypeResolutionConfiguration
 import org.jetbrains.kotlin.fir.resolve.fullyExpandedType
+import org.jetbrains.kotlin.fir.resolve.providers.firProvider
+import org.jetbrains.kotlin.fir.resolve.transformers.FirSpecificTypeResolverTransformer
+import org.jetbrains.kotlin.fir.scopes.createImportingScopes
+import org.jetbrains.kotlin.fir.symbols.SymbolInternals
+import org.jetbrains.kotlin.fir.symbols.impl.FirClassSymbol
+import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
 import org.jetbrains.kotlin.fir.types.ConeClassLikeType
+import org.jetbrains.kotlin.fir.types.ConeKotlinType
+import org.jetbrains.kotlin.fir.types.FirResolvedTypeRef
+import org.jetbrains.kotlin.fir.types.FirUserTypeRef
+import org.jetbrains.kotlin.fir.types.coneTypeSafe
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.psi.KtElement
+import org.jetbrains.kotlin.name.Name
+import kotlin.collections.orEmpty
+
+internal actual val isRpcMetaOnNestedClassSupported: Boolean = false
 
 internal actual fun ConeClassLikeType.fullyExpandedClassIdCompat(session: FirSession): ClassId? {
     return fullyExpandedType(session).lookupTag.classId
@@ -48,4 +70,43 @@ internal actual fun <A, B, C> KtDiagnosticsContainer.error3Compat(): DiagnosticF
 context(context: DiagnosticContext)
 internal actual fun DiagnosticReporter.reportOnValueArgumentsCompat(source: AbstractKtSourceElement?, factory: KtDiagnosticFactory0) {
     reportOn(source, factory, positioningStrategy = SourceElementPositioningStrategies.VALUE_ARGUMENTS_LIST)
+}
+
+internal actual fun FirRegularClassSymbol.typeFromQualifierPartsCompat(
+    qualifierNames: List<Name>,
+    source: KtSourceElement,
+    session: FirSession,
+): ConeKotlinType? {
+    return typeFromQualifierParts(isMarkedNullable = false, typeResolver(session), source) {
+        qualifierNames.forEach { part(it) }
+    }
+}
+
+@OptIn(SymbolInternals::class)
+private fun FirClassSymbol<*>.typeResolver(session: FirSession): FirSupertypeGenerationExtension.TypeResolveService {
+    return object : FirSupertypeGenerationExtension.TypeResolveService() {
+        private val transformer = FirSpecificTypeResolverTransformer(
+            session,
+            supertypeSupplier = object : SupertypeSupplier() {
+                override fun forClass(firClass: FirClass, useSiteSession: FirSession): List<ConeClassLikeType> =
+                    firClass.superTypeRefs.mapNotNull { it.coneTypeSafe<ConeClassLikeType>() }
+
+                override fun expansionForTypeAlias(typeAlias: FirTypeAlias, useSiteSession: FirSession): ConeClassLikeType? =
+                    typeAlias.expandedTypeRef.coneTypeSafe()
+            },
+            expandTypeAliases = false,
+        )
+
+        private val configuration by lazy {
+            val useSiteFile = session.firProvider.getFirClassifierContainerFileIfAny(this@typeResolver)
+            val scopes = useSiteFile?.let { createImportingScopes(it, session, ScopeSession()).asReversed() }.orEmpty()
+            TypeResolutionConfiguration(scopes, emptyList(), useSiteFile)
+        }
+
+        override fun resolveUserType(type: FirUserTypeRef): FirResolvedTypeRef {
+            return transformer.withBareTypes(allowed = true) {
+                type.transform(transformer, configuration)
+            }
+        }
+    }
 }

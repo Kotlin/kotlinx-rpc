@@ -38,11 +38,10 @@ public final class kotlinx/rpc/grpc/client/GrpcCallOptions {
 	public final fun setWaitForReady (Z)V
 }
 
-public final class kotlinx/rpc/grpc/client/GrpcClient : kotlinx/rpc/RpcClient {
+public abstract class kotlinx/rpc/grpc/client/GrpcClient : kotlinx/rpc/RpcClient {
+	public synthetic fun <init> (Lkotlinx/rpc/grpc/client/internal/ManagedChannel;Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerResolver;Ljava/util/List;Lkotlinx/rpc/grpc/client/GrpcCallCredentials;Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun awaitTermination-VtjQ1oo (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun awaitTermination-VtjQ1oo$default (Lkotlinx/rpc/grpc/client/GrpcClient;JLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
-	public fun call (Lkotlinx/rpc/RpcCall;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public fun callServerStreaming (Lkotlinx/rpc/RpcCall;)Lkotlinx/coroutines/flow/Flow;
 	public final fun shutdown ()V
 	public final fun shutdownNow ()V
 }

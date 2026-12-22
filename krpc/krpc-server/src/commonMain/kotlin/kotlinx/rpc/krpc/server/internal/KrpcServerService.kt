@@ -6,11 +6,12 @@ package kotlinx.rpc.krpc.server.internal
 
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.Flow
-import kotlinx.rpc.annotations.Rpc
-import kotlinx.rpc.descriptor.RpcInvokator
-import kotlinx.rpc.descriptor.RpcServiceDescriptor
+import kotlinx.rpc.descriptor.RpcInvoker
 import kotlinx.rpc.internal.utils.map.RpcInternalConcurrentHashMap
 import kotlinx.rpc.krpc.KrpcConfig
+import kotlinx.rpc.krpc.KrpcProtocol
+import kotlinx.rpc.krpc.KrpcService
+import kotlinx.rpc.krpc.internal.KrpcServiceDescriptor
 import kotlinx.rpc.krpc.internal.*
 import kotlinx.rpc.krpc.internal.logging.RpcInternalCommonLogger
 import kotlinx.serialization.BinaryFormat
@@ -20,9 +21,9 @@ import kotlinx.serialization.StringFormat
 import kotlinx.serialization.modules.SerializersModule
 import kotlin.reflect.typeOf
 
-internal class KrpcServerService<@Rpc T : Any>(
-    private val service: T,
-    private val descriptor: RpcServiceDescriptor<T>,
+internal class KrpcServerService<Service : KrpcService<Service>>(
+    private val service: Service,
+    private val descriptor: KrpcServiceDescriptor<Service>,
     private val config: KrpcConfig.Server,
     private val connector: KrpcServerConnector,
     private val serverScope: CoroutineScope,
@@ -126,21 +127,22 @@ internal class KrpcServerService<@Rpc T : Any>(
         val callableName = callData.callableName
             .substringBefore('$') // compatibility with beta-4.2 clients
 
-        val callable = descriptor.getCallable(callableName)
+        val callable = descriptor.methods[callableName]
 
         if (callable == null || !isMethod) {
             val callType = if (isMethod) { "method" } else { "field" }
             error("Service ${descriptor.fqName} has no $callType '$callableName'")
         }
 
-        val paramsSerializer = CallableParametersSerializer(callable, serialFormat.serializersModule)
+        val serializers = descriptor.serializers[callable.name]
+        val paramsSerializer = CallableParametersSerializer(callable, serializers, serialFormat.serializersModule)
 
         val data = serverStreamContext.scoped(callId) {
             decodeMessageData(serialFormat, paramsSerializer, callData)
         }
 
         var failure: Throwable? = null
-        val isNonSuspendFunction = callable.invokator is RpcInvokator.FlowResponse
+        val isNonSuspendFunction = callable.invoker is RpcInvoker.FlowResponse
 
         val requestJob = serverScope.launch(start = CoroutineStart.LAZY) {
             var startedCollecting = false
@@ -157,9 +159,9 @@ internal class KrpcServerService<@Rpc T : Any>(
                     )
                 }
 
-                when (val invokator = callable.invokator) {
-                    is RpcInvokator.UnaryResponse -> {
-                        val value = invokator.call(service, data).let { interceptedValue ->
+                when (val invoker = callable.invoker) {
+                    is RpcInvoker.UnaryResponse<KrpcProtocol, Service> -> {
+                        val value = invoker.call(service, data).let { interceptedValue ->
                             // KRPC-173
                             if (callable.returnType.kType == unitKType) {
                                 Unit
@@ -168,17 +170,17 @@ internal class KrpcServerService<@Rpc T : Any>(
                             }
                         }
 
-                        val returnSerializer = serialFormat.serializersModule
-                            .buildContextual(callable.returnType)
+                        val returnSerializer = serializers?.returnType
+                            ?: serialFormat.serializersModule.buildContextual(callable.returnType.kType)
 
                         sendMessageValue(serialFormat, returnSerializer, value, callData)
                     }
 
-                    is RpcInvokator.FlowResponse -> {
-                        val value = invokator.call(service, data)
+                    is RpcInvoker.FlowResponse<KrpcProtocol, Service> -> {
+                        val value = invoker.call(service, data)
 
-                        val returnSerializer = serialFormat.serializersModule
-                            .buildContextual(callable.returnType)
+                        val returnSerializer = serializers?.returnType
+                            ?: serialFormat.serializersModule.buildContextual(callable.returnType.kType)
 
                         startedCollecting = true
                         sendFlowMessages(serialFormat, returnSerializer, value, callData)
@@ -197,7 +199,7 @@ internal class KrpcServerService<@Rpc T : Any>(
             } catch (cause: Throwable) {
                 failure = cause
             } finally {
-                val isNonSuspendFunction = callable.invokator is RpcInvokator.FlowResponse
+                val isNonSuspendFunction = callable.invoker is RpcInvoker.FlowResponse<KrpcProtocol, Service>
 
                 if (failure != null) {
                     // flow cancellations are handled by the sendFlowMessages function

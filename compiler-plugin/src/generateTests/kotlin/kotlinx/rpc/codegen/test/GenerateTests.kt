@@ -6,11 +6,21 @@ package kotlinx.rpc.codegen.test
 
 import kotlinx.rpc.codegen.test.runners.AbstractBoxTest
 import kotlinx.rpc.codegen.test.runners.AbstractDiagnosticTest
+import kotlinx.rpc.codegen.test.runners.AbstractGrpcSharedDiagnosticTest
+import kotlinx.rpc.codegen.test.runners.AbstractKrpcSharedDiagnosticTest
 import org.jetbrains.kotlin.compiler.plugin.devkit.generateDevKitTestsWithJUnit5
 
 fun main() = generateDevKitTestsWithJUnit5 {
     testClass<AbstractDiagnosticTest> {
         model("diagnostics")
+    }
+
+    testClass<AbstractKrpcSharedDiagnosticTest> {
+        model("diagnosticsShared")
+    }
+
+    testClass<AbstractGrpcSharedDiagnosticTest> {
+        model("diagnosticsShared")
     }
 
     testClass<AbstractBoxTest> {

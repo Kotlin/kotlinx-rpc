@@ -4,10 +4,11 @@
 
 package kotlinx.rpc.grpc.marshaller
 
-import kotlinx.rpc.annotations.CheckedTypeAnnotation
 import kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate
 import kotlinx.rpc.grpc.marshaller.internal.resolveMarshaller
+import kotlinx.rpc.internal.utils.DelicateRpcApi
 import kotlinx.rpc.internal.utils.ExperimentalRpcApi
+import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlin.reflect.KClass
 import kotlin.reflect.KType
 
@@ -17,7 +18,8 @@ import kotlin.reflect.KType
  * If a gRPC service uses a message type annotated with this annotation,
  * the generated gRPC stubs will use the specified marshaller to encode and decode instances of that type.
  *
- * The [GrpcMarshaller] for a type annotated with [WithGrpcMarshaller] can be retrieved using the [marshaller] function.
+ * The [GrpcMarshaller] for a type annotated with [WithGrpcMarshaller] can be retrieved
+ * using the [grpcMarshallerOf] function.
  *
  * Example:
  * ```
@@ -34,33 +36,24 @@ import kotlin.reflect.KType
  *   instances of the annotated type.
  *
  * @see GrpcMarshaller
- * @see marshaller
+ * @see grpcMarshallerOf
  */
 @ExperimentalRpcApi
 @Target(AnnotationTarget.CLASS)
 public expect annotation class WithGrpcMarshaller(val marshaller: KClass<out GrpcMarshaller<*>>)
 
 /**
- * An annotation that marks type parameter that must have a [WithGrpcMarshaller] annotation.
+ * The supertype of each message type that has a generated [GrpcMarshaller].
  *
- * Example
- * ```
- * fun grpcMarshallerOf<@HasWithGrpcMarshaller T: Any>() { ... }
+ * The compiler plugin adds this supertype to each class with [WithGrpcMarshaller].
+ * Generated proto messages get it from `GeneratedProto`.
+ * Don't add it by hand.
  *
- * @WithGrpcMarshaller(ChatEntryMarshaller::class)
- * class ChatEntry(...)
- *
- * grpcMarshallerOf<ChatEntry>() // OK
- * grpcMarshallerOf<Int>() // Error
- * ```
- *
- * @see CheckedTypeAnnotation
- * @see WithGrpcMarshaller
  * @see grpcMarshallerOf
  */
-@CheckedTypeAnnotation(WithGrpcMarshaller::class)
-@Target(AnnotationTarget.TYPE_PARAMETER, AnnotationTarget.CLASS)
-public annotation class HasWithGrpcMarshaller
+@DelicateRpcApi
+@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+public interface HasGrpcMarshaller<Self : HasGrpcMarshaller<Self>>
 
 /**
  * Retrieves the [GrpcMarshaller] for the specified type [T].
@@ -86,7 +79,7 @@ public annotation class HasWithGrpcMarshaller
  * @see GrpcMarshaller
  * @see GrpcMarshallerConfig
  */
-public inline fun <@HasWithGrpcMarshaller reified T : Any> grpcMarshallerOf(
+public inline fun <reified T : HasGrpcMarshaller<T>> grpcMarshallerOf(
     config: GrpcMarshallerConfig? = null,
 ): GrpcMarshaller<T> {
     return grpcMarshallerOf(T::class, config)
@@ -119,7 +112,7 @@ public inline fun <@HasWithGrpcMarshaller reified T : Any> grpcMarshallerOf(
  * @see GrpcMarshaller
  * @see GrpcMarshallerConfig
  */
-public fun <@HasWithGrpcMarshaller T : Any> grpcMarshallerOf(
+public fun <T : HasGrpcMarshaller<T>> grpcMarshallerOf(
     messageType: KType,
     config: GrpcMarshallerConfig? = null
 ): GrpcMarshaller<T> {
@@ -156,7 +149,7 @@ public fun <@HasWithGrpcMarshaller T : Any> grpcMarshallerOf(
  * @see GrpcMarshaller
  * @see GrpcMarshallerConfig
  */
-public fun <@HasWithGrpcMarshaller T : Any> grpcMarshallerOf(
+public fun <T : HasGrpcMarshaller<T>> grpcMarshallerOf(
     messageClass: KClass<T>,
     config: GrpcMarshallerConfig? = null
 ): GrpcMarshaller<T> {

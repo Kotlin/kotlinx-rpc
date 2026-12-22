@@ -32,11 +32,7 @@
             <p>
                 Note that here we pass explicit <code>MyService</code> type parameter to the <code>registerService</code>
                 method.
-                You must explicitly specify the type of the service interface here,
-                otherwise the server service will not be found.
-            </p>
-            <p>
-                See <a href="annotation-type-safety.topic"/> for more details.
+                You must explicitly specify the type of the service interface here, otherwise the code doesn't compile.
             </p>
         </note>
     </chapter>
