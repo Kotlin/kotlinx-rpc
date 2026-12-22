@@ -14,7 +14,6 @@ import kotlinx.rpc.codegen.test.Message
 import kotlinx.rpc.grpc.annotations.Grpc
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.WithGrpcMarshaller
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
 import test.compiler.plugin.SimpleMessage
@@ -22,11 +21,11 @@ import test.compiler.plugin.SimpleMessage
 @WithGrpcMarshaller(Custom.Companion::class)
 class Custom(val content: String) {
     companion object : GrpcMarshaller<Custom> {
-        override fun prepare(value: Custom, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
+        override fun prepare(value: Custom, config: Any?): GrpcEncodedMessage {
             TODO("Not yet implemented")
         }
 
-        override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): Custom {
+        override fun decode(reader: GrpcMessageReader, config: Any?): Custom {
             TODO("Not yet implemented")
         }
     }

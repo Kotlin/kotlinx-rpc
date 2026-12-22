@@ -33,12 +33,12 @@ The protobuf `protoc-gen` plugin generates these interfaces and their internal c
 
 ## Annotations (IR)
 
-`ProtoDescriptorGenerator` adds two annotations to the message interface.
-`protoDescriptorOf()` and `grpcMarshallerOf()` read them at runtime.
+`ProtoIrGenerator` adds `@WithProtoDescriptor` to the message interface.
+`protoDescriptorOf()` reads it at runtime. The descriptor and the generated `MyMessage.codec` property both
+expose the internal `CODEC` object.
 
 ```kotlin
 @WithProtoDescriptor(MyMessageInternal.DESCRIPTOR::class)
-@WithGrpcMarshaller(MyMessageInternal.MARSHALLER::class)
 interface MyMessage
 ```
 
@@ -52,4 +52,4 @@ declaration that the protobuf plugin didn't generate. A generated declaration pa
 3. `Builder` extends the message interface.
 4. The internal class extends `Builder`.
 5. The internal class has a `DESCRIPTOR` object that extends `ProtoDescriptor`.
-6. The internal class has a `MARSHALLER` object that implements `GrpcMarshaller`.
+6. The internal class has a `CODEC` object that extends `ProtoMessageCodec`.

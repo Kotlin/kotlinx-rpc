@@ -39,6 +39,7 @@ object ProtoClassId {
     val protoMessageAnnotation = ClassId(packageName, Name.identifier("GeneratedProtoMessage"))
     val protoOneOfsAnnotation = ClassId(packageName, Name.identifier("GeneratedProtoOneOfs"))
     val protoDescriptor = ClassId(packageName, Name.identifier("ProtoDescriptor"))
+    val protoMessageCodec = ClassId(packageName, Name.identifier("ProtoMessageCodec"))
     val ClassId.builderClassId: ClassId get() = createNestedClassId(ProtoNames.MESSAGE_BUILDER_NAME)
 }
 
@@ -61,7 +62,6 @@ object ProtoNames {
     }
 
     val DESCRIPTOR_NAME = Name.identifier("DESCRIPTOR")
-    val MARSHALLER_NAME = Name.identifier("MARSHALLER")
     val PROTOBUF_CODEC_NAME = Name.identifier("CODEC")
     val INVOKE_NAME = Name.identifier("invoke")
     val INVOKE_ARG_NAME = Name.identifier("body")

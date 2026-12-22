@@ -15,8 +15,16 @@ import kotlinx.rpc.grpc.marshaller.internal.ByteArrayMessageReader
 import kotlinx.rpc.grpc.marshaller.internal.ByteArrayMessageWriter
 import kotlinx.rpc.grpc.marshaller.protobuf.ProtobufEncodedMessage
 
+/**
+ * Writes exactly `writer.remaining` bytes.
+ * A platform can handle its own writer types and delegate all others to [encodeToCommon].
+ */
 internal expect fun <T : Any> ProtobufEncodedMessage<T>.encodeTo(writer: GrpcMessageWriter): Unit
 
+/**
+ * Consumes all remaining bytes of [reader].
+ * A platform can handle its own reader types and delegate all others to [decodeMessageCommon].
+ */
 internal expect fun <T : Any> decodeMessage(
     codec: ProtoMessageCodec<T, *>,
     reader: GrpcMessageReader,

@@ -61,7 +61,7 @@ A test fails when a file with a version is the same as the file of the next high
 |---|---|
 | kRPC | [krpc/codegen.md](../krpc/codegen.md): stub class, companion descriptor, invokators |
 | gRPC | [grpc/codegen.md](../grpc/codegen.md): `delegate()`, `MethodDescriptor`, streaming types |
-| Protobuf | [protobuf/codegen.md](../protobuf/codegen.md): `Builder` interface, `@WithProtoDescriptor` and `@WithGrpcMarshaller` |
+| Protobuf | [protobuf/codegen.md](../protobuf/codegen.md): `Builder` interface and `@WithProtoDescriptor` |
 
 ## Generated test runners
 

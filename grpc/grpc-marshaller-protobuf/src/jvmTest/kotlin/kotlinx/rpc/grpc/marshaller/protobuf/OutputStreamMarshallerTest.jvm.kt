@@ -2,11 +2,12 @@
  * Copyright 2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
-package kotlinx.protobuf.test
+package kotlinx.rpc.grpc.marshaller.protobuf
 
 import kotlinx.io.Buffer
 import kotlinx.io.readByteArray
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
+import kotlinx.rpc.grpc.test.AllPrimitives
+import kotlinx.rpc.grpc.test.AllPrimitivesInternal
 import kotlinx.rpc.grpc.marshaller.internal.BufferMessageWriter
 import kotlinx.rpc.grpc.marshaller.internal.OutputStreamMessageWriter
 import java.io.ByteArrayOutputStream
@@ -22,7 +23,7 @@ class OutputStreamMarshallerTest {
             uint64 = 123456789uL
             string = "large payload ".repeat(1000)
         }
-        val marshaller = grpcMarshallerOf<AllPrimitives>()
+        val marshaller = ProtobufGrpcMarshaller(AllPrimitivesInternal.CODEC)
         val encoded = marshaller.prepare(message)
         val buffer = Buffer()
         marshaller.prepare(message).writeTo(BufferMessageWriter(buffer, encoded.size))
@@ -38,7 +39,7 @@ class OutputStreamMarshallerTest {
 
     @Test
     fun emptyProtobufWritesNoBytes() {
-        val marshaller = grpcMarshallerOf<AllPrimitives>()
+        val marshaller = ProtobufGrpcMarshaller(AllPrimitivesInternal.CODEC)
         val encoded = marshaller.prepare(AllPrimitives {})
         val output = ByteArrayOutputStream()
         val writer = OutputStreamMessageWriter(output, encoded.size)

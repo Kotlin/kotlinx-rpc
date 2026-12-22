@@ -5,47 +5,29 @@
 package kotlinx.protobuf.test
 
 import OneOfMsg
-import Other
-import References
+import OneOfMsgInternal
+import OtherInternal
+import ReferencesInternal
 import kotlinx.io.Buffer
+import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.io.readByteArray
-import kotlinx.protobuf.ProtobufEncodingException
-import kotlinx.protobuf.internal.WireEncoder
-import kotlinx.protobuf.internal.encodeTo
 import kotlinx.protobuf.internal.encodeWire
-import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
-import kotlinx.rpc.grpc.marshaller.decodeFromSource
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
-import kotlinx.rpc.grpc.marshaller.internal.BufferMessageWriter
 import test.groups.WithGroups
+import test.groups.WithGroupsInternal
 import test.nested.NestedOuter
+import test.nested.NestedOuterInternal
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
-import kotlin.test.assertEquals
-import kotlin.test.assertFails
-import kotlin.test.assertFailsWith
 
 class DirectWireEncoderTest {
-    private fun <M : Any> compare(message: M, marshaller: GrpcMarshaller<M>) {
-        val prepared = marshaller.prepare(message)
-        val buffer = Buffer()
-        prepared.writeTo(BufferMessageWriter(buffer, prepared.size))
-        val expected = buffer.readByteArray()
-
-        val direct = HeapMessageWriter(expected.size)
-        try {
-            marshaller.prepare(message).writeTo(direct)
-            assertEquals(0, direct.remaining)
-            assertContentEquals(expected, direct.snapshot())
-            assertEquals(if (expected.isEmpty()) { 0 } else { 1 }, direct.scopes)
-        } finally {
-            direct.release()
-        }
+    private fun <M : Any> compare(message: M, codec: ProtoMessageCodec<M, *>) {
+        val expected = codec.encodeToBuffer(message).readByteArray()
+        assertContentEquals(expected, codec.encodeToNativeArray(message))
     }
 
     @Test
     fun generatedMessagesMatchBufferEncoding() {
-        compare(AllPrimitives {}, grpcMarshallerOf<AllPrimitives>())
+        compare(AllPrimitives {}, AllPrimitivesInternal.CODEC)
         compare(AllPrimitives {
             int32 = -123
             int64 = Long.MAX_VALUE
@@ -62,7 +44,7 @@ class DirectWireEncoderTest {
             double = -42.5
             string = "direct encoding 世界"
             bytes = byteArrayOf(0, 1, -1).asByteString()
-        }, grpcMarshallerOf<AllPrimitives>())
+        }, AllPrimitivesInternal.CODEC)
         compare(Repeated {
             listInt32 = listOf(-1, 0, 127, Int.MAX_VALUE)
             listInt32Packed = listOf(-1, 0, 128)
@@ -70,34 +52,30 @@ class DirectWireEncoderTest {
             listFixed32Packed = listOf(1u, UInt.MAX_VALUE)
             listString = listOf("one", "two")
             listMessage = listOf(Repeated.Other { a = 3 })
-        }, grpcMarshallerOf<Repeated>())
-        compare(OneOfMsg { sint = -23 }, grpcMarshallerOf<OneOfMsg>())
+        }, RepeatedInternal.CODEC)
+        compare(OneOfMsg { sint = -23 }, OneOfMsgInternal.CODEC)
         compare(TestMap {
             primitives = mapOf("one" to 1, "two" to 2)
             messages = mapOf(1 to PresenceCheck { requiredPresence = 7 })
-        }, grpcMarshallerOf<TestMap>())
+        }, TestMapInternal.CODEC)
         compare(NestedOuter {
             deep = NestedOuter.Inner.SuperInner.DuperInner.EvenMoreInner.CantBelieveItsSoInner { num = 42 }
-        }, grpcMarshallerOf<NestedOuter>())
+        }, NestedOuterInternal.CODEC)
         compare(WithGroups {
             firstgroup = WithGroups.FirstGroup { value = 23u }
             secondgroup = listOf(WithGroups.SecondGroup { value = "second" })
-        }, grpcMarshallerOf<WithGroups>())
+        }, WithGroupsInternal.CODEC)
         compare(ExtensionBase {
             int32 = 42
             string = "extension"
             repeatedInt32 = listOf(1, 2, 3)
-        }, grpcMarshallerOf<ExtensionBase>())
-        val unknown = grpcMarshallerOf<UnknownFieldsSubset>().decodeFromSource(
-            grpcMarshallerOf<UnknownFieldsAll>().let { marshaller ->
-                val message = UnknownFieldsAll { field1 = 1; intMissing = 99 }
-                val prepared = marshaller.prepare(message)
-                Buffer().also { prepared.writeTo(BufferMessageWriter(it, prepared.size)) }
-            },
+        }, ExtensionBaseInternal.CODEC)
+        val unknown = UnknownFieldsSubsetInternal.CODEC.decodeFromSource(
+            UnknownFieldsAllInternal.CODEC.encodeToBuffer(UnknownFieldsAll { field1 = 1; intMissing = 99 }),
         )
-        compare(unknown, grpcMarshallerOf<UnknownFieldsSubset>())
+        compare(unknown, UnknownFieldsSubsetInternal.CODEC)
         compare(AllPrimitives { bytes = ByteArray(1024 * 1024) { it.toByte() }.asByteString() },
-            grpcMarshallerOf<AllPrimitives>())
+            AllPrimitivesInternal.CODEC)
     }
 
     // Every generated message in tests:test-protos is checked at its default wire state,
@@ -105,120 +83,37 @@ class DirectWireEncoderTest {
     // The populated cases above exercise the field shapes. One message has a required field.
     @Test
     fun everyTestProtoMessageMatchesBufferEncoding() {
-        compareDefault(grpcMarshallerOf<Other>())
-        compareDefault(grpcMarshallerOf<References>())
-        compareDefault(grpcMarshallerOf<com.google.protobuf.kotlinx.Empty>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.AllPrimitives>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.MixedPresence>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.Nested>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.Nested.Inner1>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.Nested.Inner1.Inner11>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.Nested.Inner1.Inner12>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.Nested.Inner2>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.Nested.Inner2.Inner21>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.Nested.Inner2.Inner22>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.OneOf>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.OptionalTypes>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.Other>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.References>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.Repeated>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.TestMap>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.UnknownFieldsAll>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.UnknownFieldsSubset>())
-        compareDefault(grpcMarshallerOf<kotlinx.rpc.grpc.test.UsingEnum>())
-        compareRequiredString(grpcMarshallerOf<to.be.imported.IWantToBeImported>(), "hello")
+        compareDefault(OtherInternal.CODEC)
+        compareDefault(ReferencesInternal.CODEC)
+        compareDefault(com.google.protobuf.kotlinx.EmptyInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.AllPrimitivesInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.MixedPresenceInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.NestedInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.NestedInternal.Inner1Internal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.NestedInternal.Inner1Internal.Inner11Internal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.NestedInternal.Inner1Internal.Inner12Internal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.NestedInternal.Inner2Internal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.NestedInternal.Inner2Internal.Inner21Internal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.NestedInternal.Inner2Internal.Inner22Internal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.OneOfInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.OptionalTypesInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.OtherInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.ReferencesInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.RepeatedInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.TestMapInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.UnknownFieldsAllInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.UnknownFieldsSubsetInternal.CODEC)
+        compareDefault(kotlinx.rpc.grpc.test.UsingEnumInternal.CODEC)
+        compareRequiredString(to.be.imported.IWantToBeImportedInternal.CODEC, "hello")
     }
 
-    private fun <M : Any> compareDefault(marshaller: GrpcMarshaller<M>) {
-        compare(marshaller.decodeFromSource(Buffer()), marshaller)
+    private fun <M : Any> compareDefault(codec: ProtoMessageCodec<M, *>) {
+        compare(codec.decodeFromSource(Buffer()), codec)
     }
 
-    private fun <M : Any> compareRequiredString(marshaller: GrpcMarshaller<M>, value: String) {
+    private fun <M : Any> compareRequiredString(codec: ProtoMessageCodec<M, *>, value: String) {
         val wire = Buffer()
         encodeWire(wire) { it.writeString(1, value) }
-        compare(marshaller.decodeFromSource(wire), marshaller)
-    }
-
-    @Test
-    fun rejectsTooSmallStorageWithoutOverflow() {
-        val writer = HeapMessageWriter(2)
-        try {
-            assertFails { encodeTo(writer) { it.writeBytes(1, ByteArray(1024)) } }
-            assertFailsWith<IllegalStateException> { writer.writeByte(0) }
-        } finally {
-            writer.release()
-        }
-    }
-
-    @Test
-    fun rejectsTooLargeStorage() {
-        val writer = HeapMessageWriter(8)
-        try {
-            assertFailsWith<ProtobufEncodingException> { encodeTo(writer) { it.writeBool(1, true) } }
-            assertFailsWith<IllegalStateException> { writer.writeByte(0) }
-        } finally {
-            writer.release()
-        }
-    }
-
-    @Test
-    fun underfilledEncodingCannotBeCompletedAfterFailure() {
-        val writer = HeapMessageWriter(8)
-        try {
-            assertFailsWith<ProtobufEncodingException> { encodeTo(writer) { it.writeBool(1, true) } }
-            assertFailsWith<IllegalStateException> { writer.write(ByteArray(6)) }
-        } finally {
-            writer.release()
-        }
-    }
-
-    @Test
-    fun failedEmptyEncodingPropagatesFailure() {
-        val writer = HeapMessageWriter(0)
-        try {
-            assertFailsWith<IllegalArgumentException> {
-                encodeTo(writer) { throw IllegalArgumentException("encode failed") }
-            }
-        } finally {
-            writer.release()
-        }
-    }
-
-    @Test
-    fun encoderCannotWriteAfterScope() {
-        val writer = HeapMessageWriter(2)
-        var escaped: WireEncoder? = null
-        try {
-            encodeTo(writer) { encoder ->
-                escaped = encoder
-                encoder.writeBool(1, true)
-            }
-            assertEquals(0, writer.remaining)
-            assertFailsWith<ProtobufEncodingException> { escaped!!.writeBool(2, true) }
-            assertFailsWith<ProtobufEncodingException> { escaped!!.flush() }
-            assertFailsWith<ProtobufEncodingException> { escaped!!.writeRawBytes(Buffer()) }
-        } finally {
-            writer.release()
-        }
-    }
-
-    @Test
-    fun blockFailureClosesEncoderAndFailsWriter() {
-        val writer = HeapMessageWriter(2)
-        var escaped: WireEncoder? = null
-        val failure = IllegalArgumentException("encode failed")
-        try {
-            val caught = assertFailsWith<IllegalArgumentException> {
-                encodeTo(writer) { encoder ->
-                    escaped = encoder
-                    throw failure
-                }
-            }
-            assertEquals(failure, caught)
-            assertFailsWith<ProtobufEncodingException> { escaped!!.writeBool(1, true) }
-            assertFailsWith<IllegalStateException> { writer.writeByte(0) }
-        } finally {
-            writer.release()
-        }
+        compare(codec.decodeFromSource(wire), codec)
     }
 }

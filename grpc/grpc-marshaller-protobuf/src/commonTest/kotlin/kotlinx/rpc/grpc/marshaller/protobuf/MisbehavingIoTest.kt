@@ -2,15 +2,18 @@
  * Copyright 2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
-package kotlinx.protobuf.test
+package kotlinx.rpc.grpc.marshaller.protobuf
 
 import kotlinx.io.Buffer
 import kotlinx.io.Source
+import kotlinx.io.bytestring.ByteString
+import kotlinx.rpc.grpc.test.codec
 import kotlinx.protobuf.ProtobufDecodingException
 import kotlinx.protobuf.ProtobufEncodingException
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
 import kotlinx.rpc.grpc.marshaller.GrpcMessageWriter
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
+import kotlinx.rpc.grpc.test.AllPrimitives
+import kotlinx.rpc.grpc.test.AllPrimitivesInternal
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.test.Test
 import kotlin.test.assertContains
@@ -23,12 +26,11 @@ import kotlin.test.assertSame
  * The codec must throw an exception for each of them. It must never write or read outside its own memory.
  */
 class MisbehavingIoTest {
-    private val marshaller = grpcMarshallerOf<AllPrimitives>()
-    private val cases = codecCases()
-    private val small = cases[0].message as AllPrimitives
-    private val smallBytes = cases[0].bytes
-    private val large = cases[1].message as AllPrimitives
-    private val largeBytes = cases[1].bytes
+    private val marshaller = ProtobufGrpcMarshaller(AllPrimitivesInternal.CODEC)
+    private val small = AllPrimitives { int32 = -123; string = "codec ü 世界 🙂" }
+    private val smallBytes = AllPrimitives.codec.encodeToByteArray(small)
+    private val large = AllPrimitives { bytes = ByteString(*ByteArray(1024 * 1024) { it.toByte() }) }
+    private val largeBytes = AllPrimitives.codec.encodeToByteArray(large)
 
     @Test
     fun readerWithNegativeRemaining() {

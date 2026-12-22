@@ -9,7 +9,6 @@ import kotlinx.rpc.codegen.allDeclarations
 import kotlinx.rpc.codegen.checkers.diagnostics.FirProtoDiagnostics
 import kotlinx.rpc.codegen.common.ProtoClassId
 import kotlinx.rpc.codegen.common.ProtoNames
-import kotlinx.rpc.codegen.common.RpcClassId
 import kotlinx.rpc.codegen.doesMatchesClassId
 import kotlinx.rpc.codegen.internalMessageClassId
 import org.jetbrains.kotlin.descriptors.ClassKind
@@ -24,10 +23,8 @@ import org.jetbrains.kotlin.fir.declarations.getAnnotationByClassId
 import org.jetbrains.kotlin.fir.declarations.utils.isInterface
 import org.jetbrains.kotlin.fir.extensions.predicateBasedProvider
 import org.jetbrains.kotlin.fir.parentDeclarationSequence
-import org.jetbrains.kotlin.fir.resolve.getSuperTypes
 import org.jetbrains.kotlin.fir.resolve.providers.getRegularClassSymbolByClassId
 import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
-import org.jetbrains.kotlin.fir.types.classId
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.name.Name
 
@@ -93,10 +90,10 @@ class FirProtoMessageAnnotationChecker : FirRegularClassChecker(MppCheckerKind.C
             val descriptorObject = internalDeclaration
                 .findObject(context.session, ProtoNames.DESCRIPTOR_NAME, ProtoClassId.protoDescriptor)
 
-            val marshallerObject = internalDeclaration
-                .findObject(context.session, ProtoNames.MARSHALLER_NAME, RpcClassId.grpcMarshaller)
+            val codecObject = internalDeclaration
+                .findObject(context.session, ProtoNames.PROTOBUF_CODEC_NAME, ProtoClassId.protoMessageCodec)
 
-            if (descriptorObject == null || marshallerObject == null) {
+            if (descriptorObject == null || codecObject == null) {
                 reportNonGeneratedMessage()
             }
         }
@@ -111,16 +108,9 @@ class FirProtoMessageAnnotationChecker : FirRegularClassChecker(MppCheckerKind.C
         .find {
             it.name == name
                 && it.classKind == ClassKind.OBJECT
-                // the required supertype is not necessarily a direct one:
-                // generated MARSHALLER objects extend the abstract ProtoGrpcMarshaller,
-                // which implements GrpcMarshaller, so supertypes are looked up recursively
-                && it.getSuperTypes(
-                    session,
-                    recursive = true,
-                    lookupInterfaces = true,
-                    substituteSuperTypes = true,
-                ).any { superType ->
-                    superType.classId == requiredSuperType
+                // Generated objects declare the required supertype directly.
+                && it.resolvedSuperTypeRefs.any { superType ->
+                    superType.doesMatchesClassId(session, requiredSuperType)
                 }
         }
 }

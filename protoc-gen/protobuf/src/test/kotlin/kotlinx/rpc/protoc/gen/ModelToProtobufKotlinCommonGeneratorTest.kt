@@ -12,6 +12,7 @@ import kotlinx.rpc.protoc.gen.fixture.proto.protobufProto
 import kotlinx.rpc.protoc.gen.fixture.proto.toGeneratorModel
 import kotlin.test.Test
 import kotlin.test.assertContains
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class ModelToProtobufKotlinCommonGeneratorTest {
@@ -29,10 +30,11 @@ class ModelToProtobufKotlinCommonGeneratorTest {
             camelCaseNames = true,
             ignoreFiles = emptyList(),
         )
-        val names = listOf("CODEC", "MARSHALLER")
+        val names = listOf("CODEC", "DESCRIPTOR")
         val model = protobufProto {
             message("Request") {
                 names.forEach { nested(it) {} }
+                nested("MARSHALLER") {}
             }
         }.toGeneratorModel(config)
         val conflicts = NameConflictCollector()
@@ -46,6 +48,7 @@ class ModelToProtobufKotlinCommonGeneratorTest {
 
         assertTrue(files.isEmpty())
         val errors = conflicts.formatErrors()
+        assertFalse("MARSHALLER" in errors)
         for (name in names) {
             assertContains(errors, "Nested proto type '$name' conflicts with generated '$name' declaration.")
         }

@@ -16,12 +16,8 @@ import kotlinx.protobuf.internal.WireDecoder
 import kotlinx.protobuf.internal.WireEncoder
 import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlinx.rpc.internal.utils.ExperimentalRpcApi
-import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
-import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
-import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 
-// valid, because there is a corresponding builder interface and internal class with DESCRIPTOR and MARSHALLER objects
+// valid, because there is a corresponding builder interface and internal class with DESCRIPTOR and CODEC objects
 @GeneratedProtoMessage
 interface MyMessage1
 class MyMessage1Internal : MyMessage1.Builder {
@@ -35,16 +31,6 @@ class MyMessage1Internal : MyMessage1.Builder {
     object DESCRIPTOR : ProtoDescriptor<MyMessage1> {
         override val fullName: String = "fullName"
         override val codec: ProtoMessageCodec<MyMessage1, *> get() = CODEC
-    }
-
-    object MARSHALLER: GrpcMarshaller<MyMessage1> {
-        override fun prepare(value: MyMessage1, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
-            TODO()
-        }
-
-        override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): MyMessage1 {
-            TODO()
-        }
     }
 }
 
@@ -63,16 +49,6 @@ class MyMessage9Internal : MyMessage9 {
         override val fullName: String = "fullName"
         override val codec: ProtoMessageCodec<MyMessage9, *> get() = CODEC
     }
-
-    object MARSHALLER: GrpcMarshaller<MyMessage9> {
-        override fun prepare(value: MyMessage9, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
-            TODO()
-        }
-
-        override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): MyMessage9 {
-            TODO()
-        }
-    }
 }
 
 // invalid, because there message is class, not interface
@@ -90,15 +66,6 @@ class MyMessage2Internal : MyMessage2.<!UNRESOLVED_REFERENCE!>Builder<!> {
         override val fullName: String = "fullName"
         override val codec: ProtoMessageCodec<MyMessage2, *> get() = CODEC
     }
-    object MARSHALLER: GrpcMarshaller<MyMessage2> {
-        override fun prepare(value: MyMessage2, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
-            TODO()
-        }
-
-        override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): MyMessage2 {
-            TODO()
-        }
-    }
 }
 
 // invalid, because there is no corresponding internal class
@@ -109,14 +76,11 @@ interface MyMessage3
 <!PROTO_MESSAGE_IS_GENERATED_ONLY!>@GeneratedProtoMessage<!>
 interface MyMessage4
 class MyMessage4Internal : MyMessage4.Builder {
-    object MARSHALLER: GrpcMarshaller<MyMessage4> {
-        override fun prepare(value: MyMessage4, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
-            TODO()
-        }
-
-        override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): MyMessage4 {
-            TODO()
-        }
+    object CODEC : ProtoMessageCodec<MyMessage4, InternalMessage>() {
+        override fun asInternal(value: MyMessage4): InternalMessage = TODO()
+        override fun newInternal(): InternalMessage = TODO()
+        override fun encodeWith(message: InternalMessage, encoder: WireEncoder, config: ProtoConfig?): Unit = TODO()
+        override fun decodeWith(message: InternalMessage, decoder: WireDecoder, config: ProtoConfig?): Unit = TODO()
     }
 }
 
@@ -135,16 +99,6 @@ class MyMessage5Internal: MyMessage5 {
         override val fullName: String = "fullName"
         override val codec: ProtoMessageCodec<MyMessage5, *> get() = CODEC
     }
-
-    object MARSHALLER: GrpcMarshaller<MyMessage5> {
-        override fun prepare(value: MyMessage5, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
-            TODO()
-        }
-
-        override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): MyMessage5 {
-            TODO()
-        }
-    }
 }
 
 // invalid, because there is the descriptor doesn't implement the ProtoDescriptor interface
@@ -152,51 +106,33 @@ class MyMessage5Internal: MyMessage5 {
 interface MyMessage6
 class MyMessage6Internal: MyMessage6.Builder {
     object DESCRIPTOR {}
-
-    object MARSHALLER: GrpcMarshaller<MyMessage6> {
-        override fun prepare(value: MyMessage6, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
-            TODO()
-        }
-
-        override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): MyMessage6 {
-            TODO()
-        }
+    object CODEC : ProtoMessageCodec<MyMessage6, InternalMessage>() {
+        override fun asInternal(value: MyMessage6): InternalMessage = TODO()
+        override fun newInternal(): InternalMessage = TODO()
+        override fun encodeWith(message: InternalMessage, encoder: WireEncoder, config: ProtoConfig?): Unit = TODO()
+        override fun decodeWith(message: InternalMessage, decoder: WireDecoder, config: ProtoConfig?): Unit = TODO()
     }
 }
 
-// invalid, because there is the marshaller doesn't implement the GrpcMarshaller interface
+// invalid, because the codec doesn't extend ProtoMessageCodec
 <!PROTO_MESSAGE_IS_GENERATED_ONLY!>@GeneratedProtoMessage<!>
 interface MyMessage7
 class MyMessage7Internal: MyMessage7.Builder {
-    object CODEC : ProtoMessageCodec<MyMessage7, InternalMessage>() {
-        override fun asInternal(value: MyMessage7): InternalMessage = TODO()
-        override fun newInternal(): InternalMessage = TODO()
-        override fun encodeWith(message: InternalMessage, encoder: WireEncoder, config: ProtoConfig?): Unit = TODO()
-        override fun decodeWith(message: InternalMessage, decoder: WireDecoder, config: ProtoConfig?): Unit = TODO()
-    }
+    object CODEC {}
 
     object DESCRIPTOR : ProtoDescriptor<MyMessage7> {
         override val fullName: String = "fullName"
-        override val codec: ProtoMessageCodec<MyMessage7, *> get() = CODEC
+        override val codec: ProtoMessageCodec<MyMessage7, *> get() = TODO()
     }
-
-    object MARSHALLER {}
 }
 
-// invalid, because there is no marshaller
+// invalid, because there is no codec
 <!PROTO_MESSAGE_IS_GENERATED_ONLY!>@GeneratedProtoMessage<!>
 interface MyMessage8
 class MyMessage8Internal: MyMessage8.Builder {
-    object CODEC : ProtoMessageCodec<MyMessage8, InternalMessage>() {
-        override fun asInternal(value: MyMessage8): InternalMessage = TODO()
-        override fun newInternal(): InternalMessage = TODO()
-        override fun encodeWith(message: InternalMessage, encoder: WireEncoder, config: ProtoConfig?): Unit = TODO()
-        override fun decodeWith(message: InternalMessage, decoder: WireDecoder, config: ProtoConfig?): Unit = TODO()
-    }
-
     object DESCRIPTOR : ProtoDescriptor<MyMessage8> {
         override val fullName: String = "fullName"
-        override val codec: ProtoMessageCodec<MyMessage8, *> get() = CODEC
+        override val codec: ProtoMessageCodec<MyMessage8, *> get() = TODO()
     }
 }
 

@@ -24,7 +24,7 @@ public class kotlinx/rpc/grpc/server/GrpcServerBaseConfiguration {
 	public final fun clearMaxInboundMetadataSize ()V
 	public final fun getDefaultGracePeriod-UwyO8pc ()J
 	public final fun getFallbackHandlerRegistry ()Lio/grpc/HandlerRegistry;
-	public final fun getMarshallerConfig ()Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;
+	public final fun getMarshallerConfig ()Ljava/lang/Object;
 	public final fun getMaxConnectionAge-UwyO8pc ()J
 	public final fun getMaxConnectionAgeGrace-UwyO8pc ()J
 	public final fun getMaxConnectionIdle-UwyO8pc ()J
@@ -35,7 +35,7 @@ public class kotlinx/rpc/grpc/server/GrpcServerBaseConfiguration {
 	public final fun keepAlive (Lkotlin/jvm/functions/Function1;)V
 	public final fun setDefaultGracePeriod-LRDsOJo (J)V
 	public final fun setFallbackHandlerRegistry (Lio/grpc/HandlerRegistry;)V
-	public final fun setMarshallerConfig (Lkotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig;)V
+	public final fun setMarshallerConfig (Ljava/lang/Object;)V
 	public final fun setMaxConnectionAge-LRDsOJo (J)V
 	public final fun setMaxConnectionAgeGrace-LRDsOJo (J)V
 	public final fun setMaxConnectionIdle-LRDsOJo (J)V

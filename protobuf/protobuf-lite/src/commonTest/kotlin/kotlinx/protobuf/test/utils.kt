@@ -4,14 +4,14 @@
 
 package kotlinx.protobuf.test
 
-import kotlinx.rpc.grpc.marshaller.encodeToBuffer
-import kotlinx.rpc.grpc.marshaller.decodeFromSource
+import kotlinx.protobuf.ProtoConfig
+import kotlinx.protobuf.ProtoCodec
+import kotlinx.io.Buffer
 import kotlinx.io.bytestring.ByteString
-import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
 import kotlin.test.assertContentEquals
 
-internal fun <M> M.encodeDecode(
-    marshaller: GrpcMarshaller<M>,
+internal fun <M : Any> M.encodeDecode(
+    marshaller: ProtoCodec<M>,
 ): M {
     val source = marshaller.encodeToBuffer(this)
     return marshaller.decodeFromSource(source)
@@ -24,3 +24,6 @@ internal fun ByteString?.toByteList(): List<Byte>? = this?.toByteArray()?.toList
 internal fun assertByteStringContentEquals(expected: ByteArray, actual: ByteString?, message: String? = null) {
     assertContentEquals(expected, actual?.toByteArray(), message)
 }
+
+internal fun <T : Any> ProtoCodec<T>.encodeToBuffer(value: T, config: ProtoConfig? = null): Buffer =
+    Buffer().also { encodeToSink(value, it, config) }

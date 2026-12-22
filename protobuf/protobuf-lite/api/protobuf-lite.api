@@ -17,7 +17,7 @@ public final class kotlinx/protobuf/ProtoCodec$DefaultImpls {
 	public static synthetic fun encodeToSink$default (Lkotlinx/protobuf/ProtoCodec;Ljava/lang/Object;Lkotlinx/io/Sink;Lkotlinx/protobuf/ProtoConfig;ILjava/lang/Object;)V
 }
 
-public final class kotlinx/protobuf/ProtoConfig : kotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig {
+public final class kotlinx/protobuf/ProtoConfig {
 	public static final field Companion Lkotlinx/protobuf/ProtoConfig$Companion;
 	public static final field DEFAULT_RECURSION_LIMIT I
 	public final fun getDiscardUnknownFields ()Z

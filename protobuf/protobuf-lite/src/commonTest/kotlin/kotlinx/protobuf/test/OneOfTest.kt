@@ -4,6 +4,8 @@
 
 package kotlinx.protobuf.test
 
+import codec
+import kotlinx.protobuf.ProtoCodec
 import OneOfMsg
 import OneOfMsgFieldCase
 import OneOfNumeric32
@@ -18,10 +20,6 @@ import fixedOrNull
 import kotlinx.io.Buffer
 import kotlinx.io.bytestring.ByteString
 import kotlinx.protobuf.internal.encodeWire
-import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
-import kotlinx.rpc.grpc.marshaller.decodeFromSource
-import kotlinx.rpc.grpc.marshaller.encodeToBuffer
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import num
 import presence
 import ref
@@ -37,7 +35,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class OneOfTest {
-    private fun <M> encodeDecode(msg: M, marshaller: GrpcMarshaller<M>): M {
+    private fun <M : Any> encodeDecode(msg: M, marshaller: ProtoCodec<M>): M {
         return marshaller.decodeFromSource(marshaller.encodeToBuffer(msg))
     }
 
@@ -79,15 +77,15 @@ class OneOfTest {
         assertTrue(msg.presence.hasSint)
 
         // the zero is written to the wire and survives the round trip
-        val encoded = grpcMarshallerOf<OneOfMsg>().encodeToBuffer(msg)
+        val encoded = OneOfMsg.codec.encodeToBuffer(msg)
         assertFalse(encoded.exhausted())
-        val decoded = grpcMarshallerOf<OneOfMsg>().decodeFromSource(encoded)
+        val decoded = OneOfMsg.codec.decodeFromSource(encoded)
         assertEquals(OneOfMsgFieldCase.SINT, decoded.field)
         assertEquals(0, decoded.sint)
 
         val empty = OneOfRefs { str = "" }
         assertEquals(OneOfRefsRefCase.STR, empty.ref)
-        assertEquals(OneOfRefsRefCase.STR, encodeDecode(empty, grpcMarshallerOf<OneOfRefs>()).ref)
+        assertEquals(OneOfRefsRefCase.STR, encodeDecode(empty, OneOfRefs.codec).ref)
     }
 
     @Test
@@ -178,7 +176,7 @@ class OneOfTest {
 
     @Test
     fun numeric32MembersRoundTrip() {
-        val marshaller = grpcMarshallerOf<OneOfNumeric32>()
+        val marshaller = OneOfNumeric32.codec
 
         fun check(msg: OneOfNumeric32, case: OneOfNumeric32NumCase, read: (OneOfNumeric32) -> Any) {
             assertEquals(case, msg.num)
@@ -205,7 +203,7 @@ class OneOfTest {
 
     @Test
     fun numeric64MembersRoundTrip() {
-        val marshaller = grpcMarshallerOf<OneOfNumeric64>()
+        val marshaller = OneOfNumeric64.codec
 
         fun check(msg: OneOfNumeric64, case: OneOfNumeric64NumCase, read: (OneOfNumeric64) -> Any) {
             assertEquals(case, msg.num)
@@ -236,22 +234,22 @@ class OneOfTest {
         val nan2 = OneOfNumeric64 { d = Double.NaN }
         assertEquals(nan1, nan2)
         assertEquals(nan1.hashCode(), nan2.hashCode())
-        assertTrue(encodeDecode(nan1, grpcMarshallerOf<OneOfNumeric64>()).d.isNaN())
+        assertTrue(encodeDecode(nan1, OneOfNumeric64.codec).d.isNaN())
 
         val fNan1 = OneOfNumeric32 { f = Float.NaN }
         val fNan2 = OneOfNumeric32 { f = Float.NaN }
         assertEquals(fNan1, fNan2)
-        assertTrue(encodeDecode(fNan1, grpcMarshallerOf<OneOfNumeric32>()).f.isNaN())
+        assertTrue(encodeDecode(fNan1, OneOfNumeric32.codec).f.isNaN())
 
         val zero = OneOfNumeric64 { d = 0.0 }
         val negativeZero = OneOfNumeric64 { d = -0.0 }
         assertNotEquals(zero, negativeZero)
-        assertEquals(1.0 / Double.NEGATIVE_INFINITY, encodeDecode(negativeZero, grpcMarshallerOf<OneOfNumeric64>()).d)
+        assertEquals(1.0 / Double.NEGATIVE_INFINITY, encodeDecode(negativeZero, OneOfNumeric64.codec).d)
 
         val fZero = OneOfNumeric32 { f = 0.0f }
         val fNegativeZero = OneOfNumeric32 { f = -0.0f }
         assertNotEquals(fZero, fNegativeZero)
-        assertEquals((-0.0f).toRawBits(), encodeDecode(fNegativeZero, grpcMarshallerOf<OneOfNumeric32>()).f.toRawBits())
+        assertEquals((-0.0f).toRawBits(), encodeDecode(fNegativeZero, OneOfNumeric32.codec).f.toRawBits())
     }
 
     @Test
@@ -259,7 +257,7 @@ class OneOfTest {
         val msg = OneOfNumeric32 { enum = MyEnum.UNRECOGNIZED(42) }
         assertEquals(MyEnum.UNRECOGNIZED(42), msg.enum)
 
-        val decoded = encodeDecode(msg, grpcMarshallerOf<OneOfNumeric32>())
+        val decoded = encodeDecode(msg, OneOfNumeric32.codec)
         assertEquals(OneOfNumeric32NumCase.ENUM, decoded.num)
         assertEquals(MyEnum.UNRECOGNIZED(42), decoded.enum)
         assertEquals(msg, decoded)
@@ -269,9 +267,9 @@ class OneOfTest {
         encodeWire(buffer) { encoder ->
             encoder.writeEnum(8, 1234)
         }
-        val fromWire = grpcMarshallerOf<OneOfNumeric32>().decodeFromSource(buffer)
+        val fromWire = OneOfNumeric32.codec.decodeFromSource(buffer)
         assertEquals(MyEnum.UNRECOGNIZED(1234), fromWire.enum)
-        val reEncoded = encodeDecode(fromWire, grpcMarshallerOf<OneOfNumeric32>())
+        val reEncoded = encodeDecode(fromWire, OneOfNumeric32.codec)
         assertEquals(1234, reEncoded.enum.number)
     }
 
@@ -291,7 +289,7 @@ class OneOfTest {
 
     @Test
     fun referenceMembersRoundTrip() {
-        val marshaller = grpcMarshallerOf<OneOfRefs>()
+        val marshaller = OneOfRefs.codec
 
         val withString = OneOfRefs { str = "hello" }
         assertEquals(OneOfRefsRefCase.STR, withString.ref)

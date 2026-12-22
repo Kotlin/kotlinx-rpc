@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  - Copyright 2023-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+  - Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
   -->
 
 <!DOCTYPE topic
@@ -219,10 +219,10 @@
             </p>
             <code-block lang="Kotlin">
                 val stringMarshaller = object : GrpcMarshaller&lt;String&gt; {
-                    override fun prepare(value: String, config: GrpcMarshallerConfig?): GrpcEncodedMessage =
+                    override fun prepare(value: String, config: Any?): GrpcEncodedMessage =
                         GrpcEncodedMessage.of(value.encodeToByteArray())
 
-                    override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): String =
+                    override fun decode(reader: GrpcMessageReader, config: Any?): String =
                         reader.readByteArray().decodeToString()
                 }
 
@@ -245,10 +245,10 @@
                 @WithGrpcMarshaller(MyMessage.Marshaller::class)
                 class MyMessage(val value: String) {
                     object Marshaller : GrpcMarshaller&lt;MyMessage&gt; {
-                        override fun prepare(value: MyMessage, config: GrpcMarshallerConfig?): GrpcEncodedMessage =
+                        override fun prepare(value: MyMessage, config: Any?): GrpcEncodedMessage =
                             GrpcEncodedMessage.of(value.value.encodeToByteArray())
 
-                        override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): MyMessage =
+                        override fun decode(reader: GrpcMessageReader, config: Any?): MyMessage =
                             MyMessage(reader.readByteArray().decodeToString())
                     }
                 }

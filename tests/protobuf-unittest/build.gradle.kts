@@ -25,7 +25,6 @@ dependencies {
     implementation(projects.protobuf.protobuf)
 
     testImplementation(libs.kotlin.test.junit5)
-    testImplementation(projects.grpc.grpcMarshaller)
 }
 
 tasks.test {

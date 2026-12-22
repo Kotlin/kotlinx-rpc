@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
 package kotlinx.rpc.codegen.test
@@ -9,7 +9,6 @@ import kotlinx.rpc.descriptor.serviceDescriptorOf
 import kotlinx.rpc.grpc.annotations.Grpc
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver
 import kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate
@@ -78,21 +77,21 @@ object SimpleResolver : GrpcMarshallerResolver {
 }
 
 object StringMarshaller : GrpcMarshaller<String> {
-    override fun prepare(value: String, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
+    override fun prepare(value: String, config: Any?): GrpcEncodedMessage {
         TODO("Not yet implemented")
     }
 
-    override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): String {
+    override fun decode(reader: GrpcMessageReader, config: Any?): String {
         TODO("Not yet implemented")
     }
 }
 
 object UnitMarshaller : GrpcMarshaller<String> {
-    override fun prepare(value: String, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
+    override fun prepare(value: String, config: Any?): GrpcEncodedMessage {
         TODO("Not yet implemented")
     }
 
-    override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): String {
+    override fun decode(reader: GrpcMessageReader, config: Any?): String {
         TODO("Not yet implemented")
     }
 }
@@ -101,11 +100,11 @@ object UnitMarshaller : GrpcMarshaller<String> {
 class Message(val a: Int, val b: String)
 
 object MessageClassMarshaller : GrpcMarshaller<Message> {
-    override fun prepare(value: Message, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
+    override fun prepare(value: Message, config: Any?): GrpcEncodedMessage {
         TODO("Not yet implemented")
     }
 
-    override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): Message {
+    override fun decode(reader: GrpcMessageReader, config: Any?): Message {
         TODO("Not yet implemented")
     }
 }

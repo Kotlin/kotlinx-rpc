@@ -8,13 +8,11 @@ import kotlinx.io.Buffer
 import kotlinx.protobuf.internal.IntArrayList
 import kotlinx.protobuf.internal.WireSize
 import kotlinx.protobuf.internal.encodeWire
-import kotlinx.rpc.grpc.marshaller.decodeFromSource
-import kotlinx.rpc.grpc.marshaller.encodeToByteArray
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import tag_constants.CrossFile
 import tag_constants.Left
 import tag_constants.Right
 import tag_constants.TagConstantNames
+import tag_constants.TagConstantNamesInternal
 import tag_constants.TagConstantNamesInternalTags
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -30,9 +28,9 @@ class TagConstantsTest {
             shadow = TagConstantNamesInternalTags { value = "shadow" }
             crossFile = CrossFile.Inner { value = 456 }
         }
-        val marshaller = grpcMarshallerOf<TagConstantNames>()
-        for (kind in readerKinds) {
-            val decoded = marshaller.decode(kind.create(marshaller.encodeToByteArray(message)))
+        val codec = TagConstantNamesInternal.CODEC
+        for (kind in ReaderKind.entries) {
+            val decoded = kind.decode(codec, codec.encodeToByteArray(message))
             assertEquals(message, decoded, kind.name)
         }
     }
@@ -47,7 +45,7 @@ class TagConstantsTest {
             encoder.writeInt32(2, 42)
             encoder.writeInt32(1, 4)
         }
-        val decoded = grpcMarshallerOf<TagConstantNames>().decodeFromSource(buffer)
+        val decoded = TagConstantNamesInternal.CODEC.decodeFromSource(buffer)
         assertEquals(listOf(1, 2, 3, 4), decoded.values)
         assertEquals(42, decoded.valuesPacked)
     }

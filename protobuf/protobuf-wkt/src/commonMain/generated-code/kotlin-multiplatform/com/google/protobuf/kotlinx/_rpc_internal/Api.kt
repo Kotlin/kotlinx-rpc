@@ -11,7 +11,6 @@ import kotlinx.protobuf.internal.InternalMessage
 import kotlinx.protobuf.internal.InternalPresenceObject
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
-import kotlinx.protobuf.internal.ProtoGrpcMarshaller
 import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.protobuf.internal.WireDecoder
 import kotlinx.protobuf.internal.WireEncoder
@@ -168,9 +167,6 @@ public class ApiInternal: Api.Builder, InternalMessage(fieldsWithPresence = 1) {
     }
 
     @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<Api>(CODEC)
-
-    @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<Api> {
         public override val fullName: String = "google.protobuf.Api"
 
@@ -303,9 +299,6 @@ public class MethodInternal: Method.Builder, InternalMessage(fieldsWithPresence 
     }
 
     @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<Method>(CODEC)
-
-    @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<Method> {
         public override val fullName: String = "google.protobuf.Method"
 
@@ -400,9 +393,6 @@ public class MixinInternal: Mixin.Builder, InternalMessage(fieldsWithPresence = 
             MixinInternal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<Mixin>(CODEC)
 
     @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<Mixin> {

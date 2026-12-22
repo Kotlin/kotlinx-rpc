@@ -7,7 +7,7 @@ What the two `protoc` plugins generate from `.proto` files. The compiler plugin 
 |---|---|---|---|
 | Protobuf | `protoc-gen/protobuf` | Messages, enums, oneofs, extensions | `<File>.kt`: public message interfaces and enums |
 | | | | `<File>.ext.kt`: extensions (constructors, `codec`, `copy`, `presence`, oneof accessors) |
-| | | | `_rpc_internal/<File>.kt`: internal classes with the codec, `DESCRIPTOR`, and `MARSHALLER` |
+| | | | `_rpc_internal/<File>.kt`: internal classes with `CODEC` and `DESCRIPTOR` |
 | gRPC | `protoc-gen/grpc` | Services | `<File>.kt`: `@Grpc` interfaces |
 
 `protoc-gen/common` has the shared code: the protoc plugin protocol, the model, and the Kotlin code generator.
@@ -51,8 +51,8 @@ val decoded = HelloRequest.codec.decodeFromByteArray(bytes)
 - The compiler plugin declares `HelloRequest.Builder` and the companion.
 - A nested message is a nested interface: `Outer.Inner`.
 - Import `codec` from the generated message's package to encode or decode that message type.
-- `MARSHALLER` extends `ProtoGrpcMarshaller`. It computes the exact encoded size before it writes, and reads
-  through a bounded `AbstractGrpcMessageReader`.
+- `CODEC` extends `ProtoMessageCodec`. It computes the exact encoded size before it writes and decodes within
+  the input bounds.
 
 | Proto type | Kotlin type |
 |---|---|

@@ -13,7 +13,6 @@ import kotlinx.protobuf.internal.InternalMessage
 import kotlinx.protobuf.internal.InternalPresenceObject
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
-import kotlinx.protobuf.internal.ProtoGrpcMarshaller
 import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.protobuf.internal.WireDecoder
 import kotlinx.protobuf.internal.WireEncoder
@@ -114,9 +113,6 @@ class TestStatusInternal: TestStatus.Builder, InternalMessage(fieldsWithPresence
     }
 
     @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<TestStatus>(CODEC)
-
-    @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<TestStatus> {
         override val fullName: String = "conformance.TestStatus"
 
@@ -205,9 +201,6 @@ class FailureSetInternal: FailureSet.Builder, InternalMessage(fieldsWithPresence
             FailureSetInternal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<FailureSet>(CODEC)
 
     @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<FailureSet> {
@@ -454,9 +447,6 @@ class ConformanceRequestInternal: ConformanceRequest.Builder, InternalMessage(fi
             ConformanceRequestInternal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<ConformanceRequest>(CODEC)
 
     @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<ConformanceRequest> {
@@ -769,9 +759,6 @@ class ConformanceResponseInternal: ConformanceResponse.Builder, InternalMessage(
     }
 
     @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<ConformanceResponse>(CODEC)
-
-    @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<ConformanceResponse> {
         override val fullName: String = "conformance.ConformanceResponse"
 
@@ -860,9 +847,6 @@ class JspbEncodingConfigInternal: JspbEncodingConfig.Builder, InternalMessage(fi
             JspbEncodingConfigInternal.decodeWith(message, decoder, config)
         }
     }
-
-    @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<JspbEncodingConfig>(CODEC)
 
     @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<JspbEncodingConfig> {

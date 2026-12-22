@@ -4,10 +4,8 @@
 
 package kotlinx.protobuf.internal
 
-import kotlinx.rpc.grpc.marshaller.HasWithGrpcMarshaller
 import kotlinx.rpc.internal.utils.InternalRpcApi
 
-@HasWithGrpcMarshaller
 @InternalRpcApi
 @Target(AnnotationTarget.CLASS, AnnotationTarget.TYPE_PARAMETER)
 public annotation class GeneratedProtoMessage

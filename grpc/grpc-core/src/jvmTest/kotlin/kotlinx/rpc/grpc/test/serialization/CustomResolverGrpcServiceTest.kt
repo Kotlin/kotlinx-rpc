@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
 package kotlinx.rpc.grpc.test.serialization
@@ -15,7 +15,6 @@ import kotlinx.io.writeString
 import kotlinx.rpc.grpc.annotations.Grpc
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver
 import kotlinx.rpc.grpc.marshaller.WithGrpcMarshaller
@@ -26,14 +25,14 @@ import kotlin.test.assertEquals
 @WithGrpcMarshaller(CustomResolverMessage.Companion::class)
 class CustomResolverMessage(val value: String) {
     companion object Companion : GrpcMarshaller<CustomResolverMessage> {
-        override fun prepare(value: CustomResolverMessage, config: GrpcMarshallerConfig?): GrpcEncodedMessage =
+        override fun prepare(value: CustomResolverMessage, config: Any?): GrpcEncodedMessage =
             GrpcEncodedMessage.of(encodeBuffer(value))
 
         private fun encodeBuffer(value: CustomResolverMessage): Buffer {
             return Buffer().apply { writeString(value.value) }
         }
 
-        override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): CustomResolverMessage =
+        override fun decode(reader: GrpcMessageReader, config: Any?): CustomResolverMessage =
             decodeSource(reader.asSource())
 
         private fun decodeSource(source: Source): CustomResolverMessage {
@@ -146,14 +145,14 @@ class CustomResolverGrpcServiceTest : BaseGrpcServiceTest() {
         }
 
         val stringMarshaller = object : GrpcMarshaller<String> {
-            override fun prepare(value: String, config: GrpcMarshallerConfig?): GrpcEncodedMessage =
+            override fun prepare(value: String, config: Any?): GrpcEncodedMessage =
                 GrpcEncodedMessage.of(encodeBuffer(value))
 
             private fun encodeBuffer(value: String): Buffer {
                 return Buffer().apply { writeString(value) }
             }
 
-            override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): String =
+            override fun decode(reader: GrpcMessageReader, config: Any?): String =
                 decodeSource(reader.asSource())
 
             private fun decodeSource(source: Source): String {
@@ -162,10 +161,10 @@ class CustomResolverGrpcServiceTest : BaseGrpcServiceTest() {
         }
 
         val unitMarshaller = object : GrpcMarshaller<Unit> {
-            override fun prepare(value: Unit, config: GrpcMarshallerConfig?): GrpcEncodedMessage =
+            override fun prepare(value: Unit, config: Any?): GrpcEncodedMessage =
                 GrpcEncodedMessage.of(Buffer())
 
-            override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?) {
+            override fun decode(reader: GrpcMessageReader, config: Any?) {
                 decodeSource(reader.asSource())
             }
 

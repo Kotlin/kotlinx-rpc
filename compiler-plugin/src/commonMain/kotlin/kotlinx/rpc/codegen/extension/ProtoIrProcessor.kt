@@ -61,7 +61,6 @@ private fun computeProtoDeclaration(
         message = messageClass,
         messageInternal = internalMessage,
         descriptor = generatedObject(ProtoNames.DESCRIPTOR_NAME),
-        marshaller = generatedObject(ProtoNames.MARSHALLER_NAME),
         codec = generatedObject(ProtoNames.PROTOBUF_CODEC_NAME),
     )
     messageClass.protoDeclarationOrNull = declaration

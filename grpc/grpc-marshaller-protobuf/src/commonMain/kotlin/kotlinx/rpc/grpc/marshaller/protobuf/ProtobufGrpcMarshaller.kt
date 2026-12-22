@@ -10,7 +10,6 @@ import kotlinx.protobuf.internal.ProtoChunkSink
 import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
 import kotlinx.rpc.grpc.marshaller.GrpcMessageWriter
 import kotlinx.rpc.grpc.marshaller.protobuf.internal.decodeMessage
@@ -21,10 +20,10 @@ import kotlinx.rpc.internal.utils.InternalRpcApi
 public class ProtobufGrpcMarshaller<T : Any>(
     private val codec: ProtoMessageCodec<T, *>,
 ) : GrpcMarshaller<T> {
-    public override fun prepare(value: T, config: GrpcMarshallerConfig?): GrpcEncodedMessage =
+    public override fun prepare(value: T, config: Any?): GrpcEncodedMessage =
         ProtobufEncodedMessage(codec, value, codec.encodedSize(value), config as? ProtoConfig)
 
-    public override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): T =
+    public override fun decode(reader: GrpcMessageReader, config: Any?): T =
         decodeMessage(codec, reader, config as? ProtoConfig)
 }
 

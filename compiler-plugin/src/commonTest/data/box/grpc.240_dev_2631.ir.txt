@@ -38,18 +38,18 @@ FILE fqName:<root> fileName:/grpc.kt
       FUN name:decode visibility:public modality:OPEN returnType:<root>.Custom
         VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.Custom.Companion
         VALUE_PARAMETER kind:Regular name:reader index:1 type:kotlinx.rpc.grpc.marshaller.GrpcMessageReader
-        VALUE_PARAMETER kind:Regular name:config index:2 type:kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?
+        VALUE_PARAMETER kind:Regular name:config index:2 type:kotlin.Any?
         overridden:
-          public abstract fun decode (reader: kotlinx.rpc.grpc.marshaller.GrpcMessageReader, config: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?): T of kotlinx.rpc.grpc.marshaller.GrpcMarshaller declared in kotlinx.rpc.grpc.marshaller.GrpcMarshaller
+          public abstract fun decode (reader: kotlinx.rpc.grpc.marshaller.GrpcMessageReader, config: kotlin.Any?): T of kotlinx.rpc.grpc.marshaller.GrpcMarshaller declared in kotlinx.rpc.grpc.marshaller.GrpcMarshaller
         BLOCK_BODY
           CALL 'public final fun TODO (reason: kotlin.String): kotlin.Nothing declared in kotlin' type=kotlin.Nothing origin=null
             ARG reason: CONST String type=kotlin.String value="Not yet implemented"
       FUN name:prepare visibility:public modality:OPEN returnType:kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
         VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.Custom.Companion
         VALUE_PARAMETER kind:Regular name:value index:1 type:<root>.Custom
-        VALUE_PARAMETER kind:Regular name:config index:2 type:kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?
+        VALUE_PARAMETER kind:Regular name:config index:2 type:kotlin.Any?
         overridden:
-          public abstract fun prepare (value: T of kotlinx.rpc.grpc.marshaller.GrpcMarshaller, config: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?): kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage declared in kotlinx.rpc.grpc.marshaller.GrpcMarshaller
+          public abstract fun prepare (value: T of kotlinx.rpc.grpc.marshaller.GrpcMarshaller, config: kotlin.Any?): kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage declared in kotlinx.rpc.grpc.marshaller.GrpcMarshaller
         BLOCK_BODY
           CALL 'public final fun TODO (reason: kotlin.String): kotlin.Nothing declared in kotlin' type=kotlin.Nothing origin=null
             ARG reason: CONST String type=kotlin.String value="Not yet implemented"
@@ -486,9 +486,9 @@ FILE fqName:<root> fileName:/grpc.kt
         FUN name:delegate visibility:public modality:FINAL returnType:kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate
           VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.BoxService.$rpcServiceStub.Companion
           VALUE_PARAMETER kind:Regular name:resolver index:1 type:kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver
-          VALUE_PARAMETER kind:Regular name:marshallerConfig index:2 type:kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?
+          VALUE_PARAMETER kind:Regular name:marshallerConfig index:2 type:kotlin.Any?
           overridden:
-            public abstract fun delegate (resolver: kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver, marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?): kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor
+            public abstract fun delegate (resolver: kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver, marshallerConfig: kotlin.Any?): kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor
           BLOCK_BODY
             VAR IR_TEMPORARY_VARIABLE name:tmp_0 type:kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.String> [val]
               BLOCK type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.String> origin=ELVIS
@@ -703,26 +703,26 @@ FILE fqName:<root> fileName:/grpc.kt
                       ARG requestMarshaller: WHEN type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.String> origin=null
                         BRANCH
                           if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
-                            ARG arg0: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG arg0: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG arg1: CONST Null type=kotlin.Nothing? value=null
                           then: GET_VAR 'val tmp_0: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.String> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.String> origin=null
                         BRANCH
                           if: CONST Boolean type=kotlin.Boolean value=true
-                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlin.String> origin=null
+                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlin.Any, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlin.String> origin=null
                             TYPE_ARG (of class) T: kotlin.String
-                            ARG config: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG config: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG delegate: GET_VAR 'val tmp_0: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.String> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.String> origin=null
                       ARG responseMarshaller: WHEN type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.String> origin=null
                         BRANCH
                           if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
-                            ARG arg0: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG arg0: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG arg1: CONST Null type=kotlin.Nothing? value=null
                           then: GET_VAR 'val tmp_2: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.String> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.String> origin=null
                         BRANCH
                           if: CONST Boolean type=kotlin.Boolean value=true
-                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlin.String> origin=null
+                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlin.Any, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlin.String> origin=null
                             TYPE_ARG (of class) T: kotlin.String
-                            ARG config: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG config: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG delegate: GET_VAR 'val tmp_2: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.String> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.String> origin=null
                       ARG type: GET_ENUM 'ENUM_ENTRY IR_EXTERNAL_DECLARATION_STUB name:UNARY' type=kotlinx.rpc.grpc.descriptor.GrpcMethodType
                       ARG schemaDescriptor: CONST Null type=kotlin.Any? value=null
@@ -740,26 +740,26 @@ FILE fqName:<root> fileName:/grpc.kt
                       ARG requestMarshaller: WHEN type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                         BRANCH
                           if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
-                            ARG arg0: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG arg0: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG arg1: CONST Null type=kotlin.Nothing? value=null
                           then: GET_VAR 'val tmp_4: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                         BRANCH
                           if: CONST Boolean type=kotlin.Boolean value=true
-                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlin.Unit> origin=null
+                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlin.Any, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlin.Unit> origin=null
                             TYPE_ARG (of class) T: kotlin.Unit
-                            ARG config: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG config: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG delegate: GET_VAR 'val tmp_4: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                       ARG responseMarshaller: WHEN type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                         BRANCH
                           if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
-                            ARG arg0: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG arg0: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG arg1: CONST Null type=kotlin.Nothing? value=null
                           then: GET_VAR 'val tmp_6: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                         BRANCH
                           if: CONST Boolean type=kotlin.Boolean value=true
-                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlin.Unit> origin=null
+                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlin.Any, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlin.Unit> origin=null
                             TYPE_ARG (of class) T: kotlin.Unit
-                            ARG config: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG config: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG delegate: GET_VAR 'val tmp_6: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                       ARG type: GET_ENUM 'ENUM_ENTRY IR_EXTERNAL_DECLARATION_STUB name:UNARY' type=kotlinx.rpc.grpc.descriptor.GrpcMethodType
                       ARG schemaDescriptor: CONST Null type=kotlin.Any? value=null
@@ -777,26 +777,26 @@ FILE fqName:<root> fileName:/grpc.kt
                       ARG requestMarshaller: WHEN type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.String> origin=null
                         BRANCH
                           if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
-                            ARG arg0: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG arg0: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG arg1: CONST Null type=kotlin.Nothing? value=null
                           then: GET_VAR 'val tmp_8: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.String> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.String> origin=null
                         BRANCH
                           if: CONST Boolean type=kotlin.Boolean value=true
-                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlin.String> origin=null
+                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlin.Any, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlin.String> origin=null
                             TYPE_ARG (of class) T: kotlin.String
-                            ARG config: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG config: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG delegate: GET_VAR 'val tmp_8: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.String> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.String> origin=null
                       ARG responseMarshaller: WHEN type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                         BRANCH
                           if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
-                            ARG arg0: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG arg0: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG arg1: CONST Null type=kotlin.Nothing? value=null
                           then: GET_VAR 'val tmp_10: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                         BRANCH
                           if: CONST Boolean type=kotlin.Boolean value=true
-                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlin.Unit> origin=null
+                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlin.Any, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlin.Unit> origin=null
                             TYPE_ARG (of class) T: kotlin.Unit
-                            ARG config: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG config: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG delegate: GET_VAR 'val tmp_10: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                       ARG type: GET_ENUM 'ENUM_ENTRY IR_EXTERNAL_DECLARATION_STUB name:CLIENT_STREAMING' type=kotlinx.rpc.grpc.descriptor.GrpcMethodType
                       ARG schemaDescriptor: CONST Null type=kotlin.Any? value=null
@@ -814,26 +814,26 @@ FILE fqName:<root> fileName:/grpc.kt
                       ARG requestMarshaller: WHEN type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                         BRANCH
                           if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
-                            ARG arg0: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG arg0: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG arg1: CONST Null type=kotlin.Nothing? value=null
                           then: GET_VAR 'val tmp_12: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                         BRANCH
                           if: CONST Boolean type=kotlin.Boolean value=true
-                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlin.Unit> origin=null
+                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlin.Any, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlin.Unit> origin=null
                             TYPE_ARG (of class) T: kotlin.Unit
-                            ARG config: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG config: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG delegate: GET_VAR 'val tmp_12: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                       ARG responseMarshaller: WHEN type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                         BRANCH
                           if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
-                            ARG arg0: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG arg0: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG arg1: CONST Null type=kotlin.Nothing? value=null
                           then: GET_VAR 'val tmp_14: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                         BRANCH
                           if: CONST Boolean type=kotlin.Boolean value=true
-                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlin.Unit> origin=null
+                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlin.Any, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlin.Unit> origin=null
                             TYPE_ARG (of class) T: kotlin.Unit
-                            ARG config: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG config: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG delegate: GET_VAR 'val tmp_14: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                       ARG type: GET_ENUM 'ENUM_ENTRY IR_EXTERNAL_DECLARATION_STUB name:SERVER_STREAMING' type=kotlinx.rpc.grpc.descriptor.GrpcMethodType
                       ARG schemaDescriptor: CONST Null type=kotlin.Any? value=null
@@ -851,26 +851,26 @@ FILE fqName:<root> fileName:/grpc.kt
                       ARG requestMarshaller: WHEN type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlinx.rpc.codegen.test.Message> origin=null
                         BRANCH
                           if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
-                            ARG arg0: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG arg0: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG arg1: CONST Null type=kotlin.Nothing? value=null
                           then: GET_VAR 'val tmp_16: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlinx.rpc.codegen.test.Message> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlinx.rpc.codegen.test.Message> origin=null
                         BRANCH
                           if: CONST Boolean type=kotlin.Boolean value=true
-                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlinx.rpc.codegen.test.Message> origin=null
+                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlin.Any, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlinx.rpc.codegen.test.Message> origin=null
                             TYPE_ARG (of class) T: kotlinx.rpc.codegen.test.Message
-                            ARG config: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG config: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG delegate: GET_VAR 'val tmp_16: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlinx.rpc.codegen.test.Message> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlinx.rpc.codegen.test.Message> origin=null
                       ARG responseMarshaller: WHEN type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlinx.rpc.codegen.test.Message> origin=null
                         BRANCH
                           if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
-                            ARG arg0: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG arg0: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG arg1: CONST Null type=kotlin.Nothing? value=null
                           then: GET_VAR 'val tmp_18: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlinx.rpc.codegen.test.Message> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlinx.rpc.codegen.test.Message> origin=null
                         BRANCH
                           if: CONST Boolean type=kotlin.Boolean value=true
-                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlinx.rpc.codegen.test.Message> origin=null
+                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlin.Any, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlinx.rpc.codegen.test.Message> origin=null
                             TYPE_ARG (of class) T: kotlinx.rpc.codegen.test.Message
-                            ARG config: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG config: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG delegate: GET_VAR 'val tmp_18: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlinx.rpc.codegen.test.Message> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlinx.rpc.codegen.test.Message> origin=null
                       ARG type: GET_ENUM 'ENUM_ENTRY IR_EXTERNAL_DECLARATION_STUB name:BIDI_STREAMING' type=kotlinx.rpc.grpc.descriptor.GrpcMethodType
                       ARG schemaDescriptor: CONST Null type=kotlin.Any? value=null
@@ -888,26 +888,26 @@ FILE fqName:<root> fileName:/grpc.kt
                       ARG requestMarshaller: WHEN type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                         BRANCH
                           if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
-                            ARG arg0: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG arg0: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG arg1: CONST Null type=kotlin.Nothing? value=null
                           then: GET_VAR 'val tmp_20: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                         BRANCH
                           if: CONST Boolean type=kotlin.Boolean value=true
-                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlin.Unit> origin=null
+                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlin.Any, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlin.Unit> origin=null
                             TYPE_ARG (of class) T: kotlin.Unit
-                            ARG config: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG config: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG delegate: GET_VAR 'val tmp_20: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                       ARG responseMarshaller: WHEN type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<<root>.Custom> origin=null
                         BRANCH
                           if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
-                            ARG arg0: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG arg0: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG arg1: CONST Null type=kotlin.Nothing? value=null
                           then: GET_VAR 'val tmp_22: <root>.Custom.Companion declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=<root>.Custom.Companion origin=null
                         BRANCH
                           if: CONST Boolean type=kotlin.Boolean value=true
-                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<<root>.Custom> origin=null
+                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlin.Any, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<<root>.Custom> origin=null
                             TYPE_ARG (of class) T: <root>.Custom
-                            ARG config: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG config: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG delegate: GET_VAR 'val tmp_22: <root>.Custom.Companion declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=<root>.Custom.Companion origin=null
                       ARG type: GET_ENUM 'ENUM_ENTRY IR_EXTERNAL_DECLARATION_STUB name:UNARY' type=kotlinx.rpc.grpc.descriptor.GrpcMethodType
                       ARG schemaDescriptor: CONST Null type=kotlin.Any? value=null
@@ -925,26 +925,26 @@ FILE fqName:<root> fileName:/grpc.kt
                       ARG requestMarshaller: WHEN type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<test.compiler.plugin.SimpleMessage> origin=null
                         BRANCH
                           if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
-                            ARG arg0: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG arg0: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG arg1: CONST Null type=kotlin.Nothing? value=null
                           then: GET_VAR 'val tmp_23: kotlinx.rpc.grpc.marshaller.protobuf.ProtobufGrpcMarshaller<test.compiler.plugin.SimpleMessage> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.protobuf.ProtobufGrpcMarshaller<test.compiler.plugin.SimpleMessage> origin=null
                         BRANCH
                           if: CONST Boolean type=kotlin.Boolean value=true
-                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<test.compiler.plugin.SimpleMessage> origin=null
+                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlin.Any, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<test.compiler.plugin.SimpleMessage> origin=null
                             TYPE_ARG (of class) T: test.compiler.plugin.SimpleMessage
-                            ARG config: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG config: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG delegate: GET_VAR 'val tmp_23: kotlinx.rpc.grpc.marshaller.protobuf.ProtobufGrpcMarshaller<test.compiler.plugin.SimpleMessage> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.protobuf.ProtobufGrpcMarshaller<test.compiler.plugin.SimpleMessage> origin=null
                       ARG responseMarshaller: WHEN type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<test.compiler.plugin.SimpleMessage> origin=null
                         BRANCH
                           if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
-                            ARG arg0: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG arg0: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG arg1: CONST Null type=kotlin.Nothing? value=null
                           then: GET_VAR 'val tmp_24: kotlinx.rpc.grpc.marshaller.protobuf.ProtobufGrpcMarshaller<test.compiler.plugin.SimpleMessage> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.protobuf.ProtobufGrpcMarshaller<test.compiler.plugin.SimpleMessage> origin=null
                         BRANCH
                           if: CONST Boolean type=kotlin.Boolean value=true
-                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<test.compiler.plugin.SimpleMessage> origin=null
+                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlin.Any, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<test.compiler.plugin.SimpleMessage> origin=null
                             TYPE_ARG (of class) T: test.compiler.plugin.SimpleMessage
-                            ARG config: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG config: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG delegate: GET_VAR 'val tmp_24: kotlinx.rpc.grpc.marshaller.protobuf.ProtobufGrpcMarshaller<test.compiler.plugin.SimpleMessage> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.protobuf.ProtobufGrpcMarshaller<test.compiler.plugin.SimpleMessage> origin=null
                       ARG type: GET_ENUM 'ENUM_ENTRY IR_EXTERNAL_DECLARATION_STUB name:UNARY' type=kotlinx.rpc.grpc.descriptor.GrpcMethodType
                       ARG schemaDescriptor: CONST Null type=kotlin.Any? value=null
@@ -957,7 +957,7 @@ FILE fqName:<root> fileName:/grpc.kt
                 ARG methods: CALL 'public abstract fun <get-values> (): kotlin.collections.Collection<V of kotlin.collections.Map> declared in kotlin.collections.Map' type=kotlin.collections.Collection<io.grpc.MethodDescriptor<*, *>> origin=GET_PROPERTY
                   ARG <this>: GET_VAR 'val tmp_25: kotlin.collections.Map<kotlin.String, io.grpc.MethodDescriptor<*, *>> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.collections.Map<kotlin.String, io.grpc.MethodDescriptor<*, *>> origin=null
                 ARG schemaDescriptor: CONST Null type=kotlin.Any? value=null
-            RETURN type=kotlin.Nothing from='public final fun delegate (resolver: kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver, marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?): kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in <root>.BoxService.$rpcServiceStub.Companion'
+            RETURN type=kotlin.Nothing from='public final fun delegate (resolver: kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver, marshallerConfig: kotlin.Any?): kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in <root>.BoxService.$rpcServiceStub.Companion'
               CONSTRUCTOR_CALL 'public constructor <init> (methodDescriptorMap: kotlin.collections.Map<kotlin.String, io.grpc.MethodDescriptor<*, *>>, serviceDescriptor: io.grpc.ServiceDescriptor) declared in kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate' type=kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate origin=null
                 ARG methodDescriptorMap: GET_VAR 'val tmp_25: kotlin.collections.Map<kotlin.String, io.grpc.MethodDescriptor<*, *>> declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=kotlin.collections.Map<kotlin.String, io.grpc.MethodDescriptor<*, *>> origin=null
                 ARG serviceDescriptor: GET_VAR 'val tmp_26: io.grpc.ServiceDescriptor declared in <root>.BoxService.$rpcServiceStub.Companion.delegate' type=io.grpc.ServiceDescriptor origin=null
@@ -1296,9 +1296,9 @@ FILE fqName:<root> fileName:/grpc.kt
         FUN name:delegate visibility:public modality:FINAL returnType:kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate
           VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.ProtoPkgService.$rpcServiceStub.Companion
           VALUE_PARAMETER kind:Regular name:resolver index:1 type:kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver
-          VALUE_PARAMETER kind:Regular name:marshallerConfig index:2 type:kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?
+          VALUE_PARAMETER kind:Regular name:marshallerConfig index:2 type:kotlin.Any?
           overridden:
-            public abstract fun delegate (resolver: kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver, marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?): kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor
+            public abstract fun delegate (resolver: kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver, marshallerConfig: kotlin.Any?): kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor
           BLOCK_BODY
             VAR IR_TEMPORARY_VARIABLE name:tmp_27 type:kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> [val]
               BLOCK type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=ELVIS
@@ -1350,26 +1350,26 @@ FILE fqName:<root> fileName:/grpc.kt
                       ARG requestMarshaller: WHEN type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                         BRANCH
                           if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
-                            ARG arg0: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG arg0: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG arg1: CONST Null type=kotlin.Nothing? value=null
                           then: GET_VAR 'val tmp_27: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                         BRANCH
                           if: CONST Boolean type=kotlin.Boolean value=true
-                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlin.Unit> origin=null
+                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlin.Any, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlin.Unit> origin=null
                             TYPE_ARG (of class) T: kotlin.Unit
-                            ARG config: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG config: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG delegate: GET_VAR 'val tmp_27: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                       ARG responseMarshaller: WHEN type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                         BRANCH
                           if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
-                            ARG arg0: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG arg0: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG arg1: CONST Null type=kotlin.Nothing? value=null
                           then: GET_VAR 'val tmp_29: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                         BRANCH
                           if: CONST Boolean type=kotlin.Boolean value=true
-                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlin.Unit> origin=null
+                          then: CONSTRUCTOR_CALL 'public constructor <init> (config: kotlin.Any, delegate: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<T of kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate>) declared in kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate' type=kotlinx.rpc.grpc.marshaller.internal.ConfiguredGrpcMarshallerDelegate<kotlin.Unit> origin=null
                             TYPE_ARG (of class) T: kotlin.Unit
-                            ARG config: GET_VAR 'marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig? origin=null
+                            ARG config: GET_VAR 'marshallerConfig: kotlin.Any? declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.delegate' type=kotlin.Any? origin=null
                             ARG delegate: GET_VAR 'val tmp_29: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.delegate' type=kotlinx.rpc.grpc.marshaller.GrpcMarshaller<kotlin.Unit> origin=null
                       ARG type: GET_ENUM 'ENUM_ENTRY IR_EXTERNAL_DECLARATION_STUB name:UNARY' type=kotlinx.rpc.grpc.descriptor.GrpcMethodType
                       ARG schemaDescriptor: CONST Null type=kotlin.Any? value=null
@@ -1382,7 +1382,7 @@ FILE fqName:<root> fileName:/grpc.kt
                 ARG methods: CALL 'public abstract fun <get-values> (): kotlin.collections.Collection<V of kotlin.collections.Map> declared in kotlin.collections.Map' type=kotlin.collections.Collection<io.grpc.MethodDescriptor<*, *>> origin=GET_PROPERTY
                   ARG <this>: GET_VAR 'val tmp_31: kotlin.collections.Map<kotlin.String, io.grpc.MethodDescriptor<*, *>> declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.delegate' type=kotlin.collections.Map<kotlin.String, io.grpc.MethodDescriptor<*, *>> origin=null
                 ARG schemaDescriptor: CONST Null type=kotlin.Any? value=null
-            RETURN type=kotlin.Nothing from='public final fun delegate (resolver: kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver, marshallerConfig: kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig?): kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in <root>.ProtoPkgService.$rpcServiceStub.Companion'
+            RETURN type=kotlin.Nothing from='public final fun delegate (resolver: kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver, marshallerConfig: kotlin.Any?): kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate declared in <root>.ProtoPkgService.$rpcServiceStub.Companion'
               CONSTRUCTOR_CALL 'public constructor <init> (methodDescriptorMap: kotlin.collections.Map<kotlin.String, io.grpc.MethodDescriptor<*, *>>, serviceDescriptor: io.grpc.ServiceDescriptor) declared in kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate' type=kotlinx.rpc.grpc.descriptor.GrpcServiceDelegate origin=null
                 ARG methodDescriptorMap: GET_VAR 'val tmp_31: kotlin.collections.Map<kotlin.String, io.grpc.MethodDescriptor<*, *>> declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.delegate' type=kotlin.collections.Map<kotlin.String, io.grpc.MethodDescriptor<*, *>> origin=null
                 ARG serviceDescriptor: GET_VAR 'val tmp_32: io.grpc.ServiceDescriptor declared in <root>.ProtoPkgService.$rpcServiceStub.Companion.delegate' type=io.grpc.ServiceDescriptor origin=null

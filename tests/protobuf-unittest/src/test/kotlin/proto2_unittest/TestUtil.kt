@@ -10,8 +10,9 @@
 
 package proto2_unittest
 
-import kotlinx.rpc.grpc.marshaller.encodeToBuffer
-import kotlinx.rpc.grpc.marshaller.decodeFromSource
+import kotlinx.protobuf.ProtoConfig
+import kotlinx.protobuf.ProtoCodec
+import kotlinx.io.Buffer
 import com.google.protobuf.test.ImportEnum
 import com.google.protobuf.test.ImportMessage
 import com.google.protobuf.test.PublicImportMessage
@@ -610,9 +611,9 @@ object TestUtil {
         assertEquals(ForeignEnum.FOREIGN_BAZ, message.unpackedEnum[1])
     }
 
-    fun <M> encodeDecode(msg: M, marshaller: kotlinx.rpc.grpc.marshaller.GrpcMarshaller<M>): M {
-        val source = marshaller.encodeToBuffer(msg)
-        return marshaller.decodeFromSource(source)
+    fun <M : Any> encodeDecode(msg: M, codec: ProtoCodec<M>, config: ProtoConfig? = null): M {
+        val source = codec.encodeToBuffer(msg, config)
+        return codec.decodeFromSource(source, config)
     }
 
     // ===========================================================================================================
@@ -1209,3 +1210,6 @@ fun assertByteArrayEquals(expected: ByteArray?, actual: ByteString?) {
 }
 
 fun ByteArray.asByteString(): ByteString = ByteString(*this)
+
+internal fun <T : Any> ProtoCodec<T>.encodeToBuffer(value: T, config: ProtoConfig? = null): Buffer =
+    Buffer().also { encodeToSink(value, it, config) }

@@ -97,7 +97,6 @@ data class MessageDeclaration(
     val internalCompanionName: FqName.Declaration by lazy { internalClassName.nested("Companion") }
     val presenceIndicesName: FqName.Declaration by lazy { internalClassName.nested("PresenceIndices") }
     val defaultObjectRef: FqName.Declaration by lazy { internalClassName.nested("DEFAULT") }
-    val marshallerObjectName: FqName.Declaration by lazy { internalClassName.nested("MARSHALLER") }
     val codecObjectName: FqName.Declaration by lazy { internalClassName.nested(CODEC_OBJECT_NAME) }
     val bytesDefaultsName: FqName.Declaration by lazy { internalClassName.nested("BytesDefaults") }
 

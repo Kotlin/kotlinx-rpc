@@ -9,9 +9,6 @@ import kotlinx.io.bytestring.unsafe.UnsafeByteStringApi
 import kotlinx.io.bytestring.unsafe.UnsafeByteStringOperations
 import kotlinx.protobuf.internal.GeneratedProtoMessage
 import kotlinx.protobuf.internal.protoDescriptorOf
-import kotlinx.rpc.grpc.marshaller.decodeFromSource
-import kotlinx.rpc.grpc.marshaller.encodeToByteArray
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlin.reflect.KClass
 import kotlin.reflect.KType
@@ -141,7 +138,7 @@ public fun <@GeneratedProtoMessage T : kotlin.Any> Any.Companion.pack(
     val descriptor = protoDescriptorOf(valueClass)
     val typeUrl = "$urlPrefix/${descriptor.fullName}"
     val byteString = UnsafeByteStringOperations.wrapUnsafe(
-        grpcMarshallerOf(valueClass).encodeToByteArray(value),
+        descriptor.codec.encodeToByteArray(value),
     )
 
     return Any {
@@ -206,7 +203,7 @@ public fun <@GeneratedProtoMessage T : kotlin.Any> Any.unpack(kClass: KClass<T>)
             write(it)
         }
     }
-    return grpcMarshallerOf(kClass).decodeFromSource(source)
+    return protoDescriptorOf(kClass).codec.decodeFromSource(source)
 }
 
 /**
@@ -239,7 +236,7 @@ public fun <@GeneratedProtoMessage T : kotlin.Any> Any.unpack(kType: KType): T {
             write(it)
         }
     }
-    return grpcMarshallerOf<T>(kType).decodeFromSource(source)
+    return protoDescriptorOf<T>(kType).codec.decodeFromSource(source)
 }
 
 

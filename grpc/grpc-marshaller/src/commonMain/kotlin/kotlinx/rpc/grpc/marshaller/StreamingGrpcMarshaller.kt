@@ -18,14 +18,14 @@ import kotlinx.rpc.internal.utils.ExperimentalRpcApi
 @ExperimentalRpcApi
 public abstract class StreamingGrpcMarshaller<T> : GrpcMarshaller<T> {
     /** Encodes [value] into [sink]. */
-    protected abstract fun encode(value: T, sink: Sink, config: GrpcMarshallerConfig?)
+    protected abstract fun encode(value: T, sink: Sink, config: Any?)
 
     /** Decodes a value from [source]. */
-    protected abstract fun decode(source: Source, config: GrpcMarshallerConfig?): T
+    protected abstract fun decode(source: Source, config: Any?): T
 
-    final override fun prepare(value: T, config: GrpcMarshallerConfig?): GrpcEncodedMessage =
+    final override fun prepare(value: T, config: Any?): GrpcEncodedMessage =
         GrpcEncodedMessage.of(Buffer().also { encode(value, it, config) })
 
-    final override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?): T =
+    final override fun decode(reader: GrpcMessageReader, config: Any?): T =
         decode(reader.asSource(), config)
 }

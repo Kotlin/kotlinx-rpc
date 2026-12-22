@@ -4,6 +4,7 @@
 
 package kotlinx.rpc.grpc.test.integration
 
+import kotlinx.rpc.grpc.marshaller.protobuf.ProtobufGrpcMarshaller
 import com.google.protobuf.kotlinx.Empty
 import com.google.protobuf.kotlinx.EmptyInternal
 import kotlinx.rpc.RpcServer
@@ -35,8 +36,8 @@ class JavaPackageOptionTest : GrpcTestBase() {
     fun testJavaPackageOptionRaw() = runGrpcTest { client ->
         val descriptor = methodDescriptor(
             fullMethodName = "protopackage.TheService/TheMethod",
-            requestMarshaller = EmptyInternal.MARSHALLER,
-            responseMarshaller = EmptyInternal.MARSHALLER,
+            requestMarshaller = ProtobufGrpcMarshaller(EmptyInternal.CODEC),
+            responseMarshaller = ProtobufGrpcMarshaller(EmptyInternal.CODEC),
             type = GrpcMethodType.UNARY,
             schemaDescriptor = Unit,
             idempotent = true,

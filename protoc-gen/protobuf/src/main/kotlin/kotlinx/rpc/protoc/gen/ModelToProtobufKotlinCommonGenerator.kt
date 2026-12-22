@@ -56,7 +56,7 @@ class ModelToProtobufKotlinCommonGenerator(
 
     override val publicGeneratedNames: Set<String> = setOf(
         // Nested types generated per message
-        "Builder", "Companion", "MARSHALLER", CODEC_OBJECT_NAME, "DESCRIPTOR", "PresenceIndices", "BytesDefaults",
+        "Builder", "Companion", CODEC_OBJECT_NAME, "DESCRIPTOR", "PresenceIndices", "BytesDefaults",
         // Internal properties that cannot be mangled (referenced by fixed names across generated files)
         "_size", "_unknownFields", "_presence", "presenceMask", "_extensions", "_owner",
         // Public extension functions
@@ -279,7 +279,6 @@ class ModelToProtobufKotlinCommonGenerator(
             }
 
             generateCodecObject(declaration)
-            generateMarshallerObject(declaration)
             generateDescriptorObject(declaration)
             generateCompanionObject(declaration)
         }
@@ -1387,22 +1386,6 @@ class ModelToProtobufKotlinCommonGenerator(
             }
 
         }
-    }
-
-    private fun CodeGenerator.generateMarshallerObject(declaration: MessageDeclaration) {
-        if (!declaration.isUserFacing) return
-
-        clazz(
-            name = declaration.marshallerObjectName.simpleName,
-            annotations = listOf(FqName.Annotations.InternalRpcApi.scopedAnnotation()),
-            declarationType = CodeGenerator.DeclarationType.Object,
-            superTypes = listOf(
-                "%T<%T>(${declaration.codecObjectName.simpleName})".scoped(
-                    FqName.RpcClasses.ProtoGrpcMarshaller,
-                    declaration.name,
-                ),
-            ),
-        )
     }
 
     private fun CodeGenerator.generateDescriptorObject(declaration: MessageDeclaration) {

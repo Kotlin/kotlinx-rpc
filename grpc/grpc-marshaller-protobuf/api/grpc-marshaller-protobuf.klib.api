@@ -6,6 +6,3 @@
 // - Show declarations: true
 
 // Library unique name: <org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-protobuf>
-final object kotlinx.rpc.grpc.marshaller.protobuf/ProtobufGrpcMarshallerResolver : kotlinx.rpc.grpc.marshaller/GrpcMarshallerResolver { // kotlinx.rpc.grpc.marshaller.protobuf/ProtobufGrpcMarshallerResolver|null[0]
-    final fun resolveOrNull(kotlin.reflect/KType): kotlinx.rpc.grpc.marshaller/GrpcMarshaller<*>? // kotlinx.rpc.grpc.marshaller.protobuf/ProtobufGrpcMarshallerResolver.resolveOrNull|resolveOrNull(kotlin.reflect.KType){}[0]
-}

@@ -103,21 +103,6 @@ FILE: proto2RequiredFields.kt
 
         }
 
-        public final object MARSHALLER : R|kotlinx/rpc/grpc/marshaller/GrpcMarshaller<test/proto2_required_fields/RequiredMessage>| {
-            private constructor(): R|test/proto2_required_fields/RequiredMessageInternal.MARSHALLER| {
-                super<R|kotlin/Any|>()
-            }
-
-            public open override fun prepare(value: R|test/proto2_required_fields/RequiredMessage|, config: R|kotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig?|): R|kotlinx/rpc/grpc/marshaller/GrpcEncodedMessage| {
-                R|kotlin/TODO|()
-            }
-
-            public open override fun decode(reader: R|kotlinx/rpc/grpc/marshaller/GrpcMessageReader|, config: R|kotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig?|): R|test/proto2_required_fields/RequiredMessage| {
-                R|kotlin/TODO|()
-            }
-
-        }
-
     }
     private final fun expectMissingRequiredField(fieldName: R|kotlin/String|, body: R|test/proto2_required_fields/RequiredMessage.Builder.() -> kotlin/Unit|): R|kotlin/String?| {
         try {

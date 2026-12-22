@@ -10,9 +10,6 @@ import kotlinx.io.readByteArray
 import kotlinx.io.unsafe.UnsafeBufferOperations
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtobufDecodingException
-import kotlinx.rpc.grpc.marshaller.decodeFromSource
-import kotlinx.rpc.grpc.marshaller.encodeToByteArray
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
@@ -29,7 +26,7 @@ class UnknownFieldBytesTest {
         UnsafeBufferOperations.moveToTail(input, unknownBytes + bytes(0x08, 123))
         UnsafeBufferOperations.moveToTail(input, bytes(0x18, 0x81, 0x00, 0x08, 42))
 
-        val decoded = grpcMarshallerOf<UnknownFieldsSubset>().decodeFromSource(input)
+        val decoded = UnknownFieldsSubsetInternal.CODEC.decodeFromSource(input)
         assertEquals(42, decoded.field1)
         assertContentEquals(unknownBytes + bytes(0x18, 0x81, 0x00), decoded.asInternal()._unknownFields.readByteArray())
         assertTrue(input.exhausted())
@@ -38,26 +35,23 @@ class UnknownFieldBytesTest {
     @Test
     fun preservesOriginalBytesFromEveryReaderKind() {
         val original = unknownFieldBytes()
-        val marshaller = grpcMarshallerOf<UnknownFieldsSubset>()
-        for (kind in readerKinds) {
-            val reader = kind.create(original)
-            val decoded = marshaller.decode(reader)
-            assertEquals(0, reader.remaining, kind.name)
+        val codec = UnknownFieldsSubsetInternal.CODEC
+        for (kind in ReaderKind.entries) {
+            val decoded = kind.decode(codec, original)
             assertContentEquals(original, decoded.asInternal()._unknownFields.copy().readByteArray(), kind.name)
-            assertContentEquals(original, marshaller.encodeToByteArray(decoded), kind.name)
+            assertContentEquals(original, codec.encodeToByteArray(decoded), kind.name)
         }
     }
 
     @Test
     fun discardsNonMinimalVarintsAndGroups() {
         val original = unknownFieldBytes()
-        val marshaller = grpcMarshallerOf<UnknownFieldsSubset>(ProtoConfig { discardUnknownFields = true })
-        for (kind in readerKinds) {
-            val reader = kind.create(original)
-            val decoded = marshaller.decode(reader)
-            assertEquals(0, reader.remaining, kind.name)
+        val config = ProtoConfig { discardUnknownFields = true }
+        val codec = UnknownFieldsSubsetInternal.CODEC
+        for (kind in ReaderKind.entries) {
+            val decoded = kind.decode(codec, original, config)
             assertEquals(0L, decoded.asInternal()._unknownFields.size, kind.name)
-            assertTrue(marshaller.encodeToByteArray(decoded).isEmpty(), kind.name)
+            assertTrue(codec.encodeToByteArray(decoded).isEmpty(), kind.name)
         }
     }
 
@@ -74,11 +68,12 @@ class UnknownFieldBytesTest {
             bytes(0x3B, 0x44),
         )
         for (discard in listOf(false, true)) {
-            val marshaller = grpcMarshallerOf<UnknownFieldsSubset>(ProtoConfig { discardUnknownFields = discard })
+            val config = ProtoConfig { discardUnknownFields = discard }
+            val codec = UnknownFieldsSubsetInternal.CODEC
             for (input in malformed) {
-                for (kind in readerKinds) {
+                for (kind in ReaderKind.entries) {
                     assertFailsWith<ProtobufDecodingException>(kind.name) {
-                        marshaller.decode(kind.create(input))
+                        kind.decode(codec, input, config)
                     }
                 }
             }
@@ -89,12 +84,10 @@ class UnknownFieldBytesTest {
     fun largePayloadIsPreservedFromEveryReaderKind() {
         val payload = ByteArray(20_000) { it.toByte() }
         val original = bytes(0x22, 0xA0, 0x9C, 0x01) + payload
-        val marshaller = grpcMarshallerOf<UnknownFieldsSubset>()
-        for (kind in readerKinds) {
-            val reader = kind.create(original)
-            val decoded = marshaller.decode(reader)
-            assertEquals(0, reader.remaining, kind.name)
-            assertContentEquals(original, marshaller.encodeToByteArray(decoded), kind.name)
+        val codec = UnknownFieldsSubsetInternal.CODEC
+        for (kind in ReaderKind.entries) {
+            val decoded = kind.decode(codec, original)
+            assertContentEquals(original, codec.encodeToByteArray(decoded), kind.name)
         }
     }
 }

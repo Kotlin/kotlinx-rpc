@@ -985,7 +985,7 @@ internal class RpcStubGenerator(
 
     /**
      * ```kotlin
-     * override fun delegate(resolver: GrpcMarshallerResolver, marshallerConfig: GrpcMarshallerConfig?): GrpcServiceDelegate {
+     * override fun delegate(resolver: GrpcMarshallerResolver, marshallerConfig: Any?): GrpcServiceDelegate {
      *     val methodDescriptorMap = ...
      *     val serviceDescriptor = ...
      *
@@ -1013,7 +1013,7 @@ internal class RpcStubGenerator(
 
             val marshallerConfig = addValueParameter {
                 name = Name.identifier("marshallerConfig")
-                type = ctx.grpcMarshallerConfig.defaultType.makeNullable()
+                type = ctx.anyNullable
             }
 
             body = irBuilder(ctx.pluginContext, symbol).irBlockBody {

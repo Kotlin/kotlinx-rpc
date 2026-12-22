@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
 package kotlinx.rpc.grpc.test
@@ -8,7 +8,6 @@ import kotlinx.rpc.descriptor.serviceDescriptorOf
 import kotlinx.rpc.grpc.annotations.Grpc
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
-import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
 import kotlinx.rpc.grpc.marshaller.GrpcEmptyMarshallerResolver
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerResolver
@@ -57,11 +56,11 @@ class GrpcAnnotationsTest {
 
 private val unitMarshaller = GrpcMarshallerResolver {
     object : GrpcMarshaller<Unit> {
-        override fun prepare(value: Unit, config: GrpcMarshallerConfig?): GrpcEncodedMessage {
+        override fun prepare(value: Unit, config: Any?): GrpcEncodedMessage {
             TODO("Not yet implemented")
         }
 
-        override fun decode(reader: GrpcMessageReader, config: GrpcMarshallerConfig?) {
+        override fun decode(reader: GrpcMessageReader, config: Any?) {
             TODO("Not yet implemented")
         }
     }
