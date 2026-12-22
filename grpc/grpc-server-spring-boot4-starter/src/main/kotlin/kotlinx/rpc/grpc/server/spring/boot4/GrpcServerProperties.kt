@@ -30,13 +30,22 @@ public class GrpcServerProperties {
     /** The maximum inbound metadata size, in bytes. The default is `8192` bytes. */
     public var maxInboundMetadataSize: Int = 8 * 1024
 
-    /** The maximum idle time for a connection. The default is null. The gRPC server uses its default when this value is null. */
+    /**
+     * The maximum idle time for a connection. The default is null.
+     * The gRPC server uses its default when this value is null.
+     */
     public var maxConnectionIdle: Duration? = null
 
-    /** The maximum age of a connection. The default is null. The gRPC server uses its default when this value is null. */
+    /**
+     * The maximum age of a connection. The default is null.
+     * The gRPC server uses its default when this value is null.
+     */
     public var maxConnectionAge: Duration? = null
 
-    /** The grace time after a connection reaches its maximum age. The default is null. The gRPC server uses its default when this value is null. */
+    /**
+     * The grace time after a connection reaches its maximum age. The default is null.
+     * The gRPC server uses its default when this value is null.
+     */
     public var maxConnectionAgeGrace: Duration? = null
 
     /** The server keepalive settings. */
@@ -53,7 +62,10 @@ public class GrpcServerProperties {
         /** The time between server keepalive pings. The default is null, so the server uses its gRPC default. */
         public var time: Duration? = null
 
-        /** The time that the server waits for activity after a keepalive ping. The default is null, so the server uses its gRPC default. */
+        /**
+         * The time that the server waits for activity after a keepalive ping.
+         * The default is null, so the server uses its gRPC default.
+         */
         public var timeout: Duration? = null
     }
 

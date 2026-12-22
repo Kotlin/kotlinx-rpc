@@ -6,7 +6,6 @@ package kotlinx.protobuf
 
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
-import kotlinx.protobuf.internal.GeneratedProtoMessage
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlin.reflect.KClass
 

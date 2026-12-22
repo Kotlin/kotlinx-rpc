@@ -9,7 +9,6 @@ import kotlinx.rpc.grpc.marshaller.internal.resolveMarshaller
 import kotlinx.rpc.internal.utils.DelicateRpcApi
 import kotlinx.rpc.internal.utils.ExperimentalRpcApi
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
-import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlin.reflect.KClass
 import kotlin.reflect.KType
 
