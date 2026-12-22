@@ -52,5 +52,9 @@ public fun <@GeneratedProtoMessage T: Any> protoDescriptorOf(clazz: KClass<T>): 
                 "instead found $maybeDescriptor of the class ${maybeDescriptor::class}")
 }
 
+@InternalRpcApi
+public fun protoCodecOrNull(kClass: KClass<*>): ProtoMessageCodec<*, *>? =
+    (findProtoDescriptorOf(kClass) as? ProtoDescriptor<*>)?.codec
+
 internal expect fun <@GeneratedProtoMessage T: Any> findProtoDescriptorOf(kClass: KClass<T>): Any?
 

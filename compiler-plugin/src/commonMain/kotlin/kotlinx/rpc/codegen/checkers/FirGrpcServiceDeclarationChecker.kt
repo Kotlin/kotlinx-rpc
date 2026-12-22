@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
 package kotlinx.rpc.codegen.checkers
@@ -10,6 +10,7 @@ import kotlinx.rpc.codegen.checkers.IdentifierRegexes.identifierRegex
 import kotlinx.rpc.codegen.checkers.IdentifierRegexes.packageIdentifierRegex
 import kotlinx.rpc.codegen.checkers.diagnostics.FirGrpcDiagnostics
 import kotlinx.rpc.codegen.checkers.util.functionParametersRecursionCheck
+import kotlinx.rpc.codegen.common.ProtoClassId
 import kotlinx.rpc.codegen.common.RpcClassId
 import kotlinx.rpc.codegen.getBooleanArgumentCompat
 import kotlinx.rpc.codegen.getStringArgumentCompat
@@ -17,14 +18,21 @@ import kotlinx.rpc.codegen.reportOnValueArgumentsCompat
 import org.jetbrains.kotlin.descriptors.ClassKind
 import org.jetbrains.kotlin.diagnostics.DiagnosticReporter
 import org.jetbrains.kotlin.diagnostics.reportOn
+import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.analysis.checkers.MppCheckerKind
 import org.jetbrains.kotlin.fir.analysis.checkers.context.CheckerContext
 import org.jetbrains.kotlin.fir.analysis.checkers.declaration.FirRegularClassChecker
 import org.jetbrains.kotlin.fir.declarations.FirRegularClass
 import org.jetbrains.kotlin.fir.declarations.getAnnotationByClassId
 import org.jetbrains.kotlin.fir.extensions.predicateBasedProvider
+import org.jetbrains.kotlin.fir.resolve.fullyExpandedType
+import org.jetbrains.kotlin.fir.resolve.providers.symbolProvider
+import org.jetbrains.kotlin.fir.resolve.toClassSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirNamedFunctionSymbol
+import org.jetbrains.kotlin.fir.types.ConeKotlinType
+import org.jetbrains.kotlin.fir.types.classId
 import org.jetbrains.kotlin.fir.types.isMarkedNullable
+import org.jetbrains.kotlin.fir.types.type
 import org.jetbrains.kotlin.name.Name
 
 class FirGrpcServiceDeclarationChecker : FirRegularClassChecker(MppCheckerKind.Common) {
@@ -53,10 +61,17 @@ class FirGrpcServiceDeclarationChecker : FirRegularClassChecker(MppCheckerKind.C
             }
         }
 
+        val hasProtobufMarshaller = context.session.symbolProvider
+            .getClassLikeSymbolByClassId(RpcClassId.protobufGrpcMarshaller) != null
+
         declaration
             .allDeclarations(context.session)
             .filterIsInstance<FirNamedFunctionSymbol>()
-            .onEach { function ->
+            .forEach { function ->
+            if (!hasProtobufMarshaller) {
+                reportMissingProtobufMarshallerIfNeeded(function)
+            }
+
             if (function.valueParameterSymbols.size > 1) {
                 reporter.reportOn(
                     source = function.source,
@@ -126,6 +141,35 @@ class FirGrpcServiceDeclarationChecker : FirRegularClassChecker(MppCheckerKind.C
                 }
             }
         }
+    }
+
+    /**
+     * Reports a missing protobuf marshaller dependency, if the function uses a generated
+     * protobuf marshaller as a parameter or return type.
+     */
+    context(context: CheckerContext, reporter: DiagnosticReporter)
+    private fun reportMissingProtobufMarshallerIfNeeded(function: FirNamedFunctionSymbol) {
+        val protoType = function.valueParameterSymbols.singleOrNull()?.resolvedReturnType
+            ?.protobufMessageType(context.session)
+            ?: function.resolvedReturnType.protobufMessageType(context.session)
+            ?: return
+
+        reporter.reportOn(
+            source = function.source,
+            factory = FirGrpcDiagnostics.MISSING_PROTOBUF_GRPC_MARSHALLER,
+            a = protoType,
+        )
+    }
+
+    private fun ConeKotlinType.protobufMessageType(session: FirSession): ConeKotlinType? {
+        val expanded = fullyExpandedType(session)
+        val messageType = if (expanded.classId == RpcClassId.flow) {
+            expanded.typeArguments.singleOrNull()?.type?.fullyExpandedType(session) ?: return null
+        } else {
+            expanded
+        }
+        val symbol = messageType.toClassSymbol(session) ?: return null
+        return messageType.takeIf { symbol.getAnnotationByClassId(ProtoClassId.protoMessageAnnotation, session) != null }
     }
 
     private val protoPackageName = Name.identifier("protoPackage")

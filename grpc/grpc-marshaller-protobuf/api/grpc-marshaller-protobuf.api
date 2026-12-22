@@ -1,0 +1,5 @@
+public final class kotlinx/rpc/grpc/marshaller/protobuf/ProtobufGrpcMarshallerResolver : kotlinx/rpc/grpc/marshaller/GrpcMarshallerResolver {
+	public static final field INSTANCE Lkotlinx/rpc/grpc/marshaller/protobuf/ProtobufGrpcMarshallerResolver;
+	public fun resolveOrNull (Lkotlin/reflect/KType;)Lkotlinx/rpc/grpc/marshaller/GrpcMarshaller;
+}
+

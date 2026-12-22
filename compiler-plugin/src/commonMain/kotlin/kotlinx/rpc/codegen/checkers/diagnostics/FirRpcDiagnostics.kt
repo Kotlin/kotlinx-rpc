@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
 @file:Suppress("StructuralWrap")
@@ -52,6 +52,7 @@ object FirGrpcDiagnostics : KtDiagnosticsContainer() {
     val NULLABLE_RETURN_TYPE_IN_GRPC_SERVICE by error0Compat()
     val NON_TOP_LEVEL_CLIENT_STREAMING_IN_RPC_SERVICE by error0Compat()
     val MULTIPLE_PARAMETERS_IN_GRPC_SERVICE by error0Compat()
+    val MISSING_PROTOBUF_GRPC_MARSHALLER by error1Compat<ConeKotlinType>()
     val NOT_AN_OBJECT_REFERENCE_IN_WITH_MARSHALLER_ANNOTATION by error0Compat()
     val MARSHALLER_TYPE_MISMATCH by error2Compat<ConeClassLikeType, ConeKotlinType>()
 

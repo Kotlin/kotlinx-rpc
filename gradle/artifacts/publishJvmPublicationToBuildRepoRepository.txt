@@ -16,6 +16,9 @@ org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-jvm/sources.jar
 org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-kotlinx-serialization-jvm/.jar
 org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-kotlinx-serialization-jvm/javadoc.jar
 org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-kotlinx-serialization-jvm/sources.jar
+org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-protobuf-jvm/.jar
+org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-protobuf-jvm/javadoc.jar
+org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-protobuf-jvm/sources.jar
 org.jetbrains.kotlinx:kotlinx-rpc-grpc-server-jvm/.jar
 org.jetbrains.kotlinx:kotlinx-rpc-grpc-server-jvm/javadoc.jar
 org.jetbrains.kotlinx:kotlinx-rpc-grpc-server-jvm/sources.jar

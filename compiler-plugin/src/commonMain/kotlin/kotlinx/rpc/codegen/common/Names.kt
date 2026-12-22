@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
 package kotlinx.rpc.codegen.common
@@ -23,6 +23,7 @@ object RpcClassId {
     val stateFlow = ClassId(FqName("kotlinx.coroutines.flow"), Name.identifier("StateFlow"))
 
     val grpcMarshaller = ClassId(FqName("kotlinx.rpc.grpc.marshaller"), Name.identifier("GrpcMarshaller"))
+    val protobufGrpcMarshaller = ClassId.topLevel(FqName("kotlinx.rpc.grpc.marshaller.protobuf.ProtobufGrpcMarshaller"))
 }
 
 object RpcNames {
@@ -61,6 +62,7 @@ object ProtoNames {
 
     val DESCRIPTOR_NAME = Name.identifier("DESCRIPTOR")
     val MARSHALLER_NAME = Name.identifier("MARSHALLER")
+    val PROTOBUF_CODEC_NAME = Name.identifier("CODEC")
     val INVOKE_NAME = Name.identifier("invoke")
     val INVOKE_ARG_NAME = Name.identifier("body")
     val INTERNAL_CHECK_REQUIRED_FIELDS_NAME = Name.identifier("checkRequiredFields")

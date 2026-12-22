@@ -19,6 +19,7 @@ kotlin {
         commonMain {
             dependencies {
                 implementation(projects.protobuf.protobuf)
+                implementation(projects.grpc.grpcMarshallerProtobuf)
                 implementation(libs.kotlinx.benchmark.runtime)
             }
         }

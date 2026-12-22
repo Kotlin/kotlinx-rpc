@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
 package kotlinx.rpc.codegen.checkers.diagnostics
@@ -103,6 +103,9 @@ object RpcStrictModeDiagnosticRendererFactory : BaseDiagnosticRendererFactory() 
 }
 
 object GrpcDiagnosticRendererFactory : BaseDiagnosticRendererFactory() {
+    private const val PROTOBUF_GRPC_MARSHALLER_COORDINATES =
+        "org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller-protobuf"
+
     override val MAP by KtDiagnosticFactoryToRendererMap("Grpc") { map ->
         map.put(
             factory = FirGrpcDiagnostics.WRONG_PROTO_PACKAGE_VALUE,
@@ -138,6 +141,13 @@ object GrpcDiagnosticRendererFactory : BaseDiagnosticRendererFactory() {
         map.put(
             factory = FirGrpcDiagnostics.MULTIPLE_PARAMETERS_IN_GRPC_SERVICE,
             message = "Multiple parameters are not allowed in @Grpc service functions.",
+        )
+
+        map.put(
+            factory = FirGrpcDiagnostics.MISSING_PROTOBUF_GRPC_MARSHALLER,
+            message = "The Protobuf message `{0}` requires a marshaller for this gRPC service. " +
+                "Add the dependency `$PROTOBUF_GRPC_MARSHALLER_COORDINATES`.",
+            rendererA = FirDiagnosticRenderers.RENDER_TYPE,
         )
 
         map.put(

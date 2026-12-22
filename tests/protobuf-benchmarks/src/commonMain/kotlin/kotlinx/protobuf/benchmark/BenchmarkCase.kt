@@ -10,7 +10,7 @@ import kotlinx.protobuf.ProtoCodec
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
 import kotlinx.rpc.grpc.marshaller.GrpcMessageReader
-import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
+import kotlinx.rpc.grpc.marshaller.protobuf.ProtobufGrpcMarshaller
 
 /**
  * One message, its codec and marshaller, and its encoded bytes.
@@ -49,21 +49,25 @@ const val TREE = "tree"
 const val LARGE = "large"
 
 fun benchmarkCase(name: String): BenchmarkCase<*> = when (name) {
-    SCALARS -> BenchmarkCase(Scalars.codec, grpcMarshallerOf<Scalars>(), scalars(1))
+    SCALARS -> BenchmarkCase(Scalars.codec, ProtobufGrpcMarshaller(ScalarsInternal.CODEC), scalars(1))
     UNKNOWN_FIELDS -> unknownFieldsCase()
-    STRINGS -> BenchmarkCase(Strings.codec, grpcMarshallerOf<Strings>(), strings())
-    BLOB -> BenchmarkCase(Blob.codec, grpcMarshallerOf<Blob>(), Blob { payload = byteString(64 * 1024) })
-    PACKED -> BenchmarkCase(Packed.codec, grpcMarshallerOf<Packed>(), packed(1_000))
-    PACKED_BOOLS -> BenchmarkCase(PackedBools.codec, grpcMarshallerOf<PackedBools>(), packedBools())
-    TREE -> BenchmarkCase(Tree.codec, grpcMarshallerOf<Tree>(), tree(depth = 5, width = 3))
-    LARGE -> BenchmarkCase(Large.codec, grpcMarshallerOf<Large>(), large())
+    STRINGS -> BenchmarkCase(Strings.codec, ProtobufGrpcMarshaller(StringsInternal.CODEC), strings())
+    BLOB -> BenchmarkCase(
+        Blob.codec,
+        ProtobufGrpcMarshaller(BlobInternal.CODEC),
+        Blob { payload = byteString(64 * 1024) },
+    )
+    PACKED -> BenchmarkCase(Packed.codec, ProtobufGrpcMarshaller(PackedInternal.CODEC), packed(1_000))
+    PACKED_BOOLS -> BenchmarkCase(PackedBools.codec, ProtobufGrpcMarshaller(PackedBoolsInternal.CODEC), packedBools())
+    TREE -> BenchmarkCase(Tree.codec, ProtobufGrpcMarshaller(TreeInternal.CODEC), tree(depth = 5, width = 3))
+    LARGE -> BenchmarkCase(Large.codec, ProtobufGrpcMarshaller(LargeInternal.CODEC), large())
     else -> error("Unknown benchmark case: $name")
 }
 
 private fun unknownFieldsCase(): BenchmarkCase<ScalarsSubset> {
     val subset = ScalarsSubset.codec
     val withUnknownFields = subset.decodeFromByteArray(Scalars.codec.encodeToByteArray(scalars(1)))
-    return BenchmarkCase(subset, grpcMarshallerOf<ScalarsSubset>(), withUnknownFields)
+    return BenchmarkCase(subset, ProtobufGrpcMarshaller(ScalarsSubsetInternal.CODEC), withUnknownFields)
 }
 
 fun scalars(seed: Int): Scalars = Scalars {

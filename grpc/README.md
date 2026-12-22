@@ -20,6 +20,7 @@ grpc-server-spring7 --> grpc-server
 grpc-server-spring-boot4-starter --> grpc-server-spring7
 
 grpc-marshaller-kotlinx-serialization --> grpc-marshaller
+grpc-marshaller-protobuf --> grpc-marshaller, protobuf-lite
 
 grpc-client (appleMain) --> kotlinx-rpc-grpc-swift (SwiftPM) --> grpc-swift-2, grpc-swift-nio-transport
 ```
