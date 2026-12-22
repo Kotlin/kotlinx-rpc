@@ -53,6 +53,8 @@ internal expect fun <A, B, C> KtDiagnosticsContainer.error3Compat(): DiagnosticF
 context(context: DiagnosticContext)
 internal expect fun DiagnosticReporter.reportOnValueArgumentsCompat(source: AbstractKtSourceElement?, factory: KtDiagnosticFactory0)
 
+internal expect val isRpcMetaOnNestedClassSupported: Boolean
+
 internal expect fun FirRegularClassSymbol.typeFromQualifierPartsCompat(
     qualifierNames: List<Name>,
     source: KtSourceElement,

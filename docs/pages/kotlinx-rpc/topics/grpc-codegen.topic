@@ -167,7 +167,7 @@
                 name = "grpc"
             }
             val marshaller = grpcMarshallerOf&lt;HelloRequest&gt;(ProtoConfig { discardUnknownFields = true })
-            val descriptor = serviceCompanionOf&lt;Greeter&gt;()
+            val descriptor = Greeter::class.descriptor
             val service = grpcClient.service&lt;Greeter&gt;()
         </code-block>
         <p>

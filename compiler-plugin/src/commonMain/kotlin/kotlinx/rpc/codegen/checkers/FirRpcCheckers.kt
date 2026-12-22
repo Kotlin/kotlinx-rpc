@@ -15,5 +15,7 @@ class FirRpcDeclarationCheckers : DeclarationCheckers() {
         FirGrpcServiceDeclarationChecker(),
         FirWithGrpcMarshallerDeclarationChecker(),
         FirProtoMessageAnnotationChecker(),
+        FirRpcMetaAnnotationChecker(),
+        FirGeneratedSupertypeConflictChecker(),
     )
 }

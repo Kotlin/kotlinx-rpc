@@ -33,6 +33,8 @@ import org.jetbrains.kotlin.fir.types.ConeKotlinType
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.name.Name
 
+internal actual val isRpcMetaOnNestedClassSupported: Boolean = true
+
 internal actual fun ConeClassLikeType.fullyExpandedClassIdCompat(session: FirSession): ClassId? {
     return fullyExpandedClassLikeType(session)?.lookupTag?.classId
 }

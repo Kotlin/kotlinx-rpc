@@ -1,0 +1,19 @@
+FILE: emptyService.kt
+    @R|kotlinx/rpc/krpc/annotations/Krpc|() public abstract interface BoxService : R|kotlin/Any|, R|kotlinx/rpc/RpcService<kotlinx/rpc/krpc/KrpcProtocol, BoxService>| {
+        public open override val descriptor: R|kotlinx/rpc/descriptor/RpcServiceDescriptor<kotlinx/rpc/krpc/KrpcProtocol, BoxService>|
+            public get(): R|kotlinx/rpc/descriptor/RpcServiceDescriptor<kotlinx/rpc/krpc/KrpcProtocol, BoxService>|
+
+        public open override val factory: R|kotlinx/rpc/RpcServiceStubFactory<kotlinx/rpc/krpc/KrpcProtocol, BoxService>|
+            public get(): R|kotlinx/rpc/RpcServiceStubFactory<kotlinx/rpc/krpc/KrpcProtocol, BoxService>|
+
+        @R|kotlin/Deprecated|(message = String(This synthesized declaration should not be used directly), level = Q|kotlin/DeprecationLevel|.R|kotlin/DeprecationLevel.HIDDEN|) public final class $rpcServiceStub<T> : R|kotlin/Any| {
+            public final companion object Companion : R|kotlin/Any| {
+            }
+
+        }
+
+    }
+    public final fun box(): R|kotlin/String| {
+        Q|kotlinx/rpc/codegen/test/TestRpcClient|.R|SubstitutionOverride<kotlinx/rpc/codegen/test/TestRpcClient.service: R|T|>|<R|BoxService|>()
+        ^box String(OK)
+    }

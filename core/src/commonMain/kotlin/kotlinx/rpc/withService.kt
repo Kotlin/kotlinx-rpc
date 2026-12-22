@@ -34,9 +34,10 @@ public inline fun <reified T : RpcService<Protocol, T>, Protocol : RpcProtocol> 
  * @return instance of the generated service.
  */
 @Deprecated(
-    "Use the member function RpcClient.service<T>() or RpcClient.service(serviceKClass). " +
+    "Use the member function RpcClient.service<T>(). " +
+        "If the service type is known only at runtime, use " +
+        "RpcClient.service(serviceKType.classifier as KClass<T>). " +
         "This function will be removed in a later release.",
-    ReplaceWith("service<T>()"),
     level = DeprecationLevel.ERROR,
 )
 public fun <T : RpcService<Protocol, T>, Protocol : RpcProtocol> RpcClient<Protocol>.withService(

@@ -1,0 +1,33 @@
+FILE: rpcMetaOnNestedAnnotationClass.kt
+    public open class Parent : R|kotlin/Any| {
+        public constructor(): R|Parent| {
+            super<R|kotlin/Any|>()
+        }
+
+        @R|kotlin/OptIn|(markerClass = vararg(<getClass>(Q|kotlinx/rpc/internal/utils/DelicateRpcApi|))) public final object Protocol : R|kotlinx/rpc/RpcProtocol| {
+            private constructor(): R|Parent.Protocol| {
+                super<R|kotlin/Any|>()
+            }
+
+        }
+
+    }
+    @R|kotlinx/rpc/annotations/RpcMeta|(protocolClass = <getClass>(Q|Parent.Protocol|)) public final annotation class TopLevelRpc : R|kotlin/Annotation| {
+        public constructor(): R|TopLevelRpc| {
+            super<R|kotlin/Any|>()
+        }
+
+    }
+    public final class Host : R|Parent| {
+        public constructor(): R|Host| {
+            super<R|Parent|>()
+        }
+
+        @R|kotlinx/rpc/annotations/RpcMeta|(protocolClass = <getClass>(Q|Parent.Protocol|)) public final annotation class NestedRpc : R|kotlin/Annotation| {
+            public constructor(): R|Host.NestedRpc| {
+                super<R|kotlin/Any|>()
+            }
+
+        }
+
+    }

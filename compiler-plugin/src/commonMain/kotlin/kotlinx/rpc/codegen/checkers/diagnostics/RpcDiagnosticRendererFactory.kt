@@ -7,6 +7,7 @@ package kotlinx.rpc.codegen.checkers.diagnostics
 import kotlinx.rpc.codegen.checkers.IdentifierRegexes
 import org.jetbrains.kotlin.diagnostics.KtDiagnosticFactoryToRendererMap
 import org.jetbrains.kotlin.diagnostics.rendering.BaseDiagnosticRendererFactory
+import org.jetbrains.kotlin.diagnostics.rendering.CommonRenderers
 import org.jetbrains.kotlin.diagnostics.rendering.Renderer
 import org.jetbrains.kotlin.fir.analysis.diagnostics.FirDiagnosticRenderers
 
@@ -43,6 +44,21 @@ object RpcDiagnosticRendererFactory : BaseDiagnosticRendererFactory() {
         map.put(
             factory = FirRpcDiagnostics.MULTIPLE_RPC_META_ANNOTATIONS_ON_INTERFACE,
             message = "An interface can have only one protocol annotation.",
+        )
+
+        map.put(
+            factory = FirRpcDiagnostics.KOTLIN_VERSION_TOO_LOW,
+            message = "{0} requires Kotlin {1} or later.",
+            rendererA = CommonRenderers.STRING,
+            rendererB = CommonRenderers.STRING,
+        )
+
+        map.put(
+            factory = FirRpcDiagnostics.CONFLICTING_GENERATED_SUPERTYPES,
+            message = "{0} and its supertype {1} can''t both have {2}.",
+            rendererA = FirDiagnosticRenderers.RENDER_TYPE,
+            rendererB = FirDiagnosticRenderers.RENDER_TYPE,
+            rendererC = CommonRenderers.STRING,
         )
     }
 }

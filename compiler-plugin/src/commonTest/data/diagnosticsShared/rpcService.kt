@@ -39,5 +39,8 @@ interface MyServiceT<!TYPE_PARAMETERS_IN_RPC_INTERFACE!><T><!>
 @Protocol
 interface MyServiceT2<!TYPE_PARAMETERS_IN_RPC_INTERFACE!><T, R, A, B><!>
 
+@Protocol
+interface MyService2 : <!CONFLICTING_GENERATED_SUPERTYPES, INCONSISTENT_TYPE_PARAMETER_VALUES!>MyService<!>
+
 /* GENERATED_FIR_TAGS: annotationUseSiteTargetFile, classReference, functionDeclaration, interfaceDeclaration,
 nullableType, suspend, typeConstraint, typeParameter */

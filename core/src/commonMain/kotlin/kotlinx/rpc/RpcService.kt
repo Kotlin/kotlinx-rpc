@@ -17,8 +17,9 @@ import kotlin.reflect.KClass
  * The compiler plugin adds this supertype to each interface with an RPC annotation.
  * Don't add it by hand.
  *
- * Implemented by: you, for the server.
- * The compiler plugin implements the client: the stub that [RpcClient.service] returns.
+ * Implemented by:
+ * - On the server: your class that implements the service interface.
+ * - On the client: the stub that the compiler plugin generates. [RpcClient.service] returns the stub.
  *
  * @param Protocol the protocol of the RPC annotation.
  * @param Self the service interface.

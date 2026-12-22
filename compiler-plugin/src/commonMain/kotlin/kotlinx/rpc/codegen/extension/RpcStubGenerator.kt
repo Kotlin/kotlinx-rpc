@@ -1368,11 +1368,12 @@ internal open class RpcStubGenerator(
     private fun factoryType(): IrClassSymbol? {
         val hasStreamingMethods = declaration.methods.any { !it.function.isSuspend }
         val hasSuspendingMethods = declaration.methods.any { it.function.isSuspend }
+        val isEmpty = declaration.methods.isEmpty()
 
         return when {
             hasStreamingMethods && hasSuspendingMethods -> ctx.rpcServiceStubFactoryMixed
             hasStreamingMethods -> ctx.rpcServiceStubFactoryStreaming
-            hasSuspendingMethods -> ctx.rpcServiceStubFactorySuspending
+            hasSuspendingMethods || isEmpty -> ctx.rpcServiceStubFactorySuspending
             else -> null
         }
     }

@@ -24,6 +24,8 @@ object FirRpcDiagnostics : KtDiagnosticsContainer() {
     val TYPE_PARAMETERS_IN_RPC_FUNCTION by typeParameterError()
     val TYPE_PARAMETERS_IN_RPC_INTERFACE by typeParameterError()
     val MULTIPLE_RPC_META_ANNOTATIONS_ON_INTERFACE by error0Compat()
+    val KOTLIN_VERSION_TOO_LOW by error2Compat<String, String>()
+    val CONFLICTING_GENERATED_SUPERTYPES by error3Compat<ConeKotlinType, ConeKotlinType, String>()
 
     override fun getRendererFactory(): BaseDiagnosticRendererFactory {
         return RpcDiagnosticRendererFactory

@@ -60,3 +60,17 @@ FILE: rpcService.kt
         }
 
     }
+    @R|kotlinx/rpc/krpc/annotations/Krpc|() public abstract interface MyService2 : R|MyService|, R|kotlinx/rpc/RpcService<kotlinx/rpc/krpc/KrpcProtocol, MyService2>| {
+        public open override val descriptor: R|kotlinx/rpc/descriptor/RpcServiceDescriptor<kotlinx/rpc/krpc/KrpcProtocol, MyService2>|
+            public get(): R|kotlinx/rpc/descriptor/RpcServiceDescriptor<kotlinx/rpc/krpc/KrpcProtocol, MyService2>|
+
+        public open override val factory: R|kotlinx/rpc/RpcServiceStubFactory<kotlinx/rpc/krpc/KrpcProtocol, MyService2>|
+            public get(): R|kotlinx/rpc/RpcServiceStubFactory<kotlinx/rpc/krpc/KrpcProtocol, MyService2>|
+
+        @R|kotlin/Deprecated|(message = String(This synthesized declaration should not be used directly), level = Q|kotlin/DeprecationLevel|.R|kotlin/DeprecationLevel.HIDDEN|) public final class $rpcServiceStub<T> : R|kotlin/Any| {
+            public final companion object Companion : R|kotlin/Any| {
+            }
+
+        }
+
+    }

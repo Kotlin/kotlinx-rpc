@@ -23,7 +23,6 @@ import org.jetbrains.kotlin.diagnostics.reportOn
 import org.jetbrains.kotlin.KtSourceElement
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.declarations.FirClass
-import org.jetbrains.kotlin.fir.declarations.FirFile
 import org.jetbrains.kotlin.fir.declarations.FirTypeAlias
 import org.jetbrains.kotlin.fir.extensions.FirSupertypeGenerationExtension
 import org.jetbrains.kotlin.fir.extensions.typeFromQualifierParts
@@ -33,9 +32,7 @@ import org.jetbrains.kotlin.fir.resolve.TypeResolutionConfiguration
 import org.jetbrains.kotlin.fir.resolve.fullyExpandedType
 import org.jetbrains.kotlin.fir.resolve.providers.firProvider
 import org.jetbrains.kotlin.fir.resolve.transformers.FirSpecificTypeResolverTransformer
-import org.jetbrains.kotlin.fir.scopes.FirScope
 import org.jetbrains.kotlin.fir.scopes.createImportingScopes
-import org.jetbrains.kotlin.fir.scopes.impl.nestedClassifierScope
 import org.jetbrains.kotlin.fir.symbols.SymbolInternals
 import org.jetbrains.kotlin.fir.symbols.impl.FirClassSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
@@ -47,6 +44,9 @@ import org.jetbrains.kotlin.fir.types.coneTypeSafe
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.psi.KtElement
 import org.jetbrains.kotlin.name.Name
+import kotlin.collections.orEmpty
+
+internal actual val isRpcMetaOnNestedClassSupported: Boolean = false
 
 internal actual fun ConeClassLikeType.fullyExpandedClassIdCompat(session: FirSession): ClassId? {
     return fullyExpandedType(session).lookupTag.classId
@@ -82,50 +82,31 @@ internal actual fun FirRegularClassSymbol.typeFromQualifierPartsCompat(
     }
 }
 
+@OptIn(SymbolInternals::class)
 private fun FirClassSymbol<*>.typeResolver(session: FirSession): FirSupertypeGenerationExtension.TypeResolveService {
-    val configuration = typeResolutionConfiguration(session)
-    val transformer = FirSpecificTypeResolverTransformer(
-        session,
-        supertypeSupplier = ResolvedSupertypeSupplier,
-        expandTypeAliases = false,
-    )
-
     return object : FirSupertypeGenerationExtension.TypeResolveService() {
-        override fun resolveUserType(type: FirUserTypeRef): FirResolvedTypeRef = type.transform(transformer, configuration)
+        private val transformer = FirSpecificTypeResolverTransformer(
+            session,
+            supertypeSupplier = object : SupertypeSupplier() {
+                override fun forClass(firClass: FirClass, useSiteSession: FirSession): List<ConeClassLikeType> =
+                    firClass.superTypeRefs.mapNotNull { it.coneTypeSafe<ConeClassLikeType>() }
+
+                override fun expansionForTypeAlias(typeAlias: FirTypeAlias, useSiteSession: FirSession): ConeClassLikeType? =
+                    typeAlias.expandedTypeRef.coneTypeSafe()
+            },
+            expandTypeAliases = false,
+        )
+
+        private val configuration by lazy {
+            val useSiteFile = session.firProvider.getFirClassifierContainerFileIfAny(this@typeResolver)
+            val scopes = useSiteFile?.let { createImportingScopes(it, session, ScopeSession()).asReversed() }.orEmpty()
+            TypeResolutionConfiguration(scopes, emptyList(), useSiteFile)
+        }
+
+        override fun resolveUserType(type: FirUserTypeRef): FirResolvedTypeRef {
+            return transformer.withBareTypes(allowed = true) {
+                type.transform(transformer, configuration)
+            }
+        }
     }
-}
-
-private fun FirClassSymbol<*>.typeResolutionConfiguration(session: FirSession): TypeResolutionConfiguration {
-    val file = session.firProvider.getFirClassifierContainerFileIfAny(this)
-    val containingClasses = containingClasses(session)
-
-    return TypeResolutionConfiguration(
-        scopes = resolutionScopes(containingClasses, file, session),
-        containingClassDeclarations = containingClasses.asReversed(),
-        useSiteFile = file,
-    )
-}
-
-private fun resolutionScopes(containingClasses: List<FirClass>, file: FirFile?, session: FirSession): List<FirScope> {
-    val nestedClassifierScopes = containingClasses.mapNotNull { session.nestedClassifierScope(it) }
-    val importingScopes = file?.let { createImportingScopes(it, session, ScopeSession()).asReversed() }.orEmpty()
-    return nestedClassifierScopes + importingScopes
-}
-
-@OptIn(SymbolInternals::class)
-private fun FirClassSymbol<*>.containingClasses(session: FirSession): List<FirClass> {
-    val firProvider = session.firProvider
-    return generateSequence(firProvider.getContainingClass(this), firProvider::getContainingClass)
-        .filterIsInstance<FirClassSymbol<*>>()
-        .map { it.fir }
-        .toList()
-}
-
-@OptIn(SymbolInternals::class)
-private object ResolvedSupertypeSupplier : SupertypeSupplier() {
-    override fun forClass(firClass: FirClass, useSiteSession: FirSession): List<ConeClassLikeType> =
-        firClass.superTypeRefs.mapNotNull { it.coneTypeSafe<ConeClassLikeType>() }
-
-    override fun expansionForTypeAlias(typeAlias: FirTypeAlias, useSiteSession: FirSession): ConeClassLikeType? =
-        typeAlias.expandedTypeRef.coneTypeSafe()
 }
