@@ -9,7 +9,6 @@ import kotlinx.io.bytestring.ByteString
 import kotlinx.io.bytestring.unsafe.UnsafeByteStringApi
 import kotlinx.io.bytestring.unsafe.UnsafeByteStringOperations
 import kotlinx.protobuf.ProtobufDecodingException
-import kotlinx.rpc.internal.utils.InternalRpcApi
 
 /**
  * Decodes protobuf fields in wire format.
@@ -20,7 +19,7 @@ import kotlinx.rpc.internal.utils.InternalRpcApi
  * The `readPacked*` functions append their elements to the destination list. An empty payload appends nothing, so
  * several occurrences of one field concatenate.
  */
-@InternalRpcApi
+@InternalProtobufApi
 public class WireDecoder internal constructor(
     private val input: WireInput,
     /** The maximum nesting depth of messages and groups. */

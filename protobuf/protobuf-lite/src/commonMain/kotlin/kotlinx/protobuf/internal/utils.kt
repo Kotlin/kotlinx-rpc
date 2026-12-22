@@ -6,9 +6,7 @@ package kotlinx.protobuf.internal
 
 import kotlinx.io.bytestring.ByteString
 import kotlinx.io.bytestring.toHexString
-import kotlinx.rpc.internal.utils.InternalRpcApi
 
-@OptIn(ExperimentalStdlibApi::class)
 private val HEX_FORMAT = HexFormat {
     bytes {
         byteSeparator = " "
@@ -24,8 +22,7 @@ private val HEX_FORMAT = HexFormat {
  * This is used by generated internal proto message class to implement the `toString` method for
  * messages with a `bytes` field.
  */
-@InternalRpcApi
-@OptIn(ExperimentalStdlibApi::class)
+@InternalProtobufApi
 public fun ByteString.protoToString(): String {
     return toHexString(HEX_FORMAT)
 }

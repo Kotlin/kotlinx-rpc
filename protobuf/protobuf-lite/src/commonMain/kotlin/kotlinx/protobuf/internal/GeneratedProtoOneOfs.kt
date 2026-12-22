@@ -4,8 +4,6 @@
 
 package kotlinx.protobuf.internal
 
-import kotlinx.rpc.internal.utils.InternalRpcApi
-
 /**
  * Marks the generated internal implementation class of a message that declares `oneof`s.
  *
@@ -16,6 +14,6 @@ import kotlinx.rpc.internal.utils.InternalRpcApi
  * @property names The names of the `oneof` declarations of the message, in declaration order,
  * as they appear in the derived Kotlin names (`clear<OneOf>`, `when<OneOf>`).
  */
-@InternalRpcApi
+@InternalProtobufApi
 @Target(AnnotationTarget.CLASS)
 public annotation class GeneratedProtoOneOfs(val names: Array<String>)

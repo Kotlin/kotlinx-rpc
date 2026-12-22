@@ -4,10 +4,8 @@
 
 package kotlinx.protobuf.internal
 
-import kotlinx.rpc.internal.utils.InternalRpcApi
-
 /** Protobuf wire type values stored in the low bits of a tag. */
-@InternalRpcApi
+@InternalProtobufApi
 public object WireType {
     public const val VARINT: Int = 0
 

@@ -11,6 +11,7 @@ import kotlinx.rpc.internal.configureLocalProtocGenDevelopmentDependency
 import kotlinx.rpc.protoc.buf
 import kotlinx.rpc.protoc.generate
 import kotlinx.rpc.protoc.protoTasks
+import util.optInForInternalProtobufApi
 
 plugins {
     alias(libs.plugins.conventions.kmp)
@@ -19,6 +20,8 @@ plugins {
 
 kotlin {
     sourceSets {
+        all { optInForInternalProtobufApi() }
+
         commonMain {
             dependencies {
                 api(projects.protobuf.protobufLite)

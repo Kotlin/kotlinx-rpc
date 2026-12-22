@@ -6,7 +6,7 @@ package kotlinx.protobuf
 
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyOpen
-import kotlinx.rpc.internal.utils.InternalRpcApi
+import kotlinx.protobuf.internal.InternalProtobufApi
 
 /**
  * Base class for exceptions thrown during Protobuf encoding or decoding operations.
@@ -18,7 +18,7 @@ public open class ProtobufException : RuntimeException {
     public companion object {
         internal fun invalidDescriptor(message: String): ProtobufException = ProtobufException(message)
 
-        @InternalRpcApi
+        @InternalProtobufApi
         public fun missingRequiredField(messageName: String, fieldName: String): ProtobufException =
             ProtobufException("Message '$messageName' is missing a required field: $fieldName")
     }

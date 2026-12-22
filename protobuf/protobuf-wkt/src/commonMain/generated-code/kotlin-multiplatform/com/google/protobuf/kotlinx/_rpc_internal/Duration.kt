@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalRpcApi::class, InternalRpcApi::class)
+@file:OptIn(InternalProtobufApi::class, InternalForSubclassingProtobufApi::class)
 @file:Suppress("PropertyName", "CanBeVal", "ConstPropertyName", "LocalVariableName", "DuplicatedCode")
 
 package com.google.protobuf.kotlinx
@@ -7,7 +7,9 @@ import kotlin.reflect.cast
 import kotlinx.io.Buffer
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtobufDecodingException
+import kotlinx.protobuf.internal.InternalForSubclassingProtobufApi
 import kotlinx.protobuf.internal.InternalMessage
+import kotlinx.protobuf.internal.InternalProtobufApi
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
 import kotlinx.protobuf.internal.ProtoMessageCodec
@@ -16,15 +18,11 @@ import kotlinx.protobuf.internal.WireEncoder
 import kotlinx.protobuf.internal.WireSize
 import kotlinx.protobuf.internal.WireTag
 import kotlinx.protobuf.internal.WireType
-import kotlinx.rpc.internal.utils.ExperimentalRpcApi
-import kotlinx.rpc.internal.utils.InternalRpcApi
 
-@InternalRpcApi
+@InternalProtobufApi
 public class DurationInternal: Duration.Builder, InternalMessage(fieldsWithPresence = 0) {
-    @InternalRpcApi
     public override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     public override val _unknownFields: Buffer = Buffer()
 
     internal val __secondsDelegate: MsgFieldDelegate<Long> = MsgFieldDelegate { 0L }
@@ -65,7 +63,6 @@ public class DurationInternal: Duration.Builder, InternalMessage(fieldsWithPrese
         return copyInternal { }
     }
 
-    @InternalRpcApi
     public fun copyInternal(body: DurationInternal.() -> Unit): DurationInternal {
         val copy = DurationInternal()
         copy.seconds = this.seconds
@@ -75,7 +72,7 @@ public class DurationInternal: Duration.Builder, InternalMessage(fieldsWithPrese
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public object CODEC: ProtoMessageCodec<Duration, DurationInternal>() {
         public override fun asInternal(value: Duration): DurationInternal {
             return value.asInternal()
@@ -102,14 +99,14 @@ public class DurationInternal: Duration.Builder, InternalMessage(fieldsWithPrese
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public object DESCRIPTOR: ProtoDescriptor<Duration> {
         public override val fullName: String = "google.protobuf.Duration"
 
         public override val codec: ProtoMessageCodec<Duration, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public companion object {
         public val DEFAULT: Duration by lazy { DurationInternal() }
     }
@@ -120,7 +117,7 @@ private object DurationInternalTags {
     const val NANOS: Int = (2 shl WireTag.TYPE_BITS) or WireType.VARINT
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun DurationInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (this.seconds != 0L) {
         encoder.writeInt64(fieldNr = 1, value = this.seconds)
@@ -139,7 +136,7 @@ public fun DurationInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun DurationInternal.Companion.decodeWith(
     msg: DurationInternal,
     decoder: WireDecoder,
@@ -187,7 +184,7 @@ private fun DurationInternal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun Duration.asInternal(): DurationInternal {
     return this as? DurationInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }

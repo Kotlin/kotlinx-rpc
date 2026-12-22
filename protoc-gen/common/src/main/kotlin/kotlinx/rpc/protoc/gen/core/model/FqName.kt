@@ -83,9 +83,9 @@ sealed interface FqName {
     }
 
     object Annotations {
-        val ExperimentalRpcApi = fqDec("kotlinx.rpc.internal.utils", "ExperimentalRpcApi")
         val InternalRpcApi = fqDec("kotlinx.rpc.internal.utils", "InternalRpcApi")
-        val InternalForSubclassingRpcApi = fqDec("kotlinx.rpc.internal.utils", "InternalForSubclassingRpcApi")
+        val InternalProtobufApi = fqDec("kotlinx.protobuf.internal", "InternalProtobufApi")
+        val InternalForSubclassingProtobufApi = fqDec("kotlinx.protobuf.internal", "InternalForSubclassingProtobufApi")
         val Grpc = fqDec("kotlinx.rpc.grpc.annotations", "Grpc")
         val GrpcMethod = fqDec("kotlinx.rpc.grpc.annotations", "Grpc.Method")
         val GeneratedProtoMessage = fqDec("kotlinx.protobuf.internal", "GeneratedProtoMessage")

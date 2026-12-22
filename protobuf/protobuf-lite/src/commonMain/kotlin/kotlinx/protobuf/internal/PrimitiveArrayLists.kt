@@ -4,8 +4,6 @@
 
 package kotlinx.protobuf.internal
 
-import kotlinx.rpc.internal.utils.InternalRpcApi
-
 private const val DEFAULT_CAPACITY = 8
 
 private fun checkElementIndex(index: Int, size: Int) {
@@ -21,7 +19,7 @@ private fun checkPositionIndex(index: Int, size: Int) {
 }
 
 /** Returns the [transform] results of all elements, for example the numbers of a packed enum list. */
-@InternalRpcApi
+@InternalProtobufApi
 public inline fun <E> List<E>.mapToIntArrayList(transform: (E) -> Int): IntArrayList {
     val result = IntArrayList(size)
     for (element in this) {
@@ -37,7 +35,7 @@ public inline fun <E> List<E>.mapToIntArrayList(transform: (E) -> Int): IntArray
  * members box, as every generic boundary does. So generated code and the codec use only the unboxed members.
  * [equals] and [hashCode] follow the `List` contract, because the field type that users see is `List`.
  */
-@InternalRpcApi
+@InternalProtobufApi
 public class IntArrayList(initialCapacity: Int = DEFAULT_CAPACITY) : AbstractMutableList<Int>(), RandomAccess {
     private var array: IntArray = IntArray(initialCapacity)
     private var count: Int = 0
@@ -150,7 +148,7 @@ public class IntArrayList(initialCapacity: Int = DEFAULT_CAPACITY) : AbstractMut
 }
 
 /** The storage of a repeated `int64`, `sint64`, or `sfixed64` field, see [IntArrayList]. */
-@InternalRpcApi
+@InternalProtobufApi
 public class LongArrayList(initialCapacity: Int = DEFAULT_CAPACITY) : AbstractMutableList<Long>(), RandomAccess {
     private var array: LongArray = LongArray(initialCapacity)
     private var count: Int = 0
@@ -263,7 +261,7 @@ public class LongArrayList(initialCapacity: Int = DEFAULT_CAPACITY) : AbstractMu
 }
 
 /** The storage of a repeated `uint32` or `fixed32` field, see [IntArrayList]. Stores the bits in an [IntArrayList]. */
-@InternalRpcApi
+@InternalProtobufApi
 public class UIntArrayList private constructor(
     private val ints: IntArrayList,
 ) : AbstractMutableList<UInt>(), RandomAccess {
@@ -347,7 +345,7 @@ public class UIntArrayList private constructor(
 }
 
 /** The storage of a repeated `uint64` or `fixed64` field, see [IntArrayList]. Stores the bits in a [LongArrayList]. */
-@InternalRpcApi
+@InternalProtobufApi
 public class ULongArrayList private constructor(
     private val longs: LongArrayList,
 ) : AbstractMutableList<ULong>(), RandomAccess {
@@ -435,7 +433,7 @@ public class ULongArrayList private constructor(
  *
  * [equals] compares the bits, as `Float.equals` does: `NaN` equals `NaN`, and `0.0f` doesn't equal `-0.0f`.
  */
-@InternalRpcApi
+@InternalProtobufApi
 public class FloatArrayList(initialCapacity: Int = DEFAULT_CAPACITY) : AbstractMutableList<Float>(), RandomAccess {
     private var array: FloatArray = FloatArray(initialCapacity)
     private var count: Int = 0
@@ -552,7 +550,7 @@ public class FloatArrayList(initialCapacity: Int = DEFAULT_CAPACITY) : AbstractM
  *
  * [equals] compares the bits, as `Double.equals` does: `NaN` equals `NaN`, and `0.0` doesn't equal `-0.0`.
  */
-@InternalRpcApi
+@InternalProtobufApi
 public class DoubleArrayList(initialCapacity: Int = DEFAULT_CAPACITY) : AbstractMutableList<Double>(), RandomAccess {
     private var array: DoubleArray = DoubleArray(initialCapacity)
     private var count: Int = 0
@@ -665,7 +663,7 @@ public class DoubleArrayList(initialCapacity: Int = DEFAULT_CAPACITY) : Abstract
 }
 
 /** The storage of a repeated `bool` field, see [IntArrayList]. */
-@InternalRpcApi
+@InternalProtobufApi
 public class BooleanArrayList(initialCapacity: Int = DEFAULT_CAPACITY) : AbstractMutableList<Boolean>(), RandomAccess {
     private var array: BooleanArray = BooleanArray(initialCapacity)
     private var count: Int = 0

@@ -7,6 +7,7 @@
 import kotlinx.rpc.internal.InternalRpcApi
 import kotlinx.rpc.internal.configureLocalProtocGenDevelopmentDependency
 import org.jetbrains.kotlin.gradle.dsl.ExplicitApiMode
+import util.optInForInternalProtobufApi
 
 plugins {
     alias(libs.plugins.conventions.kmp)
@@ -16,6 +17,8 @@ plugins {
 
 kotlin {
     sourceSets {
+        all { optInForInternalProtobufApi() }
+
         commonMain {
             dependencies {
                 implementation(projects.protobuf.protobuf)

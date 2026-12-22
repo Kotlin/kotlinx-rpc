@@ -35,6 +35,7 @@ fun AbiValidationExtension.configureAbiFilters() {
     filters {
         exclude {
             annotatedWith.add("kotlinx.rpc.internal.utils.InternalRpcApi")
+            annotatedWith.add("kotlinx.protobuf.internal.InternalProtobufApi")
             byNames.add("kotlinx.rpc.internal.**")
             byNames.add("kotlinx.rpc.krpc.internal.**")
             byNames.add("kotlinx.rpc.grpc.internal.**")

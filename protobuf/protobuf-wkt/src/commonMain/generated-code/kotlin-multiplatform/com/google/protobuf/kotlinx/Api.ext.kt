@@ -1,11 +1,11 @@
-@file:OptIn(InternalRpcApi::class)
+@file:OptIn(InternalProtobufApi::class)
 @file:Suppress("unused")
 
 package com.google.protobuf.kotlinx
 
 import kotlinx.protobuf.ProtoCodec
-import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
-import kotlinx.rpc.internal.utils.InternalRpcApi
+import kotlinx.protobuf.internal.InternalForSubclassingProtobufApi
+import kotlinx.protobuf.internal.InternalProtobufApi
 
 /**
  * Returns the codec that encodes and decodes `Api` messages.
@@ -72,7 +72,7 @@ public fun Mixin.copy(body: Mixin.Builder.() -> Unit = {}): Mixin {
  * Interface providing field-presence information for [Api] messages.
  * Retrieve it via the [Api.presence] extension property.
  */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
 public interface ApiPresence {
     public val hasSourceContext: Boolean
 }

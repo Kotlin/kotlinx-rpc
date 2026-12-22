@@ -30,6 +30,9 @@ abstract class AModelToKotlinCommonGenerator(
     protected abstract val FileDeclaration.hasExtensionGeneratedContent: Boolean
     protected abstract val FileDeclaration.hasInternalGeneratedContent: Boolean
 
+    protected open val internalApiAnnotation: FqName.Declaration = FqName.Annotations.InternalRpcApi
+    protected open val internalFileOptIns: List<FqName.Declaration> get() = listOf(internalApiAnnotation)
+
     protected var currentPackage: FqName = FqName.Package.Root
 
     /**
@@ -91,7 +94,7 @@ abstract class AModelToKotlinCommonGenerator(
             comments = this@generatePublicKotlinFile.doc
 
             fileOptIns = listOf(
-                "%T::class".scoped(FqName.Annotations.InternalRpcApi),
+                "%T::class".scoped(internalApiAnnotation),
             )
 
             generatePublicDeclaredEntities(this@generatePublicKotlinFile)
@@ -105,7 +108,7 @@ abstract class AModelToKotlinCommonGenerator(
             filename = this@generateExtensionKotlinFile.name.removeSuffix(".kt") + ".ext.kt"
 
             fileOptIns = listOf(
-                "%T::class".scoped(FqName.Annotations.InternalRpcApi),
+                "%T::class".scoped(internalApiAnnotation),
             )
 
             generateExtensionEntities(this@generateExtensionKotlinFile)
@@ -120,10 +123,7 @@ abstract class AModelToKotlinCommonGenerator(
             packagePath = this@generateInternalKotlinFile.packageName.fullName()
                 .packageNameSuffixed(RPC_INTERNAL_PACKAGE_SUFFIX)
 
-            fileOptIns = listOf(
-                "%T::class".scoped(FqName.Annotations.ExperimentalRpcApi),
-                "%T::class".scoped(FqName.Annotations.InternalRpcApi),
-            )
+            fileOptIns = internalFileOptIns.map { "%T::class".scoped(it) }
 
             generateInternalDeclaredEntities(this@generateInternalKotlinFile)
         }

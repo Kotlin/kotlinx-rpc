@@ -161,7 +161,7 @@ class OneOfGeneratorTest {
         assertContains(
             generated.internal,
             """
-            @InternalRpcApi
+            @InternalProtobufApi
             @GeneratedProtoOneOfs(names = ["payload"])
             class EventInternal: Event.Builder, InternalMessage(fieldsWithPresence = 5) {
             """.trimIndent(),
@@ -181,7 +181,6 @@ class OneOfGeneratorTest {
                 private var _payloadRef: Any? = null
                 private var _payloadNum: Long = 0L
 
-                @InternalRpcApi
                 val _payloadCase: EventPayloadCase get() = when {
                     presenceMask[PresenceIndices.text] -> EventPayloadCase.TEXT
                     presenceMask[PresenceIndices.code] -> EventPayloadCase.CODE

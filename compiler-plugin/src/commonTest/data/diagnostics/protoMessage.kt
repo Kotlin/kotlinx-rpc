@@ -5,17 +5,16 @@
 // RUN_PIPELINE_TILL: FRONTEND
 
 // MODULE: main
-@file:OptIn(InternalRpcApi::class, ExperimentalRpcApi::class)
+@file:OptIn(InternalProtobufApi::class)
 
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.internal.GeneratedProtoMessage
 import kotlinx.protobuf.internal.InternalMessage
+import kotlinx.protobuf.internal.InternalProtobufApi
 import kotlinx.protobuf.internal.ProtoDescriptor
 import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.protobuf.internal.WireDecoder
 import kotlinx.protobuf.internal.WireEncoder
-import kotlinx.rpc.internal.utils.InternalRpcApi
-import kotlinx.rpc.internal.utils.ExperimentalRpcApi
 
 // valid, because there is a corresponding builder interface and internal class with DESCRIPTOR and CODEC objects
 @GeneratedProtoMessage

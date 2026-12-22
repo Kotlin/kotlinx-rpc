@@ -1,4 +1,4 @@
-@file:OptIn(InternalRpcApi::class)
+@file:OptIn(InternalProtobufApi::class)
 @file:Suppress("unused")
 
 package com.google.protobuf_test_messages.editions.proto2
@@ -7,9 +7,9 @@ import kotlinx.io.bytestring.ByteString
 import kotlinx.protobuf.ProtoCodec
 import kotlinx.protobuf.ProtoExtensionDescriptor
 import kotlinx.protobuf.internal.GeneratedProtoDeclaration
+import kotlinx.protobuf.internal.InternalForSubclassingProtobufApi
 import kotlinx.protobuf.internal.InternalPresenceObject
-import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
-import kotlinx.rpc.internal.utils.InternalRpcApi
+import kotlinx.protobuf.internal.InternalProtobufApi
 
 /**
  * Returns the codec that encodes and decodes `TestAllTypesProto2` messages.
@@ -1180,7 +1180,7 @@ fun TestLargeOneof.A5.copy(body: TestLargeOneof.A5.Builder.() -> Unit = {}): Tes
  * Interface providing field-presence information for [TestAllTypesProto2] messages.
  * Retrieve it via the [TestAllTypesProto2.presence] extension property.
  */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
 interface TestAllTypesProto2Presence {
     val hasOptionalInt32: Boolean
 
@@ -1320,7 +1320,7 @@ interface TestAllTypesProto2Presence {
      * Interface providing field-presence information for [TestAllTypesProto2.NestedMessage] messages.
      * Retrieve it via the [TestAllTypesProto2.NestedMessage.presence] extension property.
      */
-    @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+    @SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
     interface NestedMessage {
         val hasA: Boolean
 
@@ -1331,7 +1331,7 @@ interface TestAllTypesProto2Presence {
      * Interface providing field-presence information for [TestAllTypesProto2.Data] messages.
      * Retrieve it via the [TestAllTypesProto2.Data.presence] extension property.
      */
-    @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+    @SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
     interface Data {
         val hasGroupInt32: Boolean
 
@@ -1342,21 +1342,21 @@ interface TestAllTypesProto2Presence {
      * Interface providing field-presence information for [TestAllTypesProto2.MultiWordGroupField] messages.
      * Retrieve it via the [TestAllTypesProto2.MultiWordGroupField.presence] extension property.
      */
-    @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+    @SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
     interface MultiWordGroupField {
         val hasGroupInt32: Boolean
 
         val hasGroupUint32: Boolean
     }
 
-    @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+    @SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
     interface MessageSetCorrect
 
     /**
      * Interface providing field-presence information for [TestAllTypesProto2.MessageSetCorrectExtension1] messages.
      * Retrieve it via the [TestAllTypesProto2.MessageSetCorrectExtension1.presence] extension property.
      */
-    @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+    @SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
     interface MessageSetCorrectExtension1 {
         val hasStr: Boolean
     }
@@ -1365,7 +1365,7 @@ interface TestAllTypesProto2Presence {
      * Interface providing field-presence information for [TestAllTypesProto2.MessageSetCorrectExtension2] messages.
      * Retrieve it via the [TestAllTypesProto2.MessageSetCorrectExtension2.presence] extension property.
      */
-    @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+    @SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
     interface MessageSetCorrectExtension2 {
         val hasI: Boolean
 
@@ -1376,7 +1376,7 @@ interface TestAllTypesProto2Presence {
      * Interface providing field-presence information for [TestAllTypesProto2.ExtensionWithOneof] messages.
      * Retrieve it via the [TestAllTypesProto2.ExtensionWithOneof.presence] extension property.
      */
-    @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+    @SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
     interface ExtensionWithOneof {
         val hasA: Boolean
 
@@ -1388,7 +1388,7 @@ interface TestAllTypesProto2Presence {
  * Interface providing field-presence information for [ForeignMessageProto2] messages.
  * Retrieve it via the [ForeignMessageProto2.presence] extension property.
  */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
 interface ForeignMessageProto2Presence {
     val hasC: Boolean
 }
@@ -1397,7 +1397,7 @@ interface ForeignMessageProto2Presence {
  * Interface providing field-presence information for [GroupField] messages.
  * Retrieve it via the [GroupField.presence] extension property.
  */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
 interface GroupFieldPresence {
     val hasGroupInt32: Boolean
 
@@ -1408,7 +1408,7 @@ interface GroupFieldPresence {
  * Interface providing field-presence information for [UnknownToTestAllTypes] messages.
  * Retrieve it via the [UnknownToTestAllTypes.presence] extension property.
  */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
 interface UnknownToTestAllTypesPresence {
     val hasOptionalInt32: Boolean
 
@@ -1424,7 +1424,7 @@ interface UnknownToTestAllTypesPresence {
      * Interface providing field-presence information for [UnknownToTestAllTypes.OptionalGroup] messages.
      * Retrieve it via the [UnknownToTestAllTypes.OptionalGroup.presence] extension property.
      */
-    @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+    @SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
     interface OptionalGroup {
         val hasA: Boolean
     }
@@ -1434,7 +1434,7 @@ interface UnknownToTestAllTypesPresence {
  * Interface providing field-presence information for [OneStringProto2] messages.
  * Retrieve it via the [OneStringProto2.presence] extension property.
  */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
 interface OneStringProto2Presence {
     val hasData: Boolean
 }
@@ -1443,7 +1443,7 @@ interface OneStringProto2Presence {
  * Interface providing field-presence information for [ProtoWithKeywords] messages.
  * Retrieve it via the [ProtoWithKeywords.presence] extension property.
  */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
 interface ProtoWithKeywordsPresence {
     val hasInline: Boolean
 
@@ -1454,7 +1454,7 @@ interface ProtoWithKeywordsPresence {
  * Interface providing field-presence information for [TestAllRequiredTypesProto2] messages.
  * Retrieve it via the [TestAllRequiredTypesProto2.presence] extension property.
  */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
 interface TestAllRequiredTypesProto2Presence {
     val hasRequiredInt32: Boolean
 
@@ -1538,7 +1538,7 @@ interface TestAllRequiredTypesProto2Presence {
      * Interface providing field-presence information for [TestAllRequiredTypesProto2.NestedMessage] messages.
      * Retrieve it via the [TestAllRequiredTypesProto2.NestedMessage.presence] extension property.
      */
-    @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+    @SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
     interface NestedMessage {
         val hasA: Boolean
 
@@ -1551,21 +1551,21 @@ interface TestAllRequiredTypesProto2Presence {
      * Interface providing field-presence information for [TestAllRequiredTypesProto2.Data] messages.
      * Retrieve it via the [TestAllRequiredTypesProto2.Data.presence] extension property.
      */
-    @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+    @SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
     interface Data {
         val hasGroupInt32: Boolean
 
         val hasGroupUint32: Boolean
     }
 
-    @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+    @SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
     interface MessageSetCorrect
 
     /**
      * Interface providing field-presence information for [TestAllRequiredTypesProto2.MessageSetCorrectExtension1] messages.
      * Retrieve it via the [TestAllRequiredTypesProto2.MessageSetCorrectExtension1.presence] extension property.
      */
-    @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+    @SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
     interface MessageSetCorrectExtension1 {
         val hasStr: Boolean
     }
@@ -1574,7 +1574,7 @@ interface TestAllRequiredTypesProto2Presence {
      * Interface providing field-presence information for [TestAllRequiredTypesProto2.MessageSetCorrectExtension2] messages.
      * Retrieve it via the [TestAllRequiredTypesProto2.MessageSetCorrectExtension2.presence] extension property.
      */
-    @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+    @SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
     interface MessageSetCorrectExtension2 {
         val hasI: Boolean
     }
@@ -1584,7 +1584,7 @@ interface TestAllRequiredTypesProto2Presence {
  * Interface providing field-presence information for [TestLargeOneof] messages.
  * Retrieve it via the [TestLargeOneof.presence] extension property.
  */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
 interface TestLargeOneofPresence {
     val hasA1: Boolean
 

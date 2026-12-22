@@ -7,7 +7,7 @@ package kotlinx.protobuf
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import kotlinx.protobuf.internal.GeneratedProtoMessage
-import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
+import kotlinx.protobuf.internal.InternalForSubclassingProtobufApi
 import kotlin.reflect.KClass
 
 /**
@@ -16,7 +16,7 @@ import kotlin.reflect.KClass
  * This interface is not meant to be implemented by users.
  * But is used by the protoc plugin to generate extension descriptors.
  */
-@SubclassOptInRequired(InternalForSubclassingRpcApi::class)
+@SubclassOptInRequired(InternalForSubclassingProtobufApi::class)
 public interface ProtoExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any> {
     /** Message type that can be extended by this descriptor. */
     public val messageType: KClass<T>

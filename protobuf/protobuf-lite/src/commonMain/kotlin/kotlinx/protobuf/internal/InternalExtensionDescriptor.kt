@@ -8,7 +8,6 @@ import kotlinx.io.bytestring.ByteString
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtoExtensionDescriptor
 import kotlinx.protobuf.ProtobufEncodingException
-import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlin.reflect.KClass
 import kotlin.reflect.cast
 import kotlin.reflect.safeCast
@@ -16,7 +15,7 @@ import kotlin.reflect.safeCast
 /**
  * Internal runtime descriptor for a protobuf extension field.
  */
-@InternalRpcApi
+@InternalProtobufApi
 public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any> private constructor(
     /** Extendee message type used by [kotlinx.protobuf.ProtoExtensionRegistry] lookup. */
     public override val messageType: KClass<T>,
@@ -58,7 +57,7 @@ public class InternalExtensionDescriptor<@GeneratedProtoMessage T : Any, V : Any
     // Packed-ness is fully determined by whether a packed decoder exists.
     public val isPacked: Boolean get() = decodePacked != null
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public companion object {
         public fun <@GeneratedProtoMessage T : Any> bool(
             fieldNumber: Int,

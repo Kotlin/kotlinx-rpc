@@ -4,11 +4,10 @@
 
 package kotlinx.protobuf.internal
 
-import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlin.reflect.KClass
 import kotlin.reflect.full.findAnnotation
 
-@InternalRpcApi
+@InternalProtobufApi
 @Target(allowedTargets = [AnnotationTarget.CLASS])
 public actual annotation class WithProtoDescriptor(
     actual val descriptor: KClass<out ProtoDescriptor<*>>

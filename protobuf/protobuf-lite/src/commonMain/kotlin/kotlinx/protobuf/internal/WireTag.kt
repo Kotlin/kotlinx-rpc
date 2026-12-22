@@ -4,7 +4,6 @@
 
 package kotlinx.protobuf.internal
 
-import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlin.jvm.JvmInline
 
 /**
@@ -12,7 +11,7 @@ import kotlin.jvm.JvmInline
  *
  * [WireDecoder.readTag] validates tags. Direct construction doesn't validate [raw].
  */
-@InternalRpcApi
+@InternalProtobufApi
 @JvmInline
 public value class WireTag(public val raw: Int) {
     /** Constructs a tag from [fieldNr] and a [WireType] value. */

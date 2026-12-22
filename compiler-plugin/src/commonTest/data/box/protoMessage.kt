@@ -8,7 +8,7 @@
 // TOP_LEVEL_CLASS_NAMES_FOR_GENERATED_PROTOBUF_CLASSES_FILE: src/test/resources/protoNames/protoMessage.txt
 // FILE: module_main_protoMessage.kt
 
-@file:OptIn(InternalRpcApi::class, ExperimentalRpcApi::class)
+@file:OptIn(InternalProtobufApi::class)
 
 package test.my_message
 
@@ -16,12 +16,11 @@ import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.internal.GeneratedProtoMessage
 import kotlinx.protobuf.internal.GeneratedProtoOneOfs
 import kotlinx.protobuf.internal.InternalMessage
+import kotlinx.protobuf.internal.InternalProtobufApi
 import kotlinx.protobuf.internal.ProtoDescriptor
 import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.protobuf.internal.WireDecoder
 import kotlinx.protobuf.internal.WireEncoder
-import kotlinx.rpc.internal.utils.InternalRpcApi
-import kotlinx.rpc.internal.utils.ExperimentalRpcApi
 
 // `text` and `code` are the members of the `oneof payload`
 @GeneratedProtoMessage

@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalRpcApi::class, InternalRpcApi::class)
+@file:OptIn(InternalProtobufApi::class, InternalForSubclassingProtobufApi::class)
 @file:Suppress("PropertyName", "CanBeVal", "ConstPropertyName", "LocalVariableName", "DuplicatedCode")
 
 package com.google.protobuf.kotlinx
@@ -7,7 +7,9 @@ import kotlin.reflect.cast
 import kotlinx.io.Buffer
 import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.ProtobufDecodingException
+import kotlinx.protobuf.internal.InternalForSubclassingProtobufApi
 import kotlinx.protobuf.internal.InternalMessage
+import kotlinx.protobuf.internal.InternalProtobufApi
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
 import kotlinx.protobuf.internal.ProtoMessageCodec
@@ -16,15 +18,11 @@ import kotlinx.protobuf.internal.WireEncoder
 import kotlinx.protobuf.internal.WireSize
 import kotlinx.protobuf.internal.WireTag
 import kotlinx.protobuf.internal.WireType
-import kotlinx.rpc.internal.utils.ExperimentalRpcApi
-import kotlinx.rpc.internal.utils.InternalRpcApi
 
-@InternalRpcApi
+@InternalProtobufApi
 public class SourceContextInternal: SourceContext.Builder, InternalMessage(fieldsWithPresence = 0) {
-    @InternalRpcApi
     public override val _size: Int by lazy { computeSize() }
 
-    @InternalRpcApi
     public override val _unknownFields: Buffer = Buffer()
 
     internal val __fileNameDelegate: MsgFieldDelegate<String> = MsgFieldDelegate { "" }
@@ -60,7 +58,6 @@ public class SourceContextInternal: SourceContext.Builder, InternalMessage(field
         return copyInternal { }
     }
 
-    @InternalRpcApi
     public fun copyInternal(body: SourceContextInternal.() -> Unit): SourceContextInternal {
         val copy = SourceContextInternal()
         copy.fileName = this.fileName
@@ -69,7 +66,7 @@ public class SourceContextInternal: SourceContext.Builder, InternalMessage(field
         return copy
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public object CODEC: ProtoMessageCodec<SourceContext, SourceContextInternal>() {
         public override fun asInternal(value: SourceContext): SourceContextInternal {
             return value.asInternal()
@@ -96,14 +93,14 @@ public class SourceContextInternal: SourceContext.Builder, InternalMessage(field
         }
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public object DESCRIPTOR: ProtoDescriptor<SourceContext> {
         public override val fullName: String = "google.protobuf.SourceContext"
 
         public override val codec: ProtoMessageCodec<SourceContext, *> get() = CODEC
     }
 
-    @InternalRpcApi
+    @InternalProtobufApi
     public companion object {
         public val DEFAULT: SourceContext by lazy { SourceContextInternal() }
     }
@@ -113,7 +110,7 @@ private object SourceContextInternalTags {
     const val FILE_NAME: Int = (1 shl WireTag.TYPE_BITS) or WireType.LENGTH_DELIMITED
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun SourceContextInternal.encodeWith(encoder: WireEncoder, config: ProtoConfig?) {
     if (this.fileName.isNotEmpty()) {
         encoder.writeString(fieldNr = 1, value = this.fileName)
@@ -128,7 +125,7 @@ public fun SourceContextInternal.encodeWith(encoder: WireEncoder, config: ProtoC
     encoder.writeRawBytes(_unknownFields)
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun SourceContextInternal.Companion.decodeWith(
     msg: SourceContextInternal,
     decoder: WireDecoder,
@@ -169,7 +166,7 @@ private fun SourceContextInternal.computeSize(): Int {
     return __result
 }
 
-@InternalRpcApi
+@InternalProtobufApi
 public fun SourceContext.asInternal(): SourceContextInternal {
     return this as? SourceContextInternal ?: error("Message ${this::class.simpleName} is a non-internal message type.")
 }
