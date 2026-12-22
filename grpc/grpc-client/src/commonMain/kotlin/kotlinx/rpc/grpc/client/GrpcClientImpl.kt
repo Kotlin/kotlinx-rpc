@@ -99,7 +99,10 @@ internal class GrpcClientImpl internal constructor(
         is RpcServiceStubFactory.EitherResponse -> factory.create(serviceId, this)
     }
 
-    private inline fun <T, R> withGrpcCall(call: RpcCall<*, *>, body: (GrpcMethodDescriptor<RequestClient, T>, Any) -> R): R {
+    private inline fun <T, R> withGrpcCall(
+        call: RpcCall<*, *>,
+        body: (GrpcMethodDescriptor<RequestClient, T>, Any) -> R,
+    ): R {
         require(call.arguments.size <= 1) {
             "Call parameter size must be 0 or 1, but ${call.arguments.size}"
         }

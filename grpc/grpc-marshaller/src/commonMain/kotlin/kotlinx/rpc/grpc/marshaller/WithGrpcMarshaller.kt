@@ -19,7 +19,8 @@ import kotlin.reflect.KType
  * If a gRPC service uses a message type annotated with this annotation,
  * the generated gRPC stubs will use the specified marshaller to encode and decode instances of that type.
  *
- * The [GrpcMarshaller] for a type annotated with [WithGrpcMarshaller] can be retrieved using the [grpcMarshallerOf] function.
+ * The [GrpcMarshaller] for a type annotated with [WithGrpcMarshaller] can be retrieved
+ * using the [grpcMarshallerOf] function.
  *
  * Example:
  * ```

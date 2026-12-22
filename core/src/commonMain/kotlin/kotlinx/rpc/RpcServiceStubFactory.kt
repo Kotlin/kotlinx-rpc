@@ -18,6 +18,7 @@ import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
  * | Only `suspend` functions | [UnaryResponse] |
  * | Only functions that return a `Flow` | [FlowResponse] |
  * | Both | [EitherResponse] |
+ * | None | [UnaryResponse] and [FlowResponse] |
  *
  * Implemented by: the compiler plugin, in the companion object of each service interface.
  *

@@ -100,7 +100,7 @@ public interface RpcServiceDescriptor<Protocol : RpcProtocol, Service : RpcServi
  */
 @DelicateRpcApi
 @SubclassOptInRequired(InternalForSubclassingRpcApi::class)
-public interface RpcMethodDescriptor<Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> {
+public interface RpcMethodDescriptor<Protocol : RpcProtocol, Service : RpcService<Protocol, Service>> {
     public val name: String
     public val returnType: RpcType
     public val invoker: RpcInvoker<Protocol, Service>
@@ -111,14 +111,20 @@ public interface RpcMethodDescriptor<Protocol: RpcProtocol, Service : RpcService
  * The [RpcMethodDescriptor.invoker] of a `suspend` service function.
  */
 @DelicateRpcApi
-public val <Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> RpcMethodDescriptor<Protocol, Service>.unaryInvoker: RpcInvoker.UnaryResponse<Protocol, Service>
+public val <
+    Protocol : RpcProtocol,
+    Service : RpcService<Protocol, Service>,
+    > RpcMethodDescriptor<Protocol, Service>.unaryInvoker: RpcInvoker.UnaryResponse<Protocol, Service>
     get() = invoker as RpcInvoker.UnaryResponse<Protocol, Service>
 
 /**
  * The [RpcMethodDescriptor.invoker] of a service function that returns a [Flow].
  */
 @DelicateRpcApi
-public val <Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> RpcMethodDescriptor<Protocol, Service>.flowInvoker: RpcInvoker.FlowResponse<Protocol, Service>
+public val <
+    Protocol : RpcProtocol,
+    Service : RpcService<Protocol, Service>,
+    > RpcMethodDescriptor<Protocol, Service>.flowInvoker: RpcInvoker.FlowResponse<Protocol, Service>
     get() = invoker as RpcInvoker.FlowResponse<Protocol, Service>
 
 /**
@@ -140,13 +146,16 @@ public val <Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> RpcM
  */
 @DelicateRpcApi
 @IntentionallyExhaustive(reason = ExemptionReason.API_DESIGN)
-public sealed interface RpcInvoker<Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> {
+public sealed interface RpcInvoker<Protocol : RpcProtocol, Service : RpcService<Protocol, Service>> {
     /**
      * The invoker of a `suspend` service function.
      */
     @DelicateRpcApi
     @IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
-    public fun interface UnaryResponse<Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> : RpcInvoker<Protocol, Service> {
+    public fun interface UnaryResponse<
+        Protocol : RpcProtocol,
+        Service : RpcService<Protocol, Service>,
+        > : RpcInvoker<Protocol, Service> {
         /**
          * Calls the service function on [service] and suspends until the function returns.
          */
@@ -158,7 +167,10 @@ public sealed interface RpcInvoker<Protocol: RpcProtocol, Service : RpcService<P
      */
     @DelicateRpcApi
     @IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
-    public fun interface FlowResponse<Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> : RpcInvoker<Protocol, Service> {
+    public fun interface FlowResponse<
+        Protocol : RpcProtocol,
+        Service : RpcService<Protocol, Service>,
+        > : RpcInvoker<Protocol, Service> {
         /**
          * Calls the service function on [service].
          */

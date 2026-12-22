@@ -75,7 +75,10 @@ public abstract class RpcServer<Protocol : RpcProtocol> {
         "This function will be removed in a later release.",
     ReplaceWith("registerService<Service>(serviceFactory)"),
 )
-public inline fun <reified Service : RpcService<Protocol, Service>, Protocol : RpcProtocol> RpcServer<Protocol>.registerService(
+public inline fun <
+    reified Service : RpcService<Protocol, Service>,
+    Protocol : RpcProtocol,
+    > RpcServer<Protocol>.registerService(
     noinline serviceFactory: () -> Service,
 ) {
     registerService(Service::class, serviceFactory)

@@ -599,8 +599,7 @@ internal open class RpcStubGenerator(
             superTypes = listOfNotNull(
                 ctx.rpcServiceDescriptor.typeWith(protocolType, declaration.serviceType),
                 getAdditionalCompanionObjectSuperType(),
-                factoryType()?.typeWith(protocolType, declaration.serviceType)
-            )
+            ) + factoryTypes().map { it.typeWith(protocolType, declaration.serviceType) }
 
             generateCompanionObjectConstructor(ctx.pluginContext)
 
@@ -621,12 +620,11 @@ internal open class RpcStubGenerator(
 
         generateMethodsProperty()
 
-        generateCreateFunction()
+        factoryTypes().forEach { generateCreateFunction(it) }
     }
 
     /**
-     * The `create` function of the `RpcServiceStubFactory` subtype that [factoryType] selects.
-     * If the service has no functions, [factoryType] returns `null`, and this function generates nothing.
+     * The `create` function of [factoryType], a subtype of `RpcServiceStubFactory` from [factoryTypes].
      *
      * For `RpcServiceStubFactory.EitherResponse`:
      * ```kotlin
@@ -643,8 +641,9 @@ internal open class RpcStubGenerator(
      * }
      * ```
      */
-    private fun IrClass.generateCreateFunction() {
-        val overriddenCreate = factoryType()?.getSimpleFunction(Factory.CREATE)?.owner ?: return
+    private fun IrClass.generateCreateFunction(factoryType: IrClassSymbol) {
+        val overriddenCreate = factoryType.getSimpleFunction(Factory.CREATE)?.owner
+            ?: error("Expected '${Factory.CREATE}' function in ${factoryType.owner.name.asString()}")
 
         addFunction {
             name = Name.identifier(Factory.CREATE)
@@ -1365,16 +1364,15 @@ internal open class RpcStubGenerator(
         IrTypeOperatorCallImpl(startOffset, endOffset, type, IrTypeOperator.SAFE_CAST, type, argument)
 
 
-    private fun factoryType(): IrClassSymbol? {
+    private fun factoryTypes(): List<IrClassSymbol> {
         val hasStreamingMethods = declaration.methods.any { !it.function.isSuspend }
         val hasSuspendingMethods = declaration.methods.any { it.function.isSuspend }
-        val isEmpty = declaration.methods.isEmpty()
 
         return when {
-            hasStreamingMethods && hasSuspendingMethods -> ctx.rpcServiceStubFactoryMixed
-            hasStreamingMethods -> ctx.rpcServiceStubFactoryStreaming
-            hasSuspendingMethods || isEmpty -> ctx.rpcServiceStubFactorySuspending
-            else -> null
+            hasStreamingMethods && hasSuspendingMethods -> listOf(ctx.rpcServiceStubFactoryMixed)
+            hasStreamingMethods -> listOf(ctx.rpcServiceStubFactoryStreaming)
+            hasSuspendingMethods -> listOf(ctx.rpcServiceStubFactorySuspending)
+            else -> listOf(ctx.rpcServiceStubFactorySuspending, ctx.rpcServiceStubFactoryStreaming)
         }
     }
 }

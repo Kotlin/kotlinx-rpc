@@ -428,7 +428,8 @@ internal class KrpcClientImpl(
 
             is KrpcCallMessage.CallSuccess, is KrpcCallMessage.StreamMessage -> {
                 val value = runCatching {
-                    val serializerResult = serializers?.returnType ?: serialFormat.serializersModule.buildContextual(callable.returnType.kType)
+                    val serializerResult = serializers?.returnType
+                        ?: serialFormat.serializersModule.buildContextual(callable.returnType.kType)
                     decodeMessageData(serialFormat, serializerResult, message)
                 }
 

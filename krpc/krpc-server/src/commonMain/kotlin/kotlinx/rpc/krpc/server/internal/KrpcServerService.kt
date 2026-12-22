@@ -170,7 +170,8 @@ internal class KrpcServerService<Service : KrpcService<Service>>(
                             }
                         }
 
-                        val returnSerializer = serializers?.returnType ?: serialFormat.serializersModule.buildContextual(callable.returnType.kType)
+                        val returnSerializer = serializers?.returnType
+                            ?: serialFormat.serializersModule.buildContextual(callable.returnType.kType)
 
                         sendMessageValue(serialFormat, returnSerializer, value, callData)
                     }
@@ -178,7 +179,8 @@ internal class KrpcServerService<Service : KrpcService<Service>>(
                     is RpcInvoker.FlowResponse<KrpcProtocol, Service> -> {
                         val value = invoker.call(service, data)
 
-                        val returnSerializer = serializers?.returnType ?: serialFormat.serializersModule.buildContextual(callable.returnType.kType)
+                        val returnSerializer = serializers?.returnType
+                            ?: serialFormat.serializersModule.buildContextual(callable.returnType.kType)
 
                         startedCollecting = true
                         sendFlowMessages(serialFormat, returnSerializer, value, callData)

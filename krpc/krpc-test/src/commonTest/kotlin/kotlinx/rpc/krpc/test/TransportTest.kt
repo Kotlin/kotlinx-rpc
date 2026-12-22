@@ -315,7 +315,10 @@ class TransportTest {
         assertEquals(1, logs.count { it.matches(clientHandshake) })
     }
 
-    private inline fun <reified Service : KrpcService<Service>, reified Impl : Service> KrpcServer.registerServiceAndReturn(
+    private inline fun <
+        reified Service : KrpcService<Service>,
+        reified Impl : Service,
+        > KrpcServer.registerServiceAndReturn(
         crossinline body: () -> Impl,
     ): List<Impl> {
         val instances = mutableListOf<Impl>()

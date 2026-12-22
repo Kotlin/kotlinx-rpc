@@ -82,7 +82,9 @@ public interface RpcUnaryResponseCaller<Protocol : RpcProtocol> {
      * @param T the return type of the function that [RpcCall.callableName] names.
      * @return the response value. It must have the type [T], because the stub doesn't check the type.
      */
-    public suspend fun <Service : RpcService<Protocol, Service>, T> callWithUnaryResponse(call: RpcCall<Protocol, Service>): T
+    public suspend fun <Service : RpcService<Protocol, Service>, T> callWithUnaryResponse(
+        call: RpcCall<Protocol, Service>
+    ): T
 }
 
 /**
@@ -104,5 +106,7 @@ public interface RpcFlowResponseCaller<Protocol : RpcProtocol> {
      * @param T the element type of the [Flow] that the function [RpcCall.callableName] returns.
      * @return the response values. They must have the type [T], because the stub doesn't check the type.
      */
-    public fun <Service : RpcService<Protocol, Service>, T> callWithFlowResponse(call: RpcCall<Protocol, Service>): Flow<T>
+    public fun <Service : RpcService<Protocol, Service>, T> callWithFlowResponse(
+        call: RpcCall<Protocol, Service>
+    ): Flow<T>
 }

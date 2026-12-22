@@ -25,7 +25,9 @@ object TestRpcClient : RpcClient<KrpcProtocol>(),
         return "call_42" as T
     }
 
-    override fun <Service : KrpcService<Service>, T> callWithFlowResponse(call: RpcCall<KrpcProtocol, Service>): Flow<T> {
+    override fun <Service : KrpcService<Service>, T> callWithFlowResponse(
+        call: RpcCall<KrpcProtocol, Service>
+    ): Flow<T> {
         return flow { emit("stream_42" as T) }
     }
 

@@ -43,7 +43,10 @@ public interface RpcService<Protocol : RpcProtocol, Self : RpcService<Protocol, 
  * ```
  */
 @DelicateRpcApi
-public val <Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> KClass<Service>.descriptor: RpcServiceDescriptor<Protocol, Service>
+public val <
+    Protocol : RpcProtocol,
+    Service : RpcService<Protocol, Service>,
+    > KClass<Service>.descriptor: RpcServiceDescriptor<Protocol, Service>
     @Suppress("UNCHECKED_CAST")
     get() = serviceCompanionOf(this) as? RpcServiceDescriptor<Protocol, Service>
         ?: internalRpcError("The generated companion of $this isn't an RpcServiceDescriptor")
@@ -59,7 +62,10 @@ public val <Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> KCla
  * ```
  */
 @DelicateRpcApi
-public val <Protocol: RpcProtocol, Service : RpcService<Protocol, Service>> KClass<Service>.factory: RpcServiceStubFactory<Protocol, Service>
+public val <
+    Protocol : RpcProtocol,
+    Service : RpcService<Protocol, Service>,
+    > KClass<Service>.factory: RpcServiceStubFactory<Protocol, Service>
     @Suppress("UNCHECKED_CAST")
     get() = serviceCompanionOf(this) as? RpcServiceStubFactory<Protocol, Service>
         ?: internalRpcError("The generated companion of $this isn't an RpcServiceStubFactory")
