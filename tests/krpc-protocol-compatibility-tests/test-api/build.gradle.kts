@@ -14,6 +14,10 @@ plugins {
     alias(libs.plugins.atomicfu)
 }
 
+configurations.implementation {
+    exclude(group = "org.jetbrains.kotlinx", module = "library-api-watchdog-plugin-annotations")
+}
+
 dependencies {
     compileOnly(libs.atomicfu)
     compileOnly(libs.coroutines.core)

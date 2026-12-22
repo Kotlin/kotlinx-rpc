@@ -6,21 +6,29 @@
 
 import compat.patrouille.configureJavaCompatibility
 import compat.patrouille.configureKotlinCompatibility
-import kotlinx.library.watchdog.WatchdogGradleExtension
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 import util.apiWatchdogSkip
 import util.configureAbiFilters
 import util.enableAbiValidation
-import util.other.jvmRelease
 import util.other.isPublicModule
+import util.other.jvmRelease
 import util.other.libs
 import util.targets.configureJvm
 
 plugins {
     id("conventions-common")
     id("org.jetbrains.kotlin.jvm")
+    id("org.jetbrains.kotlin.library.api-watchdog")
+}
+
+apiWatchdog {
+    enabled = !apiWatchdogSkip && isPublicModule
+    suggestAbiValidation = enableAbiValidation
+    javaInterop {
+        enabled = false
+    }
 }
 
 java {
@@ -46,18 +54,6 @@ if (project.name != "gradle-plugin") {
 }
 
 configureKotlinCompatibility(libs.versions.kotlin.min.get())
-
-// The watchdog plugin adds its annotations artifact to every compilation, even when `enabled` is false.
-// The artifact targets the Kotlin version of the plugin, so an older `compilerVersion` can't read it.
-if (!apiWatchdogSkip) {
-    apply(plugin = "org.jetbrains.kotlin.library.api-watchdog")
-
-    configure<WatchdogGradleExtension> {
-        enabled = isPublicModule
-        suggestAbiValidation = enableAbiValidation
-        javaInterop.enabled = false
-    }
-}
 
 kotlin {
     explicitApi()
