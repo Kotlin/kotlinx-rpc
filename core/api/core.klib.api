@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <org.jetbrains.kotlinx:core>
+// Library unique name: <org.jetbrains.kotlinx:kotlinx-rpc-core>
 open annotation class kotlinx.rpc.annotations/Rpc : kotlin/Annotation { // kotlinx.rpc.annotations/Rpc|null[0]
     constructor <init>() // kotlinx.rpc.annotations/Rpc.<init>|<init>(){}[0]
 }

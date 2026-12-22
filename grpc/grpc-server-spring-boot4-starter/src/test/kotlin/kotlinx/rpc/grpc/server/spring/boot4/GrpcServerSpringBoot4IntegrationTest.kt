@@ -13,7 +13,6 @@ import kotlinx.rpc.grpc.server.spring7.GrpcServerLifecycle
 import kotlinx.rpc.grpc.test.GreeterService
 import kotlinx.rpc.grpc.test.HelloReply
 import kotlinx.rpc.grpc.test.HelloRequest
-import kotlinx.rpc.withService
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.SpringBootConfiguration
@@ -50,7 +49,7 @@ class GrpcServerSpringBoot4IntegrationTest {
         interceptorCalls.clear()
         val client = GrpcClient("127.0.0.1", port) { credentials = plaintext() }
         try {
-            val service = client.withService<GreeterService>()
+            val service = client.service<GreeterService>()
             val reply = service.sayHello(HelloRequest { name = "Junie" })
             assertEquals("Hello, Junie", reply.message)
             assertEquals(listOf("bean", "customizer"), interceptorCalls)
@@ -116,7 +115,7 @@ class GrpcServerSslBundleIntegrationTest {
             credentials = tls { trustManager(certificate) }
         }
         try {
-            val service = client.withService<GreeterService>()
+            val service = client.service<GreeterService>()
             val reply = service.sayHello(HelloRequest { name = "TLS" })
             assertEquals("Hello, TLS", reply.message)
         } finally {

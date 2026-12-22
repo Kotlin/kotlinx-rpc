@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <org.jetbrains.kotlinx:grpc-marshaller>
+// Library unique name: <org.jetbrains.kotlinx:kotlinx-rpc-grpc-marshaller>
 open annotation class kotlinx.rpc.grpc.marshaller/WithGrpcMarshaller : kotlin/Annotation { // kotlinx.rpc.grpc.marshaller/WithGrpcMarshaller|null[0]
     constructor <init>(kotlin.reflect/KClass<out kotlinx.rpc.grpc.marshaller/GrpcMarshaller<*>>) // kotlinx.rpc.grpc.marshaller/WithGrpcMarshaller.<init>|<init>(kotlin.reflect.KClass<out|kotlinx.rpc.grpc.marshaller.GrpcMarshaller<*>>){}[0]
 

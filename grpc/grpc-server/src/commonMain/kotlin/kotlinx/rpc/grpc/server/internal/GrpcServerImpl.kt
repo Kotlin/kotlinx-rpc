@@ -59,7 +59,7 @@ private typealias ResponseType = Any
  */
 internal suspend fun serveGrpcServer(
     config: GrpcServerBaseConfiguration,
-    serviceBuilder: RpcServer.() -> Unit,
+    serviceBuilder: RpcServer<GrpcProtocol>.() -> Unit,
     shutdownSignal: GrpcServerShutdownSignal?,
     block: suspend (RunningGrpcServer) -> Unit
 ) {
@@ -124,7 +124,7 @@ internal class RunningGrpcServerImpl(
 
 private fun buildPlatformServer(
     config: GrpcServerBaseConfiguration,
-    serviceBuilder: RpcServer.() -> Unit,
+    serviceBuilder: RpcServer<GrpcProtocol>.() -> Unit,
     callHandlerScope: CoroutineScope,
 ): PlatformServer {
     val serverBuilder = ServerBuilder(config)
@@ -150,7 +150,7 @@ private class ServiceRegistrationServer(
     private val config: GrpcServerBaseConfiguration,
     private val serverBuilder: ServerBuilder<*>,
     private val callHandlerScope: CoroutineScope,
-) : RpcServer {
+) : RpcServer<GrpcProtocol>() {
 
     private val messageMarshallerResolver = config.messageMarshallerResolver + ThrowingGrpcMarshallerResolver
 

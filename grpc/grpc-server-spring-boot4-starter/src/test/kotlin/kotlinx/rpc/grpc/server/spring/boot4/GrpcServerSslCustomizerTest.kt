@@ -12,7 +12,6 @@ import kotlinx.rpc.grpc.server.spring7.GrpcServerLifecycle
 import kotlinx.rpc.grpc.test.GreeterService
 import kotlinx.rpc.grpc.test.HelloReply
 import kotlinx.rpc.grpc.test.HelloRequest
-import kotlinx.rpc.withService
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.getBean
 import org.springframework.boot.WebApplicationType
@@ -187,7 +186,7 @@ class GrpcServerSslCustomizerTest {
         }
         return try {
             runCatching {
-                client.withService<GreeterService>().sayHello(HelloRequest { name = "TLS" }).message
+                client.service<GreeterService>().sayHello(HelloRequest { name = "TLS" }).message
             }
         } finally {
             client.shutdownNow()

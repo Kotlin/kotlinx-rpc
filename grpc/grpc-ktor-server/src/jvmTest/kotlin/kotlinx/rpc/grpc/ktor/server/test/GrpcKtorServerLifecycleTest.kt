@@ -31,8 +31,6 @@ import kotlinx.rpc.grpc.client.GrpcClient
 import kotlinx.rpc.grpc.ktor.server.GrpcConfigKeys
 import kotlinx.rpc.grpc.ktor.server.grpc
 import kotlinx.rpc.grpc.server.GrpcServer
-import kotlinx.rpc.registerService
-import kotlinx.rpc.withService
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 import kotlin.coroutines.CoroutineContext
@@ -188,7 +186,7 @@ class GrpcKtorServerLifecycleTest {
     private suspend fun withClient(port: Int, test: suspend (KtorTestService) -> Unit) {
         val client = GrpcClient("127.0.0.1", port) { credentials = plaintext() }
         try {
-            test(client.withService<KtorTestService>())
+            test(client.service<KtorTestService>())
         } finally {
             withContext(NonCancellable) {
                 client.shutdownNow()

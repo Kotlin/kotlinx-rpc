@@ -110,7 +110,7 @@ public object GrpcServer {
 @IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.API_DESIGN)
 public class GrpcServerDefinition internal constructor(
     private val config: GrpcServerBaseConfiguration,
-    private val serviceBuilder: RpcServer.() -> Unit
+    private val serviceBuilder: RpcServer<GrpcProtocol>.() -> Unit
 ) {
     /**
      * Starts the server in the current coroutine scope and calls [block] when the server is ready.

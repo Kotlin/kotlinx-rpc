@@ -8,6 +8,8 @@ import kotlinx.coroutines.*
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import kotlinx.rpc.RpcServer
+import kotlinx.rpc.grpc.GrpcProtocol
+import kotlinx.rpc.grpc.GrpcService
 import kotlinx.rpc.grpc.annotations.Grpc
 import kotlinx.rpc.grpc.server.GrpcServer
 import kotlinx.rpc.grpc.server.GrpcServerShutdownSignal
@@ -211,7 +213,7 @@ private interface DiscoveredGrpcService
 
 internal data class GrpcServiceBean(val serviceType: Class<*>, val beanName: String)
 
-private fun <@Grpc Service : Any> RpcServer.registerSpringService(
+private fun <Service : GrpcService<Service>> RpcServer<GrpcProtocol>.registerSpringService(
     beanFactory: ConfigurableListableBeanFactory,
     serviceBean: GrpcServiceBean,
 ) {

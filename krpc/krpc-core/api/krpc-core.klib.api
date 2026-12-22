@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <org.jetbrains.kotlinx:krpc-core>
+// Library unique name: <org.jetbrains.kotlinx:kotlinx-rpc-krpc-core>
 open annotation class kotlinx.rpc.krpc.annotations/Krpc : kotlin/Annotation { // kotlinx.rpc.krpc.annotations/Krpc|null[0]
     constructor <init>() // kotlinx.rpc.krpc.annotations/Krpc.<init>|<init>(){}[0]
 }

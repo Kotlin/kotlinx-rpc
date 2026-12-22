@@ -13,8 +13,7 @@ import kotlinx.coroutines.flow.toList
 import kotlinx.rpc.grpc.GrpcStatusException
 import kotlinx.rpc.grpc.client.GrpcClient
 import kotlinx.rpc.grpc.test.*
-import kotlinx.rpc.internal.WithServiceDescriptor
-import kotlinx.rpc.withService
+import kotlinx.rpc.internal.WithServiceCompanion
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.Timeout
 import org.springframework.aot.hint.RuntimeHints
@@ -54,7 +53,7 @@ class GrpcServerLifecycleTest {
 
             val client = GrpcClient("127.0.0.1", port) { credentials = plaintext() }
             try {
-                val echo = client.withService<EchoService>()
+                val echo = client.service<EchoService>()
                 assertEquals("Junie", echo.unaryEcho(EchoRequest { message = "Junie" }).message)
                 assertEquals(
                     listOf("Junie", "Junie"),
@@ -108,7 +107,7 @@ class GrpcServerLifecycleTest {
                 credentials = plaintext()
             }
             try {
-                val service = client.withService<GreeterService>()
+                val service = client.service<GreeterService>()
                 val replies = coroutineScope {
                     (1..2).map { name ->
                         async(Dispatchers.IO) {
@@ -334,11 +333,11 @@ class GrpcServerLifecycleTest {
         hints.registerGrpcServiceHints(GreeterService::class.java)
 
         assertTrue(RuntimeHintsPredicates.reflection().onType(GreeterService::class.java).test(hints))
-        val descriptorType = GreeterService::class.java.getAnnotation(WithServiceDescriptor::class.java).stub.java
-        assertTrue(RuntimeHintsPredicates.reflection().onType(descriptorType).test(hints))
+        val companionType = GreeterService::class.java.getAnnotation(WithServiceCompanion::class.java).companion.java
+        assertTrue(RuntimeHintsPredicates.reflection().onType(companionType).test(hints))
         assertTrue(
             RuntimeHintsPredicates.reflection()
-                .onFieldAccess(descriptorType.enclosingClass, descriptorType.simpleName)
+                .onFieldAccess(companionType.enclosingClass, companionType.simpleName)
                 .test(hints)
         )
     }
@@ -369,11 +368,11 @@ class GrpcServerLifecycleTest {
                 "upstreamStub",
                 RootBeanDefinition(GreeterService::class.java).apply {
                     isLazyInit = true
-                    setInstanceSupplier { upstreamClient.withService<GreeterService>() }
+                    setInstanceSupplier { upstreamClient.service<GreeterService>() }
                 },
             )
         } else {
-            beanFactory.registerSingleton("upstreamStub", upstreamClient.withService<GreeterService>())
+            beanFactory.registerSingleton("upstreamStub", upstreamClient.service<GreeterService>())
         }
         if (service != null) {
             beanFactory.registerSingleton("greeter", service)
@@ -385,7 +384,7 @@ class GrpcServerLifecycleTest {
     private suspend fun callGreeter(port: Int): String {
         val client = GrpcClient("127.0.0.1", port) { credentials = plaintext() }
         try {
-            val service = client.withService<GreeterService>()
+            val service = client.service<GreeterService>()
             return service.sayHello(HelloRequest { name = "Junie" }).message
         } finally {
             client.shutdownNow()

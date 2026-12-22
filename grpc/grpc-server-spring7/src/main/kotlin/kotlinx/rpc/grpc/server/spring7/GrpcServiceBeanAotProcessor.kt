@@ -4,7 +4,7 @@
 
 package kotlinx.rpc.grpc.server.spring7
 
-import kotlinx.rpc.internal.WithServiceDescriptor
+import kotlinx.rpc.internal.WithServiceCompanion
 import org.springframework.aot.hint.MemberCategory
 import org.springframework.aot.hint.RuntimeHints
 import org.springframework.aot.hint.TypeReference
@@ -32,10 +32,10 @@ internal fun RuntimeHints.registerGrpcServiceHints(serviceType: Class<*>) {
         TypeReference.of(serviceType),
         MemberCategory.INVOKE_PUBLIC_METHODS,
     )
-    val descriptorType = serviceType.getAnnotation(WithServiceDescriptor::class.java)?.stub?.java ?: return
-    reflection.registerType(TypeReference.of(descriptorType))
-    val stubType = descriptorType.enclosingClass ?: return
+    val companionType = serviceType.getAnnotation(WithServiceCompanion::class.java)?.companion?.java ?: return
+    reflection.registerType(TypeReference.of(companionType))
+    val stubType = companionType.enclosingClass ?: return
     reflection.registerType(TypeReference.of(stubType)) { stubHint ->
-        stubHint.withField(descriptorType.simpleName)
+        stubHint.withField(companionType.simpleName)
     }
 }

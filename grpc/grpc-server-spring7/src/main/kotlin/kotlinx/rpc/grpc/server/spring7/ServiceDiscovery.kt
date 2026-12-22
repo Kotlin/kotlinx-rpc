@@ -5,7 +5,7 @@
 package kotlinx.rpc.grpc.server.spring7
 
 import kotlinx.rpc.grpc.annotations.Grpc
-import kotlinx.rpc.internal.WithServiceDescriptor
+import kotlinx.rpc.internal.WithServiceCompanion
 import org.springframework.aop.scope.ScopedProxyUtils
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory
 import org.springframework.util.ClassUtils
@@ -36,7 +36,7 @@ internal fun discoverGrpcServices(beanFactory: ConfigurableListableBeanFactory):
 }
 
 internal fun Class<*>.isGeneratedGrpcStubFor(serviceType: Class<*>): Boolean {
-    val descriptorType = serviceType.getAnnotation(WithServiceDescriptor::class.java)?.stub?.java ?: return false
-    val stubType = descriptorType.enclosingClass ?: return false
+    val companionType = serviceType.getAnnotation(WithServiceCompanion::class.java)?.companion?.java ?: return false
+    val stubType = companionType.enclosingClass ?: return false
     return stubType.isAssignableFrom(this)
 }
