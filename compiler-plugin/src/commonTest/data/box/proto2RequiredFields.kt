@@ -9,8 +9,13 @@
 package test.proto2_required_fields
 
 import kotlinx.protobuf.ProtobufException
+import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.internal.GeneratedProtoMessage
+import kotlinx.protobuf.internal.InternalMessage
 import kotlinx.protobuf.internal.ProtoDescriptor
+import kotlinx.protobuf.internal.ProtoMessageCodec
+import kotlinx.protobuf.internal.WireDecoder
+import kotlinx.protobuf.internal.WireEncoder
 import kotlinx.rpc.grpc.marshaller.GrpcEncodedMessage
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
 import kotlinx.rpc.grpc.marshaller.GrpcMarshallerConfig
@@ -48,8 +53,16 @@ class RequiredMessageInternal : RequiredMessage.Builder {
         }
     }
 
+    object CODEC : ProtoMessageCodec<RequiredMessage, InternalMessage>() {
+        override fun asInternal(value: RequiredMessage): InternalMessage = TODO()
+        override fun newInternal(): InternalMessage = TODO()
+        override fun encodeWith(message: InternalMessage, encoder: WireEncoder, config: ProtoConfig?): Unit = TODO()
+        override fun decodeWith(message: InternalMessage, decoder: WireDecoder, config: ProtoConfig?): Unit = TODO()
+    }
+
     object DESCRIPTOR : ProtoDescriptor<RequiredMessage> {
         override val fullName: String = "test.proto2_required_fields.RequiredMessage"
+        override val codec: ProtoMessageCodec<RequiredMessage, *> get() = CODEC
     }
 
     object MARSHALLER : GrpcMarshaller<RequiredMessage> {

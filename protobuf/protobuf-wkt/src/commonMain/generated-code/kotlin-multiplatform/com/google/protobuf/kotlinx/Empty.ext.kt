@@ -3,7 +3,13 @@
 
 package com.google.protobuf.kotlinx
 
+import kotlinx.protobuf.ProtoCodec
 import kotlinx.rpc.internal.utils.InternalRpcApi
+
+/**
+ * Returns the codec that encodes and decodes `Empty` messages.
+ */
+public val Empty.Companion.codec: ProtoCodec<Empty> get() = EmptyInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.

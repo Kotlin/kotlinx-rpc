@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ * Copyright 2023-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
 package kotlinx.rpc.protoc.gen.core.model
@@ -98,6 +98,7 @@ data class MessageDeclaration(
     val presenceIndicesName: FqName.Declaration by lazy { internalClassName.nested("PresenceIndices") }
     val defaultObjectRef: FqName.Declaration by lazy { internalClassName.nested("DEFAULT") }
     val marshallerObjectName: FqName.Declaration by lazy { internalClassName.nested("MARSHALLER") }
+    val codecObjectName: FqName.Declaration by lazy { internalClassName.nested(CODEC_OBJECT_NAME) }
     val bytesDefaultsName: FqName.Declaration by lazy { internalClassName.nested("BytesDefaults") }
 
     fun hasPresenceFieldsRecursive(): Boolean {
@@ -126,6 +127,8 @@ data class MessageDeclaration(
     }
 
 }
+
+const val CODEC_OBJECT_NAME = "CODEC"
 
 val FieldType.hasRequiredFields: Boolean
     get() = this is FieldType.Message && dec.value.hasRequiredFieldsRecursively

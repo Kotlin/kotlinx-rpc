@@ -12,9 +12,14 @@
 
 package test.my_message
 
+import kotlinx.protobuf.ProtoConfig
 import kotlinx.protobuf.internal.GeneratedProtoMessage
 import kotlinx.protobuf.internal.GeneratedProtoOneOfs
+import kotlinx.protobuf.internal.InternalMessage
 import kotlinx.protobuf.internal.ProtoDescriptor
+import kotlinx.protobuf.internal.ProtoMessageCodec
+import kotlinx.protobuf.internal.WireDecoder
+import kotlinx.protobuf.internal.WireEncoder
 import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlinx.rpc.internal.utils.ExperimentalRpcApi
 import kotlinx.rpc.grpc.marshaller.GrpcMarshaller
@@ -61,8 +66,16 @@ class MyMessageInternal : MyMessage.Builder {
         const val code = 2
     }
 
-    object DESCRIPTOR: ProtoDescriptor<MyMessage> {
+    object CODEC : ProtoMessageCodec<MyMessage, InternalMessage>() {
+        override fun asInternal(value: MyMessage): InternalMessage = TODO()
+        override fun newInternal(): InternalMessage = TODO()
+        override fun encodeWith(message: InternalMessage, encoder: WireEncoder, config: ProtoConfig?): Unit = TODO()
+        override fun decodeWith(message: InternalMessage, decoder: WireDecoder, config: ProtoConfig?): Unit = TODO()
+    }
+
+    object DESCRIPTOR : ProtoDescriptor<MyMessage> {
         override val fullName: String = "fullName"
+        override val codec: ProtoMessageCodec<MyMessage, *> get() = CODEC
     }
 
     object MARSHALLER: GrpcMarshaller<MyMessage> {

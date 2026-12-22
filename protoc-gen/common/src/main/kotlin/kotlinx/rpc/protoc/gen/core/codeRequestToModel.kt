@@ -77,6 +77,8 @@ private fun initNameTable(nameTable: FqNameTable) {
         FqName.RpcClasses.InternalMessage,
         FqName.RpcClasses.InternalPresenceObject,
         FqName.RpcClasses.ProtoDescriptor,
+        FqName.RpcClasses.ProtoCodec,
+        FqName.RpcClasses.ProtoMessageCodec,
         FqName.RpcClasses.ProtoExtensionDescriptor,
         FqName.RpcClasses.InternalExtensionDescriptor,
         FqName.RpcClasses.ExtensionValue,
@@ -400,6 +402,7 @@ private fun Descriptors.Descriptor.toModel(comments: Comments?, nameTable: FqNam
 
         if (declaration.isUserFacing && !declaration.isGroup) {
             nameTable.register { declaration.marshallerObjectName }
+            nameTable.register { declaration.codecObjectName }
         }
 
         if (declaration.nonDefaultByteFields().isNotEmpty()) {

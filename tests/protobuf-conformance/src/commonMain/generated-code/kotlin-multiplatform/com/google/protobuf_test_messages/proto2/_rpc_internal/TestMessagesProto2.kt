@@ -22,6 +22,7 @@ import kotlinx.protobuf.internal.LongArrayList
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
 import kotlinx.protobuf.internal.ProtoGrpcMarshaller
+import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.protobuf.internal.UIntArrayList
 import kotlinx.protobuf.internal.ULongArrayList
 import kotlinx.protobuf.internal.WireDecoder
@@ -2176,7 +2177,7 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2.NestedMessage, NestedMessageInternal>() {
+        object CODEC: ProtoMessageCodec<TestAllTypesProto2.NestedMessage, NestedMessageInternal>() {
             override fun asInternal(
                 value: TestAllTypesProto2.NestedMessage,
             ): NestedMessageInternal {
@@ -2205,8 +2206,13 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         }
 
         @InternalRpcApi
+        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2.NestedMessage>(CODEC)
+
+        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2.NestedMessage> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllTypesProto2.NestedMessage"
+
+            override val codec: ProtoMessageCodec<TestAllTypesProto2.NestedMessage, *> get() = CODEC
         }
 
         @InternalRpcApi
@@ -3721,7 +3727,7 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2.Data, DataInternal>() {
+        object CODEC: ProtoMessageCodec<TestAllTypesProto2.Data, DataInternal>() {
             override fun asInternal(value: TestAllTypesProto2.Data): DataInternal {
                 return value.asInternal()
             }
@@ -3748,8 +3754,13 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         }
 
         @InternalRpcApi
+        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2.Data>(CODEC)
+
+        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2.Data> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllTypesProto2.Data"
+
+            override val codec: ProtoMessageCodec<TestAllTypesProto2.Data, *> get() = CODEC
         }
 
         @InternalRpcApi
@@ -3859,7 +3870,7 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2.MultiWordGroupField, MultiWordGroupFieldInternal>() {
+        object CODEC: ProtoMessageCodec<TestAllTypesProto2.MultiWordGroupField, MultiWordGroupFieldInternal>() {
             override fun asInternal(
                 value: TestAllTypesProto2.MultiWordGroupField,
             ): MultiWordGroupFieldInternal {
@@ -3888,8 +3899,13 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         }
 
         @InternalRpcApi
+        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2.MultiWordGroupField>(CODEC)
+
+        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2.MultiWordGroupField> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllTypesProto2.MultiWordGroupField"
+
+            override val codec: ProtoMessageCodec<TestAllTypesProto2.MultiWordGroupField, *> get() = CODEC
         }
 
         @InternalRpcApi
@@ -3954,7 +3970,7 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2.MessageSetCorrect, MessageSetCorrectInternal>() {
+        object CODEC: ProtoMessageCodec<TestAllTypesProto2.MessageSetCorrect, MessageSetCorrectInternal>() {
             override fun asInternal(
                 value: TestAllTypesProto2.MessageSetCorrect,
             ): MessageSetCorrectInternal {
@@ -3983,8 +3999,13 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         }
 
         @InternalRpcApi
+        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2.MessageSetCorrect>(CODEC)
+
+        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2.MessageSetCorrect> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllTypesProto2.MessageSetCorrect"
+
+            override val codec: ProtoMessageCodec<TestAllTypesProto2.MessageSetCorrect, *> get() = CODEC
         }
 
         @InternalRpcApi
@@ -4073,7 +4094,7 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2.MessageSetCorrectExtension1, MessageSetCorrectExtension1Internal>() {
+        object CODEC: ProtoMessageCodec<TestAllTypesProto2.MessageSetCorrectExtension1, MessageSetCorrectExtension1Internal>() {
             override fun asInternal(
                 value: TestAllTypesProto2.MessageSetCorrectExtension1,
             ): MessageSetCorrectExtension1Internal {
@@ -4102,8 +4123,13 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         }
 
         @InternalRpcApi
+        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2.MessageSetCorrectExtension1>(CODEC)
+
+        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2.MessageSetCorrectExtension1> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllTypesProto2.MessageSetCorrectExtension1"
+
+            override val codec: ProtoMessageCodec<TestAllTypesProto2.MessageSetCorrectExtension1, *> get() = CODEC
         }
 
         @InternalRpcApi
@@ -4213,7 +4239,7 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2.MessageSetCorrectExtension2, MessageSetCorrectExtension2Internal>() {
+        object CODEC: ProtoMessageCodec<TestAllTypesProto2.MessageSetCorrectExtension2, MessageSetCorrectExtension2Internal>() {
             override fun asInternal(
                 value: TestAllTypesProto2.MessageSetCorrectExtension2,
             ): MessageSetCorrectExtension2Internal {
@@ -4242,8 +4268,13 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         }
 
         @InternalRpcApi
+        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2.MessageSetCorrectExtension2>(CODEC)
+
+        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2.MessageSetCorrectExtension2> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllTypesProto2.MessageSetCorrectExtension2"
+
+            override val codec: ProtoMessageCodec<TestAllTypesProto2.MessageSetCorrectExtension2, *> get() = CODEC
         }
 
         @InternalRpcApi
@@ -4369,7 +4400,7 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2.ExtensionWithOneof, ExtensionWithOneofInternal>() {
+        object CODEC: ProtoMessageCodec<TestAllTypesProto2.ExtensionWithOneof, ExtensionWithOneofInternal>() {
             override fun asInternal(
                 value: TestAllTypesProto2.ExtensionWithOneof,
             ): ExtensionWithOneofInternal {
@@ -4398,8 +4429,13 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         }
 
         @InternalRpcApi
+        object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2.ExtensionWithOneof>(CODEC)
+
+        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2.ExtensionWithOneof> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllTypesProto2.ExtensionWithOneof"
+
+            override val codec: ProtoMessageCodec<TestAllTypesProto2.ExtensionWithOneof, *> get() = CODEC
         }
 
         @InternalRpcApi
@@ -4409,7 +4445,7 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
     }
 
     @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2, TestAllTypesProto2Internal>() {
+    object CODEC: ProtoMessageCodec<TestAllTypesProto2, TestAllTypesProto2Internal>() {
         override fun asInternal(value: TestAllTypesProto2): TestAllTypesProto2Internal {
             return value.asInternal()
         }
@@ -4436,8 +4472,13 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
     }
 
     @InternalRpcApi
+    object MARSHALLER: ProtoGrpcMarshaller<TestAllTypesProto2>(CODEC)
+
+    @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<TestAllTypesProto2> {
         override val fullName: String = "protobuf_test_messages.proto2.TestAllTypesProto2"
+
+        override val codec: ProtoMessageCodec<TestAllTypesProto2, *> get() = CODEC
     }
 
     @InternalRpcApi
@@ -4524,7 +4565,7 @@ class ForeignMessageProto2Internal: ForeignMessageProto2.Builder, InternalMessag
     }
 
     @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<ForeignMessageProto2, ForeignMessageProto2Internal>() {
+    object CODEC: ProtoMessageCodec<ForeignMessageProto2, ForeignMessageProto2Internal>() {
         override fun asInternal(value: ForeignMessageProto2): ForeignMessageProto2Internal {
             return value.asInternal()
         }
@@ -4551,8 +4592,13 @@ class ForeignMessageProto2Internal: ForeignMessageProto2.Builder, InternalMessag
     }
 
     @InternalRpcApi
+    object MARSHALLER: ProtoGrpcMarshaller<ForeignMessageProto2>(CODEC)
+
+    @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<ForeignMessageProto2> {
         override val fullName: String = "protobuf_test_messages.proto2.ForeignMessageProto2"
+
+        override val codec: ProtoMessageCodec<ForeignMessageProto2, *> get() = CODEC
     }
 
     @InternalRpcApi
@@ -4660,7 +4706,7 @@ class GroupFieldInternal: GroupField.Builder, InternalMessage(fieldsWithPresence
     }
 
     @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<GroupField, GroupFieldInternal>() {
+    object CODEC: ProtoMessageCodec<GroupField, GroupFieldInternal>() {
         override fun asInternal(value: GroupField): GroupFieldInternal {
             return value.asInternal()
         }
@@ -4687,8 +4733,13 @@ class GroupFieldInternal: GroupField.Builder, InternalMessage(fieldsWithPresence
     }
 
     @InternalRpcApi
+    object MARSHALLER: ProtoGrpcMarshaller<GroupField>(CODEC)
+
+    @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<GroupField> {
         override val fullName: String = "protobuf_test_messages.proto2.GroupField"
+
+        override val codec: ProtoMessageCodec<GroupField, *> get() = CODEC
     }
 
     @InternalRpcApi
@@ -4946,7 +4997,7 @@ class UnknownToTestAllTypesInternal: UnknownToTestAllTypes.Builder, InternalMess
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<UnknownToTestAllTypes.OptionalGroup, OptionalGroupInternal>() {
+        object CODEC: ProtoMessageCodec<UnknownToTestAllTypes.OptionalGroup, OptionalGroupInternal>() {
             override fun asInternal(
                 value: UnknownToTestAllTypes.OptionalGroup,
             ): OptionalGroupInternal {
@@ -4975,8 +5026,13 @@ class UnknownToTestAllTypesInternal: UnknownToTestAllTypes.Builder, InternalMess
         }
 
         @InternalRpcApi
+        object MARSHALLER: ProtoGrpcMarshaller<UnknownToTestAllTypes.OptionalGroup>(CODEC)
+
+        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<UnknownToTestAllTypes.OptionalGroup> {
             override val fullName: String = "protobuf_test_messages.proto2.UnknownToTestAllTypes.OptionalGroup"
+
+            override val codec: ProtoMessageCodec<UnknownToTestAllTypes.OptionalGroup, *> get() = CODEC
         }
 
         @InternalRpcApi
@@ -4986,7 +5042,7 @@ class UnknownToTestAllTypesInternal: UnknownToTestAllTypes.Builder, InternalMess
     }
 
     @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<UnknownToTestAllTypes, UnknownToTestAllTypesInternal>() {
+    object CODEC: ProtoMessageCodec<UnknownToTestAllTypes, UnknownToTestAllTypesInternal>() {
         override fun asInternal(value: UnknownToTestAllTypes): UnknownToTestAllTypesInternal {
             return value.asInternal()
         }
@@ -5013,8 +5069,13 @@ class UnknownToTestAllTypesInternal: UnknownToTestAllTypes.Builder, InternalMess
     }
 
     @InternalRpcApi
+    object MARSHALLER: ProtoGrpcMarshaller<UnknownToTestAllTypes>(CODEC)
+
+    @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<UnknownToTestAllTypes> {
         override val fullName: String = "protobuf_test_messages.proto2.UnknownToTestAllTypes"
+
+        override val codec: ProtoMessageCodec<UnknownToTestAllTypes, *> get() = CODEC
     }
 
     @InternalRpcApi
@@ -5068,7 +5129,7 @@ class NullHypothesisProto2Internal: NullHypothesisProto2.Builder, InternalMessag
     }
 
     @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<NullHypothesisProto2, NullHypothesisProto2Internal>() {
+    object CODEC: ProtoMessageCodec<NullHypothesisProto2, NullHypothesisProto2Internal>() {
         override fun asInternal(value: NullHypothesisProto2): NullHypothesisProto2Internal {
             return value.asInternal()
         }
@@ -5095,8 +5156,13 @@ class NullHypothesisProto2Internal: NullHypothesisProto2.Builder, InternalMessag
     }
 
     @InternalRpcApi
+    object MARSHALLER: ProtoGrpcMarshaller<NullHypothesisProto2>(CODEC)
+
+    @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<NullHypothesisProto2> {
         override val fullName: String = "protobuf_test_messages.proto2.NullHypothesisProto2"
+
+        override val codec: ProtoMessageCodec<NullHypothesisProto2, *> get() = CODEC
     }
 
     @InternalRpcApi
@@ -5150,7 +5216,7 @@ class EnumOnlyProto2Internal: EnumOnlyProto2.Builder, InternalMessage(fieldsWith
     }
 
     @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<EnumOnlyProto2, EnumOnlyProto2Internal>() {
+    object CODEC: ProtoMessageCodec<EnumOnlyProto2, EnumOnlyProto2Internal>() {
         override fun asInternal(value: EnumOnlyProto2): EnumOnlyProto2Internal {
             return value.asInternal()
         }
@@ -5177,8 +5243,13 @@ class EnumOnlyProto2Internal: EnumOnlyProto2.Builder, InternalMessage(fieldsWith
     }
 
     @InternalRpcApi
+    object MARSHALLER: ProtoGrpcMarshaller<EnumOnlyProto2>(CODEC)
+
+    @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<EnumOnlyProto2> {
         override val fullName: String = "protobuf_test_messages.proto2.EnumOnlyProto2"
+
+        override val codec: ProtoMessageCodec<EnumOnlyProto2, *> get() = CODEC
     }
 
     @InternalRpcApi
@@ -5265,7 +5336,7 @@ class OneStringProto2Internal: OneStringProto2.Builder, InternalMessage(fieldsWi
     }
 
     @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<OneStringProto2, OneStringProto2Internal>() {
+    object CODEC: ProtoMessageCodec<OneStringProto2, OneStringProto2Internal>() {
         override fun asInternal(value: OneStringProto2): OneStringProto2Internal {
             return value.asInternal()
         }
@@ -5292,8 +5363,13 @@ class OneStringProto2Internal: OneStringProto2.Builder, InternalMessage(fieldsWi
     }
 
     @InternalRpcApi
+    object MARSHALLER: ProtoGrpcMarshaller<OneStringProto2>(CODEC)
+
+    @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<OneStringProto2> {
         override val fullName: String = "protobuf_test_messages.proto2.OneStringProto2"
+
+        override val codec: ProtoMessageCodec<OneStringProto2, *> get() = CODEC
     }
 
     @InternalRpcApi
@@ -5407,7 +5483,7 @@ class ProtoWithKeywordsInternal: ProtoWithKeywords.Builder, InternalMessage(fiel
     }
 
     @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<ProtoWithKeywords, ProtoWithKeywordsInternal>() {
+    object CODEC: ProtoMessageCodec<ProtoWithKeywords, ProtoWithKeywordsInternal>() {
         override fun asInternal(value: ProtoWithKeywords): ProtoWithKeywordsInternal {
             return value.asInternal()
         }
@@ -5434,8 +5510,13 @@ class ProtoWithKeywordsInternal: ProtoWithKeywords.Builder, InternalMessage(fiel
     }
 
     @InternalRpcApi
+    object MARSHALLER: ProtoGrpcMarshaller<ProtoWithKeywords>(CODEC)
+
+    @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<ProtoWithKeywords> {
         override val fullName: String = "protobuf_test_messages.proto2.ProtoWithKeywords"
+
+        override val codec: ProtoMessageCodec<ProtoWithKeywords, *> get() = CODEC
     }
 
     @InternalRpcApi
@@ -6645,7 +6726,7 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllRequiredTypesProto2.NestedMessage, NestedMessageInternal>() {
+        object CODEC: ProtoMessageCodec<TestAllRequiredTypesProto2.NestedMessage, NestedMessageInternal>() {
             override fun asInternal(
                 value: TestAllRequiredTypesProto2.NestedMessage,
             ): NestedMessageInternal {
@@ -6675,8 +6756,13 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
         }
 
         @InternalRpcApi
+        object MARSHALLER: ProtoGrpcMarshaller<TestAllRequiredTypesProto2.NestedMessage>(CODEC)
+
+        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllRequiredTypesProto2.NestedMessage> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllRequiredTypesProto2.NestedMessage"
+
+            override val codec: ProtoMessageCodec<TestAllRequiredTypesProto2.NestedMessage, *> get() = CODEC
         }
 
         @InternalRpcApi
@@ -6798,7 +6884,7 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllRequiredTypesProto2.Data, DataInternal>() {
+        object CODEC: ProtoMessageCodec<TestAllRequiredTypesProto2.Data, DataInternal>() {
             override fun asInternal(value: TestAllRequiredTypesProto2.Data): DataInternal {
                 return value.asInternal()
             }
@@ -6826,8 +6912,13 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
         }
 
         @InternalRpcApi
+        object MARSHALLER: ProtoGrpcMarshaller<TestAllRequiredTypesProto2.Data>(CODEC)
+
+        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllRequiredTypesProto2.Data> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllRequiredTypesProto2.Data"
+
+            override val codec: ProtoMessageCodec<TestAllRequiredTypesProto2.Data, *> get() = CODEC
         }
 
         @InternalRpcApi
@@ -6892,7 +6983,7 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllRequiredTypesProto2.MessageSetCorrect, MessageSetCorrectInternal>() {
+        object CODEC: ProtoMessageCodec<TestAllRequiredTypesProto2.MessageSetCorrect, MessageSetCorrectInternal>() {
             override fun asInternal(
                 value: TestAllRequiredTypesProto2.MessageSetCorrect,
             ): MessageSetCorrectInternal {
@@ -6921,8 +7012,13 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
         }
 
         @InternalRpcApi
+        object MARSHALLER: ProtoGrpcMarshaller<TestAllRequiredTypesProto2.MessageSetCorrect>(CODEC)
+
+        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllRequiredTypesProto2.MessageSetCorrect> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllRequiredTypesProto2.MessageSetCorrect"
+
+            override val codec: ProtoMessageCodec<TestAllRequiredTypesProto2.MessageSetCorrect, *> get() = CODEC
         }
 
         @InternalRpcApi
@@ -7021,7 +7117,7 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllRequiredTypesProto2.MessageSetCorrectExtension1, MessageSetCorrectExtension1Internal>() {
+        object CODEC: ProtoMessageCodec<TestAllRequiredTypesProto2.MessageSetCorrectExtension1, MessageSetCorrectExtension1Internal>() {
             override fun asInternal(
                 value: TestAllRequiredTypesProto2.MessageSetCorrectExtension1,
             ): MessageSetCorrectExtension1Internal {
@@ -7051,8 +7147,13 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
         }
 
         @InternalRpcApi
+        object MARSHALLER: ProtoGrpcMarshaller<TestAllRequiredTypesProto2.MessageSetCorrectExtension1>(CODEC)
+
+        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllRequiredTypesProto2.MessageSetCorrectExtension1> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllRequiredTypesProto2.MessageSetCorrectExtension1"
+
+            override val codec: ProtoMessageCodec<TestAllRequiredTypesProto2.MessageSetCorrectExtension1, *> get() = CODEC
         }
 
         @InternalRpcApi
@@ -7151,7 +7252,7 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestAllRequiredTypesProto2.MessageSetCorrectExtension2, MessageSetCorrectExtension2Internal>() {
+        object CODEC: ProtoMessageCodec<TestAllRequiredTypesProto2.MessageSetCorrectExtension2, MessageSetCorrectExtension2Internal>() {
             override fun asInternal(
                 value: TestAllRequiredTypesProto2.MessageSetCorrectExtension2,
             ): MessageSetCorrectExtension2Internal {
@@ -7181,8 +7282,13 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
         }
 
         @InternalRpcApi
+        object MARSHALLER: ProtoGrpcMarshaller<TestAllRequiredTypesProto2.MessageSetCorrectExtension2>(CODEC)
+
+        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestAllRequiredTypesProto2.MessageSetCorrectExtension2> {
             override val fullName: String = "protobuf_test_messages.proto2.TestAllRequiredTypesProto2.MessageSetCorrectExtension2"
+
+            override val codec: ProtoMessageCodec<TestAllRequiredTypesProto2.MessageSetCorrectExtension2, *> get() = CODEC
         }
 
         @InternalRpcApi
@@ -7192,7 +7298,7 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
     }
 
     @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<TestAllRequiredTypesProto2, TestAllRequiredTypesProto2Internal>() {
+    object CODEC: ProtoMessageCodec<TestAllRequiredTypesProto2, TestAllRequiredTypesProto2Internal>() {
         override fun asInternal(
             value: TestAllRequiredTypesProto2,
         ): TestAllRequiredTypesProto2Internal {
@@ -7222,8 +7328,13 @@ class TestAllRequiredTypesProto2Internal: TestAllRequiredTypesProto2.Builder, In
     }
 
     @InternalRpcApi
+    object MARSHALLER: ProtoGrpcMarshaller<TestAllRequiredTypesProto2>(CODEC)
+
+    @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<TestAllRequiredTypesProto2> {
         override val fullName: String = "protobuf_test_messages.proto2.TestAllRequiredTypesProto2"
+
+        override val codec: ProtoMessageCodec<TestAllRequiredTypesProto2, *> get() = CODEC
     }
 
     @InternalRpcApi
@@ -7459,7 +7570,7 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestLargeOneof.A1, A1Internal>() {
+        object CODEC: ProtoMessageCodec<TestLargeOneof.A1, A1Internal>() {
             override fun asInternal(value: TestLargeOneof.A1): A1Internal {
                 return value.asInternal()
             }
@@ -7486,8 +7597,13 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
         }
 
         @InternalRpcApi
+        object MARSHALLER: ProtoGrpcMarshaller<TestLargeOneof.A1>(CODEC)
+
+        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestLargeOneof.A1> {
             override val fullName: String = "protobuf_test_messages.proto2.TestLargeOneof.A1"
+
+            override val codec: ProtoMessageCodec<TestLargeOneof.A1, *> get() = CODEC
         }
 
         @InternalRpcApi
@@ -7541,7 +7657,7 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestLargeOneof.A2, A2Internal>() {
+        object CODEC: ProtoMessageCodec<TestLargeOneof.A2, A2Internal>() {
             override fun asInternal(value: TestLargeOneof.A2): A2Internal {
                 return value.asInternal()
             }
@@ -7568,8 +7684,13 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
         }
 
         @InternalRpcApi
+        object MARSHALLER: ProtoGrpcMarshaller<TestLargeOneof.A2>(CODEC)
+
+        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestLargeOneof.A2> {
             override val fullName: String = "protobuf_test_messages.proto2.TestLargeOneof.A2"
+
+            override val codec: ProtoMessageCodec<TestLargeOneof.A2, *> get() = CODEC
         }
 
         @InternalRpcApi
@@ -7623,7 +7744,7 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestLargeOneof.A3, A3Internal>() {
+        object CODEC: ProtoMessageCodec<TestLargeOneof.A3, A3Internal>() {
             override fun asInternal(value: TestLargeOneof.A3): A3Internal {
                 return value.asInternal()
             }
@@ -7650,8 +7771,13 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
         }
 
         @InternalRpcApi
+        object MARSHALLER: ProtoGrpcMarshaller<TestLargeOneof.A3>(CODEC)
+
+        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestLargeOneof.A3> {
             override val fullName: String = "protobuf_test_messages.proto2.TestLargeOneof.A3"
+
+            override val codec: ProtoMessageCodec<TestLargeOneof.A3, *> get() = CODEC
         }
 
         @InternalRpcApi
@@ -7705,7 +7831,7 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestLargeOneof.A4, A4Internal>() {
+        object CODEC: ProtoMessageCodec<TestLargeOneof.A4, A4Internal>() {
             override fun asInternal(value: TestLargeOneof.A4): A4Internal {
                 return value.asInternal()
             }
@@ -7732,8 +7858,13 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
         }
 
         @InternalRpcApi
+        object MARSHALLER: ProtoGrpcMarshaller<TestLargeOneof.A4>(CODEC)
+
+        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestLargeOneof.A4> {
             override val fullName: String = "protobuf_test_messages.proto2.TestLargeOneof.A4"
+
+            override val codec: ProtoMessageCodec<TestLargeOneof.A4, *> get() = CODEC
         }
 
         @InternalRpcApi
@@ -7787,7 +7918,7 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
         }
 
         @InternalRpcApi
-        object MARSHALLER: ProtoGrpcMarshaller<TestLargeOneof.A5, A5Internal>() {
+        object CODEC: ProtoMessageCodec<TestLargeOneof.A5, A5Internal>() {
             override fun asInternal(value: TestLargeOneof.A5): A5Internal {
                 return value.asInternal()
             }
@@ -7814,8 +7945,13 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
         }
 
         @InternalRpcApi
+        object MARSHALLER: ProtoGrpcMarshaller<TestLargeOneof.A5>(CODEC)
+
+        @InternalRpcApi
         object DESCRIPTOR: ProtoDescriptor<TestLargeOneof.A5> {
             override val fullName: String = "protobuf_test_messages.proto2.TestLargeOneof.A5"
+
+            override val codec: ProtoMessageCodec<TestLargeOneof.A5, *> get() = CODEC
         }
 
         @InternalRpcApi
@@ -7825,7 +7961,7 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
     }
 
     @InternalRpcApi
-    object MARSHALLER: ProtoGrpcMarshaller<TestLargeOneof, TestLargeOneofInternal>() {
+    object CODEC: ProtoMessageCodec<TestLargeOneof, TestLargeOneofInternal>() {
         override fun asInternal(value: TestLargeOneof): TestLargeOneofInternal {
             return value.asInternal()
         }
@@ -7852,8 +7988,13 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
     }
 
     @InternalRpcApi
+    object MARSHALLER: ProtoGrpcMarshaller<TestLargeOneof>(CODEC)
+
+    @InternalRpcApi
     object DESCRIPTOR: ProtoDescriptor<TestLargeOneof> {
         override val fullName: String = "protobuf_test_messages.proto2.TestLargeOneof"
+
+        override val codec: ProtoMessageCodec<TestLargeOneof, *> get() = CODEC
     }
 
     @InternalRpcApi

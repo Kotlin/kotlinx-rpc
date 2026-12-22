@@ -1,3 +1,22 @@
+public abstract interface class kotlinx/protobuf/ProtoCodec {
+	public abstract fun decodeFromByteArray ([BLkotlinx/protobuf/ProtoConfig;)Ljava/lang/Object;
+	public static synthetic fun decodeFromByteArray$default (Lkotlinx/protobuf/ProtoCodec;[BLkotlinx/protobuf/ProtoConfig;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun decodeFromSource (Lkotlinx/io/Source;Lkotlinx/protobuf/ProtoConfig;)Ljava/lang/Object;
+	public static synthetic fun decodeFromSource$default (Lkotlinx/protobuf/ProtoCodec;Lkotlinx/io/Source;Lkotlinx/protobuf/ProtoConfig;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun encodeToByteArray (Ljava/lang/Object;Lkotlinx/protobuf/ProtoConfig;)[B
+	public static synthetic fun encodeToByteArray$default (Lkotlinx/protobuf/ProtoCodec;Ljava/lang/Object;Lkotlinx/protobuf/ProtoConfig;ILjava/lang/Object;)[B
+	public abstract fun encodeToSink (Ljava/lang/Object;Lkotlinx/io/Sink;Lkotlinx/protobuf/ProtoConfig;)V
+	public static synthetic fun encodeToSink$default (Lkotlinx/protobuf/ProtoCodec;Ljava/lang/Object;Lkotlinx/io/Sink;Lkotlinx/protobuf/ProtoConfig;ILjava/lang/Object;)V
+	public abstract fun encodedSize (Ljava/lang/Object;)I
+}
+
+public final class kotlinx/protobuf/ProtoCodec$DefaultImpls {
+	public static synthetic fun decodeFromByteArray$default (Lkotlinx/protobuf/ProtoCodec;[BLkotlinx/protobuf/ProtoConfig;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun decodeFromSource$default (Lkotlinx/protobuf/ProtoCodec;Lkotlinx/io/Source;Lkotlinx/protobuf/ProtoConfig;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun encodeToByteArray$default (Lkotlinx/protobuf/ProtoCodec;Ljava/lang/Object;Lkotlinx/protobuf/ProtoConfig;ILjava/lang/Object;)[B
+	public static synthetic fun encodeToSink$default (Lkotlinx/protobuf/ProtoCodec;Ljava/lang/Object;Lkotlinx/io/Sink;Lkotlinx/protobuf/ProtoConfig;ILjava/lang/Object;)V
+}
+
 public final class kotlinx/protobuf/ProtoConfig : kotlinx/rpc/grpc/marshaller/GrpcMarshallerConfig {
 	public static final field Companion Lkotlinx/protobuf/ProtoConfig$Companion;
 	public static final field DEFAULT_RECURSION_LIMIT I

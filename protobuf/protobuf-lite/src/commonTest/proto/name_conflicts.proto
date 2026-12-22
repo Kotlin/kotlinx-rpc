@@ -45,7 +45,7 @@ message InternalNameConflicts {
 }
 
 // Fields named 'msg', 'buffer', 'encoder' conflict with function parameters
-// in encodeWith/decodeWith/MARSHALLER. Function parameter names now use %N,
+// in the codec's encodeWith and decodeWith functions. Function parameter names use %N,
 // so these fields are properly handled via NameScope mangling.
 message FunctionParamConflicts {
     int32 msg = 1;
@@ -113,6 +113,14 @@ message NestedWithKeywords {
 
     Inner while = 1;
     int32 return = 2;
+}
+
+message CodecNameConflict {
+    message Payload {
+        int32 number = 1;
+    }
+
+    Payload codec = 1;
 }
 
 // Test 8: Fields that collide with more internal generated variable names

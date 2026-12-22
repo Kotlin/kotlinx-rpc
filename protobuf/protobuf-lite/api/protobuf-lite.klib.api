@@ -13,6 +13,14 @@ abstract interface <#A: kotlin/Any, #B: kotlin/Any> kotlinx.protobuf/ProtoExtens
         abstract fun <get-messageType>(): kotlin.reflect/KClass<#A> // kotlinx.protobuf/ProtoExtensionDescriptor.messageType.<get-messageType>|<get-messageType>(){}[0]
 }
 
+abstract interface <#A: kotlin/Any> kotlinx.protobuf/ProtoCodec { // kotlinx.protobuf/ProtoCodec|null[0]
+    abstract fun decodeFromByteArray(kotlin/ByteArray, kotlinx.protobuf/ProtoConfig? = ...): #A // kotlinx.protobuf/ProtoCodec.decodeFromByteArray|decodeFromByteArray(kotlin.ByteArray;kotlinx.protobuf.ProtoConfig?){}[0]
+    abstract fun decodeFromSource(kotlinx.io/Source, kotlinx.protobuf/ProtoConfig? = ...): #A // kotlinx.protobuf/ProtoCodec.decodeFromSource|decodeFromSource(kotlinx.io.Source;kotlinx.protobuf.ProtoConfig?){}[0]
+    abstract fun encodeToByteArray(#A, kotlinx.protobuf/ProtoConfig? = ...): kotlin/ByteArray // kotlinx.protobuf/ProtoCodec.encodeToByteArray|encodeToByteArray(1:0;kotlinx.protobuf.ProtoConfig?){}[0]
+    abstract fun encodeToSink(#A, kotlinx.io/Sink, kotlinx.protobuf/ProtoConfig? = ...) // kotlinx.protobuf/ProtoCodec.encodeToSink|encodeToSink(1:0;kotlinx.io.Sink;kotlinx.protobuf.ProtoConfig?){}[0]
+    abstract fun encodedSize(#A): kotlin/Int // kotlinx.protobuf/ProtoCodec.encodedSize|encodedSize(1:0){}[0]
+}
+
 final class kotlinx.protobuf/ProtoConfig : kotlinx.rpc.grpc.marshaller/GrpcMarshallerConfig { // kotlinx.protobuf/ProtoConfig|null[0]
     final val discardUnknownFields // kotlinx.protobuf/ProtoConfig.discardUnknownFields|{}discardUnknownFields[0]
         final fun <get-discardUnknownFields>(): kotlin/Boolean // kotlinx.protobuf/ProtoConfig.discardUnknownFields.<get-discardUnknownFields>|<get-discardUnknownFields>(){}[0]

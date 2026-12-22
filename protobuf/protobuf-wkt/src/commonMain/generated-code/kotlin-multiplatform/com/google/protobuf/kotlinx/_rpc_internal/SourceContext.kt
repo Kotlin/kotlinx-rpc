@@ -11,6 +11,7 @@ import kotlinx.protobuf.internal.InternalMessage
 import kotlinx.protobuf.internal.MsgFieldDelegate
 import kotlinx.protobuf.internal.ProtoDescriptor
 import kotlinx.protobuf.internal.ProtoGrpcMarshaller
+import kotlinx.protobuf.internal.ProtoMessageCodec
 import kotlinx.protobuf.internal.WireDecoder
 import kotlinx.protobuf.internal.WireEncoder
 import kotlinx.protobuf.internal.WireSize
@@ -70,7 +71,7 @@ public class SourceContextInternal: SourceContext.Builder, InternalMessage(field
     }
 
     @InternalRpcApi
-    public object MARSHALLER: ProtoGrpcMarshaller<SourceContext, SourceContextInternal>() {
+    public object CODEC: ProtoMessageCodec<SourceContext, SourceContextInternal>() {
         public override fun asInternal(value: SourceContext): SourceContextInternal {
             return value.asInternal()
         }
@@ -97,8 +98,13 @@ public class SourceContextInternal: SourceContext.Builder, InternalMessage(field
     }
 
     @InternalRpcApi
+    public object MARSHALLER: ProtoGrpcMarshaller<SourceContext>(CODEC)
+
+    @InternalRpcApi
     public object DESCRIPTOR: ProtoDescriptor<SourceContext> {
         public override val fullName: String = "google.protobuf.SourceContext"
+
+        public override val codec: ProtoMessageCodec<SourceContext, *> get() = CODEC
     }
 
     @InternalRpcApi

@@ -20,9 +20,15 @@ import com.google.protobuf.kotlinx.UInt32Value
 import com.google.protobuf.kotlinx.UInt64Value
 import com.google.protobuf.kotlinx.Value
 import kotlinx.io.bytestring.ByteString
+import kotlinx.protobuf.ProtoCodec
 import kotlinx.protobuf.internal.GeneratedProtoDeclaration
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
+
+/**
+ * Returns the codec that encodes and decodes `TestAllTypesProto3` messages.
+ */
+val TestAllTypesProto3.Companion.codec: ProtoCodec<TestAllTypesProto3> get() = TestAllTypesProto3Internal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -224,6 +230,11 @@ inline fun <R> TestAllTypesProto3.whenOneofField(
 }
 
 /**
+ * Returns the codec that encodes and decodes `ForeignMessage` messages.
+ */
+val ForeignMessage.Companion.codec: ProtoCodec<ForeignMessage> get() = ForeignMessageInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -234,6 +245,11 @@ inline fun <R> TestAllTypesProto3.whenOneofField(
 fun ForeignMessage.copy(body: ForeignMessage.Builder.() -> Unit = {}): ForeignMessage {
     return this.asInternal().copyInternal(body)
 }
+
+/**
+ * Returns the codec that encodes and decodes `NullHypothesisProto3` messages.
+ */
+val NullHypothesisProto3.Companion.codec: ProtoCodec<NullHypothesisProto3> get() = NullHypothesisProto3Internal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -248,6 +264,11 @@ fun NullHypothesisProto3.copy(
 }
 
 /**
+ * Returns the codec that encodes and decodes `EnumOnlyProto3` messages.
+ */
+val EnumOnlyProto3.Companion.codec: ProtoCodec<EnumOnlyProto3> get() = EnumOnlyProto3Internal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy()
@@ -256,6 +277,11 @@ fun NullHypothesisProto3.copy(
 fun EnumOnlyProto3.copy(body: EnumOnlyProto3.Builder.() -> Unit = {}): EnumOnlyProto3 {
     return this.asInternal().copyInternal(body)
 }
+
+/**
+ * Returns the codec that encodes and decodes `NestedMessage` messages.
+ */
+val TestAllTypesProto3.NestedMessage.Companion.codec: ProtoCodec<TestAllTypesProto3.NestedMessage> get() = TestAllTypesProto3Internal.NestedMessageInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.

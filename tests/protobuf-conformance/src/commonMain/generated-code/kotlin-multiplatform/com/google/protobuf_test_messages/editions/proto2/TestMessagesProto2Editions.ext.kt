@@ -4,11 +4,17 @@
 package com.google.protobuf_test_messages.editions.proto2
 
 import kotlinx.io.bytestring.ByteString
+import kotlinx.protobuf.ProtoCodec
 import kotlinx.protobuf.ProtoExtensionDescriptor
 import kotlinx.protobuf.internal.GeneratedProtoDeclaration
 import kotlinx.protobuf.internal.InternalPresenceObject
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
+
+/**
+ * Returns the codec that encodes and decodes `TestAllTypesProto2` messages.
+ */
+val TestAllTypesProto2.Companion.codec: ProtoCodec<TestAllTypesProto2> get() = TestAllTypesProto2Internal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -398,6 +404,11 @@ inline fun <R> TestAllTypesProto2.whenOneofField(
 }
 
 /**
+ * Returns the codec that encodes and decodes `ForeignMessageProto2` messages.
+ */
+val ForeignMessageProto2.Companion.codec: ProtoCodec<ForeignMessageProto2> get() = ForeignMessageProto2Internal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -420,6 +431,11 @@ val ForeignMessageProto2.presence: ForeignMessageProto2Presence get() = this.asI
  * Returns the value of the `c` field if present, otherwise null.
  */
 val ForeignMessageProto2.cOrNull: Int? get() = if (this.presence.hasC) this.c else null
+
+/**
+ * Returns the codec that encodes and decodes `GroupField` messages.
+ */
+val GroupField.Companion.codec: ProtoCodec<GroupField> get() = GroupFieldInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -447,6 +463,11 @@ val GroupField.groupInt32OrNull: Int? get() = if (this.presence.hasGroupInt32) t
  * Returns the value of the `groupUint32` field if present, otherwise null.
  */
 val GroupField.groupUint32OrNull: UInt? get() = if (this.presence.hasGroupUint32) this.groupUint32 else null
+
+/**
+ * Returns the codec that encodes and decodes `UnknownToTestAllTypes` messages.
+ */
+val UnknownToTestAllTypes.Companion.codec: ProtoCodec<UnknownToTestAllTypes> get() = UnknownToTestAllTypesInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -493,6 +514,11 @@ val UnknownToTestAllTypes.optionalgroupOrNull: UnknownToTestAllTypes.OptionalGro
 val UnknownToTestAllTypes.optionalBoolOrNull: Boolean? get() = if (this.presence.hasOptionalBool) this.optionalBool else null
 
 /**
+ * Returns the codec that encodes and decodes `NullHypothesisProto2` messages.
+ */
+val NullHypothesisProto2.Companion.codec: ProtoCodec<NullHypothesisProto2> get() = NullHypothesisProto2Internal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy()
@@ -505,6 +531,11 @@ fun NullHypothesisProto2.copy(
 }
 
 /**
+ * Returns the codec that encodes and decodes `EnumOnlyProto2` messages.
+ */
+val EnumOnlyProto2.Companion.codec: ProtoCodec<EnumOnlyProto2> get() = EnumOnlyProto2Internal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy()
@@ -513,6 +544,11 @@ fun NullHypothesisProto2.copy(
 fun EnumOnlyProto2.copy(body: EnumOnlyProto2.Builder.() -> Unit = {}): EnumOnlyProto2 {
     return this.asInternal().copyInternal(body)
 }
+
+/**
+ * Returns the codec that encodes and decodes `OneStringProto2` messages.
+ */
+val OneStringProto2.Companion.codec: ProtoCodec<OneStringProto2> get() = OneStringProto2Internal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -535,6 +571,11 @@ val OneStringProto2.presence: OneStringProto2Presence get() = this.asInternal().
  * Returns the value of the `data` field if present, otherwise null.
  */
 val OneStringProto2.dataOrNull: String? get() = if (this.presence.hasData) this.data else null
+
+/**
+ * Returns the codec that encodes and decodes `ProtoWithKeywords` messages.
+ */
+val ProtoWithKeywords.Companion.codec: ProtoCodec<ProtoWithKeywords> get() = ProtoWithKeywordsInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -564,6 +605,11 @@ val ProtoWithKeywords.inlineOrNull: Int? get() = if (this.presence.hasInline) th
 val ProtoWithKeywords.conceptOrNull: String? get() = if (this.presence.hasConcept) this.concept else null
 
 /**
+ * Returns the codec that encodes and decodes `TestAllRequiredTypesProto2` messages.
+ */
+val TestAllRequiredTypesProto2.Companion.codec: ProtoCodec<TestAllRequiredTypesProto2> get() = TestAllRequiredTypesProto2Internal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -586,6 +632,11 @@ val TestAllRequiredTypesProto2.presence: TestAllRequiredTypesProto2Presence get(
  * Returns the value of the `optionalRecursiveMessage` field if present, otherwise null.
  */
 val TestAllRequiredTypesProto2.optionalRecursiveMessageOrNull: TestAllRequiredTypesProto2? get() = if (this.presence.hasOptionalRecursiveMessage) this.optionalRecursiveMessage else null
+
+/**
+ * Returns the codec that encodes and decodes `TestLargeOneof` messages.
+ */
+val TestLargeOneof.Companion.codec: ProtoCodec<TestLargeOneof> get() = TestLargeOneofInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -657,6 +708,11 @@ inline fun <R> TestLargeOneof.whenLargeOneof(
 }
 
 /**
+ * Returns the codec that encodes and decodes `NestedMessage` messages.
+ */
+val TestAllTypesProto2.NestedMessage.Companion.codec: ProtoCodec<TestAllTypesProto2.NestedMessage> get() = TestAllTypesProto2Internal.NestedMessageInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -684,6 +740,11 @@ val TestAllTypesProto2.NestedMessage.aOrNull: Int? get() = if (this.presence.has
  * Returns the value of the `corecursive` field if present, otherwise null.
  */
 val TestAllTypesProto2.NestedMessage.corecursiveOrNull: TestAllTypesProto2? get() = if (this.presence.hasCorecursive) this.corecursive else null
+
+/**
+ * Returns the codec that encodes and decodes `Data` messages.
+ */
+val TestAllTypesProto2.Data.Companion.codec: ProtoCodec<TestAllTypesProto2.Data> get() = TestAllTypesProto2Internal.DataInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -715,6 +776,11 @@ val TestAllTypesProto2.Data.groupInt32OrNull: Int? get() = if (this.presence.has
 val TestAllTypesProto2.Data.groupUint32OrNull: UInt? get() = if (this.presence.hasGroupUint32) this.groupUint32 else null
 
 /**
+ * Returns the codec that encodes and decodes `MultiWordGroupField` messages.
+ */
+val TestAllTypesProto2.MultiWordGroupField.Companion.codec: ProtoCodec<TestAllTypesProto2.MultiWordGroupField> get() = TestAllTypesProto2Internal.MultiWordGroupFieldInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -744,6 +810,11 @@ val TestAllTypesProto2.MultiWordGroupField.groupInt32OrNull: Int? get() = if (th
 val TestAllTypesProto2.MultiWordGroupField.groupUint32OrNull: UInt? get() = if (this.presence.hasGroupUint32) this.groupUint32 else null
 
 /**
+ * Returns the codec that encodes and decodes `MessageSetCorrect` messages.
+ */
+val TestAllTypesProto2.MessageSetCorrect.Companion.codec: ProtoCodec<TestAllTypesProto2.MessageSetCorrect> get() = TestAllTypesProto2Internal.MessageSetCorrectInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy()
@@ -759,6 +830,11 @@ fun TestAllTypesProto2.MessageSetCorrect.copy(
  * Returns the field-presence view for this [TestAllTypesProto2.MessageSetCorrect] instance.
  */
 val TestAllTypesProto2.MessageSetCorrect.presence: TestAllTypesProto2Presence.MessageSetCorrect get() = this.asInternal()._presence
+
+/**
+ * Returns the codec that encodes and decodes `MessageSetCorrectExtension1` messages.
+ */
+val TestAllTypesProto2.MessageSetCorrectExtension1.Companion.codec: ProtoCodec<TestAllTypesProto2.MessageSetCorrectExtension1> get() = TestAllTypesProto2Internal.MessageSetCorrectExtension1Internal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -783,6 +859,11 @@ val TestAllTypesProto2.MessageSetCorrectExtension1.presence: TestAllTypesProto2P
  * Returns the value of the `str` field if present, otherwise null.
  */
 val TestAllTypesProto2.MessageSetCorrectExtension1.strOrNull: String? get() = if (this.presence.hasStr) this.str else null
+
+/**
+ * Returns the codec that encodes and decodes `MessageSetCorrectExtension2` messages.
+ */
+val TestAllTypesProto2.MessageSetCorrectExtension2.Companion.codec: ProtoCodec<TestAllTypesProto2.MessageSetCorrectExtension2> get() = TestAllTypesProto2Internal.MessageSetCorrectExtension2Internal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -812,6 +893,11 @@ val TestAllTypesProto2.MessageSetCorrectExtension2.iOrNull: Int? get() = if (thi
  * Returns the value of the `subMsg` field if present, otherwise null.
  */
 val TestAllTypesProto2.MessageSetCorrectExtension2.subMsgOrNull: TestAllTypesProto2.MessageSetCorrect? get() = if (this.presence.hasSubMsg) this.subMsg else null
+
+/**
+ * Returns the codec that encodes and decodes `ExtensionWithOneof` messages.
+ */
+val TestAllTypesProto2.ExtensionWithOneof.Companion.codec: ProtoCodec<TestAllTypesProto2.ExtensionWithOneof> get() = TestAllTypesProto2Internal.ExtensionWithOneofInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -864,6 +950,11 @@ inline fun <R> TestAllTypesProto2.ExtensionWithOneof.whenOneofField(
 }
 
 /**
+ * Returns the codec that encodes and decodes `OptionalGroup` messages.
+ */
+val UnknownToTestAllTypes.OptionalGroup.Companion.codec: ProtoCodec<UnknownToTestAllTypes.OptionalGroup> get() = UnknownToTestAllTypesInternal.OptionalGroupInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -886,6 +977,11 @@ val UnknownToTestAllTypes.OptionalGroup.presence: UnknownToTestAllTypesPresence.
  * Returns the value of the `a` field if present, otherwise null.
  */
 val UnknownToTestAllTypes.OptionalGroup.aOrNull: Int? get() = if (this.presence.hasA) this.a else null
+
+/**
+ * Returns the codec that encodes and decodes `NestedMessage` messages.
+ */
+val TestAllRequiredTypesProto2.NestedMessage.Companion.codec: ProtoCodec<TestAllRequiredTypesProto2.NestedMessage> get() = TestAllRequiredTypesProto2Internal.NestedMessageInternal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -912,6 +1008,11 @@ val TestAllRequiredTypesProto2.NestedMessage.presence: TestAllRequiredTypesProto
 val TestAllRequiredTypesProto2.NestedMessage.optionalCorecursiveOrNull: TestAllRequiredTypesProto2? get() = if (this.presence.hasOptionalCorecursive) this.optionalCorecursive else null
 
 /**
+ * Returns the codec that encodes and decodes `Data` messages.
+ */
+val TestAllRequiredTypesProto2.Data.Companion.codec: ProtoCodec<TestAllRequiredTypesProto2.Data> get() = TestAllRequiredTypesProto2Internal.DataInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -931,6 +1032,11 @@ fun TestAllRequiredTypesProto2.Data.copy(
 val TestAllRequiredTypesProto2.Data.presence: TestAllRequiredTypesProto2Presence.Data get() = this.asInternal()._presence
 
 /**
+ * Returns the codec that encodes and decodes `MessageSetCorrect` messages.
+ */
+val TestAllRequiredTypesProto2.MessageSetCorrect.Companion.codec: ProtoCodec<TestAllRequiredTypesProto2.MessageSetCorrect> get() = TestAllRequiredTypesProto2Internal.MessageSetCorrectInternal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy()
@@ -946,6 +1052,11 @@ fun TestAllRequiredTypesProto2.MessageSetCorrect.copy(
  * Returns the field-presence view for this [TestAllRequiredTypesProto2.MessageSetCorrect] instance.
  */
 val TestAllRequiredTypesProto2.MessageSetCorrect.presence: TestAllRequiredTypesProto2Presence.MessageSetCorrect get() = this.asInternal()._presence
+
+/**
+ * Returns the codec that encodes and decodes `MessageSetCorrectExtension1` messages.
+ */
+val TestAllRequiredTypesProto2.MessageSetCorrectExtension1.Companion.codec: ProtoCodec<TestAllRequiredTypesProto2.MessageSetCorrectExtension1> get() = TestAllRequiredTypesProto2Internal.MessageSetCorrectExtension1Internal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -967,6 +1078,11 @@ fun TestAllRequiredTypesProto2.MessageSetCorrectExtension1.copy(
 val TestAllRequiredTypesProto2.MessageSetCorrectExtension1.presence: TestAllRequiredTypesProto2Presence.MessageSetCorrectExtension1 get() = this.asInternal()._presence
 
 /**
+ * Returns the codec that encodes and decodes `MessageSetCorrectExtension2` messages.
+ */
+val TestAllRequiredTypesProto2.MessageSetCorrectExtension2.Companion.codec: ProtoCodec<TestAllRequiredTypesProto2.MessageSetCorrectExtension2> get() = TestAllRequiredTypesProto2Internal.MessageSetCorrectExtension2Internal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy {
@@ -986,6 +1102,11 @@ fun TestAllRequiredTypesProto2.MessageSetCorrectExtension2.copy(
 val TestAllRequiredTypesProto2.MessageSetCorrectExtension2.presence: TestAllRequiredTypesProto2Presence.MessageSetCorrectExtension2 get() = this.asInternal()._presence
 
 /**
+ * Returns the codec that encodes and decodes `A1` messages.
+ */
+val TestLargeOneof.A1.Companion.codec: ProtoCodec<TestLargeOneof.A1> get() = TestLargeOneofInternal.A1Internal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy()
@@ -994,6 +1115,11 @@ val TestAllRequiredTypesProto2.MessageSetCorrectExtension2.presence: TestAllRequ
 fun TestLargeOneof.A1.copy(body: TestLargeOneof.A1.Builder.() -> Unit = {}): TestLargeOneof.A1 {
     return this.asInternal().copyInternal(body)
 }
+
+/**
+ * Returns the codec that encodes and decodes `A2` messages.
+ */
+val TestLargeOneof.A2.Companion.codec: ProtoCodec<TestLargeOneof.A2> get() = TestLargeOneofInternal.A2Internal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
@@ -1006,6 +1132,11 @@ fun TestLargeOneof.A2.copy(body: TestLargeOneof.A2.Builder.() -> Unit = {}): Tes
 }
 
 /**
+ * Returns the codec that encodes and decodes `A3` messages.
+ */
+val TestLargeOneof.A3.Companion.codec: ProtoCodec<TestLargeOneof.A3> get() = TestLargeOneofInternal.A3Internal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy()
@@ -1016,6 +1147,11 @@ fun TestLargeOneof.A3.copy(body: TestLargeOneof.A3.Builder.() -> Unit = {}): Tes
 }
 
 /**
+ * Returns the codec that encodes and decodes `A4` messages.
+ */
+val TestLargeOneof.A4.Companion.codec: ProtoCodec<TestLargeOneof.A4> get() = TestLargeOneofInternal.A4Internal.CODEC
+
+/**
  * Copies the original message, including unknown fields.
  * ```
  * val copy = original.copy()
@@ -1024,6 +1160,11 @@ fun TestLargeOneof.A3.copy(body: TestLargeOneof.A3.Builder.() -> Unit = {}): Tes
 fun TestLargeOneof.A4.copy(body: TestLargeOneof.A4.Builder.() -> Unit = {}): TestLargeOneof.A4 {
     return this.asInternal().copyInternal(body)
 }
+
+/**
+ * Returns the codec that encodes and decodes `A5` messages.
+ */
+val TestLargeOneof.A5.Companion.codec: ProtoCodec<TestLargeOneof.A5> get() = TestLargeOneofInternal.A5Internal.CODEC
 
 /**
  * Copies the original message, including unknown fields.
