@@ -1418,6 +1418,7 @@ public abstract class com/google/protobuf/kotlinx/Field$Cardinality {
 }
 
 public final class com/google/protobuf/kotlinx/Field$Cardinality$Companion {
+	public final fun UNRECOGNIZED (I)Lcom/google/protobuf/kotlinx/Field$Cardinality;
 	public final fun getEntries ()Ljava/util/List;
 }
 
@@ -1460,6 +1461,7 @@ public abstract class com/google/protobuf/kotlinx/Field$Kind {
 }
 
 public final class com/google/protobuf/kotlinx/Field$Kind$Companion {
+	public final fun UNRECOGNIZED (I)Lcom/google/protobuf/kotlinx/Field$Kind;
 	public final fun getEntries ()Ljava/util/List;
 }
 
@@ -2752,6 +2754,7 @@ public abstract class com/google/protobuf/kotlinx/NullValue {
 }
 
 public final class com/google/protobuf/kotlinx/NullValue$Companion {
+	public final fun UNRECOGNIZED (I)Lcom/google/protobuf/kotlinx/NullValue;
 	public final fun getEntries ()Ljava/util/List;
 }
 
@@ -3037,6 +3040,7 @@ public abstract class com/google/protobuf/kotlinx/Syntax {
 }
 
 public final class com/google/protobuf/kotlinx/Syntax$Companion {
+	public final fun UNRECOGNIZED (I)Lcom/google/protobuf/kotlinx/Syntax;
 	public final fun getEntries ()Ljava/util/List;
 }
 

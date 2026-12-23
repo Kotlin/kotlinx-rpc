@@ -107,7 +107,8 @@
             to <code>false</code>.
             A <code>when</code> expression that matches all declared entries then needs an <code>else</code> branch,
             so new enum values don't break source or binary compatibility for consumers.
-            Open enums then use a private <code>_UNRECOGNIZED</code> subtype.
+            Open enums then hide the <code>UNRECOGNIZED</code> type and expose a public
+            <code>UNRECOGNIZED(number)</code> factory on the companion object.
             Use <code>number</code> to read the original value of an unknown open enum entry.
         </p>
         <code-block lang="protobuf">

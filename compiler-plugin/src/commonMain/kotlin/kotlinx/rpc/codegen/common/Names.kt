@@ -49,6 +49,7 @@ object ProtoClassId {
 
     val protoMessageAnnotation = ClassId(packageName, Name.identifier("GeneratedProtoMessage"))
     val generatedProto = ClassId(FqName("kotlinx.protobuf"), Name.identifier("GeneratedProto"))
+    val protoEnumAnnotation = ClassId(packageName, Name.identifier("GeneratedProtoEnum"))
     val protoOneOfsAnnotation = ClassId(packageName, Name.identifier("GeneratedProtoOneOfs"))
     val protoDescriptor = ClassId(packageName, Name.identifier("ProtoDescriptor"))
     val ClassId.builderClassId: ClassId get() = createNestedClassId(ProtoNames.MESSAGE_BUILDER_NAME)
@@ -67,6 +68,10 @@ object ProtoNames {
 
     /** The `names` argument of the `GeneratedProtoOneOfs` annotation. */
     val ONE_OFS_NAMES_ARGUMENT = Name.identifier("names")
+    val EXHAUSTIVE_ARGUMENT = Name.identifier("exhaustive")
+    val UNRECOGNIZED_NAME = Name.identifier("UNRECOGNIZED")
+    val ELSE_NAME = Name.identifier("Else")
+    val NUMBER_NAME = Name.identifier("number")
 
     fun clearFunctionName(fieldOrOneOfName: String): Name {
         return Name.identifier("clear${fieldOrOneOfName.replaceFirstChar { it.uppercase() }}")

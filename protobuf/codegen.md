@@ -42,6 +42,15 @@ The protobuf `protoc-gen` plugin generates these interfaces and their internal c
 interface MyMessage
 ```
 
+## Enums
+
+`FirProtobufEnumGenerator` and `FirProtobufEnumSealedInheritorsTransformer` process each sealed class with
+`@GeneratedProtoEnum(exhaustive = false)`:
+
+- If the companion object declares `UNRECOGNIZED`, the compiler plugin adds a private `UNRECOGNIZED` nested class.
+- Otherwise, the compiler plugin adds a private `Else` nested class.
+- The compiler plugin registers the generated class as a sealed inheritor so `when` expressions need an `else` branch.
+
 ## Diagnostics
 
 `FirProtoMessageAnnotationChecker` reports `PROTO_MESSAGE_IS_GENERATED_ONLY` on a `@GeneratedProtoMessage`

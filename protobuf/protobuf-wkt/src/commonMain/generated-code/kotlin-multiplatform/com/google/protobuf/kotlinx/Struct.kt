@@ -96,18 +96,21 @@ public interface ListValue {
  * set as a JSON `null` regardless of the integer value, and so will round trip
  * to a `0` value.
  */
-@GeneratedProtoEnum
+@GeneratedProtoEnum(exhaustive = false)
 public sealed class NullValue(public open val number: Int) {
     /**
      * Null value.
      */
     public data object NULL_VALUE: NullValue(number = 0)
 
-    private data class _UNRECOGNIZED(override val number: Int): NullValue(number)
-
     public companion object {
         public val entries: List<NullValue> by lazy { listOf(NULL_VALUE) }
 
-        internal fun UNRECOGNIZED(number: Int): NullValue = _UNRECOGNIZED(number)
+        /**
+         * Creates an unrecognized [NullValue] value for [number].
+         */
+        public fun UNRECOGNIZED(number: Int): NullValue {
+            return NullValue.UNRECOGNIZED(number)
+        }
     }
 }

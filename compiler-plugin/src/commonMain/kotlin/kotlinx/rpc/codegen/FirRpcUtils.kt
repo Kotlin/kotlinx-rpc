@@ -139,6 +139,11 @@ internal fun FirAnnotation.stringArrayArgument(name: Name): List<String> {
     return elements.mapNotNull { (it as? FirLiteralExpression)?.value as? String }
 }
 
+internal fun FirAnnotation.booleanArgument(name: Name): Boolean? {
+    val argument = findArgumentByName(name) as? FirLiteralExpression ?: return null
+    return argument.value as? Boolean
+}
+
 /**
  * `true` if this type ref is resolved to the class [classId] (or a type alias expanding to it).
  * `false` for unresolved type refs.

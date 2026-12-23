@@ -67,8 +67,10 @@ request.presence.hasTimeout  // true
 The generator emits a sealed class for each enum, with one object for each distinct declared number.
 An open enum also has an `UNRECOGNIZED` class that holds an unknown number.
 For a closed enum, the decoder stores unknown numbers in the message's unknown fields.
-With `generateExhaustiveEnums=false`, a `when` expression that matches the declared entries needs an `else` branch.
-In this mode, open enums use a private `_UNRECOGNIZED` subtype. Read the original number from `number`.
+With `generateExhaustiveEnums=false`, the enum gets `@GeneratedProtoEnum(exhaustive = false)`.
+The compiler plugin adds a private `Else` (closed) or `UNRECOGNIZED` (open) subtype.
+A `when` expression that matches all declared entries then needs an `else` branch.
+Open enums also expose a public `UNRECOGNIZED(number: Int)` factory on the companion object. Read the original number from `number`.
 
 ```kotlin
 @GeneratedProtoEnum

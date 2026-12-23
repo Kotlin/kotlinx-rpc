@@ -2613,19 +2613,21 @@ class ModelToProtobufKotlinCommonGenerator(
 
     private fun CodeGenerator.generatePublicEnum(declaration: EnumDeclaration) {
         val entriesSorted = declaration.originalEntries.sortedBy { it.dec.number }
-        val syntheticEntryName = when {
-            !config.generateExhaustiveEnums -> declaration.privateEnumSubtypeName()
-            !declaration.isClosed -> declaration.unrecognisedName
-            else -> null
-        }?.also(model.nameTable::register)
+        val publicUnrecognizedName = declaration.unrecognisedName
+            .takeIf { config.generateExhaustiveEnums && !declaration.isClosed }
+            ?.also(model.nameTable::register)
+
+        val enumAnnotation = if (config.generateExhaustiveEnums) {
+            FqName.Annotations.GeneratedProtoEnum.scopedAnnotation()
+        } else {
+            "@%T(exhaustive = false)".scoped(FqName.Annotations.GeneratedProtoEnum)
+        }
 
         clazz(
             name = declaration.name.simpleName,
             comment = declaration.doc,
             modifiers = "sealed",
-            annotations = listOf(
-                FqName.Annotations.GeneratedProtoEnum.scopedAnnotation(),
-            ),
+            annotations = listOf(enumAnnotation),
             constructorArgs = listOf("open val number: %T".scoped(FqName.Implicits.Int)),
             deprecation = if (declaration.deprecated) DeprecationLevel.WARNING else null,
         ) {
@@ -2640,8 +2642,13 @@ class ModelToProtobufKotlinCommonGenerator(
                 )
             }
 
-            syntheticEntryName?.let { name ->
-                generateSyntheticEnumEntry(declaration, name)
+            publicUnrecognizedName?.let { name ->
+                clazz(
+                    name = name.simpleName,
+                    modifiers = "data",
+                    constructorArgs = listOf("override val number: %T".scoped(FqName.Implicits.Int)),
+                    superTypes = listOf("%T(number)".scoped(declaration.name)),
+                )
             }
 
             newLine()
@@ -2667,44 +2674,20 @@ class ModelToProtobufKotlinCommonGenerator(
                 )
 
                 if (!config.generateExhaustiveEnums && !declaration.isClosed) {
-                    syntheticEntryName?.let { unrecognizedName ->
+                    function(
+                        name = UNRECOGNIZED_ENTRY_NAME,
+                        comment = Comment.leading(
+                            "Creates an unrecognized [${declaration.name.simpleName}] value for [number]."
+                        ),
+                        args = listOf("number: %T".scoped(FqName.Implicits.Int)),
+                        returnType = declaration.name.scoped(),
+                    ) {
                         code(
-                            "internal fun $UNRECOGNIZED_ENTRY_NAME(number: %T): %T = %T(number)"
-                                .scoped(FqName.Implicits.Int, declaration.name, unrecognizedName)
+                            "return %T.${declaration.unrecognisedName.simpleName}(number)".scoped(declaration.name)
                         )
                     }
                 }
             }
-        }
-    }
-
-    private fun EnumDeclaration.privateEnumSubtypeName(): FqName.Declaration {
-        val entryNames = originalEntries.map { it.name.simpleName } + aliases.map { it.name.simpleName }
-        val taken = (entryNames + name.simpleName).mapTo(mutableSetOf()) { it.removeSurrounding("`").lowercase() }
-        var candidate = if (isClosed) "Else" else "_$UNRECOGNIZED_ENTRY_NAME"
-        while (candidate.lowercase() in taken) {
-            candidate += "_"
-        }
-        return name.nested(candidate)
-    }
-
-    private fun CodeGenerator.generateSyntheticEnumEntry(declaration: EnumDeclaration, name: FqName.Declaration) {
-        if (declaration.isClosed) {
-            // Generate `private data object Else : <T>(number = <default-number>)`
-            val defaultNumber = declaration.defaultEntry().dec.number
-            clazz(
-                name = name.simpleName,
-                modifiers = "private data",
-                declarationType = CodeGenerator.DeclarationType.Object,
-                superTypes = listOf("%T(number = $defaultNumber)".scoped(declaration.name)),
-            )
-        } else {
-            clazz(
-                name = name.simpleName,
-                modifiers = if (config.generateExhaustiveEnums) "data" else "private data",
-                constructorArgs = listOf("override val number: %T".scoped(FqName.Implicits.Int)),
-                superTypes = listOf("%T(number)".scoped(declaration.name)),
-            )
         }
     }
 

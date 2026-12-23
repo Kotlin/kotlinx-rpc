@@ -1,0 +1,1615 @@
+Module: lib
+FILE fqName:test.proto_enum fileName:/module_lib_protoEnum.kt
+  CLASS CLASS name:AliasCollidingOpenStatus modality:SEALED visibility:public superTypes:[kotlin.Any]
+    annotations:
+      GeneratedProtoEnum(exhaustive = false)
+    sealedSubclasses:
+      CLASS GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] CLASS name:UNRECOGNIZED_ modality:FINAL visibility:private superTypes:[test.proto_enum.AliasCollidingOpenStatus]
+      CLASS OBJECT name:ZERO modality:FINAL visibility:public [data] superTypes:[test.proto_enum.AliasCollidingOpenStatus]
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.AliasCollidingOpenStatus
+    PROPERTY name:number visibility:public modality:OPEN [val]
+      FIELD PROPERTY_BACKING_FIELD name:number type:kotlin.Int visibility:private [final]
+        EXPRESSION_BODY
+          GET_VAR 'number: kotlin.Int declared in test.proto_enum.AliasCollidingOpenStatus.<init>' type=kotlin.Int origin=INITIALIZE_PROPERTY_FROM_PARAMETER
+      FUN DEFAULT_PROPERTY_ACCESSOR name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.AliasCollidingOpenStatus
+        correspondingProperty: PROPERTY name:number visibility:public modality:OPEN [val]
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun <get-number> (): kotlin.Int declared in test.proto_enum.AliasCollidingOpenStatus'
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:number type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+              receiver: GET_VAR '<this>: test.proto_enum.AliasCollidingOpenStatus declared in test.proto_enum.AliasCollidingOpenStatus.<get-number>' type=test.proto_enum.AliasCollidingOpenStatus origin=null
+    CLASS GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] CLASS name:UNRECOGNIZED_ modality:FINAL visibility:private superTypes:[test.proto_enum.AliasCollidingOpenStatus]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_
+      CONSTRUCTOR GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] visibility:public returnType:test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_ [primary]
+        VALUE_PARAMETER GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] kind:Regular name:number index:0 type:kotlin.Int
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'protected constructor <init> (number: kotlin.Int) declared in test.proto_enum.AliasCollidingOpenStatus'
+            ARG number: GET_VAR 'number: kotlin.Int declared in test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_.<init>' type=kotlin.Int origin=null
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] CLASS name:UNRECOGNIZED_ modality:FINAL visibility:private superTypes:[test.proto_enum.AliasCollidingOpenStatus]' type=kotlin.Unit
+      FUN name:equals visibility:public modality:FINAL returnType:kotlin.Boolean [operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.AliasCollidingOpenStatus
+        BLOCK_BODY
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: CALL 'public final fun EQEQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQEQ
+                ARG arg0: GET_VAR '<this>: test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_ declared in test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_.equals' type=test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_ origin=null
+                ARG arg1: GET_VAR 'other: kotlin.Any? declared in test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public final fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_'
+                CONST Boolean type=kotlin.Boolean value=true
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: TYPE_OP type=kotlin.Boolean origin=NOT_INSTANCEOF typeOperand=test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_
+                GET_VAR 'other: kotlin.Any? declared in test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public final fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_'
+                CONST Boolean type=kotlin.Boolean value=false
+          RETURN type=kotlin.Nothing from='public final fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_'
+            CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+              ARG arg0: CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.AliasCollidingOpenStatus' type=kotlin.Int origin=null
+                ARG <this>: GET_VAR '<this>: test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_ declared in test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_.equals' type=test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_ origin=null
+              ARG arg1: CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.AliasCollidingOpenStatus' type=kotlin.Int origin=null
+                ARG <this>: TYPE_OP type=test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_ origin=IMPLICIT_CAST typeOperand=test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_
+                  GET_VAR 'other: kotlin.Any? declared in test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_.equals' type=kotlin.Any? origin=null
+      FUN name:hashCode visibility:public modality:FINAL returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in test.proto_enum.AliasCollidingOpenStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun hashCode (): kotlin.Int declared in test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_'
+            CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.AliasCollidingOpenStatus' type=kotlin.Int origin=null
+              ARG <this>: GET_VAR '<this>: test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_ declared in test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_.hashCode' type=test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_ origin=null
+      FUN name:toString visibility:public modality:FINAL returnType:kotlin.String
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_
+        overridden:
+          public open fun toString (): kotlin.String declared in test.proto_enum.AliasCollidingOpenStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun toString (): kotlin.String declared in test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_'
+            STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="UNRECOGNIZED_(number="
+              CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.AliasCollidingOpenStatus' type=kotlin.Int origin=null
+                ARG <this>: GET_VAR '<this>: test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_ declared in test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_.toString' type=test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_ origin=null
+              CONST String type=kotlin.String value=")"
+      PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+        overridden:
+          public open number: kotlin.Int declared in test.proto_enum.AliasCollidingOpenStatus
+        FUN FAKE_OVERRIDE name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.AliasCollidingOpenStatus
+          correspondingProperty: PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+          overridden:
+            public open fun <get-number> (): kotlin.Int declared in test.proto_enum.AliasCollidingOpenStatus
+    CLASS OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.AliasCollidingOpenStatus.Companion
+      CONSTRUCTOR visibility:private returnType:test.proto_enum.AliasCollidingOpenStatus.Companion [primary]
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=kotlin.Unit
+      FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+      FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in kotlin.Any
+      FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun toString (): kotlin.String declared in kotlin.Any
+      FUN name:UNRECOGNIZED visibility:public modality:FINAL returnType:test.proto_enum.AliasCollidingOpenStatus
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.AliasCollidingOpenStatus.Companion
+        VALUE_PARAMETER kind:Regular name:number index:1 type:kotlin.Int
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun UNRECOGNIZED (number: kotlin.Int): test.proto_enum.AliasCollidingOpenStatus declared in test.proto_enum.AliasCollidingOpenStatus.Companion'
+            CONSTRUCTOR_CALL 'public constructor <init> (number: kotlin.Int) declared in test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_' type=test.proto_enum.AliasCollidingOpenStatus.UNRECOGNIZED_ origin=null
+              ARG number: GET_VAR 'number: kotlin.Int declared in test.proto_enum.AliasCollidingOpenStatus.Companion.UNRECOGNIZED' type=kotlin.Int origin=null
+      PROPERTY name:UNRECOGNIZED visibility:public modality:FINAL [val]
+        FUN name:<get-UNRECOGNIZED> visibility:public modality:FINAL returnType:test.proto_enum.AliasCollidingOpenStatus
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.AliasCollidingOpenStatus.Companion
+          correspondingProperty: PROPERTY name:UNRECOGNIZED visibility:public modality:FINAL [val]
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public final fun <get-UNRECOGNIZED> (): test.proto_enum.AliasCollidingOpenStatus declared in test.proto_enum.AliasCollidingOpenStatus.Companion'
+              GET_OBJECT 'CLASS OBJECT name:ZERO modality:FINAL visibility:public [data] superTypes:[test.proto_enum.AliasCollidingOpenStatus]' type=test.proto_enum.AliasCollidingOpenStatus.ZERO
+      PROPERTY name:entries visibility:public modality:FINAL [val]
+        FUN name:<get-entries> visibility:public modality:FINAL returnType:kotlin.collections.List<test.proto_enum.AliasCollidingOpenStatus>
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.AliasCollidingOpenStatus.Companion
+          correspondingProperty: PROPERTY name:entries visibility:public modality:FINAL [val]
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public final fun <get-entries> (): kotlin.collections.List<test.proto_enum.AliasCollidingOpenStatus> declared in test.proto_enum.AliasCollidingOpenStatus.Companion'
+              CALL 'public final fun listOf <T> (element: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<test.proto_enum.AliasCollidingOpenStatus.ZERO> origin=null
+                TYPE_ARG T: test.proto_enum.AliasCollidingOpenStatus.ZERO
+                ARG element: GET_OBJECT 'CLASS OBJECT name:ZERO modality:FINAL visibility:public [data] superTypes:[test.proto_enum.AliasCollidingOpenStatus]' type=test.proto_enum.AliasCollidingOpenStatus.ZERO
+    CLASS OBJECT name:ZERO modality:FINAL visibility:public [data] superTypes:[test.proto_enum.AliasCollidingOpenStatus]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.AliasCollidingOpenStatus.ZERO
+      CONSTRUCTOR visibility:private returnType:test.proto_enum.AliasCollidingOpenStatus.ZERO [primary]
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'protected constructor <init> (number: kotlin.Int) declared in test.proto_enum.AliasCollidingOpenStatus'
+            ARG number: CONST Int type=kotlin.Int value=0
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:ZERO modality:FINAL visibility:public [data] superTypes:[test.proto_enum.AliasCollidingOpenStatus]' type=kotlin.Unit
+      FUN GENERATED_DATA_CLASS_MEMBER name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.AliasCollidingOpenStatus.ZERO
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.AliasCollidingOpenStatus
+        BLOCK_BODY
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: CALL 'public final fun EQEQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQEQ
+                ARG arg0: GET_VAR '<this>: test.proto_enum.AliasCollidingOpenStatus.ZERO declared in test.proto_enum.AliasCollidingOpenStatus.ZERO.equals' type=test.proto_enum.AliasCollidingOpenStatus.ZERO origin=null
+                ARG arg1: GET_VAR 'other: kotlin.Any? declared in test.proto_enum.AliasCollidingOpenStatus.ZERO.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.AliasCollidingOpenStatus.ZERO'
+                CONST Boolean type=kotlin.Boolean value=true
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: TYPE_OP type=kotlin.Boolean origin=NOT_INSTANCEOF typeOperand=test.proto_enum.AliasCollidingOpenStatus.ZERO
+                GET_VAR 'other: kotlin.Any? declared in test.proto_enum.AliasCollidingOpenStatus.ZERO.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.AliasCollidingOpenStatus.ZERO'
+                CONST Boolean type=kotlin.Boolean value=false
+          VAR IR_TEMPORARY_VARIABLE name:tmp_0 type:test.proto_enum.AliasCollidingOpenStatus.ZERO [val]
+            TYPE_OP type=test.proto_enum.AliasCollidingOpenStatus.ZERO origin=IMPLICIT_CAST typeOperand=test.proto_enum.AliasCollidingOpenStatus.ZERO
+              GET_VAR 'other: kotlin.Any? declared in test.proto_enum.AliasCollidingOpenStatus.ZERO.equals' type=kotlin.Any? origin=null
+          RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.AliasCollidingOpenStatus.ZERO'
+            CONST Boolean type=kotlin.Boolean value=true
+      FUN GENERATED_DATA_CLASS_MEMBER name:hashCode visibility:public modality:OPEN returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.AliasCollidingOpenStatus.ZERO
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in test.proto_enum.AliasCollidingOpenStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun hashCode (): kotlin.Int declared in test.proto_enum.AliasCollidingOpenStatus.ZERO'
+            CONST Int type=kotlin.Int value=-1288496843
+      FUN GENERATED_DATA_CLASS_MEMBER name:toString visibility:public modality:OPEN returnType:kotlin.String
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.AliasCollidingOpenStatus.ZERO
+        overridden:
+          public open fun toString (): kotlin.String declared in test.proto_enum.AliasCollidingOpenStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun toString (): kotlin.String declared in test.proto_enum.AliasCollidingOpenStatus.ZERO'
+            CONST String type=kotlin.String value="ZERO"
+      PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+        overridden:
+          public open number: kotlin.Int declared in test.proto_enum.AliasCollidingOpenStatus
+        FUN FAKE_OVERRIDE name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.AliasCollidingOpenStatus
+          correspondingProperty: PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+          overridden:
+            public open fun <get-number> (): kotlin.Int declared in test.proto_enum.AliasCollidingOpenStatus
+    CONSTRUCTOR visibility:protected returnType:test.proto_enum.AliasCollidingOpenStatus [primary]
+      VALUE_PARAMETER kind:Regular name:number index:0 type:kotlin.Int
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:AliasCollidingOpenStatus modality:SEALED visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Any
+  CLASS CLASS name:ClosedStatus modality:SEALED visibility:public superTypes:[kotlin.Any]
+    annotations:
+      GeneratedProtoEnum(exhaustive = false)
+    sealedSubclasses:
+      CLASS GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] CLASS name:Else modality:FINAL visibility:private superTypes:[test.proto_enum.ClosedStatus]
+      CLASS OBJECT name:ONE modality:FINAL visibility:public [data] superTypes:[test.proto_enum.ClosedStatus]
+      CLASS OBJECT name:ZERO modality:FINAL visibility:public [data] superTypes:[test.proto_enum.ClosedStatus]
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.ClosedStatus
+    PROPERTY name:number visibility:public modality:OPEN [val]
+      FIELD PROPERTY_BACKING_FIELD name:number type:kotlin.Int visibility:private [final]
+        EXPRESSION_BODY
+          GET_VAR 'number: kotlin.Int declared in test.proto_enum.ClosedStatus.<init>' type=kotlin.Int origin=INITIALIZE_PROPERTY_FROM_PARAMETER
+      FUN DEFAULT_PROPERTY_ACCESSOR name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.ClosedStatus
+        correspondingProperty: PROPERTY name:number visibility:public modality:OPEN [val]
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun <get-number> (): kotlin.Int declared in test.proto_enum.ClosedStatus'
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:number type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+              receiver: GET_VAR '<this>: test.proto_enum.ClosedStatus declared in test.proto_enum.ClosedStatus.<get-number>' type=test.proto_enum.ClosedStatus origin=null
+    CLASS GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] CLASS name:Else modality:FINAL visibility:private superTypes:[test.proto_enum.ClosedStatus]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.ClosedStatus.Else
+      CONSTRUCTOR GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] visibility:private returnType:test.proto_enum.ClosedStatus.Else [primary]
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'protected constructor <init> (number: kotlin.Int) declared in test.proto_enum.ClosedStatus'
+            ARG number: CONST Int type=kotlin.Int value=0
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] CLASS name:Else modality:FINAL visibility:private superTypes:[test.proto_enum.ClosedStatus]' type=kotlin.Unit
+      FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.ClosedStatus
+      FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in test.proto_enum.ClosedStatus
+      FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun toString (): kotlin.String declared in test.proto_enum.ClosedStatus
+      PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+        overridden:
+          public open number: kotlin.Int declared in test.proto_enum.ClosedStatus
+        FUN FAKE_OVERRIDE name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.ClosedStatus
+          correspondingProperty: PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+          overridden:
+            public open fun <get-number> (): kotlin.Int declared in test.proto_enum.ClosedStatus
+    CLASS OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.ClosedStatus.Companion
+      CONSTRUCTOR visibility:private returnType:test.proto_enum.ClosedStatus.Companion [primary]
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=kotlin.Unit
+      FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+      FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in kotlin.Any
+      FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun toString (): kotlin.String declared in kotlin.Any
+      PROPERTY name:entries visibility:public modality:FINAL [val]
+        FUN name:<get-entries> visibility:public modality:FINAL returnType:kotlin.collections.List<test.proto_enum.ClosedStatus>
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.ClosedStatus.Companion
+          correspondingProperty: PROPERTY name:entries visibility:public modality:FINAL [val]
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public final fun <get-entries> (): kotlin.collections.List<test.proto_enum.ClosedStatus> declared in test.proto_enum.ClosedStatus.Companion'
+              CALL 'public final fun listOf <T> (vararg elements: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<test.proto_enum.ClosedStatus> origin=null
+                TYPE_ARG T: test.proto_enum.ClosedStatus
+                ARG elements: VARARG type=kotlin.Array<out test.proto_enum.ClosedStatus> varargElementType=test.proto_enum.ClosedStatus
+                  GET_OBJECT 'CLASS OBJECT name:ZERO modality:FINAL visibility:public [data] superTypes:[test.proto_enum.ClosedStatus]' type=test.proto_enum.ClosedStatus.ZERO
+                  GET_OBJECT 'CLASS OBJECT name:ONE modality:FINAL visibility:public [data] superTypes:[test.proto_enum.ClosedStatus]' type=test.proto_enum.ClosedStatus.ONE
+    CLASS OBJECT name:ONE modality:FINAL visibility:public [data] superTypes:[test.proto_enum.ClosedStatus]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.ClosedStatus.ONE
+      CONSTRUCTOR visibility:private returnType:test.proto_enum.ClosedStatus.ONE [primary]
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'protected constructor <init> (number: kotlin.Int) declared in test.proto_enum.ClosedStatus'
+            ARG number: CONST Int type=kotlin.Int value=1
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:ONE modality:FINAL visibility:public [data] superTypes:[test.proto_enum.ClosedStatus]' type=kotlin.Unit
+      FUN GENERATED_DATA_CLASS_MEMBER name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.ClosedStatus.ONE
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.ClosedStatus
+        BLOCK_BODY
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: CALL 'public final fun EQEQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQEQ
+                ARG arg0: GET_VAR '<this>: test.proto_enum.ClosedStatus.ONE declared in test.proto_enum.ClosedStatus.ONE.equals' type=test.proto_enum.ClosedStatus.ONE origin=null
+                ARG arg1: GET_VAR 'other: kotlin.Any? declared in test.proto_enum.ClosedStatus.ONE.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.ClosedStatus.ONE'
+                CONST Boolean type=kotlin.Boolean value=true
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: TYPE_OP type=kotlin.Boolean origin=NOT_INSTANCEOF typeOperand=test.proto_enum.ClosedStatus.ONE
+                GET_VAR 'other: kotlin.Any? declared in test.proto_enum.ClosedStatus.ONE.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.ClosedStatus.ONE'
+                CONST Boolean type=kotlin.Boolean value=false
+          VAR IR_TEMPORARY_VARIABLE name:tmp_1 type:test.proto_enum.ClosedStatus.ONE [val]
+            TYPE_OP type=test.proto_enum.ClosedStatus.ONE origin=IMPLICIT_CAST typeOperand=test.proto_enum.ClosedStatus.ONE
+              GET_VAR 'other: kotlin.Any? declared in test.proto_enum.ClosedStatus.ONE.equals' type=kotlin.Any? origin=null
+          RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.ClosedStatus.ONE'
+            CONST Boolean type=kotlin.Boolean value=true
+      FUN GENERATED_DATA_CLASS_MEMBER name:hashCode visibility:public modality:OPEN returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.ClosedStatus.ONE
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in test.proto_enum.ClosedStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun hashCode (): kotlin.Int declared in test.proto_enum.ClosedStatus.ONE'
+            CONST Int type=kotlin.Int value=757838800
+      FUN GENERATED_DATA_CLASS_MEMBER name:toString visibility:public modality:OPEN returnType:kotlin.String
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.ClosedStatus.ONE
+        overridden:
+          public open fun toString (): kotlin.String declared in test.proto_enum.ClosedStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun toString (): kotlin.String declared in test.proto_enum.ClosedStatus.ONE'
+            CONST String type=kotlin.String value="ONE"
+      PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+        overridden:
+          public open number: kotlin.Int declared in test.proto_enum.ClosedStatus
+        FUN FAKE_OVERRIDE name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.ClosedStatus
+          correspondingProperty: PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+          overridden:
+            public open fun <get-number> (): kotlin.Int declared in test.proto_enum.ClosedStatus
+    CLASS OBJECT name:ZERO modality:FINAL visibility:public [data] superTypes:[test.proto_enum.ClosedStatus]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.ClosedStatus.ZERO
+      CONSTRUCTOR visibility:private returnType:test.proto_enum.ClosedStatus.ZERO [primary]
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'protected constructor <init> (number: kotlin.Int) declared in test.proto_enum.ClosedStatus'
+            ARG number: CONST Int type=kotlin.Int value=0
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:ZERO modality:FINAL visibility:public [data] superTypes:[test.proto_enum.ClosedStatus]' type=kotlin.Unit
+      FUN GENERATED_DATA_CLASS_MEMBER name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.ClosedStatus.ZERO
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.ClosedStatus
+        BLOCK_BODY
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: CALL 'public final fun EQEQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQEQ
+                ARG arg0: GET_VAR '<this>: test.proto_enum.ClosedStatus.ZERO declared in test.proto_enum.ClosedStatus.ZERO.equals' type=test.proto_enum.ClosedStatus.ZERO origin=null
+                ARG arg1: GET_VAR 'other: kotlin.Any? declared in test.proto_enum.ClosedStatus.ZERO.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.ClosedStatus.ZERO'
+                CONST Boolean type=kotlin.Boolean value=true
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: TYPE_OP type=kotlin.Boolean origin=NOT_INSTANCEOF typeOperand=test.proto_enum.ClosedStatus.ZERO
+                GET_VAR 'other: kotlin.Any? declared in test.proto_enum.ClosedStatus.ZERO.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.ClosedStatus.ZERO'
+                CONST Boolean type=kotlin.Boolean value=false
+          VAR IR_TEMPORARY_VARIABLE name:tmp_2 type:test.proto_enum.ClosedStatus.ZERO [val]
+            TYPE_OP type=test.proto_enum.ClosedStatus.ZERO origin=IMPLICIT_CAST typeOperand=test.proto_enum.ClosedStatus.ZERO
+              GET_VAR 'other: kotlin.Any? declared in test.proto_enum.ClosedStatus.ZERO.equals' type=kotlin.Any? origin=null
+          RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.ClosedStatus.ZERO'
+            CONST Boolean type=kotlin.Boolean value=true
+      FUN GENERATED_DATA_CLASS_MEMBER name:hashCode visibility:public modality:OPEN returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.ClosedStatus.ZERO
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in test.proto_enum.ClosedStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun hashCode (): kotlin.Int declared in test.proto_enum.ClosedStatus.ZERO'
+            CONST Int type=kotlin.Int value=2018485854
+      FUN GENERATED_DATA_CLASS_MEMBER name:toString visibility:public modality:OPEN returnType:kotlin.String
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.ClosedStatus.ZERO
+        overridden:
+          public open fun toString (): kotlin.String declared in test.proto_enum.ClosedStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun toString (): kotlin.String declared in test.proto_enum.ClosedStatus.ZERO'
+            CONST String type=kotlin.String value="ZERO"
+      PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+        overridden:
+          public open number: kotlin.Int declared in test.proto_enum.ClosedStatus
+        FUN FAKE_OVERRIDE name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.ClosedStatus
+          correspondingProperty: PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+          overridden:
+            public open fun <get-number> (): kotlin.Int declared in test.proto_enum.ClosedStatus
+    CONSTRUCTOR visibility:protected returnType:test.proto_enum.ClosedStatus [primary]
+      VALUE_PARAMETER kind:Regular name:number index:0 type:kotlin.Int
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:ClosedStatus modality:SEALED visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Any
+  CLASS CLASS name:CollidingClosedStatus modality:SEALED visibility:public superTypes:[kotlin.Any]
+    annotations:
+      GeneratedProtoEnum(exhaustive = false)
+    sealedSubclasses:
+      CLASS OBJECT name:Else modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingClosedStatus]
+      CLASS GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] CLASS name:Else__ modality:FINAL visibility:private superTypes:[test.proto_enum.CollidingClosedStatus]
+      CLASS OBJECT name:else_ modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingClosedStatus]
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.CollidingClosedStatus
+    PROPERTY name:number visibility:public modality:OPEN [val]
+      FIELD PROPERTY_BACKING_FIELD name:number type:kotlin.Int visibility:private [final]
+        EXPRESSION_BODY
+          GET_VAR 'number: kotlin.Int declared in test.proto_enum.CollidingClosedStatus.<init>' type=kotlin.Int origin=INITIALIZE_PROPERTY_FROM_PARAMETER
+      FUN DEFAULT_PROPERTY_ACCESSOR name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingClosedStatus
+        correspondingProperty: PROPERTY name:number visibility:public modality:OPEN [val]
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun <get-number> (): kotlin.Int declared in test.proto_enum.CollidingClosedStatus'
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:number type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+              receiver: GET_VAR '<this>: test.proto_enum.CollidingClosedStatus declared in test.proto_enum.CollidingClosedStatus.<get-number>' type=test.proto_enum.CollidingClosedStatus origin=null
+    CLASS GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] CLASS name:Else__ modality:FINAL visibility:private superTypes:[test.proto_enum.CollidingClosedStatus]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.CollidingClosedStatus.Else__
+      CONSTRUCTOR GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] visibility:private returnType:test.proto_enum.CollidingClosedStatus.Else__ [primary]
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'protected constructor <init> (number: kotlin.Int) declared in test.proto_enum.CollidingClosedStatus'
+            ARG number: CONST Int type=kotlin.Int value=0
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] CLASS name:Else__ modality:FINAL visibility:private superTypes:[test.proto_enum.CollidingClosedStatus]' type=kotlin.Unit
+      FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingClosedStatus
+      FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in test.proto_enum.CollidingClosedStatus
+      FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun toString (): kotlin.String declared in test.proto_enum.CollidingClosedStatus
+      PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+        overridden:
+          public open number: kotlin.Int declared in test.proto_enum.CollidingClosedStatus
+        FUN FAKE_OVERRIDE name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingClosedStatus
+          correspondingProperty: PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+          overridden:
+            public open fun <get-number> (): kotlin.Int declared in test.proto_enum.CollidingClosedStatus
+    CLASS OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.CollidingClosedStatus.Companion
+      CONSTRUCTOR visibility:private returnType:test.proto_enum.CollidingClosedStatus.Companion [primary]
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=kotlin.Unit
+      FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+      FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in kotlin.Any
+      FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun toString (): kotlin.String declared in kotlin.Any
+      PROPERTY name:entries visibility:public modality:FINAL [val]
+        FUN name:<get-entries> visibility:public modality:FINAL returnType:kotlin.collections.List<test.proto_enum.CollidingClosedStatus>
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingClosedStatus.Companion
+          correspondingProperty: PROPERTY name:entries visibility:public modality:FINAL [val]
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public final fun <get-entries> (): kotlin.collections.List<test.proto_enum.CollidingClosedStatus> declared in test.proto_enum.CollidingClosedStatus.Companion'
+              CALL 'public final fun listOf <T> (vararg elements: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<test.proto_enum.CollidingClosedStatus> origin=null
+                TYPE_ARG T: test.proto_enum.CollidingClosedStatus
+                ARG elements: VARARG type=kotlin.Array<out test.proto_enum.CollidingClosedStatus> varargElementType=test.proto_enum.CollidingClosedStatus
+                  GET_OBJECT 'CLASS OBJECT name:Else modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingClosedStatus]' type=test.proto_enum.CollidingClosedStatus.Else
+                  GET_OBJECT 'CLASS OBJECT name:else_ modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingClosedStatus]' type=test.proto_enum.CollidingClosedStatus.else_
+    CLASS OBJECT name:Else modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingClosedStatus]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.CollidingClosedStatus.Else
+      CONSTRUCTOR visibility:private returnType:test.proto_enum.CollidingClosedStatus.Else [primary]
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'protected constructor <init> (number: kotlin.Int) declared in test.proto_enum.CollidingClosedStatus'
+            ARG number: CONST Int type=kotlin.Int value=0
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:Else modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingClosedStatus]' type=kotlin.Unit
+      FUN GENERATED_DATA_CLASS_MEMBER name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingClosedStatus.Else
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingClosedStatus
+        BLOCK_BODY
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: CALL 'public final fun EQEQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQEQ
+                ARG arg0: GET_VAR '<this>: test.proto_enum.CollidingClosedStatus.Else declared in test.proto_enum.CollidingClosedStatus.Else.equals' type=test.proto_enum.CollidingClosedStatus.Else origin=null
+                ARG arg1: GET_VAR 'other: kotlin.Any? declared in test.proto_enum.CollidingClosedStatus.Else.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingClosedStatus.Else'
+                CONST Boolean type=kotlin.Boolean value=true
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: TYPE_OP type=kotlin.Boolean origin=NOT_INSTANCEOF typeOperand=test.proto_enum.CollidingClosedStatus.Else
+                GET_VAR 'other: kotlin.Any? declared in test.proto_enum.CollidingClosedStatus.Else.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingClosedStatus.Else'
+                CONST Boolean type=kotlin.Boolean value=false
+          VAR IR_TEMPORARY_VARIABLE name:tmp_3 type:test.proto_enum.CollidingClosedStatus.Else [val]
+            TYPE_OP type=test.proto_enum.CollidingClosedStatus.Else origin=IMPLICIT_CAST typeOperand=test.proto_enum.CollidingClosedStatus.Else
+              GET_VAR 'other: kotlin.Any? declared in test.proto_enum.CollidingClosedStatus.Else.equals' type=kotlin.Any? origin=null
+          RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingClosedStatus.Else'
+            CONST Boolean type=kotlin.Boolean value=true
+      FUN GENERATED_DATA_CLASS_MEMBER name:hashCode visibility:public modality:OPEN returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingClosedStatus.Else
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in test.proto_enum.CollidingClosedStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun hashCode (): kotlin.Int declared in test.proto_enum.CollidingClosedStatus.Else'
+            CONST Int type=kotlin.Int value=2146551560
+      FUN GENERATED_DATA_CLASS_MEMBER name:toString visibility:public modality:OPEN returnType:kotlin.String
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingClosedStatus.Else
+        overridden:
+          public open fun toString (): kotlin.String declared in test.proto_enum.CollidingClosedStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun toString (): kotlin.String declared in test.proto_enum.CollidingClosedStatus.Else'
+            CONST String type=kotlin.String value="Else"
+      PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+        overridden:
+          public open number: kotlin.Int declared in test.proto_enum.CollidingClosedStatus
+        FUN FAKE_OVERRIDE name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingClosedStatus
+          correspondingProperty: PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+          overridden:
+            public open fun <get-number> (): kotlin.Int declared in test.proto_enum.CollidingClosedStatus
+    CLASS OBJECT name:else_ modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingClosedStatus]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.CollidingClosedStatus.else_
+      CONSTRUCTOR visibility:private returnType:test.proto_enum.CollidingClosedStatus.else_ [primary]
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'protected constructor <init> (number: kotlin.Int) declared in test.proto_enum.CollidingClosedStatus'
+            ARG number: CONST Int type=kotlin.Int value=1
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:else_ modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingClosedStatus]' type=kotlin.Unit
+      FUN GENERATED_DATA_CLASS_MEMBER name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingClosedStatus.else_
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingClosedStatus
+        BLOCK_BODY
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: CALL 'public final fun EQEQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQEQ
+                ARG arg0: GET_VAR '<this>: test.proto_enum.CollidingClosedStatus.else_ declared in test.proto_enum.CollidingClosedStatus.else_.equals' type=test.proto_enum.CollidingClosedStatus.else_ origin=null
+                ARG arg1: GET_VAR 'other: kotlin.Any? declared in test.proto_enum.CollidingClosedStatus.else_.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingClosedStatus.else_'
+                CONST Boolean type=kotlin.Boolean value=true
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: TYPE_OP type=kotlin.Boolean origin=NOT_INSTANCEOF typeOperand=test.proto_enum.CollidingClosedStatus.else_
+                GET_VAR 'other: kotlin.Any? declared in test.proto_enum.CollidingClosedStatus.else_.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingClosedStatus.else_'
+                CONST Boolean type=kotlin.Boolean value=false
+          VAR IR_TEMPORARY_VARIABLE name:tmp_4 type:test.proto_enum.CollidingClosedStatus.else_ [val]
+            TYPE_OP type=test.proto_enum.CollidingClosedStatus.else_ origin=IMPLICIT_CAST typeOperand=test.proto_enum.CollidingClosedStatus.else_
+              GET_VAR 'other: kotlin.Any? declared in test.proto_enum.CollidingClosedStatus.else_.equals' type=kotlin.Any? origin=null
+          RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingClosedStatus.else_'
+            CONST Boolean type=kotlin.Boolean value=true
+      FUN GENERATED_DATA_CLASS_MEMBER name:hashCode visibility:public modality:OPEN returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingClosedStatus.else_
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in test.proto_enum.CollidingClosedStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun hashCode (): kotlin.Int declared in test.proto_enum.CollidingClosedStatus.else_'
+            CONST Int type=kotlin.Int value=-2146825609
+      FUN GENERATED_DATA_CLASS_MEMBER name:toString visibility:public modality:OPEN returnType:kotlin.String
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingClosedStatus.else_
+        overridden:
+          public open fun toString (): kotlin.String declared in test.proto_enum.CollidingClosedStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun toString (): kotlin.String declared in test.proto_enum.CollidingClosedStatus.else_'
+            CONST String type=kotlin.String value="else_"
+      PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+        overridden:
+          public open number: kotlin.Int declared in test.proto_enum.CollidingClosedStatus
+        FUN FAKE_OVERRIDE name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingClosedStatus
+          correspondingProperty: PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+          overridden:
+            public open fun <get-number> (): kotlin.Int declared in test.proto_enum.CollidingClosedStatus
+    CONSTRUCTOR visibility:protected returnType:test.proto_enum.CollidingClosedStatus [primary]
+      VALUE_PARAMETER kind:Regular name:number index:0 type:kotlin.Int
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:CollidingClosedStatus modality:SEALED visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Any
+  CLASS CLASS name:CollidingOpenStatus modality:SEALED visibility:public superTypes:[kotlin.Any]
+    annotations:
+      GeneratedProtoEnum(exhaustive = false)
+    sealedSubclasses:
+      CLASS OBJECT name:ACTIVE modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingOpenStatus]
+      CLASS OBJECT name:UNRECOGNIZED modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingOpenStatus]
+      CLASS GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] CLASS name:UNRECOGNIZED__ modality:FINAL visibility:private superTypes:[test.proto_enum.CollidingOpenStatus]
+      CLASS OBJECT name:Unrecognized_ modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingOpenStatus]
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.CollidingOpenStatus
+    PROPERTY name:number visibility:public modality:OPEN [val]
+      FIELD PROPERTY_BACKING_FIELD name:number type:kotlin.Int visibility:private [final]
+        EXPRESSION_BODY
+          GET_VAR 'number: kotlin.Int declared in test.proto_enum.CollidingOpenStatus.<init>' type=kotlin.Int origin=INITIALIZE_PROPERTY_FROM_PARAMETER
+      FUN DEFAULT_PROPERTY_ACCESSOR name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingOpenStatus
+        correspondingProperty: PROPERTY name:number visibility:public modality:OPEN [val]
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun <get-number> (): kotlin.Int declared in test.proto_enum.CollidingOpenStatus'
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:number type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+              receiver: GET_VAR '<this>: test.proto_enum.CollidingOpenStatus declared in test.proto_enum.CollidingOpenStatus.<get-number>' type=test.proto_enum.CollidingOpenStatus origin=null
+    CLASS GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] CLASS name:UNRECOGNIZED__ modality:FINAL visibility:private superTypes:[test.proto_enum.CollidingOpenStatus]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__
+      CONSTRUCTOR GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] visibility:public returnType:test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__ [primary]
+        VALUE_PARAMETER GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] kind:Regular name:number index:0 type:kotlin.Int
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'protected constructor <init> (number: kotlin.Int) declared in test.proto_enum.CollidingOpenStatus'
+            ARG number: GET_VAR 'number: kotlin.Int declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__.<init>' type=kotlin.Int origin=null
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] CLASS name:UNRECOGNIZED__ modality:FINAL visibility:private superTypes:[test.proto_enum.CollidingOpenStatus]' type=kotlin.Unit
+      FUN name:equals visibility:public modality:FINAL returnType:kotlin.Boolean [operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingOpenStatus
+        BLOCK_BODY
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: CALL 'public final fun EQEQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQEQ
+                ARG arg0: GET_VAR '<this>: test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__ declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__.equals' type=test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__ origin=null
+                ARG arg1: GET_VAR 'other: kotlin.Any? declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public final fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__'
+                CONST Boolean type=kotlin.Boolean value=true
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: TYPE_OP type=kotlin.Boolean origin=NOT_INSTANCEOF typeOperand=test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__
+                GET_VAR 'other: kotlin.Any? declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public final fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__'
+                CONST Boolean type=kotlin.Boolean value=false
+          RETURN type=kotlin.Nothing from='public final fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__'
+            CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+              ARG arg0: CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.CollidingOpenStatus' type=kotlin.Int origin=null
+                ARG <this>: GET_VAR '<this>: test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__ declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__.equals' type=test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__ origin=null
+              ARG arg1: CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.CollidingOpenStatus' type=kotlin.Int origin=null
+                ARG <this>: TYPE_OP type=test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__ origin=IMPLICIT_CAST typeOperand=test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__
+                  GET_VAR 'other: kotlin.Any? declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__.equals' type=kotlin.Any? origin=null
+      FUN name:hashCode visibility:public modality:FINAL returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in test.proto_enum.CollidingOpenStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun hashCode (): kotlin.Int declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__'
+            CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.CollidingOpenStatus' type=kotlin.Int origin=null
+              ARG <this>: GET_VAR '<this>: test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__ declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__.hashCode' type=test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__ origin=null
+      FUN name:toString visibility:public modality:FINAL returnType:kotlin.String
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__
+        overridden:
+          public open fun toString (): kotlin.String declared in test.proto_enum.CollidingOpenStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun toString (): kotlin.String declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__'
+            STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="UNRECOGNIZED__(number="
+              CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.CollidingOpenStatus' type=kotlin.Int origin=null
+                ARG <this>: GET_VAR '<this>: test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__ declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__.toString' type=test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__ origin=null
+              CONST String type=kotlin.String value=")"
+      PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+        overridden:
+          public open number: kotlin.Int declared in test.proto_enum.CollidingOpenStatus
+        FUN FAKE_OVERRIDE name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingOpenStatus
+          correspondingProperty: PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+          overridden:
+            public open fun <get-number> (): kotlin.Int declared in test.proto_enum.CollidingOpenStatus
+    CLASS OBJECT name:ACTIVE modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingOpenStatus]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.CollidingOpenStatus.ACTIVE
+      CONSTRUCTOR visibility:private returnType:test.proto_enum.CollidingOpenStatus.ACTIVE [primary]
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'protected constructor <init> (number: kotlin.Int) declared in test.proto_enum.CollidingOpenStatus'
+            ARG number: CONST Int type=kotlin.Int value=2
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:ACTIVE modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingOpenStatus]' type=kotlin.Unit
+      FUN GENERATED_DATA_CLASS_MEMBER name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingOpenStatus.ACTIVE
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingOpenStatus
+        BLOCK_BODY
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: CALL 'public final fun EQEQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQEQ
+                ARG arg0: GET_VAR '<this>: test.proto_enum.CollidingOpenStatus.ACTIVE declared in test.proto_enum.CollidingOpenStatus.ACTIVE.equals' type=test.proto_enum.CollidingOpenStatus.ACTIVE origin=null
+                ARG arg1: GET_VAR 'other: kotlin.Any? declared in test.proto_enum.CollidingOpenStatus.ACTIVE.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingOpenStatus.ACTIVE'
+                CONST Boolean type=kotlin.Boolean value=true
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: TYPE_OP type=kotlin.Boolean origin=NOT_INSTANCEOF typeOperand=test.proto_enum.CollidingOpenStatus.ACTIVE
+                GET_VAR 'other: kotlin.Any? declared in test.proto_enum.CollidingOpenStatus.ACTIVE.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingOpenStatus.ACTIVE'
+                CONST Boolean type=kotlin.Boolean value=false
+          VAR IR_TEMPORARY_VARIABLE name:tmp_5 type:test.proto_enum.CollidingOpenStatus.ACTIVE [val]
+            TYPE_OP type=test.proto_enum.CollidingOpenStatus.ACTIVE origin=IMPLICIT_CAST typeOperand=test.proto_enum.CollidingOpenStatus.ACTIVE
+              GET_VAR 'other: kotlin.Any? declared in test.proto_enum.CollidingOpenStatus.ACTIVE.equals' type=kotlin.Any? origin=null
+          RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingOpenStatus.ACTIVE'
+            CONST Boolean type=kotlin.Boolean value=true
+      FUN GENERATED_DATA_CLASS_MEMBER name:hashCode visibility:public modality:OPEN returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingOpenStatus.ACTIVE
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in test.proto_enum.CollidingOpenStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun hashCode (): kotlin.Int declared in test.proto_enum.CollidingOpenStatus.ACTIVE'
+            CONST Int type=kotlin.Int value=-366530409
+      FUN GENERATED_DATA_CLASS_MEMBER name:toString visibility:public modality:OPEN returnType:kotlin.String
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingOpenStatus.ACTIVE
+        overridden:
+          public open fun toString (): kotlin.String declared in test.proto_enum.CollidingOpenStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun toString (): kotlin.String declared in test.proto_enum.CollidingOpenStatus.ACTIVE'
+            CONST String type=kotlin.String value="ACTIVE"
+      PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+        overridden:
+          public open number: kotlin.Int declared in test.proto_enum.CollidingOpenStatus
+        FUN FAKE_OVERRIDE name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingOpenStatus
+          correspondingProperty: PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+          overridden:
+            public open fun <get-number> (): kotlin.Int declared in test.proto_enum.CollidingOpenStatus
+    CLASS OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.CollidingOpenStatus.Companion
+      CONSTRUCTOR visibility:private returnType:test.proto_enum.CollidingOpenStatus.Companion [primary]
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=kotlin.Unit
+      FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+      FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in kotlin.Any
+      FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun toString (): kotlin.String declared in kotlin.Any
+      FUN name:UNRECOGNIZED visibility:public modality:FINAL returnType:test.proto_enum.CollidingOpenStatus
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingOpenStatus.Companion
+        VALUE_PARAMETER kind:Regular name:number index:1 type:kotlin.Int
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun UNRECOGNIZED (number: kotlin.Int): test.proto_enum.CollidingOpenStatus declared in test.proto_enum.CollidingOpenStatus.Companion'
+            CONSTRUCTOR_CALL 'public constructor <init> (number: kotlin.Int) declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__' type=test.proto_enum.CollidingOpenStatus.UNRECOGNIZED__ origin=null
+              ARG number: GET_VAR 'number: kotlin.Int declared in test.proto_enum.CollidingOpenStatus.Companion.UNRECOGNIZED' type=kotlin.Int origin=null
+      PROPERTY name:entries visibility:public modality:FINAL [val]
+        FUN name:<get-entries> visibility:public modality:FINAL returnType:kotlin.collections.List<test.proto_enum.CollidingOpenStatus>
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingOpenStatus.Companion
+          correspondingProperty: PROPERTY name:entries visibility:public modality:FINAL [val]
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public final fun <get-entries> (): kotlin.collections.List<test.proto_enum.CollidingOpenStatus> declared in test.proto_enum.CollidingOpenStatus.Companion'
+              CALL 'public final fun listOf <T> (vararg elements: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<test.proto_enum.CollidingOpenStatus> origin=null
+                TYPE_ARG T: test.proto_enum.CollidingOpenStatus
+                ARG elements: VARARG type=kotlin.Array<out test.proto_enum.CollidingOpenStatus> varargElementType=test.proto_enum.CollidingOpenStatus
+                  GET_OBJECT 'CLASS OBJECT name:UNRECOGNIZED modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingOpenStatus]' type=test.proto_enum.CollidingOpenStatus.UNRECOGNIZED
+                  GET_OBJECT 'CLASS OBJECT name:Unrecognized_ modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingOpenStatus]' type=test.proto_enum.CollidingOpenStatus.Unrecognized_
+                  GET_OBJECT 'CLASS OBJECT name:ACTIVE modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingOpenStatus]' type=test.proto_enum.CollidingOpenStatus.ACTIVE
+    CLASS OBJECT name:UNRECOGNIZED modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingOpenStatus]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.CollidingOpenStatus.UNRECOGNIZED
+      CONSTRUCTOR visibility:private returnType:test.proto_enum.CollidingOpenStatus.UNRECOGNIZED [primary]
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'protected constructor <init> (number: kotlin.Int) declared in test.proto_enum.CollidingOpenStatus'
+            ARG number: CONST Int type=kotlin.Int value=0
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:UNRECOGNIZED modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingOpenStatus]' type=kotlin.Unit
+      FUN GENERATED_DATA_CLASS_MEMBER name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingOpenStatus.UNRECOGNIZED
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingOpenStatus
+        BLOCK_BODY
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: CALL 'public final fun EQEQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQEQ
+                ARG arg0: GET_VAR '<this>: test.proto_enum.CollidingOpenStatus.UNRECOGNIZED declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED.equals' type=test.proto_enum.CollidingOpenStatus.UNRECOGNIZED origin=null
+                ARG arg1: GET_VAR 'other: kotlin.Any? declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED'
+                CONST Boolean type=kotlin.Boolean value=true
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: TYPE_OP type=kotlin.Boolean origin=NOT_INSTANCEOF typeOperand=test.proto_enum.CollidingOpenStatus.UNRECOGNIZED
+                GET_VAR 'other: kotlin.Any? declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED'
+                CONST Boolean type=kotlin.Boolean value=false
+          VAR IR_TEMPORARY_VARIABLE name:tmp_6 type:test.proto_enum.CollidingOpenStatus.UNRECOGNIZED [val]
+            TYPE_OP type=test.proto_enum.CollidingOpenStatus.UNRECOGNIZED origin=IMPLICIT_CAST typeOperand=test.proto_enum.CollidingOpenStatus.UNRECOGNIZED
+              GET_VAR 'other: kotlin.Any? declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED.equals' type=kotlin.Any? origin=null
+          RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED'
+            CONST Boolean type=kotlin.Boolean value=true
+      FUN GENERATED_DATA_CLASS_MEMBER name:hashCode visibility:public modality:OPEN returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingOpenStatus.UNRECOGNIZED
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in test.proto_enum.CollidingOpenStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun hashCode (): kotlin.Int declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED'
+            CONST Int type=kotlin.Int value=1857937856
+      FUN GENERATED_DATA_CLASS_MEMBER name:toString visibility:public modality:OPEN returnType:kotlin.String
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingOpenStatus.UNRECOGNIZED
+        overridden:
+          public open fun toString (): kotlin.String declared in test.proto_enum.CollidingOpenStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun toString (): kotlin.String declared in test.proto_enum.CollidingOpenStatus.UNRECOGNIZED'
+            CONST String type=kotlin.String value="UNRECOGNIZED"
+      PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+        overridden:
+          public open number: kotlin.Int declared in test.proto_enum.CollidingOpenStatus
+        FUN FAKE_OVERRIDE name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingOpenStatus
+          correspondingProperty: PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+          overridden:
+            public open fun <get-number> (): kotlin.Int declared in test.proto_enum.CollidingOpenStatus
+    CLASS OBJECT name:Unrecognized_ modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingOpenStatus]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.CollidingOpenStatus.Unrecognized_
+      CONSTRUCTOR visibility:private returnType:test.proto_enum.CollidingOpenStatus.Unrecognized_ [primary]
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'protected constructor <init> (number: kotlin.Int) declared in test.proto_enum.CollidingOpenStatus'
+            ARG number: CONST Int type=kotlin.Int value=1
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:Unrecognized_ modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingOpenStatus]' type=kotlin.Unit
+      FUN GENERATED_DATA_CLASS_MEMBER name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingOpenStatus.Unrecognized_
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingOpenStatus
+        BLOCK_BODY
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: CALL 'public final fun EQEQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQEQ
+                ARG arg0: GET_VAR '<this>: test.proto_enum.CollidingOpenStatus.Unrecognized_ declared in test.proto_enum.CollidingOpenStatus.Unrecognized_.equals' type=test.proto_enum.CollidingOpenStatus.Unrecognized_ origin=null
+                ARG arg1: GET_VAR 'other: kotlin.Any? declared in test.proto_enum.CollidingOpenStatus.Unrecognized_.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingOpenStatus.Unrecognized_'
+                CONST Boolean type=kotlin.Boolean value=true
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: TYPE_OP type=kotlin.Boolean origin=NOT_INSTANCEOF typeOperand=test.proto_enum.CollidingOpenStatus.Unrecognized_
+                GET_VAR 'other: kotlin.Any? declared in test.proto_enum.CollidingOpenStatus.Unrecognized_.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingOpenStatus.Unrecognized_'
+                CONST Boolean type=kotlin.Boolean value=false
+          VAR IR_TEMPORARY_VARIABLE name:tmp_7 type:test.proto_enum.CollidingOpenStatus.Unrecognized_ [val]
+            TYPE_OP type=test.proto_enum.CollidingOpenStatus.Unrecognized_ origin=IMPLICIT_CAST typeOperand=test.proto_enum.CollidingOpenStatus.Unrecognized_
+              GET_VAR 'other: kotlin.Any? declared in test.proto_enum.CollidingOpenStatus.Unrecognized_.equals' type=kotlin.Any? origin=null
+          RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.CollidingOpenStatus.Unrecognized_'
+            CONST Boolean type=kotlin.Boolean value=true
+      FUN GENERATED_DATA_CLASS_MEMBER name:hashCode visibility:public modality:OPEN returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingOpenStatus.Unrecognized_
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in test.proto_enum.CollidingOpenStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun hashCode (): kotlin.Int declared in test.proto_enum.CollidingOpenStatus.Unrecognized_'
+            CONST Int type=kotlin.Int value=-555782529
+      FUN GENERATED_DATA_CLASS_MEMBER name:toString visibility:public modality:OPEN returnType:kotlin.String
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingOpenStatus.Unrecognized_
+        overridden:
+          public open fun toString (): kotlin.String declared in test.proto_enum.CollidingOpenStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun toString (): kotlin.String declared in test.proto_enum.CollidingOpenStatus.Unrecognized_'
+            CONST String type=kotlin.String value="Unrecognized_"
+      PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+        overridden:
+          public open number: kotlin.Int declared in test.proto_enum.CollidingOpenStatus
+        FUN FAKE_OVERRIDE name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.CollidingOpenStatus
+          correspondingProperty: PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+          overridden:
+            public open fun <get-number> (): kotlin.Int declared in test.proto_enum.CollidingOpenStatus
+    CONSTRUCTOR visibility:protected returnType:test.proto_enum.CollidingOpenStatus [primary]
+      VALUE_PARAMETER kind:Regular name:number index:0 type:kotlin.Int
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:CollidingOpenStatus modality:SEALED visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Any
+  CLASS CLASS name:OpenStatus modality:SEALED visibility:public superTypes:[kotlin.Any]
+    annotations:
+      GeneratedProtoEnum(exhaustive = false)
+    sealedSubclasses:
+      CLASS OBJECT name:ACTIVE modality:FINAL visibility:public [data] superTypes:[test.proto_enum.OpenStatus]
+      CLASS GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] CLASS name:UNRECOGNIZED modality:FINAL visibility:private superTypes:[test.proto_enum.OpenStatus]
+      CLASS OBJECT name:UNSPECIFIED modality:FINAL visibility:public [data] superTypes:[test.proto_enum.OpenStatus]
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.OpenStatus
+    PROPERTY name:number visibility:public modality:OPEN [val]
+      FIELD PROPERTY_BACKING_FIELD name:number type:kotlin.Int visibility:private [final]
+        EXPRESSION_BODY
+          GET_VAR 'number: kotlin.Int declared in test.proto_enum.OpenStatus.<init>' type=kotlin.Int origin=INITIALIZE_PROPERTY_FROM_PARAMETER
+      FUN DEFAULT_PROPERTY_ACCESSOR name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.OpenStatus
+        correspondingProperty: PROPERTY name:number visibility:public modality:OPEN [val]
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun <get-number> (): kotlin.Int declared in test.proto_enum.OpenStatus'
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:number type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+              receiver: GET_VAR '<this>: test.proto_enum.OpenStatus declared in test.proto_enum.OpenStatus.<get-number>' type=test.proto_enum.OpenStatus origin=null
+    CLASS GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] CLASS name:UNRECOGNIZED modality:FINAL visibility:private superTypes:[test.proto_enum.OpenStatus]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.OpenStatus.UNRECOGNIZED
+      CONSTRUCTOR GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] visibility:public returnType:test.proto_enum.OpenStatus.UNRECOGNIZED [primary]
+        VALUE_PARAMETER GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] kind:Regular name:number index:0 type:kotlin.Int
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'protected constructor <init> (number: kotlin.Int) declared in test.proto_enum.OpenStatus'
+            ARG number: GET_VAR 'number: kotlin.Int declared in test.proto_enum.OpenStatus.UNRECOGNIZED.<init>' type=kotlin.Int origin=null
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] CLASS name:UNRECOGNIZED modality:FINAL visibility:private superTypes:[test.proto_enum.OpenStatus]' type=kotlin.Unit
+      FUN name:equals visibility:public modality:FINAL returnType:kotlin.Boolean [operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.OpenStatus.UNRECOGNIZED
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.OpenStatus
+        BLOCK_BODY
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: CALL 'public final fun EQEQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQEQ
+                ARG arg0: GET_VAR '<this>: test.proto_enum.OpenStatus.UNRECOGNIZED declared in test.proto_enum.OpenStatus.UNRECOGNIZED.equals' type=test.proto_enum.OpenStatus.UNRECOGNIZED origin=null
+                ARG arg1: GET_VAR 'other: kotlin.Any? declared in test.proto_enum.OpenStatus.UNRECOGNIZED.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public final fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.OpenStatus.UNRECOGNIZED'
+                CONST Boolean type=kotlin.Boolean value=true
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: TYPE_OP type=kotlin.Boolean origin=NOT_INSTANCEOF typeOperand=test.proto_enum.OpenStatus.UNRECOGNIZED
+                GET_VAR 'other: kotlin.Any? declared in test.proto_enum.OpenStatus.UNRECOGNIZED.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public final fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.OpenStatus.UNRECOGNIZED'
+                CONST Boolean type=kotlin.Boolean value=false
+          RETURN type=kotlin.Nothing from='public final fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.OpenStatus.UNRECOGNIZED'
+            CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+              ARG arg0: CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.OpenStatus' type=kotlin.Int origin=null
+                ARG <this>: GET_VAR '<this>: test.proto_enum.OpenStatus.UNRECOGNIZED declared in test.proto_enum.OpenStatus.UNRECOGNIZED.equals' type=test.proto_enum.OpenStatus.UNRECOGNIZED origin=null
+              ARG arg1: CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.OpenStatus' type=kotlin.Int origin=null
+                ARG <this>: TYPE_OP type=test.proto_enum.OpenStatus.UNRECOGNIZED origin=IMPLICIT_CAST typeOperand=test.proto_enum.OpenStatus.UNRECOGNIZED
+                  GET_VAR 'other: kotlin.Any? declared in test.proto_enum.OpenStatus.UNRECOGNIZED.equals' type=kotlin.Any? origin=null
+      FUN name:hashCode visibility:public modality:FINAL returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.OpenStatus.UNRECOGNIZED
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in test.proto_enum.OpenStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun hashCode (): kotlin.Int declared in test.proto_enum.OpenStatus.UNRECOGNIZED'
+            CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.OpenStatus' type=kotlin.Int origin=null
+              ARG <this>: GET_VAR '<this>: test.proto_enum.OpenStatus.UNRECOGNIZED declared in test.proto_enum.OpenStatus.UNRECOGNIZED.hashCode' type=test.proto_enum.OpenStatus.UNRECOGNIZED origin=null
+      FUN name:toString visibility:public modality:FINAL returnType:kotlin.String
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.OpenStatus.UNRECOGNIZED
+        overridden:
+          public open fun toString (): kotlin.String declared in test.proto_enum.OpenStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun toString (): kotlin.String declared in test.proto_enum.OpenStatus.UNRECOGNIZED'
+            STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="UNRECOGNIZED(number="
+              CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.OpenStatus' type=kotlin.Int origin=null
+                ARG <this>: GET_VAR '<this>: test.proto_enum.OpenStatus.UNRECOGNIZED declared in test.proto_enum.OpenStatus.UNRECOGNIZED.toString' type=test.proto_enum.OpenStatus.UNRECOGNIZED origin=null
+              CONST String type=kotlin.String value=")"
+      PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+        overridden:
+          public open number: kotlin.Int declared in test.proto_enum.OpenStatus
+        FUN FAKE_OVERRIDE name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.OpenStatus
+          correspondingProperty: PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+          overridden:
+            public open fun <get-number> (): kotlin.Int declared in test.proto_enum.OpenStatus
+    CLASS OBJECT name:ACTIVE modality:FINAL visibility:public [data] superTypes:[test.proto_enum.OpenStatus]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.OpenStatus.ACTIVE
+      CONSTRUCTOR visibility:private returnType:test.proto_enum.OpenStatus.ACTIVE [primary]
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'protected constructor <init> (number: kotlin.Int) declared in test.proto_enum.OpenStatus'
+            ARG number: CONST Int type=kotlin.Int value=1
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:ACTIVE modality:FINAL visibility:public [data] superTypes:[test.proto_enum.OpenStatus]' type=kotlin.Unit
+      FUN GENERATED_DATA_CLASS_MEMBER name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.OpenStatus.ACTIVE
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.OpenStatus
+        BLOCK_BODY
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: CALL 'public final fun EQEQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQEQ
+                ARG arg0: GET_VAR '<this>: test.proto_enum.OpenStatus.ACTIVE declared in test.proto_enum.OpenStatus.ACTIVE.equals' type=test.proto_enum.OpenStatus.ACTIVE origin=null
+                ARG arg1: GET_VAR 'other: kotlin.Any? declared in test.proto_enum.OpenStatus.ACTIVE.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.OpenStatus.ACTIVE'
+                CONST Boolean type=kotlin.Boolean value=true
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: TYPE_OP type=kotlin.Boolean origin=NOT_INSTANCEOF typeOperand=test.proto_enum.OpenStatus.ACTIVE
+                GET_VAR 'other: kotlin.Any? declared in test.proto_enum.OpenStatus.ACTIVE.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.OpenStatus.ACTIVE'
+                CONST Boolean type=kotlin.Boolean value=false
+          VAR IR_TEMPORARY_VARIABLE name:tmp_8 type:test.proto_enum.OpenStatus.ACTIVE [val]
+            TYPE_OP type=test.proto_enum.OpenStatus.ACTIVE origin=IMPLICIT_CAST typeOperand=test.proto_enum.OpenStatus.ACTIVE
+              GET_VAR 'other: kotlin.Any? declared in test.proto_enum.OpenStatus.ACTIVE.equals' type=kotlin.Any? origin=null
+          RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.OpenStatus.ACTIVE'
+            CONST Boolean type=kotlin.Boolean value=true
+      FUN GENERATED_DATA_CLASS_MEMBER name:hashCode visibility:public modality:OPEN returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.OpenStatus.ACTIVE
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in test.proto_enum.OpenStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun hashCode (): kotlin.Int declared in test.proto_enum.OpenStatus.ACTIVE'
+            CONST Int type=kotlin.Int value=-495183202
+      FUN GENERATED_DATA_CLASS_MEMBER name:toString visibility:public modality:OPEN returnType:kotlin.String
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.OpenStatus.ACTIVE
+        overridden:
+          public open fun toString (): kotlin.String declared in test.proto_enum.OpenStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun toString (): kotlin.String declared in test.proto_enum.OpenStatus.ACTIVE'
+            CONST String type=kotlin.String value="ACTIVE"
+      PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+        overridden:
+          public open number: kotlin.Int declared in test.proto_enum.OpenStatus
+        FUN FAKE_OVERRIDE name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.OpenStatus
+          correspondingProperty: PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+          overridden:
+            public open fun <get-number> (): kotlin.Int declared in test.proto_enum.OpenStatus
+    CLASS OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.OpenStatus.Companion
+      CONSTRUCTOR visibility:private returnType:test.proto_enum.OpenStatus.Companion [primary]
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=kotlin.Unit
+      FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+      FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in kotlin.Any
+      FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun toString (): kotlin.String declared in kotlin.Any
+      FUN name:UNRECOGNIZED visibility:public modality:FINAL returnType:test.proto_enum.OpenStatus
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.OpenStatus.Companion
+        VALUE_PARAMETER kind:Regular name:number index:1 type:kotlin.Int
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun UNRECOGNIZED (number: kotlin.Int): test.proto_enum.OpenStatus declared in test.proto_enum.OpenStatus.Companion'
+            CONSTRUCTOR_CALL 'public constructor <init> (number: kotlin.Int) declared in test.proto_enum.OpenStatus.UNRECOGNIZED' type=test.proto_enum.OpenStatus.UNRECOGNIZED origin=null
+              ARG number: GET_VAR 'number: kotlin.Int declared in test.proto_enum.OpenStatus.Companion.UNRECOGNIZED' type=kotlin.Int origin=null
+      PROPERTY name:entries visibility:public modality:FINAL [val]
+        FUN name:<get-entries> visibility:public modality:FINAL returnType:kotlin.collections.List<test.proto_enum.OpenStatus>
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.OpenStatus.Companion
+          correspondingProperty: PROPERTY name:entries visibility:public modality:FINAL [val]
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public final fun <get-entries> (): kotlin.collections.List<test.proto_enum.OpenStatus> declared in test.proto_enum.OpenStatus.Companion'
+              CALL 'public final fun listOf <T> (vararg elements: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<test.proto_enum.OpenStatus> origin=null
+                TYPE_ARG T: test.proto_enum.OpenStatus
+                ARG elements: VARARG type=kotlin.Array<out test.proto_enum.OpenStatus> varargElementType=test.proto_enum.OpenStatus
+                  GET_OBJECT 'CLASS OBJECT name:UNSPECIFIED modality:FINAL visibility:public [data] superTypes:[test.proto_enum.OpenStatus]' type=test.proto_enum.OpenStatus.UNSPECIFIED
+                  GET_OBJECT 'CLASS OBJECT name:ACTIVE modality:FINAL visibility:public [data] superTypes:[test.proto_enum.OpenStatus]' type=test.proto_enum.OpenStatus.ACTIVE
+    CLASS OBJECT name:UNSPECIFIED modality:FINAL visibility:public [data] superTypes:[test.proto_enum.OpenStatus]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.OpenStatus.UNSPECIFIED
+      CONSTRUCTOR visibility:private returnType:test.proto_enum.OpenStatus.UNSPECIFIED [primary]
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'protected constructor <init> (number: kotlin.Int) declared in test.proto_enum.OpenStatus'
+            ARG number: CONST Int type=kotlin.Int value=0
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:UNSPECIFIED modality:FINAL visibility:public [data] superTypes:[test.proto_enum.OpenStatus]' type=kotlin.Unit
+      FUN GENERATED_DATA_CLASS_MEMBER name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.OpenStatus.UNSPECIFIED
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.OpenStatus
+        BLOCK_BODY
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: CALL 'public final fun EQEQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQEQ
+                ARG arg0: GET_VAR '<this>: test.proto_enum.OpenStatus.UNSPECIFIED declared in test.proto_enum.OpenStatus.UNSPECIFIED.equals' type=test.proto_enum.OpenStatus.UNSPECIFIED origin=null
+                ARG arg1: GET_VAR 'other: kotlin.Any? declared in test.proto_enum.OpenStatus.UNSPECIFIED.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.OpenStatus.UNSPECIFIED'
+                CONST Boolean type=kotlin.Boolean value=true
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: TYPE_OP type=kotlin.Boolean origin=NOT_INSTANCEOF typeOperand=test.proto_enum.OpenStatus.UNSPECIFIED
+                GET_VAR 'other: kotlin.Any? declared in test.proto_enum.OpenStatus.UNSPECIFIED.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.OpenStatus.UNSPECIFIED'
+                CONST Boolean type=kotlin.Boolean value=false
+          VAR IR_TEMPORARY_VARIABLE name:tmp_9 type:test.proto_enum.OpenStatus.UNSPECIFIED [val]
+            TYPE_OP type=test.proto_enum.OpenStatus.UNSPECIFIED origin=IMPLICIT_CAST typeOperand=test.proto_enum.OpenStatus.UNSPECIFIED
+              GET_VAR 'other: kotlin.Any? declared in test.proto_enum.OpenStatus.UNSPECIFIED.equals' type=kotlin.Any? origin=null
+          RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.OpenStatus.UNSPECIFIED'
+            CONST Boolean type=kotlin.Boolean value=true
+      FUN GENERATED_DATA_CLASS_MEMBER name:hashCode visibility:public modality:OPEN returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.OpenStatus.UNSPECIFIED
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in test.proto_enum.OpenStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun hashCode (): kotlin.Int declared in test.proto_enum.OpenStatus.UNSPECIFIED'
+            CONST Int type=kotlin.Int value=-1744996737
+      FUN GENERATED_DATA_CLASS_MEMBER name:toString visibility:public modality:OPEN returnType:kotlin.String
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.OpenStatus.UNSPECIFIED
+        overridden:
+          public open fun toString (): kotlin.String declared in test.proto_enum.OpenStatus
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun toString (): kotlin.String declared in test.proto_enum.OpenStatus.UNSPECIFIED'
+            CONST String type=kotlin.String value="UNSPECIFIED"
+      PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+        overridden:
+          public open number: kotlin.Int declared in test.proto_enum.OpenStatus
+        FUN FAKE_OVERRIDE name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.OpenStatus
+          correspondingProperty: PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+          overridden:
+            public open fun <get-number> (): kotlin.Int declared in test.proto_enum.OpenStatus
+    CONSTRUCTOR visibility:protected returnType:test.proto_enum.OpenStatus [primary]
+      VALUE_PARAMETER kind:Regular name:number index:0 type:kotlin.Int
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:OpenStatus modality:SEALED visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Any
+  CLASS INTERFACE name:Outer modality:ABSTRACT visibility:public superTypes:[kotlin.Any]
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.Outer
+    CLASS CLASS name:NestedOpenStatus modality:SEALED visibility:public superTypes:[kotlin.Any]
+      annotations:
+        GeneratedProtoEnum(exhaustive = false)
+      sealedSubclasses:
+        CLASS GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] CLASS name:UNRECOGNIZED modality:FINAL visibility:private superTypes:[test.proto_enum.Outer.NestedOpenStatus]
+        CLASS OBJECT name:ZERO modality:FINAL visibility:public [data] superTypes:[test.proto_enum.Outer.NestedOpenStatus]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.Outer.NestedOpenStatus
+      PROPERTY name:number visibility:public modality:OPEN [val]
+        FIELD PROPERTY_BACKING_FIELD name:number type:kotlin.Int visibility:private [final]
+          EXPRESSION_BODY
+            GET_VAR 'number: kotlin.Int declared in test.proto_enum.Outer.NestedOpenStatus.<init>' type=kotlin.Int origin=INITIALIZE_PROPERTY_FROM_PARAMETER
+        FUN DEFAULT_PROPERTY_ACCESSOR name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.Outer.NestedOpenStatus
+          correspondingProperty: PROPERTY name:number visibility:public modality:OPEN [val]
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public open fun <get-number> (): kotlin.Int declared in test.proto_enum.Outer.NestedOpenStatus'
+              GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:number type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+                receiver: GET_VAR '<this>: test.proto_enum.Outer.NestedOpenStatus declared in test.proto_enum.Outer.NestedOpenStatus.<get-number>' type=test.proto_enum.Outer.NestedOpenStatus origin=null
+      CLASS GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] CLASS name:UNRECOGNIZED modality:FINAL visibility:private superTypes:[test.proto_enum.Outer.NestedOpenStatus]
+        thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED
+        CONSTRUCTOR GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] visibility:public returnType:test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED [primary]
+          VALUE_PARAMETER GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] kind:Regular name:number index:0 type:kotlin.Int
+          BLOCK_BODY
+            DELEGATING_CONSTRUCTOR_CALL 'protected constructor <init> (number: kotlin.Int) declared in test.proto_enum.Outer.NestedOpenStatus'
+              ARG number: GET_VAR 'number: kotlin.Int declared in test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED.<init>' type=kotlin.Int origin=null
+            INSTANCE_INITIALIZER_CALL classDescriptor='CLASS GENERATED[kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey] CLASS name:UNRECOGNIZED modality:FINAL visibility:private superTypes:[test.proto_enum.Outer.NestedOpenStatus]' type=kotlin.Unit
+        FUN name:equals visibility:public modality:FINAL returnType:kotlin.Boolean [operator]
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED
+          VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+          overridden:
+            public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.Outer.NestedOpenStatus
+          BLOCK_BODY
+            WHEN type=kotlin.Unit origin=null
+              BRANCH
+                if: CALL 'public final fun EQEQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQEQ
+                  ARG arg0: GET_VAR '<this>: test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED declared in test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED.equals' type=test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED origin=null
+                  ARG arg1: GET_VAR 'other: kotlin.Any? declared in test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED.equals' type=kotlin.Any? origin=null
+                then: RETURN type=kotlin.Nothing from='public final fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED'
+                  CONST Boolean type=kotlin.Boolean value=true
+            WHEN type=kotlin.Unit origin=null
+              BRANCH
+                if: TYPE_OP type=kotlin.Boolean origin=NOT_INSTANCEOF typeOperand=test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED
+                  GET_VAR 'other: kotlin.Any? declared in test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED.equals' type=kotlin.Any? origin=null
+                then: RETURN type=kotlin.Nothing from='public final fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED'
+                  CONST Boolean type=kotlin.Boolean value=false
+            RETURN type=kotlin.Nothing from='public final fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED'
+              CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+                ARG arg0: CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.Outer.NestedOpenStatus' type=kotlin.Int origin=null
+                  ARG <this>: GET_VAR '<this>: test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED declared in test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED.equals' type=test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED origin=null
+                ARG arg1: CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.Outer.NestedOpenStatus' type=kotlin.Int origin=null
+                  ARG <this>: TYPE_OP type=test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED origin=IMPLICIT_CAST typeOperand=test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED
+                    GET_VAR 'other: kotlin.Any? declared in test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED.equals' type=kotlin.Any? origin=null
+        FUN name:hashCode visibility:public modality:FINAL returnType:kotlin.Int
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED
+          overridden:
+            public open fun hashCode (): kotlin.Int declared in test.proto_enum.Outer.NestedOpenStatus
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public final fun hashCode (): kotlin.Int declared in test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED'
+              CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.Outer.NestedOpenStatus' type=kotlin.Int origin=null
+                ARG <this>: GET_VAR '<this>: test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED declared in test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED.hashCode' type=test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED origin=null
+        FUN name:toString visibility:public modality:FINAL returnType:kotlin.String
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED
+          overridden:
+            public open fun toString (): kotlin.String declared in test.proto_enum.Outer.NestedOpenStatus
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public final fun toString (): kotlin.String declared in test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED'
+              STRING_CONCATENATION type=kotlin.String
+                CONST String type=kotlin.String value="UNRECOGNIZED(number="
+                CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.Outer.NestedOpenStatus' type=kotlin.Int origin=null
+                  ARG <this>: GET_VAR '<this>: test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED declared in test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED.toString' type=test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED origin=null
+                CONST String type=kotlin.String value=")"
+        PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+          overridden:
+            public open number: kotlin.Int declared in test.proto_enum.Outer.NestedOpenStatus
+          FUN FAKE_OVERRIDE name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+            VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.Outer.NestedOpenStatus
+            correspondingProperty: PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+            overridden:
+              public open fun <get-number> (): kotlin.Int declared in test.proto_enum.Outer.NestedOpenStatus
+      CLASS OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]
+        thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.Outer.NestedOpenStatus.Companion
+        CONSTRUCTOR visibility:private returnType:test.proto_enum.Outer.NestedOpenStatus.Companion [primary]
+          BLOCK_BODY
+            DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+            INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=kotlin.Unit
+        FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+          VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+          overridden:
+            public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+        FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+          overridden:
+            public open fun hashCode (): kotlin.Int declared in kotlin.Any
+        FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+          overridden:
+            public open fun toString (): kotlin.String declared in kotlin.Any
+        FUN name:UNRECOGNIZED visibility:public modality:FINAL returnType:test.proto_enum.Outer.NestedOpenStatus
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.Outer.NestedOpenStatus.Companion
+          VALUE_PARAMETER kind:Regular name:number index:1 type:kotlin.Int
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public final fun UNRECOGNIZED (number: kotlin.Int): test.proto_enum.Outer.NestedOpenStatus declared in test.proto_enum.Outer.NestedOpenStatus.Companion'
+              CONSTRUCTOR_CALL 'public constructor <init> (number: kotlin.Int) declared in test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED' type=test.proto_enum.Outer.NestedOpenStatus.UNRECOGNIZED origin=null
+                ARG number: GET_VAR 'number: kotlin.Int declared in test.proto_enum.Outer.NestedOpenStatus.Companion.UNRECOGNIZED' type=kotlin.Int origin=null
+        PROPERTY name:entries visibility:public modality:FINAL [val]
+          FUN name:<get-entries> visibility:public modality:FINAL returnType:kotlin.collections.List<test.proto_enum.Outer.NestedOpenStatus>
+            VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.Outer.NestedOpenStatus.Companion
+            correspondingProperty: PROPERTY name:entries visibility:public modality:FINAL [val]
+            BLOCK_BODY
+              RETURN type=kotlin.Nothing from='public final fun <get-entries> (): kotlin.collections.List<test.proto_enum.Outer.NestedOpenStatus> declared in test.proto_enum.Outer.NestedOpenStatus.Companion'
+                CALL 'public final fun listOf <T> (element: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<test.proto_enum.Outer.NestedOpenStatus.ZERO> origin=null
+                  TYPE_ARG T: test.proto_enum.Outer.NestedOpenStatus.ZERO
+                  ARG element: GET_OBJECT 'CLASS OBJECT name:ZERO modality:FINAL visibility:public [data] superTypes:[test.proto_enum.Outer.NestedOpenStatus]' type=test.proto_enum.Outer.NestedOpenStatus.ZERO
+      CLASS OBJECT name:ZERO modality:FINAL visibility:public [data] superTypes:[test.proto_enum.Outer.NestedOpenStatus]
+        thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.Outer.NestedOpenStatus.ZERO
+        CONSTRUCTOR visibility:private returnType:test.proto_enum.Outer.NestedOpenStatus.ZERO [primary]
+          BLOCK_BODY
+            DELEGATING_CONSTRUCTOR_CALL 'protected constructor <init> (number: kotlin.Int) declared in test.proto_enum.Outer.NestedOpenStatus'
+              ARG number: CONST Int type=kotlin.Int value=0
+            INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:ZERO modality:FINAL visibility:public [data] superTypes:[test.proto_enum.Outer.NestedOpenStatus]' type=kotlin.Unit
+        FUN GENERATED_DATA_CLASS_MEMBER name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [operator]
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.Outer.NestedOpenStatus.ZERO
+          VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+          overridden:
+            public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.Outer.NestedOpenStatus
+          BLOCK_BODY
+            WHEN type=kotlin.Unit origin=null
+              BRANCH
+                if: CALL 'public final fun EQEQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQEQ
+                  ARG arg0: GET_VAR '<this>: test.proto_enum.Outer.NestedOpenStatus.ZERO declared in test.proto_enum.Outer.NestedOpenStatus.ZERO.equals' type=test.proto_enum.Outer.NestedOpenStatus.ZERO origin=null
+                  ARG arg1: GET_VAR 'other: kotlin.Any? declared in test.proto_enum.Outer.NestedOpenStatus.ZERO.equals' type=kotlin.Any? origin=null
+                then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.Outer.NestedOpenStatus.ZERO'
+                  CONST Boolean type=kotlin.Boolean value=true
+            WHEN type=kotlin.Unit origin=null
+              BRANCH
+                if: TYPE_OP type=kotlin.Boolean origin=NOT_INSTANCEOF typeOperand=test.proto_enum.Outer.NestedOpenStatus.ZERO
+                  GET_VAR 'other: kotlin.Any? declared in test.proto_enum.Outer.NestedOpenStatus.ZERO.equals' type=kotlin.Any? origin=null
+                then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.Outer.NestedOpenStatus.ZERO'
+                  CONST Boolean type=kotlin.Boolean value=false
+            VAR IR_TEMPORARY_VARIABLE name:tmp_10 type:test.proto_enum.Outer.NestedOpenStatus.ZERO [val]
+              TYPE_OP type=test.proto_enum.Outer.NestedOpenStatus.ZERO origin=IMPLICIT_CAST typeOperand=test.proto_enum.Outer.NestedOpenStatus.ZERO
+                GET_VAR 'other: kotlin.Any? declared in test.proto_enum.Outer.NestedOpenStatus.ZERO.equals' type=kotlin.Any? origin=null
+            RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in test.proto_enum.Outer.NestedOpenStatus.ZERO'
+              CONST Boolean type=kotlin.Boolean value=true
+        FUN GENERATED_DATA_CLASS_MEMBER name:hashCode visibility:public modality:OPEN returnType:kotlin.Int
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.Outer.NestedOpenStatus.ZERO
+          overridden:
+            public open fun hashCode (): kotlin.Int declared in test.proto_enum.Outer.NestedOpenStatus
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public open fun hashCode (): kotlin.Int declared in test.proto_enum.Outer.NestedOpenStatus.ZERO'
+              CONST Int type=kotlin.Int value=-863621130
+        FUN GENERATED_DATA_CLASS_MEMBER name:toString visibility:public modality:OPEN returnType:kotlin.String
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.Outer.NestedOpenStatus.ZERO
+          overridden:
+            public open fun toString (): kotlin.String declared in test.proto_enum.Outer.NestedOpenStatus
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public open fun toString (): kotlin.String declared in test.proto_enum.Outer.NestedOpenStatus.ZERO'
+              CONST String type=kotlin.String value="ZERO"
+        PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+          overridden:
+            public open number: kotlin.Int declared in test.proto_enum.Outer.NestedOpenStatus
+          FUN FAKE_OVERRIDE name:<get-number> visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+            VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.Outer.NestedOpenStatus
+            correspondingProperty: PROPERTY FAKE_OVERRIDE name:number visibility:public modality:OPEN [fake_override,val]
+            overridden:
+              public open fun <get-number> (): kotlin.Int declared in test.proto_enum.Outer.NestedOpenStatus
+      CONSTRUCTOR visibility:protected returnType:test.proto_enum.Outer.NestedOpenStatus [primary]
+        VALUE_PARAMETER kind:Regular name:number index:0 type:kotlin.Int
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:NestedOpenStatus modality:SEALED visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
+      FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+      FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in kotlin.Any
+      FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun toString (): kotlin.String declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Any
+  FUN name:makeCollidingUnrecognized visibility:public modality:FINAL returnType:test.proto_enum.CollidingOpenStatus
+    VALUE_PARAMETER kind:Regular name:number index:0 type:kotlin.Int
+    BLOCK_BODY
+      RETURN type=kotlin.Nothing from='public final fun makeCollidingUnrecognized (number: kotlin.Int): test.proto_enum.CollidingOpenStatus declared in test.proto_enum'
+        CALL 'public final fun UNRECOGNIZED (number: kotlin.Int): test.proto_enum.CollidingOpenStatus declared in test.proto_enum.CollidingOpenStatus.Companion' type=test.proto_enum.CollidingOpenStatus origin=null
+          ARG <this>: GET_OBJECT 'CLASS OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=test.proto_enum.CollidingOpenStatus.Companion
+          ARG number: GET_VAR 'number: kotlin.Int declared in test.proto_enum.makeCollidingUnrecognized' type=kotlin.Int origin=null
+  FUN name:makeOpenUnrecognized visibility:public modality:FINAL returnType:test.proto_enum.OpenStatus
+    VALUE_PARAMETER kind:Regular name:number index:0 type:kotlin.Int
+    BLOCK_BODY
+      RETURN type=kotlin.Nothing from='public final fun makeOpenUnrecognized (number: kotlin.Int): test.proto_enum.OpenStatus declared in test.proto_enum'
+        CALL 'public final fun UNRECOGNIZED (number: kotlin.Int): test.proto_enum.OpenStatus declared in test.proto_enum.OpenStatus.Companion' type=test.proto_enum.OpenStatus origin=null
+          ARG <this>: GET_OBJECT 'CLASS OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=test.proto_enum.OpenStatus.Companion
+          ARG number: GET_VAR 'number: kotlin.Int declared in test.proto_enum.makeOpenUnrecognized' type=kotlin.Int origin=null
+Module: main
+FILE fqName:test.consumer fileName:/module_main_protoEnum.kt
+  FUN name:box visibility:public modality:FINAL returnType:kotlin.String
+    BLOCK_BODY
+      VAR name:u1 type:test.proto_enum.OpenStatus [val]
+        CALL 'public final fun UNRECOGNIZED (number: kotlin.Int): test.proto_enum.OpenStatus declared in test.proto_enum.OpenStatus.Companion' type=test.proto_enum.OpenStatus origin=null
+          ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=test.proto_enum.OpenStatus.Companion
+          ARG number: CONST Int type=kotlin.Int value=42
+      VAR name:u2 type:test.proto_enum.OpenStatus [val]
+        CALL 'public final fun makeOpenUnrecognized (number: kotlin.Int): test.proto_enum.OpenStatus declared in test.proto_enum' type=test.proto_enum.OpenStatus origin=null
+          ARG number: CONST Int type=kotlin.Int value=42
+      VAR name:u3 type:test.proto_enum.OpenStatus [val]
+        CALL 'public final fun UNRECOGNIZED (number: kotlin.Int): test.proto_enum.OpenStatus declared in test.proto_enum.OpenStatus.Companion' type=test.proto_enum.OpenStatus origin=null
+          ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=test.proto_enum.OpenStatus.Companion
+          ARG number: CONST Int type=kotlin.Int value=43
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+            ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+              ARG arg0: CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.OpenStatus' type=kotlin.Int origin=GET_PROPERTY
+                ARG <this>: GET_VAR 'val u1: test.proto_enum.OpenStatus declared in test.consumer.box' type=test.proto_enum.OpenStatus origin=null
+              ARG arg1: CONST Int type=kotlin.Int value=42
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in test.consumer'
+            STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="Fail: number="
+              CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.OpenStatus' type=kotlin.Int origin=GET_PROPERTY
+                ARG <this>: GET_VAR 'val u1: test.proto_enum.OpenStatus declared in test.consumer.box' type=test.proto_enum.OpenStatus origin=null
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+            ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+              ARG arg0: GET_VAR 'val u1: test.proto_enum.OpenStatus declared in test.consumer.box' type=test.proto_enum.OpenStatus origin=null
+              ARG arg1: GET_VAR 'val u2: test.proto_enum.OpenStatus declared in test.consumer.box' type=test.proto_enum.OpenStatus origin=null
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in test.consumer'
+            CONST String type=kotlin.String value="Fail: equal instances not equal"
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+            ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+              ARG arg0: CALL 'public open fun hashCode (): kotlin.Int declared in test.proto_enum.OpenStatus' type=kotlin.Int origin=null
+                ARG <this>: GET_VAR 'val u1: test.proto_enum.OpenStatus declared in test.consumer.box' type=test.proto_enum.OpenStatus origin=null
+              ARG arg1: CALL 'public open fun hashCode (): kotlin.Int declared in test.proto_enum.OpenStatus' type=kotlin.Int origin=null
+                ARG <this>: GET_VAR 'val u2: test.proto_enum.OpenStatus declared in test.consumer.box' type=test.proto_enum.OpenStatus origin=null
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in test.consumer'
+            CONST String type=kotlin.String value="Fail: hashCode mismatch"
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+            ARG arg0: GET_VAR 'val u1: test.proto_enum.OpenStatus declared in test.consumer.box' type=test.proto_enum.OpenStatus origin=null
+            ARG arg1: GET_VAR 'val u3: test.proto_enum.OpenStatus declared in test.consumer.box' type=test.proto_enum.OpenStatus origin=null
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in test.consumer'
+            CONST String type=kotlin.String value="Fail: unequal instances equal"
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+            ARG arg0: GET_VAR 'val u1: test.proto_enum.OpenStatus declared in test.consumer.box' type=test.proto_enum.OpenStatus origin=null
+            ARG arg1: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:ACTIVE modality:FINAL visibility:public [data] superTypes:[test.proto_enum.OpenStatus]' type=test.proto_enum.OpenStatus.ACTIVE
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in test.consumer'
+            CONST String type=kotlin.String value="Fail: equal to ACTIVE"
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+            ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+              ARG arg0: CALL 'public open fun toString (): kotlin.String declared in test.proto_enum.OpenStatus' type=kotlin.String origin=null
+                ARG <this>: GET_VAR 'val u1: test.proto_enum.OpenStatus declared in test.consumer.box' type=test.proto_enum.OpenStatus origin=null
+              ARG arg1: CONST String type=kotlin.String value="UNRECOGNIZED(number=42)"
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in test.consumer'
+            STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="Fail: toString="
+              GET_VAR 'val u1: test.proto_enum.OpenStatus declared in test.consumer.box' type=test.proto_enum.OpenStatus origin=null
+      VAR name:openMatch type:kotlin.Int [val]
+        BLOCK type=kotlin.Int origin=WHEN
+          VAR IR_TEMPORARY_VARIABLE name:tmp_0 type:test.proto_enum.OpenStatus [val]
+            GET_VAR 'val u1: test.proto_enum.OpenStatus declared in test.consumer.box' type=test.proto_enum.OpenStatus origin=null
+          WHEN type=kotlin.Int origin=WHEN
+            BRANCH
+              if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+                ARG arg0: GET_VAR 'val tmp_0: test.proto_enum.OpenStatus declared in test.consumer.box' type=test.proto_enum.OpenStatus origin=null
+                ARG arg1: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:UNSPECIFIED modality:FINAL visibility:public [data] superTypes:[test.proto_enum.OpenStatus]' type=test.proto_enum.OpenStatus.UNSPECIFIED
+              then: CONST Int type=kotlin.Int value=-1
+            BRANCH
+              if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+                ARG arg0: GET_VAR 'val tmp_0: test.proto_enum.OpenStatus declared in test.consumer.box' type=test.proto_enum.OpenStatus origin=null
+                ARG arg1: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:ACTIVE modality:FINAL visibility:public [data] superTypes:[test.proto_enum.OpenStatus]' type=test.proto_enum.OpenStatus.ACTIVE
+              then: CONST Int type=kotlin.Int value=-2
+            BRANCH
+              if: CONST Boolean type=kotlin.Boolean value=true
+              then: CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.OpenStatus' type=kotlin.Int origin=GET_PROPERTY
+                ARG <this>: GET_VAR 'val u1: test.proto_enum.OpenStatus declared in test.consumer.box' type=test.proto_enum.OpenStatus origin=null
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+            ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+              ARG arg0: GET_VAR 'val openMatch: kotlin.Int declared in test.consumer.box' type=kotlin.Int origin=null
+              ARG arg1: CONST Int type=kotlin.Int value=42
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in test.consumer'
+            STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="Fail: openMatch="
+              GET_VAR 'val openMatch: kotlin.Int declared in test.consumer.box' type=kotlin.Int origin=null
+      VAR name:c1 type:test.proto_enum.CollidingOpenStatus [val]
+        CALL 'public final fun UNRECOGNIZED (number: kotlin.Int): test.proto_enum.CollidingOpenStatus declared in test.proto_enum.CollidingOpenStatus.Companion' type=test.proto_enum.CollidingOpenStatus origin=null
+          ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=test.proto_enum.CollidingOpenStatus.Companion
+          ARG number: CONST Int type=kotlin.Int value=99
+      VAR name:c2 type:test.proto_enum.CollidingOpenStatus [val]
+        CALL 'public final fun makeCollidingUnrecognized (number: kotlin.Int): test.proto_enum.CollidingOpenStatus declared in test.proto_enum' type=test.proto_enum.CollidingOpenStatus origin=null
+          ARG number: CONST Int type=kotlin.Int value=99
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+            ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+              ARG arg0: CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.CollidingOpenStatus' type=kotlin.Int origin=GET_PROPERTY
+                ARG <this>: GET_VAR 'val c1: test.proto_enum.CollidingOpenStatus declared in test.consumer.box' type=test.proto_enum.CollidingOpenStatus origin=null
+              ARG arg1: CONST Int type=kotlin.Int value=99
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in test.consumer'
+            STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="Fail: colliding number="
+              CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.CollidingOpenStatus' type=kotlin.Int origin=GET_PROPERTY
+                ARG <this>: GET_VAR 'val c1: test.proto_enum.CollidingOpenStatus declared in test.consumer.box' type=test.proto_enum.CollidingOpenStatus origin=null
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+            ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+              ARG arg0: GET_VAR 'val c1: test.proto_enum.CollidingOpenStatus declared in test.consumer.box' type=test.proto_enum.CollidingOpenStatus origin=null
+              ARG arg1: GET_VAR 'val c2: test.proto_enum.CollidingOpenStatus declared in test.consumer.box' type=test.proto_enum.CollidingOpenStatus origin=null
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in test.consumer'
+            CONST String type=kotlin.String value="Fail: colliding equal instances not equal"
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+            ARG arg0: GET_VAR 'val c1: test.proto_enum.CollidingOpenStatus declared in test.consumer.box' type=test.proto_enum.CollidingOpenStatus origin=null
+            ARG arg1: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:UNRECOGNIZED modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingOpenStatus]' type=test.proto_enum.CollidingOpenStatus.UNRECOGNIZED
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in test.consumer'
+            CONST String type=kotlin.String value="Fail: colliding equal to UNRECOGNIZED"
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+            ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+              ARG arg0: CALL 'public open fun toString (): kotlin.String declared in test.proto_enum.CollidingOpenStatus' type=kotlin.String origin=null
+                ARG <this>: GET_VAR 'val c1: test.proto_enum.CollidingOpenStatus declared in test.consumer.box' type=test.proto_enum.CollidingOpenStatus origin=null
+              ARG arg1: CONST String type=kotlin.String value="UNRECOGNIZED__(number=99)"
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in test.consumer'
+            STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="Fail: colliding toString="
+              GET_VAR 'val c1: test.proto_enum.CollidingOpenStatus declared in test.consumer.box' type=test.proto_enum.CollidingOpenStatus origin=null
+      VAR name:a1 type:test.proto_enum.AliasCollidingOpenStatus [val]
+        CALL 'public final fun UNRECOGNIZED (number: kotlin.Int): test.proto_enum.AliasCollidingOpenStatus declared in test.proto_enum.AliasCollidingOpenStatus.Companion' type=test.proto_enum.AliasCollidingOpenStatus origin=null
+          ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=test.proto_enum.AliasCollidingOpenStatus.Companion
+          ARG number: CONST Int type=kotlin.Int value=77
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+            ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+              ARG arg0: CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.AliasCollidingOpenStatus' type=kotlin.Int origin=GET_PROPERTY
+                ARG <this>: GET_VAR 'val a1: test.proto_enum.AliasCollidingOpenStatus declared in test.consumer.box' type=test.proto_enum.AliasCollidingOpenStatus origin=null
+              ARG arg1: CONST Int type=kotlin.Int value=77
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in test.consumer'
+            STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="Fail: alias number="
+              CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.AliasCollidingOpenStatus' type=kotlin.Int origin=GET_PROPERTY
+                ARG <this>: GET_VAR 'val a1: test.proto_enum.AliasCollidingOpenStatus declared in test.consumer.box' type=test.proto_enum.AliasCollidingOpenStatus origin=null
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+            ARG arg0: GET_VAR 'val a1: test.proto_enum.AliasCollidingOpenStatus declared in test.consumer.box' type=test.proto_enum.AliasCollidingOpenStatus origin=null
+            ARG arg1: CALL 'public final fun <get-UNRECOGNIZED> (): test.proto_enum.AliasCollidingOpenStatus declared in test.proto_enum.AliasCollidingOpenStatus.Companion' type=test.proto_enum.AliasCollidingOpenStatus origin=GET_PROPERTY
+              ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=test.proto_enum.AliasCollidingOpenStatus.Companion
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in test.consumer'
+            CONST String type=kotlin.String value="Fail: alias equal to UNRECOGNIZED"
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+            ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+              ARG arg0: CALL 'public open fun toString (): kotlin.String declared in test.proto_enum.AliasCollidingOpenStatus' type=kotlin.String origin=null
+                ARG <this>: GET_VAR 'val a1: test.proto_enum.AliasCollidingOpenStatus declared in test.consumer.box' type=test.proto_enum.AliasCollidingOpenStatus origin=null
+              ARG arg1: CONST String type=kotlin.String value="UNRECOGNIZED_(number=77)"
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in test.consumer'
+            STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="Fail: alias toString="
+              GET_VAR 'val a1: test.proto_enum.AliasCollidingOpenStatus declared in test.consumer.box' type=test.proto_enum.AliasCollidingOpenStatus origin=null
+      VAR name:n1 type:test.proto_enum.Outer.NestedOpenStatus [val]
+        CALL 'public final fun UNRECOGNIZED (number: kotlin.Int): test.proto_enum.Outer.NestedOpenStatus declared in test.proto_enum.Outer.NestedOpenStatus.Companion' type=test.proto_enum.Outer.NestedOpenStatus origin=null
+          ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=test.proto_enum.Outer.NestedOpenStatus.Companion
+          ARG number: CONST Int type=kotlin.Int value=55
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+            ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+              ARG arg0: CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.Outer.NestedOpenStatus' type=kotlin.Int origin=GET_PROPERTY
+                ARG <this>: GET_VAR 'val n1: test.proto_enum.Outer.NestedOpenStatus declared in test.consumer.box' type=test.proto_enum.Outer.NestedOpenStatus origin=null
+              ARG arg1: CONST Int type=kotlin.Int value=55
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in test.consumer'
+            STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="Fail: nested number="
+              CALL 'public open fun <get-number> (): kotlin.Int declared in test.proto_enum.Outer.NestedOpenStatus' type=kotlin.Int origin=GET_PROPERTY
+                ARG <this>: GET_VAR 'val n1: test.proto_enum.Outer.NestedOpenStatus declared in test.consumer.box' type=test.proto_enum.Outer.NestedOpenStatus origin=null
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+            ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+              ARG arg0: CALL 'public open fun toString (): kotlin.String declared in test.proto_enum.Outer.NestedOpenStatus' type=kotlin.String origin=null
+                ARG <this>: GET_VAR 'val n1: test.proto_enum.Outer.NestedOpenStatus declared in test.consumer.box' type=test.proto_enum.Outer.NestedOpenStatus origin=null
+              ARG arg1: CONST String type=kotlin.String value="UNRECOGNIZED(number=55)"
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in test.consumer'
+            STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="Fail: nested toString="
+              GET_VAR 'val n1: test.proto_enum.Outer.NestedOpenStatus declared in test.consumer.box' type=test.proto_enum.Outer.NestedOpenStatus origin=null
+      VAR name:closed type:test.proto_enum.ClosedStatus [val]
+        GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:ONE modality:FINAL visibility:public [data] superTypes:[test.proto_enum.ClosedStatus]' type=test.proto_enum.ClosedStatus.ONE
+      VAR name:closedMatch type:kotlin.Int [val]
+        BLOCK type=kotlin.Int origin=WHEN
+          VAR IR_TEMPORARY_VARIABLE name:tmp_1 type:test.proto_enum.ClosedStatus [val]
+            GET_VAR 'val closed: test.proto_enum.ClosedStatus declared in test.consumer.box' type=test.proto_enum.ClosedStatus origin=null
+          WHEN type=kotlin.Int origin=WHEN
+            BRANCH
+              if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+                ARG arg0: GET_VAR 'val tmp_1: test.proto_enum.ClosedStatus declared in test.consumer.box' type=test.proto_enum.ClosedStatus origin=null
+                ARG arg1: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:ZERO modality:FINAL visibility:public [data] superTypes:[test.proto_enum.ClosedStatus]' type=test.proto_enum.ClosedStatus.ZERO
+              then: CONST Int type=kotlin.Int value=0
+            BRANCH
+              if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+                ARG arg0: GET_VAR 'val tmp_1: test.proto_enum.ClosedStatus declared in test.consumer.box' type=test.proto_enum.ClosedStatus origin=null
+                ARG arg1: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:ONE modality:FINAL visibility:public [data] superTypes:[test.proto_enum.ClosedStatus]' type=test.proto_enum.ClosedStatus.ONE
+              then: CONST Int type=kotlin.Int value=1
+            BRANCH
+              if: CONST Boolean type=kotlin.Boolean value=true
+              then: CONST Int type=kotlin.Int value=-1
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+            ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+              ARG arg0: GET_VAR 'val closedMatch: kotlin.Int declared in test.consumer.box' type=kotlin.Int origin=null
+              ARG arg1: CONST Int type=kotlin.Int value=1
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in test.consumer'
+            STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="Fail: closedMatch="
+              GET_VAR 'val closedMatch: kotlin.Int declared in test.consumer.box' type=kotlin.Int origin=null
+      VAR name:collidingClosed type:test.proto_enum.CollidingClosedStatus [val]
+        GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Else modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingClosedStatus]' type=test.proto_enum.CollidingClosedStatus.Else
+      VAR name:collidingClosedMatch type:kotlin.Int [val]
+        BLOCK type=kotlin.Int origin=WHEN
+          VAR IR_TEMPORARY_VARIABLE name:tmp_2 type:test.proto_enum.CollidingClosedStatus [val]
+            GET_VAR 'val collidingClosed: test.proto_enum.CollidingClosedStatus declared in test.consumer.box' type=test.proto_enum.CollidingClosedStatus origin=null
+          WHEN type=kotlin.Int origin=WHEN
+            BRANCH
+              if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+                ARG arg0: GET_VAR 'val tmp_2: test.proto_enum.CollidingClosedStatus declared in test.consumer.box' type=test.proto_enum.CollidingClosedStatus origin=null
+                ARG arg1: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Else modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingClosedStatus]' type=test.proto_enum.CollidingClosedStatus.Else
+              then: CONST Int type=kotlin.Int value=0
+            BRANCH
+              if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+                ARG arg0: GET_VAR 'val tmp_2: test.proto_enum.CollidingClosedStatus declared in test.consumer.box' type=test.proto_enum.CollidingClosedStatus origin=null
+                ARG arg1: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:else_ modality:FINAL visibility:public [data] superTypes:[test.proto_enum.CollidingClosedStatus]' type=test.proto_enum.CollidingClosedStatus.else_
+              then: CONST Int type=kotlin.Int value=1
+            BRANCH
+              if: CONST Boolean type=kotlin.Boolean value=true
+              then: CONST Int type=kotlin.Int value=-1
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+            ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+              ARG arg0: GET_VAR 'val collidingClosedMatch: kotlin.Int declared in test.consumer.box' type=kotlin.Int origin=null
+              ARG arg1: CONST Int type=kotlin.Int value=0
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in test.consumer'
+            STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="Fail: collidingClosedMatch="
+              GET_VAR 'val collidingClosedMatch: kotlin.Int declared in test.consumer.box' type=kotlin.Int origin=null
+      RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in test.consumer'
+        CONST String type=kotlin.String value="OK"

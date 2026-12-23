@@ -1,0 +1,380 @@
+Module: lib
+FILE: module_lib_protoEnum.kt
+    @FILE:R|kotlin/OptIn|(markerClass = vararg(<getClass>(Q|kotlinx/rpc/internal/utils/InternalRpcApi|)))
+    package test.proto_enum
+
+    @R|kotlinx/protobuf/internal/GeneratedProtoEnum|(exhaustive = Boolean(false)) public sealed class ClosedNonExhaustive : R|kotlin/Any| {
+        protected constructor(number: R|kotlin/Int|): R|test/proto_enum/ClosedNonExhaustive| {
+            super<R|kotlin/Any|>()
+        }
+
+        public open val number: R|kotlin/Int| = R|<local>/number|
+            public get(): R|kotlin/Int|
+
+        public final data object ZERO : R|test/proto_enum/ClosedNonExhaustive| {
+            private constructor(): R|test/proto_enum/ClosedNonExhaustive.ZERO| {
+                super<R|test/proto_enum/ClosedNonExhaustive|>(Int(0))
+            }
+
+        }
+
+        public final data object ONE : R|test/proto_enum/ClosedNonExhaustive| {
+            private constructor(): R|test/proto_enum/ClosedNonExhaustive.ONE| {
+                super<R|test/proto_enum/ClosedNonExhaustive|>(Int(1))
+            }
+
+        }
+
+        public final companion object Companion : R|kotlin/Any| {
+            private constructor(): R|test/proto_enum/ClosedNonExhaustive.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+            public final val entries: R|kotlin/collections/List<test/proto_enum/ClosedNonExhaustive>|by R|kotlin/lazy|<R|kotlin/collections/List<test/proto_enum/ClosedNonExhaustive>|>(<L> = lazy@fun <anonymous>(): R|kotlin/collections/List<test/proto_enum/ClosedNonExhaustive>| <inline=NoInline>  {
+                ^ R|kotlin/collections/listOf|<R|test/proto_enum/ClosedNonExhaustive|>(vararg(Q|test/proto_enum/ClosedNonExhaustive.ZERO|, Q|test/proto_enum/ClosedNonExhaustive.ONE|))
+            }
+            )
+                public get(): R|kotlin/collections/List<test/proto_enum/ClosedNonExhaustive>| {
+                    ^ this@R|test/proto_enum/ClosedNonExhaustive.Companion|.D|test/proto_enum/ClosedNonExhaustive.Companion.entries|.R|kotlin/getValue|<R|kotlin/collections/List<test/proto_enum/ClosedNonExhaustive>|>(this@R|test/proto_enum/ClosedNonExhaustive.Companion|, ::R|test/proto_enum/ClosedNonExhaustive.Companion.entries|)
+                }
+
+        }
+
+        private final class Else : R|test/proto_enum/ClosedNonExhaustive| {
+            private constructor(): R|test/proto_enum/ClosedNonExhaustive.Else|
+
+        }
+
+    }
+    @R|kotlinx/protobuf/internal/GeneratedProtoEnum|(exhaustive = Boolean(false)) public sealed class OpenNonExhaustive : R|kotlin/Any| {
+        protected constructor(number: R|kotlin/Int|): R|test/proto_enum/OpenNonExhaustive| {
+            super<R|kotlin/Any|>()
+        }
+
+        public open val number: R|kotlin/Int| = R|<local>/number|
+            public get(): R|kotlin/Int|
+
+        public final data object ZERO : R|test/proto_enum/OpenNonExhaustive| {
+            private constructor(): R|test/proto_enum/OpenNonExhaustive.ZERO| {
+                super<R|test/proto_enum/OpenNonExhaustive|>(Int(0))
+            }
+
+        }
+
+        public final data object ONE : R|test/proto_enum/OpenNonExhaustive| {
+            private constructor(): R|test/proto_enum/OpenNonExhaustive.ONE| {
+                super<R|test/proto_enum/OpenNonExhaustive|>(Int(1))
+            }
+
+        }
+
+        public final companion object Companion : R|kotlin/Any| {
+            private constructor(): R|test/proto_enum/OpenNonExhaustive.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+            public final val entries: R|kotlin/collections/List<test/proto_enum/OpenNonExhaustive>|by R|kotlin/lazy|<R|kotlin/collections/List<test/proto_enum/OpenNonExhaustive>|>(<L> = lazy@fun <anonymous>(): R|kotlin/collections/List<test/proto_enum/OpenNonExhaustive>| <inline=NoInline>  {
+                ^ R|kotlin/collections/listOf|<R|test/proto_enum/OpenNonExhaustive|>(vararg(Q|test/proto_enum/OpenNonExhaustive.ZERO|, Q|test/proto_enum/OpenNonExhaustive.ONE|))
+            }
+            )
+                public get(): R|kotlin/collections/List<test/proto_enum/OpenNonExhaustive>| {
+                    ^ this@R|test/proto_enum/OpenNonExhaustive.Companion|.D|test/proto_enum/OpenNonExhaustive.Companion.entries|.R|kotlin/getValue|<R|kotlin/collections/List<test/proto_enum/OpenNonExhaustive>|>(this@R|test/proto_enum/OpenNonExhaustive.Companion|, ::R|test/proto_enum/OpenNonExhaustive.Companion.entries|)
+                }
+
+            public final fun UNRECOGNIZED(number: R|kotlin/Int|): R|test/proto_enum/OpenNonExhaustive| {
+                ^UNRECOGNIZED Q|test/proto_enum/OpenNonExhaustive|.R|test/proto_enum/OpenNonExhaustive.UNRECOGNIZED|(R|<local>/number|)
+            }
+
+        }
+
+        private final class UNRECOGNIZED : R|test/proto_enum/OpenNonExhaustive| {
+            public constructor(number: R|kotlin/Int|): R|test/proto_enum/OpenNonExhaustive.UNRECOGNIZED|
+
+        }
+
+    }
+    @R|kotlinx/protobuf/internal/GeneratedProtoEnum|() public sealed class ClosedExhaustive : R|kotlin/Any| {
+        protected constructor(number: R|kotlin/Int|): R|test/proto_enum/ClosedExhaustive| {
+            super<R|kotlin/Any|>()
+        }
+
+        public open val number: R|kotlin/Int| = R|<local>/number|
+            public get(): R|kotlin/Int|
+
+        public final data object ZERO : R|test/proto_enum/ClosedExhaustive| {
+            private constructor(): R|test/proto_enum/ClosedExhaustive.ZERO| {
+                super<R|test/proto_enum/ClosedExhaustive|>(Int(0))
+            }
+
+        }
+
+        public final data object ONE : R|test/proto_enum/ClosedExhaustive| {
+            private constructor(): R|test/proto_enum/ClosedExhaustive.ONE| {
+                super<R|test/proto_enum/ClosedExhaustive|>(Int(1))
+            }
+
+        }
+
+        public final companion object Companion : R|kotlin/Any| {
+            private constructor(): R|test/proto_enum/ClosedExhaustive.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+            public final val entries: R|kotlin/collections/List<test/proto_enum/ClosedExhaustive>|by R|kotlin/lazy|<R|kotlin/collections/List<test/proto_enum/ClosedExhaustive>|>(<L> = lazy@fun <anonymous>(): R|kotlin/collections/List<test/proto_enum/ClosedExhaustive>| <inline=NoInline>  {
+                ^ R|kotlin/collections/listOf|<R|test/proto_enum/ClosedExhaustive|>(vararg(Q|test/proto_enum/ClosedExhaustive.ZERO|, Q|test/proto_enum/ClosedExhaustive.ONE|))
+            }
+            )
+                public get(): R|kotlin/collections/List<test/proto_enum/ClosedExhaustive>| {
+                    ^ this@R|test/proto_enum/ClosedExhaustive.Companion|.D|test/proto_enum/ClosedExhaustive.Companion.entries|.R|kotlin/getValue|<R|kotlin/collections/List<test/proto_enum/ClosedExhaustive>|>(this@R|test/proto_enum/ClosedExhaustive.Companion|, ::R|test/proto_enum/ClosedExhaustive.Companion.entries|)
+                }
+
+        }
+
+    }
+    @R|kotlinx/protobuf/internal/GeneratedProtoEnum|(exhaustive = Boolean(true)) public sealed class OpenExhaustive : R|kotlin/Any| {
+        protected constructor(number: R|kotlin/Int|): R|test/proto_enum/OpenExhaustive| {
+            super<R|kotlin/Any|>()
+        }
+
+        public open val number: R|kotlin/Int| = R|<local>/number|
+            public get(): R|kotlin/Int|
+
+        public final data object ZERO : R|test/proto_enum/OpenExhaustive| {
+            private constructor(): R|test/proto_enum/OpenExhaustive.ZERO| {
+                super<R|test/proto_enum/OpenExhaustive|>(Int(0))
+            }
+
+        }
+
+        public final data object ONE : R|test/proto_enum/OpenExhaustive| {
+            private constructor(): R|test/proto_enum/OpenExhaustive.ONE| {
+                super<R|test/proto_enum/OpenExhaustive|>(Int(1))
+            }
+
+        }
+
+        public final data class UNRECOGNIZED : R|test/proto_enum/OpenExhaustive| {
+            public constructor(number: R|kotlin/Int|): R|test/proto_enum/OpenExhaustive.UNRECOGNIZED| {
+                super<R|test/proto_enum/OpenExhaustive|>(R|<local>/number|)
+            }
+
+            public open override val number: R|kotlin/Int| = R|<local>/number|
+                public get(): R|kotlin/Int|
+
+            public final operator fun component1(): R|kotlin/Int|
+
+            public final fun copy(number: R|kotlin/Int| = this@R|test/proto_enum/OpenExhaustive.UNRECOGNIZED|.R|test/proto_enum/OpenExhaustive.UNRECOGNIZED.number|): R|test/proto_enum/OpenExhaustive.UNRECOGNIZED|
+
+        }
+
+        public final companion object Companion : R|kotlin/Any| {
+            private constructor(): R|test/proto_enum/OpenExhaustive.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+            public final val entries: R|kotlin/collections/List<test/proto_enum/OpenExhaustive>|by R|kotlin/lazy|<R|kotlin/collections/List<test/proto_enum/OpenExhaustive>|>(<L> = lazy@fun <anonymous>(): R|kotlin/collections/List<test/proto_enum/OpenExhaustive>| <inline=NoInline>  {
+                ^ R|kotlin/collections/listOf|<R|test/proto_enum/OpenExhaustive|>(vararg(Q|test/proto_enum/OpenExhaustive.ZERO|, Q|test/proto_enum/OpenExhaustive.ONE|))
+            }
+            )
+                public get(): R|kotlin/collections/List<test/proto_enum/OpenExhaustive>| {
+                    ^ this@R|test/proto_enum/OpenExhaustive.Companion|.D|test/proto_enum/OpenExhaustive.Companion.entries|.R|kotlin/getValue|<R|kotlin/collections/List<test/proto_enum/OpenExhaustive>|>(this@R|test/proto_enum/OpenExhaustive.Companion|, ::R|test/proto_enum/OpenExhaustive.Companion.entries|)
+                }
+
+        }
+
+    }
+Module: main
+FILE: module_main_protoEnum.kt
+    @FILE:R|kotlin/OptIn|(markerClass = vararg(<getClass>(Q|kotlinx/rpc/internal/utils/InternalRpcApi|)))
+    package test.consumer
+
+    @R|kotlinx/protobuf/internal/GeneratedProtoEnum|(exhaustive = Boolean(false)) public sealed class LocalClosedNonExhaustive : R|kotlin/Any| {
+        protected constructor(number: R|kotlin/Int|): R|test/consumer/LocalClosedNonExhaustive| {
+            super<R|kotlin/Any|>()
+        }
+
+        public open val number: R|kotlin/Int| = R|<local>/number|
+            public get(): R|kotlin/Int|
+
+        public final data object ZERO : R|test/consumer/LocalClosedNonExhaustive| {
+            private constructor(): R|test/consumer/LocalClosedNonExhaustive.ZERO| {
+                super<R|test/consumer/LocalClosedNonExhaustive|>(Int(0))
+            }
+
+        }
+
+        public final data object ONE : R|test/consumer/LocalClosedNonExhaustive| {
+            private constructor(): R|test/consumer/LocalClosedNonExhaustive.ONE| {
+                super<R|test/consumer/LocalClosedNonExhaustive|>(Int(1))
+            }
+
+        }
+
+        public final companion object Companion : R|kotlin/Any| {
+            private constructor(): R|test/consumer/LocalClosedNonExhaustive.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+            public final val entries: R|kotlin/collections/List<test/consumer/LocalClosedNonExhaustive>|by R|kotlin/lazy|<R|kotlin/collections/List<test/consumer/LocalClosedNonExhaustive>|>(<L> = lazy@fun <anonymous>(): R|kotlin/collections/List<test/consumer/LocalClosedNonExhaustive>| <inline=NoInline>  {
+                ^ R|kotlin/collections/listOf|<R|test/consumer/LocalClosedNonExhaustive|>(vararg(Q|test/consumer/LocalClosedNonExhaustive.ZERO|, Q|test/consumer/LocalClosedNonExhaustive.ONE|))
+            }
+            )
+                public get(): R|kotlin/collections/List<test/consumer/LocalClosedNonExhaustive>| {
+                    ^ this@R|test/consumer/LocalClosedNonExhaustive.Companion|.D|test/consumer/LocalClosedNonExhaustive.Companion.entries|.R|kotlin/getValue|<R|kotlin/collections/List<test/consumer/LocalClosedNonExhaustive>|>(this@R|test/consumer/LocalClosedNonExhaustive.Companion|, ::R|test/consumer/LocalClosedNonExhaustive.Companion.entries|)
+                }
+
+        }
+
+        private final class Else : R|test/consumer/LocalClosedNonExhaustive| {
+            private constructor(): R|test/consumer/LocalClosedNonExhaustive.Else|
+
+        }
+
+    }
+    @R|kotlinx/protobuf/internal/GeneratedProtoEnum|(exhaustive = Boolean(false)) public sealed class LocalOpenNonExhaustive : R|kotlin/Any| {
+        protected constructor(number: R|kotlin/Int|): R|test/consumer/LocalOpenNonExhaustive| {
+            super<R|kotlin/Any|>()
+        }
+
+        public open val number: R|kotlin/Int| = R|<local>/number|
+            public get(): R|kotlin/Int|
+
+        public final data object ZERO : R|test/consumer/LocalOpenNonExhaustive| {
+            private constructor(): R|test/consumer/LocalOpenNonExhaustive.ZERO| {
+                super<R|test/consumer/LocalOpenNonExhaustive|>(Int(0))
+            }
+
+        }
+
+        public final data object ONE : R|test/consumer/LocalOpenNonExhaustive| {
+            private constructor(): R|test/consumer/LocalOpenNonExhaustive.ONE| {
+                super<R|test/consumer/LocalOpenNonExhaustive|>(Int(1))
+            }
+
+        }
+
+        public final companion object Companion : R|kotlin/Any| {
+            private constructor(): R|test/consumer/LocalOpenNonExhaustive.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+            public final val entries: R|kotlin/collections/List<test/consumer/LocalOpenNonExhaustive>|by R|kotlin/lazy|<R|kotlin/collections/List<test/consumer/LocalOpenNonExhaustive>|>(<L> = lazy@fun <anonymous>(): R|kotlin/collections/List<test/consumer/LocalOpenNonExhaustive>| <inline=NoInline>  {
+                ^ R|kotlin/collections/listOf|<R|test/consumer/LocalOpenNonExhaustive|>(vararg(Q|test/consumer/LocalOpenNonExhaustive.ZERO|, Q|test/consumer/LocalOpenNonExhaustive.ONE|))
+            }
+            )
+                public get(): R|kotlin/collections/List<test/consumer/LocalOpenNonExhaustive>| {
+                    ^ this@R|test/consumer/LocalOpenNonExhaustive.Companion|.D|test/consumer/LocalOpenNonExhaustive.Companion.entries|.R|kotlin/getValue|<R|kotlin/collections/List<test/consumer/LocalOpenNonExhaustive>|>(this@R|test/consumer/LocalOpenNonExhaustive.Companion|, ::R|test/consumer/LocalOpenNonExhaustive.Companion.entries|)
+                }
+
+            public final fun UNRECOGNIZED(number: R|kotlin/Int|): R|test/consumer/LocalOpenNonExhaustive| {
+                ^UNRECOGNIZED Q|test/consumer/LocalOpenNonExhaustive|.R|test/consumer/LocalOpenNonExhaustive.UNRECOGNIZED|(R|<local>/number|)
+            }
+
+        }
+
+        private final class UNRECOGNIZED : R|test/consumer/LocalOpenNonExhaustive| {
+            public constructor(number: R|kotlin/Int|): R|test/consumer/LocalOpenNonExhaustive.UNRECOGNIZED|
+
+        }
+
+    }
+    public final fun sameModuleClosedNonExhaustive(value: R|test/consumer/LocalClosedNonExhaustive|): R|kotlin/Int| {
+        ^sameModuleClosedNonExhaustive when (lval <when-subject>: R|test/consumer/LocalClosedNonExhaustive| = R|<local>/value|) {
+            ==($subj$, Q|test/consumer/LocalClosedNonExhaustive.ZERO|) ->  {
+                Int(0)
+            }
+            ==($subj$, Q|test/consumer/LocalClosedNonExhaustive.ONE|) ->  {
+                Int(1)
+            }
+        }
+
+    }
+    public final fun sameModuleOpenNonExhaustive(value: R|test/consumer/LocalOpenNonExhaustive|): R|kotlin/Int| {
+        ^sameModuleOpenNonExhaustive when (lval <when-subject>: R|test/consumer/LocalOpenNonExhaustive| = R|<local>/value|) {
+            ==($subj$, Q|test/consumer/LocalOpenNonExhaustive.ZERO|) ->  {
+                Int(0)
+            }
+            ==($subj$, Q|test/consumer/LocalOpenNonExhaustive.ONE|) ->  {
+                Int(1)
+            }
+        }
+
+    }
+    public final fun crossModuleClosedNonExhaustive(value: R|test/proto_enum/ClosedNonExhaustive|): R|kotlin/Int| {
+        ^crossModuleClosedNonExhaustive when (lval <when-subject>: R|test/proto_enum/ClosedNonExhaustive| = R|<local>/value|) {
+            ==($subj$, Q|test/proto_enum/ClosedNonExhaustive.ZERO|) ->  {
+                Int(0)
+            }
+            ==($subj$, Q|test/proto_enum/ClosedNonExhaustive.ONE|) ->  {
+                Int(1)
+            }
+        }
+
+    }
+    public final fun crossModuleOpenNonExhaustive(value: R|test/proto_enum/OpenNonExhaustive|): R|kotlin/Int| {
+        ^crossModuleOpenNonExhaustive when (lval <when-subject>: R|test/proto_enum/OpenNonExhaustive| = R|<local>/value|) {
+            ==($subj$, Q|test/proto_enum/OpenNonExhaustive.ZERO|) ->  {
+                Int(0)
+            }
+            ==($subj$, Q|test/proto_enum/OpenNonExhaustive.ONE|) ->  {
+                Int(1)
+            }
+        }
+
+    }
+    public final fun crossModuleClosedNonExhaustiveWithElse(value: R|test/proto_enum/ClosedNonExhaustive|): R|kotlin/Int| {
+        ^crossModuleClosedNonExhaustiveWithElse when (lval <when-subject>: R|test/proto_enum/ClosedNonExhaustive| = R|<local>/value|) {
+            ==($subj$, Q|test/proto_enum/ClosedNonExhaustive.ZERO|) ->  {
+                Int(0)
+            }
+            ==($subj$, Q|test/proto_enum/ClosedNonExhaustive.ONE|) ->  {
+                Int(1)
+            }
+            else ->  {
+                R|<local>/value|.R|test/proto_enum/ClosedNonExhaustive.number|
+            }
+        }
+
+    }
+    public final fun crossModuleOpenNonExhaustiveWithElse(value: R|test/proto_enum/OpenNonExhaustive|): R|kotlin/Int| {
+        ^crossModuleOpenNonExhaustiveWithElse when (lval <when-subject>: R|test/proto_enum/OpenNonExhaustive| = R|<local>/value|) {
+            ==($subj$, Q|test/proto_enum/OpenNonExhaustive.ZERO|) ->  {
+                Int(0)
+            }
+            ==($subj$, Q|test/proto_enum/OpenNonExhaustive.ONE|) ->  {
+                Int(1)
+            }
+            else ->  {
+                R|<local>/value|.R|test/proto_enum/OpenNonExhaustive.number|
+            }
+        }
+
+    }
+    public final fun crossModuleClosedExhaustive(value: R|test/proto_enum/ClosedExhaustive|): R|kotlin/Int| {
+        ^crossModuleClosedExhaustive when (lval <when-subject>: R|test/proto_enum/ClosedExhaustive| = R|<local>/value|) {
+            ==($subj$, Q|test/proto_enum/ClosedExhaustive.ZERO|) ->  {
+                Int(0)
+            }
+            ==($subj$, Q|test/proto_enum/ClosedExhaustive.ONE|) ->  {
+                Int(1)
+            }
+        }
+
+    }
+    public final fun crossModuleOpenExhaustive(value: R|test/proto_enum/OpenExhaustive|): R|kotlin/Int| {
+        ^crossModuleOpenExhaustive when (lval <when-subject>: R|test/proto_enum/OpenExhaustive| = R|<local>/value|) {
+            ==($subj$, Q|test/proto_enum/OpenExhaustive.ZERO|) ->  {
+                Int(0)
+            }
+            ==($subj$, Q|test/proto_enum/OpenExhaustive.ONE|) ->  {
+                Int(1)
+            }
+            ($subj$ is R|test/proto_enum/OpenExhaustive.UNRECOGNIZED|) ->  {
+                R|<local>/value|.R|test/proto_enum/OpenExhaustive.UNRECOGNIZED.number|
+            }
+        }
+
+    }
+    public final fun publicUnrecognizedFactoryIsCallable(): R|test/proto_enum/OpenNonExhaustive| {
+        ^publicUnrecognizedFactoryIsCallable Q|test/proto_enum/OpenNonExhaustive|.R|test/proto_enum/OpenNonExhaustive.Companion.UNRECOGNIZED|(Int(42))
+    }

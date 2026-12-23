@@ -145,11 +145,19 @@ data class EnumDeclaration(
 
     /**
      * The synthetic `UNRECOGNIZED` entry, renamed with trailing underscores
-     * if a proto value or alias already occupies the name (e.g. `UNRECOGNIZED`, `UNRECOGNIZED_`).
+     * if a proto value, alias, or the enum name already occupies the name case-insensitively.
      */
     val unrecognisedName: FqName.Declaration by lazy {
-        val taken = (originalEntries.map { it.name.simpleName } + aliases.map { it.name.simpleName }).toSet()
-        name.nested(UNRECOGNIZED_ENTRY_NAME.uniqueAgainst(taken))
+        val taken = buildList {
+            originalEntries.mapTo(this) { it.name.simpleName }
+            aliases.mapTo(this) { it.name.simpleName }
+            add(name.simpleName)
+        }.mapTo(mutableSetOf()) { it.removeSurrounding("`").lowercase() }
+        var candidate = UNRECOGNIZED_ENTRY_NAME
+        while (candidate.lowercase() in taken) {
+            candidate += "_"
+        }
+        name.nested(candidate)
     }
 
     fun defaultEntry(): Entry {

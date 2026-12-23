@@ -68,6 +68,7 @@ class ModelToProtobufKotlinCommonGeneratorTest {
         assertContains(
             publicCode,
             """
+            @GeneratedProtoEnum
             sealed class Status(open val number: Int) {
                 data object UNRECOGNIZED: Status(number = 0)
 
@@ -96,29 +97,33 @@ class ModelToProtobufKotlinCommonGeneratorTest {
     }
 
     @Test
-    fun `open non-exhaustive enum uses a private subtype for unknown numbers`() {
+    fun `open non-exhaustive enum delegates subtype generation to compiler plugin`() {
         val proto = protobufProto {
             enumType("Status", "_unrecognized", "_UNRECOGNIZED_", "UNRECOGNIZED", "ACTIVE")
         }
         val (publicCode, _, internalCode) = proto.generate(camelCaseNames = false, exhaustiveEnums = false)
 
+        assertContains(publicCode, "@GeneratedProtoEnum(exhaustive = false)")
         assertContains(publicCode, "data object UNRECOGNIZED: Status(number = 2)")
-        assertContains(publicCode, "private data class _UNRECOGNIZED__(override val number: Int): Status(number)")
-        assertContains(publicCode, "internal fun UNRECOGNIZED(number: Int): Status = _UNRECOGNIZED__(number)")
+        assertFalse(publicCode.contains("data class UNRECOGNIZED"))
+        assertFalse(publicCode.contains("private data class"))
         assertContains(publicCode, "listOf(_unrecognized, _UNRECOGNIZED_, UNRECOGNIZED, ACTIVE)")
+        assertContains(publicCode, "fun UNRECOGNIZED(number: Int): Status {")
+        assertContains(publicCode, "return Status.UNRECOGNIZED_(number)")
         assertContains(internalCode, "return Status.fromNumberOrNull(number) ?: Status.UNRECOGNIZED(number)")
     }
 
     @Test
-    fun `closed non-exhaustive enum adds a private sentinel and keeps the lookup`() {
+    fun `closed non-exhaustive enum delegates sentinel generation to compiler plugin and keeps the lookup`() {
         val proto = protobufProto {
             enumType("Status", "else", "ACTIVE")
         }.toBuilder().setSyntax("proto2").build()
         val (_, _, defaultInternalCode) = proto.generate(camelCaseNames = false)
         val (publicCode, _, internalCode) = proto.generate(camelCaseNames = false, exhaustiveEnums = false)
 
+        assertContains(publicCode, "@GeneratedProtoEnum(exhaustive = false)")
         assertContains(publicCode, "data object `else`: Status(number = 0)")
-        assertContains(publicCode, "private data object Else_: Status(number = 0)")
+        assertFalse(publicCode.contains("private data object Else"))
         assertContains(publicCode, "listOf(`else`, ACTIVE)")
         assertFalse(publicCode.contains("fun UNRECOGNIZED("))
         assertEquals(defaultInternalCode, internalCode)

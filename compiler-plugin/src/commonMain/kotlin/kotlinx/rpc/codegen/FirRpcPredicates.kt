@@ -29,6 +29,10 @@ object FirRpcPredicates {
         annotated(ProtoClassId.protoMessageAnnotation.asSingleFqName())
     }
 
+    internal val generatedProtoEnum = DeclarationPredicate.create {
+        annotated(ProtoClassId.protoEnumAnnotation.asSingleFqName())
+    }
+
     internal val generatedProtoOneOfs = DeclarationPredicate.create {
         annotated(ProtoClassId.protoOneOfsAnnotation.asSingleFqName())
     }
