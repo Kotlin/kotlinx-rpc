@@ -6,6 +6,7 @@ import util.useJUnit6
 
 plugins {
     alias(libs.plugins.conventions.jvm)
+    alias(libs.plugins.kotlinx.rpc)
 }
 
 useJUnit6()

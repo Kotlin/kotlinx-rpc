@@ -9,14 +9,20 @@ import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import kotlinx.rpc.descriptor.serviceDescriptorOf
 import kotlinx.rpc.grpc.annotations.Grpc
 import kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor
-import kotlinx.rpc.grpc.marshaller.GrpcEmptyMarshallerResolver
 import kotlinx.rpc.grpc.server.spring7.GrpcServerConfigurationException
+import org.springframework.asm.AnnotationVisitor
+import org.springframework.asm.ClassReader
+import org.springframework.asm.ClassVisitor
+import org.springframework.asm.Opcodes
+import org.springframework.core.io.ClassPathResource
 import org.springframework.security.authorization.AuthenticatedAuthorizationManager
 import org.springframework.security.authorization.AuthorityAuthorizationManager
 import org.springframework.security.authorization.AuthorizationDecision
 import org.springframework.security.authorization.AuthorizationManager
 import org.springframework.security.core.Authentication
+import org.springframework.util.ClassUtils
 import org.springframework.util.PatternMatchUtils
+import java.io.IOException
 import kotlin.reflect.KClass
 
 /** Configures the credentials that a [GrpcServerSecurityInterceptor] reads and its rules for calls. */
@@ -187,15 +193,55 @@ internal class GrpcCallRule(
 )
 
 internal fun servicePattern(serviceType: Class<*>): String {
-    requireConfiguration(serviceType.getAnnotation(Grpc::class.java)) {
+    val grpc = requireConfiguration(serviceType.getAnnotation(Grpc::class.java)) {
         "${serviceType.name} has no @Grpc annotation, so it has no gRPC service name. " +
             "Pass a @Grpc service interface."
     }
     val descriptor = requireConfiguration(serviceDescriptorOf(serviceType.kotlin) as? GrpcServiceDescriptor<*>) {
         "${serviceType.name} has no generated gRPC service descriptor."
     }
-    val fullName = descriptor.delegate(GrpcEmptyMarshallerResolver, null).serviceDescriptor.getName()
+    val protoPackage = when {
+        grpc.protoPackage.isNotEmpty() -> grpc.protoPackage
+        serviceType.packageName.isEmpty() || serviceType.declaresProtoPackage() -> ""
+        else -> serviceType.packageName
+    }.trim()
+    val fullName = if (protoPackage.isEmpty()) {
+        descriptor.simpleName
+    } else {
+        "$protoPackage.${descriptor.simpleName}"
+    }
     return "$fullName/*"
+}
+
+private fun Class<*>.declaresProtoPackage(): Boolean {
+    val visitor = GrpcPackageVisitor()
+    val resource = ClassPathResource(ClassUtils.getClassFileName(this), this)
+    val flags = ClassReader.SKIP_CODE or ClassReader.SKIP_DEBUG or ClassReader.SKIP_FRAMES
+    try {
+        resource.inputStream.use { ClassReader(it).accept(visitor, flags) }
+    } catch (cause: IOException) {
+        throw GrpcServerConfigurationException("Cannot read the @Grpc annotation on $name.", cause)
+    }
+    return visitor.declaresProtoPackage
+}
+
+private class GrpcPackageVisitor : ClassVisitor(Opcodes.ASM9) {
+    var declaresProtoPackage: Boolean = false
+        private set
+
+    override fun visitAnnotation(descriptor: String, visible: Boolean): AnnotationVisitor? {
+        if (descriptor != Grpc::class.java.descriptorString()) {
+            return null
+        }
+
+        return object : AnnotationVisitor(api) {
+            override fun visit(name: String, value: Any) {
+                if (name == Grpc::protoPackage.name) {
+                    declaresProtoPackage = true
+                }
+            }
+        }
+    }
 }
 
 internal fun GrpcCallRule.matches(call: GrpcSecuredCall): Boolean =

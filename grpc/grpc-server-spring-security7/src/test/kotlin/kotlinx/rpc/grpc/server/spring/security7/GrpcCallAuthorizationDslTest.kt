@@ -5,6 +5,7 @@
 package kotlinx.rpc.grpc.server.spring.security7
 
 import kotlinx.rpc.grpc.GrpcMetadata
+import kotlinx.rpc.grpc.annotations.Grpc
 import kotlinx.rpc.grpc.server.spring7.GrpcServerConfigurationException
 import kotlinx.rpc.grpc.test.GreeterService
 import kotlinx.rpc.grpc.test.UnqualifiedService
@@ -29,6 +30,11 @@ class GrpcCallAuthorizationDslTest {
         assertEquals("kotlinx.rpc.grpc.test.GreeterService/*", dsl.service<GreeterService>())
         assertEquals("protopackage.TheService/*", dsl.service<TheService>())
         assertEquals("UnqualifiedService/*", dsl.service<UnqualifiedService>())
+    }
+
+    @Test
+    fun servicePatternDoesNotResolveMessageMarshallers(): Unit {
+        assertEquals("kotlinx.rpc.grpc.server.spring.security7.TextEcho/*", dsl.service<StringEchoService>())
     }
 
     @Test
@@ -100,4 +106,9 @@ class GrpcCallAuthorizationDslTest {
     private fun AuthorizationManager<GrpcSecuredCall>.grants(authentication: Authentication): Boolean =
         authorize(Supplier { authentication }, GrpcSecuredCall("protopackage.TheService/TheMethod", GrpcMetadata()))
             ?.isGranted == true
+}
+
+@Grpc(protoServiceName = "TextEcho")
+private interface StringEchoService {
+    suspend fun echo(message: String): String
 }
