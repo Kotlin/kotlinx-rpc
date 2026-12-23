@@ -37,7 +37,10 @@ rpc {
     protoc {
         buf.generate {
             includeWkt = true
-            nonExhaustiveTypes = true
+
+            compat {
+                exhaustiveEnums = false
+            }
 
             comments {
                 includeFileLevelComments = false

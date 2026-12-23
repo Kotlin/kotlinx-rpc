@@ -545,8 +545,11 @@
                             indentSize = 4
                             optionalFieldOrNullGetters = true
                             oneOfWhenFunctions = true
-                            nonExhaustiveTypes = true
                             camelCaseNames = true
+
+                            compat {
+                                exhaustiveEnums = false
+                            }
 
                             comments {
                                 copyComments = true
@@ -611,11 +614,19 @@
                 <code>oneof</code>, for example <code>event.whenPayload(text = { ... }, code = { ... }, notSet = { ... })</code>.
                 Default value: <code>true</code>. This is a <code>kotlinx.rpc</code>-specific option, not a Buf flag.
             </def>
-            <def title="generate.nonExhaustiveTypes" id="grpc-buf-generate-non-exhaustive-types">
-                Requires an <code>else</code> branch when a <code>when</code> expression matches all declared
-                entries of a generated protobuf enum. This lets consumers handle entries added in later versions to
-                prevent breaking changes when adding additional enum fields.
-                Default is <code>false</code>.
+            <def title="generate.compat { ... }" id="grpc-buf-generate-compat">
+                Kotlin source and binary compatibility options for generated protobuf code.
+                For generated protobuf sources published as Kotlin artifacts, set these options to <code>false</code>.
+                New protobuf entries then avoid source and binary breaking changes for consumers.
+                This is a <code>kotlinx.rpc</code>-specific scope, not a Buf flag.
+                <deflist>
+                    <def title="exhaustiveEnums" id="grpc-buf-generate-compat-exhaustive-enums">
+                        Lets <code>when</code> expressions over generated protobuf enums omit an <code>else</code> branch.
+                        When set to <code>false</code>, consumers need an <code>else</code> branch when they match all
+                        declared entries, so new enum values don't break source or binary compatibility.
+                        Default value: <code>true</code>.
+                    </def>
+                </deflist>
             </def>
             <def title="generate.camelCaseNames" id="grpc-buf-generate-camel-case-names">
                 Controls whether generated Kotlin declaration and member names are converted to camel case.

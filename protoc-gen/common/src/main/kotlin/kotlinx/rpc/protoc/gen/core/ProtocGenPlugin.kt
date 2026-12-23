@@ -40,7 +40,7 @@ class Config(
     val protoNamesOutput: String?,
     val camelCaseNames: Boolean,
     val ignoreFiles: List<String>,
-    val generateNonExhaustiveTypes: Boolean = false,
+    val generateExhaustiveEnums: Boolean = true,
 )
 
 abstract class ProtocGenPlugin {
@@ -52,7 +52,7 @@ abstract class ProtocGenPlugin {
         private const val GENERATE_FILE_LEVEL_COMMENTS_OPTION = "generateFileLevelComments"
         private const val GENERATE_OPTIONAL_FIELD_OR_NULL_GETTERS = "generateOptionalFieldOrNullGetters"
         private const val GENERATE_ONE_OF_WHEN_FUNCTIONS = "generateOneOfWhenFunctions"
-        private const val GENERATE_NON_EXHAUSTIVE_TYPES = "generateNonExhaustiveTypes"
+        private const val GENERATE_EXHAUSTIVE_ENUMS = "generateExhaustiveEnums"
         private const val INDENT_SIZE_OPTION = "indentSize"
         private const val PLATFORM_OPTION = "platform"
         private const val CAMEL_CASE_NAMES = "camelCaseNames"
@@ -99,7 +99,7 @@ abstract class ProtocGenPlugin {
         val generateFileLevelComments = parameters[GENERATE_FILE_LEVEL_COMMENTS_OPTION]?.toBooleanStrictOrNull() ?: true
         val generateOptionalFieldOrNullGetters = parameters[GENERATE_OPTIONAL_FIELD_OR_NULL_GETTERS]?.toBooleanStrictOrNull() ?: false
         val generateOneOfWhenFunctions = parameters[GENERATE_ONE_OF_WHEN_FUNCTIONS]?.toBooleanStrictOrNull() ?: true
-        val generateNonExhaustiveTypes = parameters[GENERATE_NON_EXHAUSTIVE_TYPES]?.toBooleanStrictOrNull() ?: false
+        val generateExhaustiveEnums = parameters[GENERATE_EXHAUSTIVE_ENUMS]?.toBooleanStrictOrNull() ?: true
 
         val indentSize = parameters[INDENT_SIZE_OPTION]?.toIntOrNull() ?: 4
 
@@ -117,7 +117,7 @@ abstract class ProtocGenPlugin {
             generateFileLevelComments = generateFileLevelComments,
             generateOptionalFieldOrNullGetters = generateOptionalFieldOrNullGetters,
             generateOneOfWhenFunctions = generateOneOfWhenFunctions,
-            generateNonExhaustiveTypes = generateNonExhaustiveTypes,
+            generateExhaustiveEnums = generateExhaustiveEnums,
             indentSize = indentSize,
             platform = Platform.fromString(platform),
             protoNamesOutput = protoNamesOutput,

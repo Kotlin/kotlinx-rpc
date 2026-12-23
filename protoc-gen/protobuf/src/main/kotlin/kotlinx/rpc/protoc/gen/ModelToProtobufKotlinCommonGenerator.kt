@@ -2017,7 +2017,7 @@ class ModelToProtobufKotlinCommonGenerator(
             enum.isClosed -> "throw %T.unknownClosedEnumNumber(\"${enum.name.simpleName}\", number)"
                 .scoped(FqName.RpcClasses.ProtobufException)
 
-            config.generateNonExhaustiveTypes -> "%T.$UNRECOGNIZED_ENTRY_NAME(number)".scoped(enum.name)
+            !config.generateExhaustiveEnums -> "%T.$UNRECOGNIZED_ENTRY_NAME(number)".scoped(enum.name)
             else -> "%T(number)".scoped(enum.unrecognisedName)
         }
         function(
@@ -2614,7 +2614,7 @@ class ModelToProtobufKotlinCommonGenerator(
     private fun CodeGenerator.generatePublicEnum(declaration: EnumDeclaration) {
         val entriesSorted = declaration.originalEntries.sortedBy { it.dec.number }
         val syntheticEntryName = when {
-            config.generateNonExhaustiveTypes -> declaration.privateEnumSubtypeName()
+            !config.generateExhaustiveEnums -> declaration.privateEnumSubtypeName()
             !declaration.isClosed -> declaration.unrecognisedName
             else -> null
         }?.also(model.nameTable::register)
@@ -2666,7 +2666,7 @@ class ModelToProtobufKotlinCommonGenerator(
                     value = entryNamesSorted.wrapIn { entryNamesSorted -> "lazy { listOf($entryNamesSorted) }" },
                 )
 
-                if (config.generateNonExhaustiveTypes && !declaration.isClosed) {
+                if (!config.generateExhaustiveEnums && !declaration.isClosed) {
                     syntheticEntryName?.let { unrecognizedName ->
                         code(
                             "internal fun $UNRECOGNIZED_ENTRY_NAME(number: %T): %T = %T(number)"
@@ -2699,11 +2699,9 @@ class ModelToProtobufKotlinCommonGenerator(
                 superTypes = listOf("%T(number = $defaultNumber)".scoped(declaration.name)),
             )
         } else {
-            // Generate `[private] data class _UNRECOGNIZED(override val number: <T>): <T>(number)`
-            // where private depends on generateNonExhaustiveTypes
             clazz(
                 name = name.simpleName,
-                modifiers = if (config.generateNonExhaustiveTypes) "private data" else "data",
+                modifiers = if (config.generateExhaustiveEnums) "data" else "private data",
                 constructorArgs = listOf("override val number: %T".scoped(FqName.Implicits.Int)),
                 superTypes = listOf("%T(number)".scoped(declaration.name)),
             )

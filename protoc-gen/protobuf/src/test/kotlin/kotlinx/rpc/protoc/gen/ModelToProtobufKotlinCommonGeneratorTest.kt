@@ -100,7 +100,7 @@ class ModelToProtobufKotlinCommonGeneratorTest {
         val proto = protobufProto {
             enumType("Status", "_unrecognized", "_UNRECOGNIZED_", "UNRECOGNIZED", "ACTIVE")
         }
-        val (publicCode, _, internalCode) = proto.generate(camelCaseNames = false, nonExhaustiveTypes = true)
+        val (publicCode, _, internalCode) = proto.generate(camelCaseNames = false, exhaustiveEnums = false)
 
         assertContains(publicCode, "data object UNRECOGNIZED: Status(number = 2)")
         assertContains(publicCode, "private data class _UNRECOGNIZED__(override val number: Int): Status(number)")
@@ -115,7 +115,7 @@ class ModelToProtobufKotlinCommonGeneratorTest {
             enumType("Status", "else", "ACTIVE")
         }.toBuilder().setSyntax("proto2").build()
         val (_, _, defaultInternalCode) = proto.generate(camelCaseNames = false)
-        val (publicCode, _, internalCode) = proto.generate(camelCaseNames = false, nonExhaustiveTypes = true)
+        val (publicCode, _, internalCode) = proto.generate(camelCaseNames = false, exhaustiveEnums = false)
 
         assertContains(publicCode, "data object `else`: Status(number = 0)")
         assertContains(publicCode, "private data object Else_: Status(number = 0)")
@@ -232,7 +232,7 @@ class ModelToProtobufKotlinCommonGeneratorTest {
 
     private fun FileDescriptorProto.generate(
         camelCaseNames: Boolean = true,
-        nonExhaustiveTypes: Boolean = false,
+        exhaustiveEnums: Boolean = true,
     ): List<String> {
         val config = Config(
             explicitApiModeEnabled = false,
@@ -240,7 +240,7 @@ class ModelToProtobufKotlinCommonGeneratorTest {
             generateFileLevelComments = false,
             generateOptionalFieldOrNullGetters = false,
             generateOneOfWhenFunctions = true,
-            generateNonExhaustiveTypes = nonExhaustiveTypes,
+            generateExhaustiveEnums = exhaustiveEnums,
             indentSize = 4,
             platform = Platform.Jvm,
             protoNamesOutput = null,

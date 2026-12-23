@@ -16,7 +16,7 @@
 ## Features
 
 * The Protobuf runtime uses pure Kotlin on all platforms.
-* The Protobuf generator supports `generateNonExhaustiveTypes` to keep enum matches compatible with new entries. In Gradle, set `rpc.protoc.buf.generate.nonExhaustiveTypes`.
+* The Protobuf generator adds `generateExhaustiveEnums` (default `true`) to control Kotlin compatibility for generated enums. In Gradle, configure `rpc.protoc.buf.generate.compat.exhaustiveEnums`.
 * The gRPC client on Apple platforms uses grpc-swift-2.
 
 ## Fixes

@@ -365,7 +365,7 @@ plugins:
       - generateOneOfWhenFunctions=true
       - indentSize=4
       - camelCaseNames=true
-      - generateNonExhaustiveTypes=false
+      - generateExhaustiveEnums=true
       - explicitApiModeEnabled=false
       - platform=${PlatformOption.JVM}
   - local: [protoc-gen-grpc-kotlin-multiplatform]
@@ -450,7 +450,7 @@ plugins:
       - generateOneOfWhenFunctions=true
       - indentSize=4
       - camelCaseNames=true
-      - generateNonExhaustiveTypes=false
+      - generateExhaustiveEnums=true
       - explicitApiModeEnabled=false
       - platform=${PlatformOption.JVM}
   - local: [protoc-gen-grpc-kotlin-multiplatform]
@@ -511,7 +511,7 @@ plugins:
       - generateOneOfWhenFunctions=true
       - indentSize=4
       - camelCaseNames=true
-      - generateNonExhaustiveTypes=false
+      - generateExhaustiveEnums=true
       - explicitApiModeEnabled=false
       - platform=jvm
       - ignoreFiles=imported.proto
@@ -710,7 +710,7 @@ plugins:
       - generateOneOfWhenFunctions=true
       - indentSize=4
       - camelCaseNames=true
-      - generateNonExhaustiveTypes=false
+      - generateExhaustiveEnums=true
       - explicitApiModeEnabled=false
       - platform=${PlatformOption.JVM}
 inputs:
@@ -767,7 +767,7 @@ plugins:
       - generateOneOfWhenFunctions=true
       - indentSize=4
       - camelCaseNames=false
-      - generateNonExhaustiveTypes=false
+      - generateExhaustiveEnums=true
       - explicitApiModeEnabled=false
       - platform=${PlatformOption.JVM}
   - local: [protoc-gen-grpc-kotlin-multiplatform]
@@ -780,6 +780,47 @@ plugins:
       - generateOneOfWhenFunctions=true
       - indentSize=4
       - camelCaseNames=false
+      - explicitApiModeEnabled=false
+      - platform=${PlatformOption.JVM}
+inputs:
+  - directory: proto
+            """.trimIndent()
+        )
+    }
+
+    @TestFactory
+    fun `Turned Off Exhaustive Enums Option`() = runGrpcTest {
+        runGradle(generateBufGenYamlCommonMain)
+
+        assertBufGenYaml(
+            sourceSet = mainSourceSet,
+            content = """
+version: v2
+clean: true
+plugins:
+  - local: [protoc-gen-kotlin-multiplatform]
+    out: kotlin-multiplatform
+    opt:
+      - debugOutput=protoc-gen-kotlin-multiplatform.log
+      - generateComments=true
+      - generateFileLevelComments=true
+      - generateOptionalFieldOrNullGetters=false
+      - generateOneOfWhenFunctions=true
+      - indentSize=4
+      - camelCaseNames=true
+      - generateExhaustiveEnums=false
+      - explicitApiModeEnabled=false
+      - platform=${PlatformOption.JVM}
+  - local: [protoc-gen-grpc-kotlin-multiplatform]
+    out: grpc-kotlin-multiplatform
+    opt:
+      - debugOutput=protoc-gen-grpc-kotlin-multiplatform.log
+      - generateComments=true
+      - generateFileLevelComments=true
+      - generateOptionalFieldOrNullGetters=false
+      - generateOneOfWhenFunctions=true
+      - indentSize=4
+      - camelCaseNames=true
       - explicitApiModeEnabled=false
       - platform=${PlatformOption.JVM}
 inputs:

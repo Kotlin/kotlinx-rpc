@@ -100,11 +100,13 @@
             <code>UNRECOGNIZED</code>. Closed enums store unknown values in the message's unknown fields.
         </p>
         <p>
-            If your library exposes generated enums, enable
-            <a href="grpc-configuration.topic" anchor="grpc-buf-generate-non-exhaustive-types">
-                <code>rpc.protoc.buf.generate.nonExhaustiveTypes</code>
-            </a>.
-            A <code>when</code> expression that matches all declared entries then needs an <code>else</code> branch.
+            For generated protobuf sources published as Kotlin artifacts, set
+            <a href="grpc-configuration.topic" anchor="grpc-buf-generate-compat-exhaustive-enums">
+                <code>rpc.protoc.buf.generate.compat.exhaustiveEnums</code>
+            </a>
+            to <code>false</code>.
+            A <code>when</code> expression that matches all declared entries then needs an <code>else</code> branch,
+            so new enum values don't break source or binary compatibility for consumers.
             Open enums then use a private <code>_UNRECOGNIZED</code> subtype.
             Use <code>number</code> to read the original value of an unknown open enum entry.
         </p>
