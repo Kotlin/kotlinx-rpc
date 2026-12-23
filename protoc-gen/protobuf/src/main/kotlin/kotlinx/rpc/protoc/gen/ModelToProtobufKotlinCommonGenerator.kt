@@ -20,6 +20,7 @@ import kotlinx.rpc.protoc.gen.core.fqName
 import kotlinx.rpc.protoc.gen.core.joinToScopedString
 import kotlinx.rpc.protoc.gen.core.merge
 import kotlinx.rpc.protoc.gen.core.model.EnumDeclaration
+import kotlinx.rpc.protoc.gen.core.model.EnumDeclaration.Companion.UNRECOGNIZED_ENTRY_NAME
 import kotlinx.rpc.protoc.gen.core.model.FieldDeclaration
 import kotlinx.rpc.protoc.gen.core.model.FieldType
 import kotlinx.rpc.protoc.gen.core.model.FileDeclaration
@@ -1794,7 +1795,7 @@ class ModelToProtobufKotlinCommonGenerator(
                 )
             }
 
-            // Open enums map unknown numbers to UNRECOGNIZED, so they never reject an entry.
+            // Open enums accept every number, so the enum value can't cause the decoder to skip the entry.
             is FieldType.Enum -> {
                 val enum = valueType.dec.value
                 val readValue = "{ %T.%F(it.readInt32()) }".scoped(enum.name, enum.fromNumberName)
@@ -2012,11 +2013,12 @@ class ModelToProtobufKotlinCommonGenerator(
         }
 
         // A closed enum value always has a known number, so the generated code never reaches this throw.
-        val unknownNumber = if (enum.isClosed) {
-            "throw %T.unknownClosedEnumNumber(\"${enum.name.simpleName}\", number)"
+        val unknownNumber = when {
+            enum.isClosed -> "throw %T.unknownClosedEnumNumber(\"${enum.name.simpleName}\", number)"
                 .scoped(FqName.RpcClasses.ProtobufException)
-        } else {
-            "%T(number)".scoped(enum.unrecognisedName)
+
+            !config.generateExhaustiveEnums -> "%T.$UNRECOGNIZED_ENTRY_NAME(number)".scoped(enum.name)
+            else -> "%T(number)".scoped(enum.unrecognisedName)
         }
         function(
             name = enum.fromNumberName.simpleName,
@@ -2611,14 +2613,21 @@ class ModelToProtobufKotlinCommonGenerator(
 
     private fun CodeGenerator.generatePublicEnum(declaration: EnumDeclaration) {
         val entriesSorted = declaration.originalEntries.sortedBy { it.dec.number }
+        val publicUnrecognizedName = declaration.unrecognisedName
+            .takeIf { config.generateExhaustiveEnums && !declaration.isClosed }
+            ?.also(model.nameTable::register)
+
+        val enumAnnotation = if (config.generateExhaustiveEnums) {
+            FqName.Annotations.GeneratedProtoEnum.scopedAnnotation()
+        } else {
+            "@%T(exhaustive = false)".scoped(FqName.Annotations.GeneratedProtoEnum)
+        }
 
         clazz(
             name = declaration.name.simpleName,
             comment = declaration.doc,
             modifiers = "sealed",
-            annotations = listOf(
-                FqName.Annotations.GeneratedProtoEnum.scopedAnnotation(),
-            ),
+            annotations = listOf(enumAnnotation),
             constructorArgs = listOf("open val number: %T".scoped(FqName.Implicits.Int)),
             deprecation = if (declaration.deprecated) DeprecationLevel.WARNING else null,
         ) {
@@ -2633,10 +2642,10 @@ class ModelToProtobufKotlinCommonGenerator(
                 )
             }
 
-            if (!declaration.isClosed) {
+            publicUnrecognizedName?.let { name ->
                 clazz(
+                    name = name.simpleName,
                     modifiers = "data",
-                    name = declaration.unrecognisedName.simpleName,
                     constructorArgs = listOf("override val number: %T".scoped(FqName.Implicits.Int)),
                     superTypes = listOf("%T(number)".scoped(declaration.name)),
                 )
@@ -2663,6 +2672,21 @@ class ModelToProtobufKotlinCommonGenerator(
                     propertyInitializer = CodeGenerator.PropertyInitializer.DELEGATE,
                     value = entryNamesSorted.wrapIn { entryNamesSorted -> "lazy { listOf($entryNamesSorted) }" },
                 )
+
+                if (!config.generateExhaustiveEnums && !declaration.isClosed) {
+                    function(
+                        name = UNRECOGNIZED_ENTRY_NAME,
+                        comment = Comment.leading(
+                            "Creates an unrecognized [${declaration.name.simpleName}] value for [number]."
+                        ),
+                        args = listOf("number: %T".scoped(FqName.Implicits.Int)),
+                        returnType = declaration.name.scoped(),
+                    ) {
+                        code(
+                            "return %T.${declaration.unrecognisedName.simpleName}(number)".scoped(declaration.name)
+                        )
+                    }
+                }
             }
         }
     }

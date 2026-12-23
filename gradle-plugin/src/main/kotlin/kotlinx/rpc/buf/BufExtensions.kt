@@ -300,6 +300,22 @@ public open class BufGenerateExtension @Inject internal constructor(internal val
      */
     public val oneOfWhenFunctions: Property<Boolean> = project.objects.property<Boolean>()
         .convention(true)
+
+    /**
+     * Kotlin source and binary compatibility options for generated Protobuf code.
+     *
+     * @see [BufCompatExtension]
+     */
+    public val compat: BufCompatExtension = project.objects.newInstance(BufCompatExtension::class.java)
+
+    /**
+     * Configures Kotlin source and binary compatibility options for generated Protobuf code.
+     *
+     * @see [BufCompatExtension]
+     */
+    public fun compat(configure: Action<BufCompatExtension>) {
+        configure.execute(compat)
+    }
 }
 
 /**
@@ -319,6 +335,26 @@ public open class BufCommentsExtension @Inject internal constructor(internal val
      * - Comments on the `editions` declaration.
      */
     public val includeFileLevelComments: Property<Boolean> = project.objects.property<Boolean>().convention(true)
+}
+
+/**
+ * Kotlin source and binary compatibility options for generated Protobuf code.
+ *
+ * For generated Protobuf sources published as Kotlin artifacts, set these options to `false`.
+ * New Protobuf entries then avoid source and binary breaking changes for consumers.
+ */
+@IntentionallyWithoutEqualsHashCodeOrToString(reason = ExemptionReason.TODO, description = "review before 1.0")
+public open class BufCompatExtension @Inject internal constructor(internal val project: Project) {
+    /**
+     * Whether `when` expressions over generated Protobuf enums can be exhaustive without an `else` branch.
+     *
+     * For generated Protobuf sources published as Kotlin artifacts, set this option to `false`.
+     * Consumers then need an `else` branch when they match all declared entries, so new enum values
+     * don't break source or binary compatibility.
+     *
+     * Default is `true`.
+     */
+    public val exhaustiveEnums: Property<Boolean> = project.objects.property<Boolean>().convention(true)
 }
 
 /**

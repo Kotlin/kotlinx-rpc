@@ -9,12 +9,14 @@
 * The Protobuf generator creates non-nullable message properties for `oneof` members.
 * Custom gRPC marshallers use a new encoding and decoding API.
 * Protobuf Gradle generation tasks and runtime packages have new names.
+* Well-known Protobuf enums now require an `else` branch when matching all declared entries. Open enums use a private subtype for unknown values. Read the original value from `number`.
 
 [Migration guide for 0.11.0](https://kotlin.github.io/kotlinx-rpc/0-11-0.html)
 
 ## Features
 
 * The Protobuf runtime uses pure Kotlin on all platforms.
+* The Protobuf generator adds `generateExhaustiveEnums` (default `true`) to control Kotlin compatibility for generated enums. In Gradle, configure `rpc.protoc.buf.generate.compat.exhaustiveEnums`.
 * The gRPC client on Apple platforms uses grpc-swift-2.
 
 ## Fixes

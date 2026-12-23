@@ -1,0 +1,427 @@
+Module: lib
+FILE: module_lib_protoEnum.kt
+    package test.proto_enum
+
+    @R|kotlinx/protobuf/internal/GeneratedProtoEnum|(exhaustive = Boolean(false)) public sealed class OpenStatus : R|kotlin/Any| {
+        protected constructor(number: R|kotlin/Int|): R|test/proto_enum/OpenStatus| {
+            super<R|kotlin/Any|>()
+        }
+
+        public open val number: R|kotlin/Int| = R|<local>/number|
+            public get(): R|kotlin/Int|
+
+        public final data object UNSPECIFIED : R|test/proto_enum/OpenStatus| {
+            private constructor(): R|test/proto_enum/OpenStatus.UNSPECIFIED| {
+                super<R|test/proto_enum/OpenStatus|>(Int(0))
+            }
+
+        }
+
+        public final data object ACTIVE : R|test/proto_enum/OpenStatus| {
+            private constructor(): R|test/proto_enum/OpenStatus.ACTIVE| {
+                super<R|test/proto_enum/OpenStatus|>(Int(1))
+            }
+
+        }
+
+        public final companion object Companion : R|kotlin/Any| {
+            private constructor(): R|test/proto_enum/OpenStatus.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+            public final val entries: R|kotlin/collections/List<test/proto_enum/OpenStatus>|
+                public get(): R|kotlin/collections/List<test/proto_enum/OpenStatus>| {
+                    ^ R|kotlin/collections/listOf|<R|test/proto_enum/OpenStatus|>(vararg(Q|test/proto_enum/OpenStatus.UNSPECIFIED|, Q|test/proto_enum/OpenStatus.ACTIVE|))
+                }
+
+            public final fun UNRECOGNIZED(number: R|kotlin/Int|): R|test/proto_enum/OpenStatus| {
+                ^UNRECOGNIZED Q|test/proto_enum/OpenStatus|.R|test/proto_enum/OpenStatus.UNRECOGNIZED|(R|<local>/number|)
+            }
+
+        }
+
+        private final class UNRECOGNIZED : R|test/proto_enum/OpenStatus| {
+            public constructor(number: R|kotlin/Int|): R|test/proto_enum/OpenStatus.UNRECOGNIZED|
+
+        }
+
+    }
+    @R|kotlinx/protobuf/internal/GeneratedProtoEnum|(exhaustive = Boolean(false)) public sealed class CollidingOpenStatus : R|kotlin/Any| {
+        protected constructor(number: R|kotlin/Int|): R|test/proto_enum/CollidingOpenStatus| {
+            super<R|kotlin/Any|>()
+        }
+
+        public open val number: R|kotlin/Int| = R|<local>/number|
+            public get(): R|kotlin/Int|
+
+        public final data object UNRECOGNIZED : R|test/proto_enum/CollidingOpenStatus| {
+            private constructor(): R|test/proto_enum/CollidingOpenStatus.UNRECOGNIZED| {
+                super<R|test/proto_enum/CollidingOpenStatus|>(Int(0))
+            }
+
+        }
+
+        public final data object Unrecognized_ : R|test/proto_enum/CollidingOpenStatus| {
+            private constructor(): R|test/proto_enum/CollidingOpenStatus.Unrecognized_| {
+                super<R|test/proto_enum/CollidingOpenStatus|>(Int(1))
+            }
+
+        }
+
+        public final data object ACTIVE : R|test/proto_enum/CollidingOpenStatus| {
+            private constructor(): R|test/proto_enum/CollidingOpenStatus.ACTIVE| {
+                super<R|test/proto_enum/CollidingOpenStatus|>(Int(2))
+            }
+
+        }
+
+        public final companion object Companion : R|kotlin/Any| {
+            private constructor(): R|test/proto_enum/CollidingOpenStatus.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+            public final val entries: R|kotlin/collections/List<test/proto_enum/CollidingOpenStatus>|
+                public get(): R|kotlin/collections/List<test/proto_enum/CollidingOpenStatus>| {
+                    ^ R|kotlin/collections/listOf|<R|test/proto_enum/CollidingOpenStatus|>(vararg(Q|test/proto_enum/CollidingOpenStatus.UNRECOGNIZED|, Q|test/proto_enum/CollidingOpenStatus.Unrecognized_|, Q|test/proto_enum/CollidingOpenStatus.ACTIVE|))
+                }
+
+            public final fun UNRECOGNIZED(number: R|kotlin/Int|): R|test/proto_enum/CollidingOpenStatus| {
+                ^UNRECOGNIZED Q|test/proto_enum/CollidingOpenStatus|.R|test/proto_enum/CollidingOpenStatus.UNRECOGNIZED__|(R|<local>/number|)
+            }
+
+        }
+
+        private final class UNRECOGNIZED__ : R|test/proto_enum/CollidingOpenStatus| {
+            public constructor(number: R|kotlin/Int|): R|test/proto_enum/CollidingOpenStatus.UNRECOGNIZED__|
+
+        }
+
+    }
+    @R|kotlinx/protobuf/internal/GeneratedProtoEnum|(exhaustive = Boolean(false)) public sealed class AliasCollidingOpenStatus : R|kotlin/Any| {
+        protected constructor(number: R|kotlin/Int|): R|test/proto_enum/AliasCollidingOpenStatus| {
+            super<R|kotlin/Any|>()
+        }
+
+        public open val number: R|kotlin/Int| = R|<local>/number|
+            public get(): R|kotlin/Int|
+
+        public final data object ZERO : R|test/proto_enum/AliasCollidingOpenStatus| {
+            private constructor(): R|test/proto_enum/AliasCollidingOpenStatus.ZERO| {
+                super<R|test/proto_enum/AliasCollidingOpenStatus|>(Int(0))
+            }
+
+        }
+
+        public final companion object Companion : R|kotlin/Any| {
+            private constructor(): R|test/proto_enum/AliasCollidingOpenStatus.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+            public final val UNRECOGNIZED: R|test/proto_enum/AliasCollidingOpenStatus|
+                public get(): R|test/proto_enum/AliasCollidingOpenStatus| {
+                    ^ Q|test/proto_enum/AliasCollidingOpenStatus.ZERO|
+                }
+
+            public final val entries: R|kotlin/collections/List<test/proto_enum/AliasCollidingOpenStatus>|
+                public get(): R|kotlin/collections/List<test/proto_enum/AliasCollidingOpenStatus>| {
+                    ^ R|kotlin/collections/listOf|<R|test/proto_enum/AliasCollidingOpenStatus.ZERO|>(Q|test/proto_enum/AliasCollidingOpenStatus.ZERO|)
+                }
+
+            public final fun UNRECOGNIZED(number: R|kotlin/Int|): R|test/proto_enum/AliasCollidingOpenStatus| {
+                ^UNRECOGNIZED Q|test/proto_enum/AliasCollidingOpenStatus|.R|test/proto_enum/AliasCollidingOpenStatus.UNRECOGNIZED_|(R|<local>/number|)
+            }
+
+        }
+
+        private final class UNRECOGNIZED_ : R|test/proto_enum/AliasCollidingOpenStatus| {
+            public constructor(number: R|kotlin/Int|): R|test/proto_enum/AliasCollidingOpenStatus.UNRECOGNIZED_|
+
+        }
+
+    }
+    public abstract interface Outer : R|kotlin/Any| {
+        @R|kotlinx/protobuf/internal/GeneratedProtoEnum|(exhaustive = Boolean(false)) public sealed class NestedOpenStatus : R|kotlin/Any| {
+            protected constructor(number: R|kotlin/Int|): R|test/proto_enum/Outer.NestedOpenStatus| {
+                super<R|kotlin/Any|>()
+            }
+
+            public open val number: R|kotlin/Int| = R|<local>/number|
+                public get(): R|kotlin/Int|
+
+            public final data object ZERO : R|test/proto_enum/Outer.NestedOpenStatus| {
+                private constructor(): R|test/proto_enum/Outer.NestedOpenStatus.ZERO| {
+                    super<R|test/proto_enum/Outer.NestedOpenStatus|>(Int(0))
+                }
+
+            }
+
+            public final companion object Companion : R|kotlin/Any| {
+                private constructor(): R|test/proto_enum/Outer.NestedOpenStatus.Companion| {
+                    super<R|kotlin/Any|>()
+                }
+
+                public final val entries: R|kotlin/collections/List<test/proto_enum/Outer.NestedOpenStatus>|
+                    public get(): R|kotlin/collections/List<test/proto_enum/Outer.NestedOpenStatus>| {
+                        ^ R|kotlin/collections/listOf|<R|test/proto_enum/Outer.NestedOpenStatus.ZERO|>(Q|test/proto_enum/Outer.NestedOpenStatus.ZERO|)
+                    }
+
+                public final fun UNRECOGNIZED(number: R|kotlin/Int|): R|test/proto_enum/Outer.NestedOpenStatus| {
+                    ^UNRECOGNIZED Q|test/proto_enum/Outer.NestedOpenStatus|.R|test/proto_enum/Outer.NestedOpenStatus.UNRECOGNIZED|(R|<local>/number|)
+                }
+
+            }
+
+            private final class UNRECOGNIZED : R|test/proto_enum/Outer.NestedOpenStatus| {
+                public constructor(number: R|kotlin/Int|): R|test/proto_enum/Outer.NestedOpenStatus.UNRECOGNIZED|
+
+            }
+
+        }
+
+    }
+    @R|kotlinx/protobuf/internal/GeneratedProtoEnum|(exhaustive = Boolean(false)) public sealed class ClosedStatus : R|kotlin/Any| {
+        protected constructor(number: R|kotlin/Int|): R|test/proto_enum/ClosedStatus| {
+            super<R|kotlin/Any|>()
+        }
+
+        public open val number: R|kotlin/Int| = R|<local>/number|
+            public get(): R|kotlin/Int|
+
+        public final data object ZERO : R|test/proto_enum/ClosedStatus| {
+            private constructor(): R|test/proto_enum/ClosedStatus.ZERO| {
+                super<R|test/proto_enum/ClosedStatus|>(Int(0))
+            }
+
+        }
+
+        public final data object ONE : R|test/proto_enum/ClosedStatus| {
+            private constructor(): R|test/proto_enum/ClosedStatus.ONE| {
+                super<R|test/proto_enum/ClosedStatus|>(Int(1))
+            }
+
+        }
+
+        public final companion object Companion : R|kotlin/Any| {
+            private constructor(): R|test/proto_enum/ClosedStatus.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+            public final val entries: R|kotlin/collections/List<test/proto_enum/ClosedStatus>|
+                public get(): R|kotlin/collections/List<test/proto_enum/ClosedStatus>| {
+                    ^ R|kotlin/collections/listOf|<R|test/proto_enum/ClosedStatus|>(vararg(Q|test/proto_enum/ClosedStatus.ZERO|, Q|test/proto_enum/ClosedStatus.ONE|))
+                }
+
+        }
+
+        private final class Else : R|test/proto_enum/ClosedStatus| {
+            private constructor(): R|test/proto_enum/ClosedStatus.Else|
+
+        }
+
+    }
+    @R|kotlinx/protobuf/internal/GeneratedProtoEnum|(exhaustive = Boolean(false)) public sealed class CollidingClosedStatus : R|kotlin/Any| {
+        protected constructor(number: R|kotlin/Int|): R|test/proto_enum/CollidingClosedStatus| {
+            super<R|kotlin/Any|>()
+        }
+
+        public open val number: R|kotlin/Int| = R|<local>/number|
+            public get(): R|kotlin/Int|
+
+        public final data object Else : R|test/proto_enum/CollidingClosedStatus| {
+            private constructor(): R|test/proto_enum/CollidingClosedStatus.Else| {
+                super<R|test/proto_enum/CollidingClosedStatus|>(Int(0))
+            }
+
+        }
+
+        public final data object else_ : R|test/proto_enum/CollidingClosedStatus| {
+            private constructor(): R|test/proto_enum/CollidingClosedStatus.else_| {
+                super<R|test/proto_enum/CollidingClosedStatus|>(Int(1))
+            }
+
+        }
+
+        public final companion object Companion : R|kotlin/Any| {
+            private constructor(): R|test/proto_enum/CollidingClosedStatus.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+            public final val entries: R|kotlin/collections/List<test/proto_enum/CollidingClosedStatus>|
+                public get(): R|kotlin/collections/List<test/proto_enum/CollidingClosedStatus>| {
+                    ^ R|kotlin/collections/listOf|<R|test/proto_enum/CollidingClosedStatus|>(vararg(Q|test/proto_enum/CollidingClosedStatus.Else|, Q|test/proto_enum/CollidingClosedStatus.else_|))
+                }
+
+        }
+
+        private final class Else__ : R|test/proto_enum/CollidingClosedStatus| {
+            private constructor(): R|test/proto_enum/CollidingClosedStatus.Else__|
+
+        }
+
+    }
+    public final fun makeOpenUnrecognized(number: R|kotlin/Int|): R|test/proto_enum/OpenStatus| {
+        ^makeOpenUnrecognized Q|test/proto_enum/OpenStatus|.R|test/proto_enum/OpenStatus.Companion.UNRECOGNIZED|(R|<local>/number|)
+    }
+    public final fun makeCollidingUnrecognized(number: R|kotlin/Int|): R|test/proto_enum/CollidingOpenStatus| {
+        ^makeCollidingUnrecognized Q|test/proto_enum/CollidingOpenStatus|.R|test/proto_enum/CollidingOpenStatus.Companion.UNRECOGNIZED|(R|<local>/number|)
+    }
+Module: main
+FILE: module_main_protoEnum.kt
+    package test.consumer
+
+    public final fun box(): R|kotlin/String| {
+        lval u1: R|test/proto_enum/OpenStatus| = Q|test/proto_enum/OpenStatus|.R|test/proto_enum/OpenStatus.Companion.UNRECOGNIZED|(Int(42))
+        lval u2: R|test/proto_enum/OpenStatus| = R|test/proto_enum/makeOpenUnrecognized|(Int(42))
+        lval u3: R|test/proto_enum/OpenStatus| = Q|test/proto_enum/OpenStatus|.R|test/proto_enum/OpenStatus.Companion.UNRECOGNIZED|(Int(43))
+        when () {
+            !=(R|<local>/u1|.R|test/proto_enum/OpenStatus.number|, Int(42)) ->  {
+                ^box <strcat>(String(Fail: number=), R|<local>/u1|.R|test/proto_enum/OpenStatus.number|)
+            }
+        }
+
+        when () {
+            !=(R|<local>/u1|, R|<local>/u2|) ->  {
+                ^box String(Fail: equal instances not equal)
+            }
+        }
+
+        when () {
+            !=(R|<local>/u1|.R|kotlin/Any.hashCode|(), R|<local>/u2|.R|kotlin/Any.hashCode|()) ->  {
+                ^box String(Fail: hashCode mismatch)
+            }
+        }
+
+        when () {
+            ==(R|<local>/u1|, R|<local>/u3|) ->  {
+                ^box String(Fail: unequal instances equal)
+            }
+        }
+
+        when () {
+            ==(R|<local>/u1|, Q|test/proto_enum/OpenStatus.ACTIVE|) ->  {
+                ^box String(Fail: equal to ACTIVE)
+            }
+        }
+
+        when () {
+            !=(R|<local>/u1|.R|kotlin/Any.toString|(), String(UNRECOGNIZED(number=42))) ->  {
+                ^box <strcat>(String(Fail: toString=), R|<local>/u1|)
+            }
+        }
+
+        lval openMatch: R|kotlin/Int| = when (lval <when-subject>: R|test/proto_enum/OpenStatus| = R|<local>/u1|) {
+            ==($subj$, Q|test/proto_enum/OpenStatus.UNSPECIFIED|) ->  {
+                Int(-1)
+            }
+            ==($subj$, Q|test/proto_enum/OpenStatus.ACTIVE|) ->  {
+                Int(-2)
+            }
+            else ->  {
+                R|<local>/u1|.R|test/proto_enum/OpenStatus.number|
+            }
+        }
+
+        when () {
+            !=(R|<local>/openMatch|, Int(42)) ->  {
+                ^box <strcat>(String(Fail: openMatch=), R|<local>/openMatch|)
+            }
+        }
+
+        lval c1: R|test/proto_enum/CollidingOpenStatus| = Q|test/proto_enum/CollidingOpenStatus|.R|test/proto_enum/CollidingOpenStatus.Companion.UNRECOGNIZED|(Int(99))
+        lval c2: R|test/proto_enum/CollidingOpenStatus| = R|test/proto_enum/makeCollidingUnrecognized|(Int(99))
+        when () {
+            !=(R|<local>/c1|.R|test/proto_enum/CollidingOpenStatus.number|, Int(99)) ->  {
+                ^box <strcat>(String(Fail: colliding number=), R|<local>/c1|.R|test/proto_enum/CollidingOpenStatus.number|)
+            }
+        }
+
+        when () {
+            !=(R|<local>/c1|, R|<local>/c2|) ->  {
+                ^box String(Fail: colliding equal instances not equal)
+            }
+        }
+
+        when () {
+            ==(R|<local>/c1|, Q|test/proto_enum/CollidingOpenStatus.UNRECOGNIZED|) ->  {
+                ^box String(Fail: colliding equal to UNRECOGNIZED)
+            }
+        }
+
+        when () {
+            !=(R|<local>/c1|.R|kotlin/Any.toString|(), String(UNRECOGNIZED__(number=99))) ->  {
+                ^box <strcat>(String(Fail: colliding toString=), R|<local>/c1|)
+            }
+        }
+
+        lval a1: R|test/proto_enum/AliasCollidingOpenStatus| = Q|test/proto_enum/AliasCollidingOpenStatus|.R|test/proto_enum/AliasCollidingOpenStatus.Companion.UNRECOGNIZED|(Int(77))
+        when () {
+            !=(R|<local>/a1|.R|test/proto_enum/AliasCollidingOpenStatus.number|, Int(77)) ->  {
+                ^box <strcat>(String(Fail: alias number=), R|<local>/a1|.R|test/proto_enum/AliasCollidingOpenStatus.number|)
+            }
+        }
+
+        when () {
+            ==(R|<local>/a1|, Q|test/proto_enum/AliasCollidingOpenStatus|.R|test/proto_enum/AliasCollidingOpenStatus.Companion.UNRECOGNIZED|) ->  {
+                ^box String(Fail: alias equal to UNRECOGNIZED)
+            }
+        }
+
+        when () {
+            !=(R|<local>/a1|.R|kotlin/Any.toString|(), String(UNRECOGNIZED_(number=77))) ->  {
+                ^box <strcat>(String(Fail: alias toString=), R|<local>/a1|)
+            }
+        }
+
+        lval n1: R|test/proto_enum/Outer.NestedOpenStatus| = Q|test/proto_enum/Outer.NestedOpenStatus|.R|test/proto_enum/Outer.NestedOpenStatus.Companion.UNRECOGNIZED|(Int(55))
+        when () {
+            !=(R|<local>/n1|.R|test/proto_enum/Outer.NestedOpenStatus.number|, Int(55)) ->  {
+                ^box <strcat>(String(Fail: nested number=), R|<local>/n1|.R|test/proto_enum/Outer.NestedOpenStatus.number|)
+            }
+        }
+
+        when () {
+            !=(R|<local>/n1|.R|kotlin/Any.toString|(), String(UNRECOGNIZED(number=55))) ->  {
+                ^box <strcat>(String(Fail: nested toString=), R|<local>/n1|)
+            }
+        }
+
+        lval closed: R|test/proto_enum/ClosedStatus| = Q|test/proto_enum/ClosedStatus.ONE|
+        lval closedMatch: R|kotlin/Int| = when (lval <when-subject>: R|test/proto_enum/ClosedStatus| = R|<local>/closed|) {
+            ==($subj$, Q|test/proto_enum/ClosedStatus.ZERO|) ->  {
+                Int(0)
+            }
+            ==($subj$, Q|test/proto_enum/ClosedStatus.ONE|) ->  {
+                Int(1)
+            }
+            else ->  {
+                Int(-1)
+            }
+        }
+
+        when () {
+            !=(R|<local>/closedMatch|, Int(1)) ->  {
+                ^box <strcat>(String(Fail: closedMatch=), R|<local>/closedMatch|)
+            }
+        }
+
+        lval collidingClosed: R|test/proto_enum/CollidingClosedStatus| = Q|test/proto_enum/CollidingClosedStatus.Else|
+        lval collidingClosedMatch: R|kotlin/Int| = when (lval <when-subject>: R|test/proto_enum/CollidingClosedStatus| = R|<local>/collidingClosed|) {
+            ==($subj$, Q|test/proto_enum/CollidingClosedStatus.Else|) ->  {
+                Int(0)
+            }
+            ==($subj$, Q|test/proto_enum/CollidingClosedStatus.else_|) ->  {
+                Int(1)
+            }
+            else ->  {
+                Int(-1)
+            }
+        }
+
+        when () {
+            !=(R|<local>/collidingClosedMatch|, Int(0)) ->  {
+                ^box <strcat>(String(Fail: collidingClosedMatch=), R|<local>/collidingClosedMatch|)
+            }
+        }
+
+        ^box String(OK)
+    }

@@ -100,6 +100,7 @@ internal open class DefaultProtocExtension @Inject constructor(
             }
 
             defaultOptions()
+            options.put("generateExhaustiveEnums", buf.generate.compat.exhaustiveEnums)
         }
 
         plugins.create(GRPC_KOTLIN_MULTIPLATFORM) {

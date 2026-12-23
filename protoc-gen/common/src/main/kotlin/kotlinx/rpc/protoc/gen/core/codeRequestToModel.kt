@@ -498,9 +498,6 @@ private fun Descriptors.EnumDescriptor.toModel(comments: Comments?, nameTable: F
         deprecated = options.deprecated,
     ).also { declaration ->
         nameTable.register { declaration.companionName }
-        if (!declaration.isClosed) {
-            nameTable.register { declaration.unrecognisedName }
-        }
     }
 }
 
@@ -708,7 +705,7 @@ private fun Descriptors.EnumDescriptor.enumValuePrefix(): String? {
             val stripped = value.name.removePrefix(prefix)
             stripped.isNotEmpty()
                 && stripped[0].isLetter()
-                && stripped != "UNRECOGNIZED"
+                && !stripped.equals("UNRECOGNIZED", ignoreCase = true)
         }
 
         if (allValid) prefix else null

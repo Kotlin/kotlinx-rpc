@@ -84,3 +84,15 @@ internal object FirGeneratedProtoMessageBuilderFunctionKey : GeneratedDeclaratio
         return "FirGeneratedProtoMessageBuilderFunctionKey"
     }
 }
+
+internal class FirGeneratedProtoEnumSubtypeKey(
+    val enumClass: FirClassSymbol<*>,
+    val isOpen: Boolean,
+) : GeneratedDeclarationKey() {
+    override fun toString(): String {
+        return "FirGeneratedProtoEnumSubtypeKey.${enumClass.classId}.${if (isOpen) "open" else "closed"}"
+    }
+}
+
+internal val FirBasedSymbol<*>.generatedProtoEnumSubtypeKey: FirGeneratedProtoEnumSubtypeKey?
+    get() = (origin as? FirDeclarationOrigin.Plugin)?.key as? FirGeneratedProtoEnumSubtypeKey

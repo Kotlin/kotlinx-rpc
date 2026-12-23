@@ -1239,22 +1239,11 @@ abstract interface com.google.protobuf.kotlinx/Field : kotlinx.protobuf/Generate
         open val number // com.google.protobuf.kotlinx/Field.Cardinality.number|{}number[0]
             open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/Field.Cardinality.number.<get-number>|<get-number>(){}[0]
 
-        final class UNRECOGNIZED : com.google.protobuf.kotlinx/Field.Cardinality { // com.google.protobuf.kotlinx/Field.Cardinality.UNRECOGNIZED|null[0]
-            constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/Field.Cardinality.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-            final val number // com.google.protobuf.kotlinx/Field.Cardinality.UNRECOGNIZED.number|{}number[0]
-                final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/Field.Cardinality.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-            final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/Field.Cardinality.UNRECOGNIZED.component1|component1(){}[0]
-            final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/Field.Cardinality.UNRECOGNIZED // com.google.protobuf.kotlinx/Field.Cardinality.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-            final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/Field.Cardinality.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-            final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/Field.Cardinality.UNRECOGNIZED.hashCode|hashCode(){}[0]
-            final fun toString(): kotlin/String // com.google.protobuf.kotlinx/Field.Cardinality.UNRECOGNIZED.toString|toString(){}[0]
-        }
-
         final object Companion { // com.google.protobuf.kotlinx/Field.Cardinality.Companion|null[0]
             final val entries // com.google.protobuf.kotlinx/Field.Cardinality.Companion.entries|{}entries[0]
                 final fun <get-entries>(): kotlin.collections/List<com.google.protobuf.kotlinx/Field.Cardinality> // com.google.protobuf.kotlinx/Field.Cardinality.Companion.entries.<get-entries>|<get-entries>(){}[0]
+
+            final fun UNRECOGNIZED(kotlin/Int): com.google.protobuf.kotlinx/Field.Cardinality // com.google.protobuf.kotlinx/Field.Cardinality.Companion.UNRECOGNIZED|UNRECOGNIZED(kotlin.Int){}[0]
         }
 
         final object OPTIONAL : com.google.protobuf.kotlinx/Field.Cardinality { // com.google.protobuf.kotlinx/Field.Cardinality.OPTIONAL|null[0]
@@ -1286,22 +1275,11 @@ abstract interface com.google.protobuf.kotlinx/Field : kotlinx.protobuf/Generate
         open val number // com.google.protobuf.kotlinx/Field.Kind.number|{}number[0]
             open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/Field.Kind.number.<get-number>|<get-number>(){}[0]
 
-        final class UNRECOGNIZED : com.google.protobuf.kotlinx/Field.Kind { // com.google.protobuf.kotlinx/Field.Kind.UNRECOGNIZED|null[0]
-            constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/Field.Kind.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-            final val number // com.google.protobuf.kotlinx/Field.Kind.UNRECOGNIZED.number|{}number[0]
-                final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/Field.Kind.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-            final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/Field.Kind.UNRECOGNIZED.component1|component1(){}[0]
-            final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/Field.Kind.UNRECOGNIZED // com.google.protobuf.kotlinx/Field.Kind.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-            final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/Field.Kind.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-            final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/Field.Kind.UNRECOGNIZED.hashCode|hashCode(){}[0]
-            final fun toString(): kotlin/String // com.google.protobuf.kotlinx/Field.Kind.UNRECOGNIZED.toString|toString(){}[0]
-        }
-
         final object Companion { // com.google.protobuf.kotlinx/Field.Kind.Companion|null[0]
             final val entries // com.google.protobuf.kotlinx/Field.Kind.Companion.entries|{}entries[0]
                 final fun <get-entries>(): kotlin.collections/List<com.google.protobuf.kotlinx/Field.Kind> // com.google.protobuf.kotlinx/Field.Kind.Companion.entries.<get-entries>|<get-entries>(){}[0]
+
+            final fun UNRECOGNIZED(kotlin/Int): com.google.protobuf.kotlinx/Field.Kind // com.google.protobuf.kotlinx/Field.Kind.Companion.UNRECOGNIZED|UNRECOGNIZED(kotlin.Int){}[0]
         }
 
         final object TYPE_BOOL : com.google.protobuf.kotlinx/Field.Kind { // com.google.protobuf.kotlinx/Field.Kind.TYPE_BOOL|null[0]
@@ -3415,22 +3393,11 @@ sealed class com.google.protobuf.kotlinx/NullValue { // com.google.protobuf.kotl
     open val number // com.google.protobuf.kotlinx/NullValue.number|{}number[0]
         open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/NullValue.number.<get-number>|<get-number>(){}[0]
 
-    final class UNRECOGNIZED : com.google.protobuf.kotlinx/NullValue { // com.google.protobuf.kotlinx/NullValue.UNRECOGNIZED|null[0]
-        constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/NullValue.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-        final val number // com.google.protobuf.kotlinx/NullValue.UNRECOGNIZED.number|{}number[0]
-            final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/NullValue.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-        final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/NullValue.UNRECOGNIZED.component1|component1(){}[0]
-        final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/NullValue.UNRECOGNIZED // com.google.protobuf.kotlinx/NullValue.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-        final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/NullValue.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-        final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/NullValue.UNRECOGNIZED.hashCode|hashCode(){}[0]
-        final fun toString(): kotlin/String // com.google.protobuf.kotlinx/NullValue.UNRECOGNIZED.toString|toString(){}[0]
-    }
-
     final object Companion { // com.google.protobuf.kotlinx/NullValue.Companion|null[0]
         final val entries // com.google.protobuf.kotlinx/NullValue.Companion.entries|{}entries[0]
             final fun <get-entries>(): kotlin.collections/List<com.google.protobuf.kotlinx/NullValue> // com.google.protobuf.kotlinx/NullValue.Companion.entries.<get-entries>|<get-entries>(){}[0]
+
+        final fun UNRECOGNIZED(kotlin/Int): com.google.protobuf.kotlinx/NullValue // com.google.protobuf.kotlinx/NullValue.Companion.UNRECOGNIZED|UNRECOGNIZED(kotlin.Int){}[0]
     }
 
     final object NULL_VALUE : com.google.protobuf.kotlinx/NullValue { // com.google.protobuf.kotlinx/NullValue.NULL_VALUE|null[0]
@@ -3472,22 +3439,11 @@ sealed class com.google.protobuf.kotlinx/Syntax { // com.google.protobuf.kotlinx
     open val number // com.google.protobuf.kotlinx/Syntax.number|{}number[0]
         open fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/Syntax.number.<get-number>|<get-number>(){}[0]
 
-    final class UNRECOGNIZED : com.google.protobuf.kotlinx/Syntax { // com.google.protobuf.kotlinx/Syntax.UNRECOGNIZED|null[0]
-        constructor <init>(kotlin/Int) // com.google.protobuf.kotlinx/Syntax.UNRECOGNIZED.<init>|<init>(kotlin.Int){}[0]
-
-        final val number // com.google.protobuf.kotlinx/Syntax.UNRECOGNIZED.number|{}number[0]
-            final fun <get-number>(): kotlin/Int // com.google.protobuf.kotlinx/Syntax.UNRECOGNIZED.number.<get-number>|<get-number>(){}[0]
-
-        final fun component1(): kotlin/Int // com.google.protobuf.kotlinx/Syntax.UNRECOGNIZED.component1|component1(){}[0]
-        final fun copy(kotlin/Int = ...): com.google.protobuf.kotlinx/Syntax.UNRECOGNIZED // com.google.protobuf.kotlinx/Syntax.UNRECOGNIZED.copy|copy(kotlin.Int){}[0]
-        final fun equals(kotlin/Any?): kotlin/Boolean // com.google.protobuf.kotlinx/Syntax.UNRECOGNIZED.equals|equals(kotlin.Any?){}[0]
-        final fun hashCode(): kotlin/Int // com.google.protobuf.kotlinx/Syntax.UNRECOGNIZED.hashCode|hashCode(){}[0]
-        final fun toString(): kotlin/String // com.google.protobuf.kotlinx/Syntax.UNRECOGNIZED.toString|toString(){}[0]
-    }
-
     final object Companion { // com.google.protobuf.kotlinx/Syntax.Companion|null[0]
         final val entries // com.google.protobuf.kotlinx/Syntax.Companion.entries|{}entries[0]
             final fun <get-entries>(): kotlin.collections/List<com.google.protobuf.kotlinx/Syntax> // com.google.protobuf.kotlinx/Syntax.Companion.entries.<get-entries>|<get-entries>(){}[0]
+
+        final fun UNRECOGNIZED(kotlin/Int): com.google.protobuf.kotlinx/Syntax // com.google.protobuf.kotlinx/Syntax.Companion.UNRECOGNIZED|UNRECOGNIZED(kotlin.Int){}[0]
     }
 
     final object EDITIONS : com.google.protobuf.kotlinx/Syntax { // com.google.protobuf.kotlinx/Syntax.EDITIONS|null[0]

@@ -4,6 +4,7 @@
 
 package kotlinx.rpc.protoc.gen
 
+import com.google.protobuf.DescriptorProtos.FileDescriptorProto
 import kotlinx.rpc.protoc.gen.core.Config
 import kotlinx.rpc.protoc.gen.core.GeneratedMetadata
 import kotlinx.rpc.protoc.gen.core.Platform
@@ -11,24 +12,13 @@ import kotlinx.rpc.protoc.gen.fixture.proto.protobufProto
 import kotlinx.rpc.protoc.gen.fixture.proto.toGeneratorModel
 import kotlin.test.Test
 import kotlin.test.assertContains
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 
 class ModelToProtobufKotlinCommonGeneratorTest {
     @Test
     fun `camel case option converts protobuf declaration names`() {
-        val config = Config(
-            explicitApiModeEnabled = false,
-            generateComments = false,
-            generateFileLevelComments = false,
-            generateOptionalFieldOrNullGetters = false,
-            generateOneOfWhenFunctions = true,
-            indentSize = 4,
-            platform = Platform.Jvm,
-            protoNamesOutput = null,
-            camelCaseNames = true,
-            ignoreFiles = emptyList(),
-        )
-        val model = protobufProto {
+        val generated = protobufProto {
             message("user_profile") {
                 field("display_name")
                 oneOf("contact_info") {
@@ -41,13 +31,7 @@ class ModelToProtobufKotlinCommonGeneratorTest {
                 "ACCOUNT_STATE_UNSPECIFIED",
                 "ACCOUNT_STATE_ACTIVE",
             )
-        }.toGeneratorModel(config)
-
-        val generated = ModelToProtobufKotlinCommonGenerator(
-            config = config,
-            generatedMetadata = GeneratedMetadata(),
-            model = model,
-        ).generateKotlinFiles().first().build()
+        }.generate().first()
 
         assertContains(
             generated,
@@ -73,37 +57,18 @@ class ModelToProtobufKotlinCommonGeneratorTest {
 
     @Test
     fun `enum values named UNRECOGNIZED do not collide with the generated UNRECOGNIZED entry`() {
-        val config = Config(
-            explicitApiModeEnabled = false,
-            generateComments = false,
-            generateFileLevelComments = false,
-            generateOptionalFieldOrNullGetters = false,
-            generateOneOfWhenFunctions = true,
-            indentSize = 4,
-            platform = Platform.Jvm,
-            protoNamesOutput = null,
-            camelCaseNames = true,
-            ignoreFiles = emptyList(),
-        )
-        val model = protobufProto {
+        val (publicCode, _, internalCode) = protobufProto {
             enumType(
                 "status",
                 "UNRECOGNIZED",
                 "UNRECOGNIZED_",
             )
-        }.toGeneratorModel(config)
-
-        val files = ModelToProtobufKotlinCommonGenerator(
-            config = config,
-            generatedMetadata = GeneratedMetadata(),
-            model = model,
-        ).generateKotlinFiles()
-        val public = files[0].build()
-        val internal = files[2].build()
+        }.generate()
 
         assertContains(
-            public,
+            publicCode,
             """
+            @GeneratedProtoEnum
             sealed class Status(open val number: Int) {
                 data object UNRECOGNIZED: Status(number = 0)
 
@@ -112,30 +77,15 @@ class ModelToProtobufKotlinCommonGeneratorTest {
                 data class UNRECOGNIZED__(override val number: Int): Status(number)
             """.trimIndent(),
         )
-        assertContains(internal, "Status.UNRECOGNIZED__(number)")
+        assertContains(internalCode, "Status.UNRECOGNIZED__(number)")
     }
 
     @Test
     fun `closed enum generates only declared values`() {
-        val config = Config(
-            explicitApiModeEnabled = false,
-            generateComments = false,
-            generateFileLevelComments = false,
-            generateOptionalFieldOrNullGetters = false,
-            generateOneOfWhenFunctions = true,
-            indentSize = 4,
-            platform = Platform.Jvm,
-            protoNamesOutput = null,
-            camelCaseNames = true,
-            ignoreFiles = emptyList(),
-        )
-        val model = protobufProto {
+        val (publicCode, _, internalCode) = protobufProto {
             enumType("status", "UNRECOGNIZED", "ACTIVE")
-        }.toBuilder().setSyntax("proto2").build().toGeneratorModel(config)
-        val files = ModelToProtobufKotlinCommonGenerator(config, GeneratedMetadata(), model).generateKotlinFiles()
+        }.toBuilder().setSyntax("proto2").build().generate()
 
-        val publicCode = files[0].build()
-        val internalCode = files[2].build()
         assertContains(publicCode, "data object UNRECOGNIZED: Status(number = 0)")
         assertFalse(publicCode.contains("data class UNRECOGNIZED"))
         assertContains(internalCode, "fun Status.Companion.fromNumberOrNull(number: Int): Status?")
@@ -147,20 +97,41 @@ class ModelToProtobufKotlinCommonGeneratorTest {
     }
 
     @Test
+    fun `open non-exhaustive enum delegates subtype generation to compiler plugin`() {
+        val proto = protobufProto {
+            enumType("Status", "_unrecognized", "_UNRECOGNIZED_", "UNRECOGNIZED", "ACTIVE")
+        }
+        val (publicCode, _, internalCode) = proto.generate(camelCaseNames = false, exhaustiveEnums = false)
+
+        assertContains(publicCode, "@GeneratedProtoEnum(exhaustive = false)")
+        assertContains(publicCode, "data object UNRECOGNIZED: Status(number = 2)")
+        assertFalse(publicCode.contains("data class UNRECOGNIZED"))
+        assertFalse(publicCode.contains("private data class"))
+        assertContains(publicCode, "listOf(_unrecognized, _UNRECOGNIZED_, UNRECOGNIZED, ACTIVE)")
+        assertContains(publicCode, "fun UNRECOGNIZED(number: Int): Status {")
+        assertContains(publicCode, "return Status.UNRECOGNIZED_(number)")
+        assertContains(internalCode, "return Status.fromNumberOrNull(number) ?: Status.UNRECOGNIZED(number)")
+    }
+
+    @Test
+    fun `closed non-exhaustive enum delegates sentinel generation to compiler plugin and keeps the lookup`() {
+        val proto = protobufProto {
+            enumType("Status", "else", "ACTIVE")
+        }.toBuilder().setSyntax("proto2").build()
+        val (_, _, defaultInternalCode) = proto.generate(camelCaseNames = false)
+        val (publicCode, _, internalCode) = proto.generate(camelCaseNames = false, exhaustiveEnums = false)
+
+        assertContains(publicCode, "@GeneratedProtoEnum(exhaustive = false)")
+        assertContains(publicCode, "data object `else`: Status(number = 0)")
+        assertFalse(publicCode.contains("private data object Else"))
+        assertContains(publicCode, "listOf(`else`, ACTIVE)")
+        assertFalse(publicCode.contains("fun UNRECOGNIZED("))
+        assertEquals(defaultInternalCode, internalCode)
+    }
+
+    @Test
     fun `disabling camel case option preserves protobuf declaration names`() {
-        val config = Config(
-            explicitApiModeEnabled = false,
-            generateComments = false,
-            generateFileLevelComments = false,
-            generateOptionalFieldOrNullGetters = false,
-            generateOneOfWhenFunctions = true,
-            indentSize = 4,
-            platform = Platform.Jvm,
-            protoNamesOutput = null,
-            camelCaseNames = false,
-            ignoreFiles = emptyList(),
-        )
-        val model = protobufProto {
+        val generated = protobufProto {
             message("user_profile") {
                 field("display_name")
                 field("_leading_name")
@@ -176,13 +147,7 @@ class ModelToProtobufKotlinCommonGeneratorTest {
                 "ACCOUNT_STATE_UNSPECIFIED",
                 "ACCOUNT_STATE_ACTIVE",
             )
-        }.toGeneratorModel(config)
-
-        val generated = ModelToProtobufKotlinCommonGenerator(
-            config = config,
-            generatedMetadata = GeneratedMetadata(),
-            model = model,
-        ).generateKotlinFiles().first().build()
+        }.generate(camelCaseNames = false).first()
 
         assertContains(
             generated,
@@ -211,19 +176,7 @@ class ModelToProtobufKotlinCommonGeneratorTest {
 
     @Test
     fun `camel case option handles underscores and digits in protobuf declaration names`() {
-        val config = Config(
-            explicitApiModeEnabled = false,
-            generateComments = false,
-            generateFileLevelComments = false,
-            generateOptionalFieldOrNullGetters = false,
-            generateOneOfWhenFunctions = true,
-            indentSize = 4,
-            platform = Platform.Jvm,
-            protoNamesOutput = null,
-            camelCaseNames = true,
-            ignoreFiles = emptyList(),
-        )
-        val model = protobufProto {
+        val generated = protobufProto {
             message("weird__message_2") {
                 field("foo__bar")
                 field("foo_1_bar")
@@ -247,13 +200,7 @@ class ModelToProtobufKotlinCommonGeneratorTest {
                 "STATUS__CODE_2_UNSPECIFIED",
                 "STATUS__CODE_2_ACTIVE",
             )
-        }.toGeneratorModel(config)
-
-        val generated = ModelToProtobufKotlinCommonGenerator(
-            config = config,
-            generatedMetadata = GeneratedMetadata(),
-            model = model,
-        ).generateKotlinFiles().first().build()
+        }.generate().first()
 
         assertContains(
             generated,
@@ -286,5 +233,27 @@ class ModelToProtobufKotlinCommonGeneratorTest {
                 data object ACTIVE: StatusCode2(number = 1)
             """.trimIndent(),
         )
+    }
+
+    private fun FileDescriptorProto.generate(
+        camelCaseNames: Boolean = true,
+        exhaustiveEnums: Boolean = true,
+    ): List<String> {
+        val config = Config(
+            explicitApiModeEnabled = false,
+            generateComments = false,
+            generateFileLevelComments = false,
+            generateOptionalFieldOrNullGetters = false,
+            generateOneOfWhenFunctions = true,
+            generateExhaustiveEnums = exhaustiveEnums,
+            indentSize = 4,
+            platform = Platform.Jvm,
+            protoNamesOutput = null,
+            camelCaseNames = camelCaseNames,
+            ignoreFiles = emptyList(),
+        )
+        return ModelToProtobufKotlinCommonGenerator(config, GeneratedMetadata(), toGeneratorModel(config))
+            .generateKotlinFiles()
+            .map { it.build() }
     }
 }

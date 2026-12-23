@@ -599,6 +599,7 @@ plugins:
       - generateOneOfWhenFunctions=true
       - indentSize=4
       - camelCaseNames=true
+      - generateExhaustiveEnums=true
       - explicitApiModeEnabled=false
       - platform=${platformOption}
   - local: [protoc-gen-grpc-kotlin-multiplatform]
