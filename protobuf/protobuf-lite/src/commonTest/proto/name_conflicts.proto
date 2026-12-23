@@ -96,7 +96,6 @@ message KeywordOneof {
     }
 }
 
-// Test 6b: Oneof with a member literally named not_set (collides with the NOT_SET case entry)
 message NotSetOneof {
     oneof choice {
         int32 not_set = 1;

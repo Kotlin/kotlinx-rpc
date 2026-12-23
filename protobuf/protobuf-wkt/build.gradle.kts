@@ -40,6 +40,7 @@ rpc {
 
             compat {
                 exhaustiveEnums = false
+                exhaustiveOneofs = false
             }
 
             comments {

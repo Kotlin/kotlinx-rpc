@@ -2999,7 +2999,6 @@ public final class com/google/protobuf/kotlinx/Struct_extKt {
 	public static final fun getPresence (Lcom/google/protobuf/kotlinx/Value;)Lcom/google/protobuf/kotlinx/ValuePresence;
 	public static final fun getStringValueOrNull (Lcom/google/protobuf/kotlinx/Value;)Ljava/lang/String;
 	public static final fun getStructValueOrNull (Lcom/google/protobuf/kotlinx/Value;)Lcom/google/protobuf/kotlinx/Struct;
-	public static final fun whenKind (Lcom/google/protobuf/kotlinx/Value;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;
 }
 
 public abstract class com/google/protobuf/kotlinx/SymbolVisibility {
@@ -3283,17 +3282,49 @@ public final class com/google/protobuf/kotlinx/Value$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/Value;
 }
 
-public final class com/google/protobuf/kotlinx/ValueKindCase : java/lang/Enum {
-	public static final field BOOL_VALUE Lcom/google/protobuf/kotlinx/ValueKindCase;
-	public static final field LIST_VALUE Lcom/google/protobuf/kotlinx/ValueKindCase;
-	public static final field NOT_SET Lcom/google/protobuf/kotlinx/ValueKindCase;
-	public static final field NULL_VALUE Lcom/google/protobuf/kotlinx/ValueKindCase;
-	public static final field NUMBER_VALUE Lcom/google/protobuf/kotlinx/ValueKindCase;
-	public static final field STRING_VALUE Lcom/google/protobuf/kotlinx/ValueKindCase;
-	public static final field STRUCT_VALUE Lcom/google/protobuf/kotlinx/ValueKindCase;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lcom/google/protobuf/kotlinx/ValueKindCase;
-	public static fun values ()[Lcom/google/protobuf/kotlinx/ValueKindCase;
+public abstract class com/google/protobuf/kotlinx/ValueKindCase {
+}
+
+public final class com/google/protobuf/kotlinx/ValueKindCase$BOOL_VALUE : com/google/protobuf/kotlinx/ValueKindCase {
+	public static final field INSTANCE Lcom/google/protobuf/kotlinx/ValueKindCase$BOOL_VALUE;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/google/protobuf/kotlinx/ValueKindCase$LIST_VALUE : com/google/protobuf/kotlinx/ValueKindCase {
+	public static final field INSTANCE Lcom/google/protobuf/kotlinx/ValueKindCase$LIST_VALUE;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/google/protobuf/kotlinx/ValueKindCase$NULL_VALUE : com/google/protobuf/kotlinx/ValueKindCase {
+	public static final field INSTANCE Lcom/google/protobuf/kotlinx/ValueKindCase$NULL_VALUE;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/google/protobuf/kotlinx/ValueKindCase$NUMBER_VALUE : com/google/protobuf/kotlinx/ValueKindCase {
+	public static final field INSTANCE Lcom/google/protobuf/kotlinx/ValueKindCase$NUMBER_VALUE;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/google/protobuf/kotlinx/ValueKindCase$STRING_VALUE : com/google/protobuf/kotlinx/ValueKindCase {
+	public static final field INSTANCE Lcom/google/protobuf/kotlinx/ValueKindCase$STRING_VALUE;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/google/protobuf/kotlinx/ValueKindCase$STRUCT_VALUE : com/google/protobuf/kotlinx/ValueKindCase {
+	public static final field INSTANCE Lcom/google/protobuf/kotlinx/ValueKindCase$STRUCT_VALUE;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
 public abstract interface class com/google/protobuf/kotlinx/ValuePresence {

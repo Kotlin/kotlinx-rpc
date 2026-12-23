@@ -29,6 +29,7 @@ import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
@@ -338,7 +339,7 @@ class NameConflictTest {
         assertEquals(7, msg.`while`)
 
         val cleared = msg.copy { clearPackage() }
-        assertEquals(KeywordOneofPackageCase.NOT_SET, cleared.`package`)
+        assertNull(cleared.`package`)
         assertEquals(0, cleared.`while`)
     }
 
@@ -352,13 +353,13 @@ class NameConflictTest {
     }
 
     @Test
-    fun notSetMemberDoesNotCollideWithNotSetCase() {
+    fun notSetMemberAndUnsetOneofAreDistinct() {
         val msg = NotSetOneof { notSet = 5 }
         assertEquals(NotSetOneofChoiceCase.NOT_SET, msg.choice)
         assertEquals(5, msg.notSet)
 
         val empty = NotSetOneof { }
-        assertEquals(NotSetOneofChoiceCase.NOT_SET_, empty.choice)
+        assertNull(empty.choice)
 
         val result = msg.whenChoice(
             notSet = { it * 2 },

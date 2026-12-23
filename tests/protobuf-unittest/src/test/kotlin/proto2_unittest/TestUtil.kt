@@ -473,7 +473,7 @@ object TestUtil {
         assertEquals("123", message.defaultCord)
 
         // Oneof not set
-        assertEquals(TestAllTypesOneofFieldCase.NOT_SET, message.oneofField)
+        assertNull(message.oneofField)
     }
 
     /**

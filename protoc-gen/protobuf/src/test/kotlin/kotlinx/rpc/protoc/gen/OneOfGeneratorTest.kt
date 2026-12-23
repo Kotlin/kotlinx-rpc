@@ -24,6 +24,7 @@ class OneOfGeneratorTest {
     private fun config(
         generateOneOfWhenFunctions: Boolean = true,
         generateOptionalFieldOrNullGetters: Boolean = false,
+        generateExhaustiveOneofs: Boolean = true,
         camelCaseNames: Boolean = true,
     ) = Config(
         explicitApiModeEnabled = false,
@@ -31,6 +32,7 @@ class OneOfGeneratorTest {
         generateFileLevelComments = false,
         generateOptionalFieldOrNullGetters = generateOptionalFieldOrNullGetters,
         generateOneOfWhenFunctions = generateOneOfWhenFunctions,
+        generateExhaustiveOneofs = generateExhaustiveOneofs,
         indentSize = 4,
         platform = Platform.Jvm,
         protoNamesOutput = null,
@@ -107,11 +109,10 @@ class OneOfGeneratorTest {
                 RATIO,
                 INNER,
                 LEVEL,
-                NOT_SET,
             }
             """.trimIndent(),
         )
-        assertContains(generated.ext, "val Event.payload: EventPayloadCase get() = this.asInternal()._payloadCase")
+        assertContains(generated.ext, "val Event.payload: EventPayloadCase? get() = this.asInternal()._payloadCase")
         // clearPayload() is declared on the builder by the compiler plugin, not as an extension
         assertFalse(generated.ext.contains("clearPayload"))
         assertContains(
@@ -131,7 +132,7 @@ class OneOfGeneratorTest {
                     EventPayloadCase.RATIO -> ratio(this.ratio)
                     EventPayloadCase.INNER -> inner(this.inner)
                     EventPayloadCase.LEVEL -> level(this.level)
-                    EventPayloadCase.NOT_SET -> notSet()
+                    null -> notSet()
                 }
             }
             """.trimIndent(),
@@ -182,13 +183,13 @@ class OneOfGeneratorTest {
                 private var _payloadNum: Long = 0L
 
                 @InternalRpcApi
-                val _payloadCase: EventPayloadCase get() = when {
+                val _payloadCase: EventPayloadCase? get() = when {
                     presenceMask[PresenceIndices.text] -> EventPayloadCase.TEXT
                     presenceMask[PresenceIndices.code] -> EventPayloadCase.CODE
                     presenceMask[PresenceIndices.ratio] -> EventPayloadCase.RATIO
                     presenceMask[PresenceIndices.inner] -> EventPayloadCase.INNER
                     presenceMask[PresenceIndices.level] -> EventPayloadCase.LEVEL
-                    else -> EventPayloadCase.NOT_SET
+                    else -> null
                 }
 
                 override fun clearPayload() {
@@ -425,6 +426,27 @@ class OneOfGeneratorTest {
     }
 
     @Test
+    fun `non-exhaustive oneof uses a private case and omits the when function`() {
+        val generated = protobufProto {
+            message("event") {
+                oneOf("payload") {
+                    field("text")
+                    field("else")
+                }
+            }
+        }.generate(config(generateExhaustiveOneofs = false))
+
+        assertContains(generated.ext, "sealed class EventPayloadCase")
+        assertContains(generated.ext, "data object TEXT: EventPayloadCase()")
+        assertContains(generated.ext, "data object ELSE: EventPayloadCase()")
+        assertContains(generated.ext, "private data object ELSE_: EventPayloadCase()")
+        assertContains(generated.ext, "val Event.payload: EventPayloadCase? get() = this.asInternal()._payloadCase")
+        assertFalse(generated.ext.contains("whenPayload"))
+        assertContains(generated.internal, "presenceMask[PresenceIndices.`else`] -> EventPayloadCase.ELSE")
+        assertContains(generated.internal, "else -> null")
+    }
+
+    @Test
     fun `generateOptionalFieldOrNullGetters emits orNull getters for oneof members`() {
         val generated = mixedEvent().generate(config(generateOptionalFieldOrNullGetters = true))
 
@@ -488,14 +510,14 @@ class OneOfGeneratorTest {
         }.generate(config())
 
         assertContains(generated.ext, "enum class OuterInnerKindCase")
-        assertContains(generated.ext, "val Outer.Inner.kind: OuterInnerKindCase get() = this.asInternal()._kindCase")
+        assertContains(generated.ext, "val Outer.Inner.kind: OuterInnerKindCase? get() = this.asInternal()._kindCase")
         assertContains(generated.ext, "inline fun <R> Outer.Inner.whenKind(")
         assertContains(generated.internal, "@GeneratedProtoOneOfs(names = [\"kind\"])")
         assertContains(generated.internal, "override fun clearKind()")
     }
 
     @Test
-    fun `member named not_set does not collide with the NOT_SET entry`() {
+    fun `member named not_set has its own case`() {
         val generated = protobufProto {
             message("msg") {
                 oneOf("choice") {
@@ -511,18 +533,16 @@ class OneOfGeneratorTest {
             enum class MsgChoiceCase {
                 NOT_SET,
                 OTHER,
-                NOT_SET_,
             }
             """.trimIndent(),
         )
-        assertContains(generated.ext, "notSet_: () -> R): R {")
+        assertContains(generated.ext, "notSet_: () -> R")
         assertContains(generated.ext, "MsgChoiceCase.NOT_SET -> notSet(this.notSet)")
-        assertContains(generated.ext, "MsgChoiceCase.NOT_SET_ -> notSet_()")
-        assertContains(generated.internal, "else -> MsgChoiceCase.NOT_SET_")
+        assertContains(generated.ext, "null -> notSet_()")
     }
 
     @Test
-    fun `members named not_set and not_set_ do not collide with the NOT_SET entry`() {
+    fun `notSet handler avoids multiple member names`() {
         val generated = protobufProto {
             message("msg") {
                 oneOf("choice") {
@@ -538,15 +558,13 @@ class OneOfGeneratorTest {
             enum class MsgChoiceCase {
                 NOT_SET,
                 NOT_SET_,
-                NOT_SET__,
             }
             """.trimIndent(),
         )
-        assertContains(generated.ext, "notSet__: () -> R): R {")
+        assertContains(generated.ext, "notSet__: () -> R")
         assertContains(generated.ext, "MsgChoiceCase.NOT_SET -> notSet(this.notSet)")
         assertContains(generated.ext, "MsgChoiceCase.NOT_SET_ -> notSet_(this.notSet_)")
-        assertContains(generated.ext, "MsgChoiceCase.NOT_SET__ -> notSet__()")
-        assertContains(generated.internal, "else -> MsgChoiceCase.NOT_SET__")
+        assertContains(generated.ext, "null -> notSet__()")
     }
 
     @Test

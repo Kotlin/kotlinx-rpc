@@ -177,7 +177,7 @@ class GeneratedMessageTest {
         assertEquals(TestAllTypesOneofFieldCase.ONEOF_STRING, msg2.oneofField)
 
         val empty = TestAllTypes {}
-        assertEquals(TestAllTypesOneofFieldCase.NOT_SET, empty.oneofField)
+        assertNull(empty.oneofField)
     }
 
     // https://github.com/protocolbuffers/protobuf/blob/main/java/core/src/test/java/com/google/protobuf/GeneratedMessageTest.java#testClearOneof
@@ -191,12 +191,12 @@ class GeneratedMessageTest {
         assertTrue(msg.presence.hasOneofUint32)
 
         val cleared = msg.copy { clearOneofField() }
-        assertEquals(TestAllTypesOneofFieldCase.NOT_SET, cleared.oneofField)
+        assertNull(cleared.oneofField)
         assertFalse(cleared.presence.hasOneofUint32)
         assertEquals(0u, cleared.oneofUint32)
 
         val clearedMember = msg.copy { clearOneofUint32() }
-        assertEquals(TestAllTypesOneofFieldCase.NOT_SET, clearedMember.oneofField)
+        assertNull(clearedMember.oneofField)
 
         // clearing a member that is not the active case is a no-op
         val untouched = msg.copy { clearOneofString() }

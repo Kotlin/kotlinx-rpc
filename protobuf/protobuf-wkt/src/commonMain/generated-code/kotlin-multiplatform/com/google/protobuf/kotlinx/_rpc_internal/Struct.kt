@@ -193,14 +193,14 @@ public class ValueInternal: Value.Builder, InternalMessage(fieldsWithPresence = 
     private var _kindNum: Long = 0L
 
     @InternalRpcApi
-    public val _kindCase: ValueKindCase get() = when {
+    public val _kindCase: ValueKindCase? get() = when {
         presenceMask[PresenceIndices.nullValue] -> ValueKindCase.NULL_VALUE
         presenceMask[PresenceIndices.numberValue] -> ValueKindCase.NUMBER_VALUE
         presenceMask[PresenceIndices.stringValue] -> ValueKindCase.STRING_VALUE
         presenceMask[PresenceIndices.boolValue] -> ValueKindCase.BOOL_VALUE
         presenceMask[PresenceIndices.structValue] -> ValueKindCase.STRUCT_VALUE
         presenceMask[PresenceIndices.listValue] -> ValueKindCase.LIST_VALUE
-        else -> ValueKindCase.NOT_SET
+        else -> null
     }
 
     public override fun clearKind() {

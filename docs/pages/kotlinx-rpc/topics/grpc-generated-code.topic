@@ -191,8 +191,7 @@
             Every member of a <code>oneof</code> is a flat, non-nullable property of the message,
             used exactly like a singular field of the same type.
             Setting a member makes it the active case. All inactive members return their default values.
-            The enum case property is generated with the name of the oneof field. It hold currently active state or
-            <code>NOT_SET</code> if none.
+            The case property has the name of the <code>oneof</code>. It returns the active case or <code>null</code>.
         </p>
         <code-block lang="protobuf">
             package com.example;
@@ -231,7 +230,7 @@
             when (event.payload) {
                 EventPayloadCase.TEXT -&gt; println(event.text)
                 EventPayloadCase.CODE -&gt; println(event.code)
-                EventPayloadCase.NOT_SET -&gt; println("not set")
+                null -&gt; println("not set")
             }
         </code-block>
         <p>
@@ -243,9 +242,18 @@
             import com.example.copy
 
             val switched = event.copy { code = 5 }       // payload == EventPayloadCase.CODE, text == ""
-            val cleared = event.copy { clearPayload() }  // payload == EventPayloadCase.NOT_SET
+            val cleared = event.copy { clearPayload() }  // payload == null
             val same = event.copy { clearCode() }        // no-op, TEXT is still the active case
         </code-block>
+        <p>
+            If your library exposes generated <code>oneof</code> cases, set
+            <a href="grpc-configuration.topic" anchor="grpc-buf-generate-compat-exhaustive-oneofs">
+                <code>rpc.protoc.buf.generate.compat.exhaustiveOneofs</code>
+            </a>
+            to <code>false</code>.
+            The case type is then a sealed class. Include an <code>else</code> branch in a <code>when</code>
+            expression to handle cases added in later versions. The generator omits <code>when&lt;Oneof&gt;</code> in this mode.
+        </p>
         <p>
             With <code>generate.optionalFieldOrNullGetters</code> enabled, every member also gets a
             <code>&lt;member&gt;OrNull</code> getter that returns <code>null</code> unless the member is the active case.

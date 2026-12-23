@@ -232,12 +232,12 @@ class ConformanceRequestInternal: ConformanceRequest.Builder, InternalMessage(fi
     private var _payloadRef: Any? = null
 
     @InternalRpcApi
-    val _payloadCase: ConformanceRequestPayloadCase get() = when {
+    val _payloadCase: ConformanceRequestPayloadCase? get() = when {
         presenceMask[PresenceIndices.protobufPayload] -> ConformanceRequestPayloadCase.PROTOBUF_PAYLOAD
         presenceMask[PresenceIndices.jsonPayload] -> ConformanceRequestPayloadCase.JSON_PAYLOAD
         presenceMask[PresenceIndices.jspbPayload] -> ConformanceRequestPayloadCase.JSPB_PAYLOAD
         presenceMask[PresenceIndices.textPayload] -> ConformanceRequestPayloadCase.TEXT_PAYLOAD
-        else -> ConformanceRequestPayloadCase.NOT_SET
+        else -> null
     }
 
     override fun clearPayload() {
@@ -480,7 +480,7 @@ class ConformanceResponseInternal: ConformanceResponse.Builder, InternalMessage(
     private var _resultRef: Any? = null
 
     @InternalRpcApi
-    val _resultCase: ConformanceResponseResultCase get() = when {
+    val _resultCase: ConformanceResponseResultCase? get() = when {
         presenceMask[PresenceIndices.parseError] -> ConformanceResponseResultCase.PARSE_ERROR
         presenceMask[PresenceIndices.serializeError] -> ConformanceResponseResultCase.SERIALIZE_ERROR
         presenceMask[PresenceIndices.timeoutError] -> ConformanceResponseResultCase.TIMEOUT_ERROR
@@ -490,7 +490,7 @@ class ConformanceResponseInternal: ConformanceResponse.Builder, InternalMessage(
         presenceMask[PresenceIndices.skipped] -> ConformanceResponseResultCase.SKIPPED
         presenceMask[PresenceIndices.jspbPayload] -> ConformanceResponseResultCase.JSPB_PAYLOAD
         presenceMask[PresenceIndices.textPayload] -> ConformanceResponseResultCase.TEXT_PAYLOAD
-        else -> ConformanceResponseResultCase.NOT_SET
+        else -> null
     }
 
     override fun clearResult() {

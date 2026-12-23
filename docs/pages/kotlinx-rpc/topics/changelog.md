@@ -10,7 +10,7 @@ This page contains all changes throughout releases of the library.
 * The Ktor `Application.grpc` function is now suspending.
 * The gRPC server supports the JVM only. This release removes Linux support from the gRPC client.
 * The gRPC client on Apple platforms has new OS and build requirements.
-* The Protobuf generator creates non-nullable message properties for `oneof` members.
+* The Protobuf generator creates non-nullable message properties for `oneof` members. The case property returns `null` when the group is unset.
 * Custom gRPC marshallers use a new encoding and decoding API.
 * Protobuf Gradle generation tasks and runtime packages have new names.
 * Well-known Protobuf enums now require an `else` branch when matching all declared entries. Open enums use a private subtype for unknown values. Read the original value from `number`.
@@ -20,7 +20,7 @@ This page contains all changes throughout releases of the library.
 ### Features {id=Features_Unreleased}
 
 * The Protobuf runtime uses pure Kotlin on all platforms.
-* The Protobuf generator adds `generateExhaustiveEnums` (default `true`) to control Kotlin compatibility for generated enums. In Gradle, configure `rpc.protoc.buf.generate.compat.exhaustiveEnums`.
+* The Protobuf generator adds `generateExhaustiveEnums` and `generateExhaustiveOneofs` (default `true`) to control Kotlin compatibility for generated enums and `oneof` cases. In Gradle, configure `exhaustiveEnums` and `exhaustiveOneofs` in `rpc.protoc.buf.generate.compat`.
 * The gRPC client on Apple platforms uses grpc-swift-2.
 
 ### Fixes {id=Fixes_Unreleased}

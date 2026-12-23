@@ -161,7 +161,7 @@
     <chapter title="Protobuf oneof fields" id="protobuf-oneof-fields">
         <p>
             The generator creates a non-nullable message property for each <code>oneof</code> member.
-            Inactive members return their default values. Use the generated case enum to find the active member.
+            Inactive members return their default values. The case property returns the active case or <code>null</code>.
         </p>
         <table>
             <tr>
@@ -187,13 +187,9 @@
                     in a <code>when</code> expression on <code>event.payload</code>.
                 </td>
             </tr>
-            <tr>
-                <td><code>event.payload == null</code></td>
-                <td><code>event.payload == EventPayloadCase.NOT_SET</code></td>
-            </tr>
         </table>
         <p>
-            The generator emits <code>when&lt;Oneof&gt;</code> functions by default.
+            In exhaustive mode, the generator emits <code>when&lt;Oneof&gt;</code> functions by default.
             To disable them, set the protoc option <code>generateOneOfWhenFunctions</code>
             or the Gradle option <code>rpc.protoc.buf.generate.oneOfWhenFunctions</code> to <code>false</code>.
         </p>

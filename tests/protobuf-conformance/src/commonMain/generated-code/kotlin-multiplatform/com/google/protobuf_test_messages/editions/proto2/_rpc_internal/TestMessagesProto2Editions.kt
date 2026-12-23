@@ -123,7 +123,7 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
     private var _oneofFieldNum: Long = 0L
 
     @InternalRpcApi
-    val _oneofFieldCase: TestAllTypesProto2OneofFieldCase get() = when {
+    val _oneofFieldCase: TestAllTypesProto2OneofFieldCase? get() = when {
         presenceMask[PresenceIndices.oneofUint32] -> TestAllTypesProto2OneofFieldCase.ONEOF_UINT32
         presenceMask[PresenceIndices.oneofNestedMessage] -> TestAllTypesProto2OneofFieldCase.ONEOF_NESTED_MESSAGE
         presenceMask[PresenceIndices.oneofString] -> TestAllTypesProto2OneofFieldCase.ONEOF_STRING
@@ -133,7 +133,7 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         presenceMask[PresenceIndices.oneofFloat] -> TestAllTypesProto2OneofFieldCase.ONEOF_FLOAT
         presenceMask[PresenceIndices.oneofDouble] -> TestAllTypesProto2OneofFieldCase.ONEOF_DOUBLE
         presenceMask[PresenceIndices.oneofEnum] -> TestAllTypesProto2OneofFieldCase.ONEOF_ENUM
-        else -> TestAllTypesProto2OneofFieldCase.NOT_SET
+        else -> null
     }
 
     override fun clearOneofField() {
@@ -4271,10 +4271,10 @@ class TestAllTypesProto2Internal: TestAllTypesProto2.Builder, InternalMessage(fi
         private var _oneofFieldNum: Int = 0
 
         @InternalRpcApi
-        val _oneofFieldCase: TestAllTypesProto2ExtensionWithOneofOneofFieldCase get() = when {
+        val _oneofFieldCase: TestAllTypesProto2ExtensionWithOneofOneofFieldCase? get() = when {
             presenceMask[PresenceIndices.a] -> TestAllTypesProto2ExtensionWithOneofOneofFieldCase.A
             presenceMask[PresenceIndices.b] -> TestAllTypesProto2ExtensionWithOneofOneofFieldCase.B
-            else -> TestAllTypesProto2ExtensionWithOneofOneofFieldCase.NOT_SET
+            else -> null
         }
 
         override fun clearOneofField() {
@@ -7254,13 +7254,13 @@ class TestLargeOneofInternal: TestLargeOneof.Builder, InternalMessage(fieldsWith
     private var _largeOneofRef: Any? = null
 
     @InternalRpcApi
-    val _largeOneofCase: TestLargeOneofLargeOneofCase get() = when {
+    val _largeOneofCase: TestLargeOneofLargeOneofCase? get() = when {
         presenceMask[PresenceIndices.a1] -> TestLargeOneofLargeOneofCase.A1
         presenceMask[PresenceIndices.a2] -> TestLargeOneofLargeOneofCase.A2
         presenceMask[PresenceIndices.a3] -> TestLargeOneofLargeOneofCase.A3
         presenceMask[PresenceIndices.a4] -> TestLargeOneofLargeOneofCase.A4
         presenceMask[PresenceIndices.a5] -> TestLargeOneofLargeOneofCase.A5
-        else -> TestLargeOneofLargeOneofCase.NOT_SET
+        else -> null
     }
 
     override fun clearLargeOneof() {

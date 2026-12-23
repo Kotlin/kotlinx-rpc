@@ -144,9 +144,8 @@ class ModelToProtobufKotlinCommonGenerator(
         // as nested classes are generated as nested presence interfaces
         messages.forEach { generatePresenceInterface(it) }
 
-        // the oneof case enums are top-level classes
         allMessages.forEach { message ->
-            message.oneOfDeclarations.forEach { oneOf -> generateOneOfCaseEnum(message, oneOf) }
+            message.oneOfDeclarations.forEach { oneOf -> generateOneOfCaseType(message, oneOf) }
         }
     }
 
@@ -347,9 +346,6 @@ class ModelToProtobufKotlinCommonGenerator(
     }
 
     /**
-     * Generates the typed storage slots of a oneof on the internal class, the `_<oneOf>Case` getter that maps
-     * the active presence bit to the case enum entry, and `clear<OneOf>Internal()` that resets the oneof.
-     *
      * The active case is not stored separately: it is the member whose presence bit is set.
      * The members of one oneof have consecutive presence indices, so setting a member clears all
      * sibling bits with a single range operation, see `BitSet.setExclusive`.
@@ -376,11 +372,10 @@ class ModelToProtobufKotlinCommonGenerator(
             )
         }
 
-        // maps the set presence bit of the oneof range to the case enum entry
         property(
             name = oneOf.internalCaseGetterName,
             annotations = listOf(FqName.Annotations.InternalRpcApi.scopedAnnotation()),
-            type = oneOf.caseTypeName.scoped(),
+            type = oneOf.caseTypeName.scoped().wrapIn { "$it?" },
             propertyInitializer = CodeGenerator.PropertyInitializer.GETTER,
             value = "when".scoped(),
         ) {
@@ -391,7 +386,7 @@ class ModelToProtobufKotlinCommonGenerator(
                     }
                 )
             }
-            code(oneOf.caseTypeName.scoped().wrapIn { "else -> $it.${oneOf.notSetEntryName}" })
+            code("else -> null".scoped())
         }
 
         // implements the `clear<OneOf>()` function declared on the builder by the compiler plugin
@@ -2496,11 +2491,7 @@ class ModelToProtobufKotlinCommonGenerator(
         is FieldType.Message -> null
     }
 
-    /**
-     * Generates the top-level `<Message><OneOf>Case` enum class with one entry per member (declaration order)
-     * and a final not-set entry.
-     */
-    private fun CodeGenerator.generateOneOfCaseEnum(declaration: MessageDeclaration, oneOf: OneOfDeclaration) {
+    private fun CodeGenerator.generateOneOfCaseType(declaration: MessageDeclaration, oneOf: OneOfDeclaration) {
         if (!declaration.isUserFacing) return
 
         val nameRef = declaration.name.scoped()
@@ -2508,7 +2499,7 @@ class ModelToProtobufKotlinCommonGenerator(
             leadingDetached = emptyList(),
             leading = listOfNotNull(
                 nameRef.wrapIn { "Cases of the `${oneOf.dec.name}` oneof of [$it]." },
-                nameRef.wrapIn { "Retrieve the active case via the [$it.${oneOf.name}] extension property." },
+                nameRef.wrapIn { "Use [$it.${oneOf.name}] to get the active case." },
             ) + (oneOf.doc?.takeIf { !it.isEmpty() }?.let { doc ->
                 buildList {
                     addAll(doc.leadingDetached)
@@ -2522,17 +2513,35 @@ class ModelToProtobufKotlinCommonGenerator(
         clazz(
             name = oneOf.caseTypeName.simpleName,
             comment = comment,
-            modifiers = "enum",
+            modifiers = if (config.generateExhaustiveOneofs) "enum" else "sealed",
             annotations = listOf(
                 FqName.Annotations.GeneratedProtoDeclaration.scopedAnnotation(),
             ),
             declarationType = CodeGenerator.DeclarationType.Class,
         ) {
-            oneOf.variants.forEach { variant ->
-                appendComment(variant.doc)
-                code("${oneOf.caseEntryName(variant)},".scoped())
+            if (config.generateExhaustiveOneofs) {
+                oneOf.variants.forEach { variant ->
+                    appendComment(variant.doc)
+                    code("${oneOf.caseEntryName(variant)},".scoped())
+                }
+            } else {
+                val superTypes = listOf("%T()".scoped(oneOf.caseTypeName))
+                oneOf.variants.forEach { variant ->
+                    clazz(
+                        name = oneOf.caseEntryName(variant),
+                        comment = variant.doc,
+                        modifiers = "data",
+                        superTypes = superTypes,
+                        declarationType = CodeGenerator.DeclarationType.Object,
+                    )
+                }
+                clazz(
+                    name = oneOf.nonExhaustiveCaseName,
+                    modifiers = "private data",
+                    superTypes = superTypes,
+                    declarationType = CodeGenerator.DeclarationType.Object,
+                )
             }
-            code("${oneOf.notSetEntryName},".scoped())
         }
     }
 
@@ -2551,19 +2560,16 @@ class ModelToProtobufKotlinCommonGenerator(
         declaration.oneOfDeclarations.forEach { oneOf ->
             val caseType = oneOf.caseTypeName.scoped()
 
-            // val Event.payload: EventPayloadCase get() = this.asInternal()._payloadCase
             property(
                 name = oneOf.name,
                 contextReceiver = declaration.name.scoped(),
-                type = caseType,
+                type = caseType.wrapIn { "$it?" },
                 propertyInitializer = CodeGenerator.PropertyInitializer.GETTER,
                 value = "this.%F().${oneOf.internalCaseGetterName}".scoped(asInternal),
-                comment = Comment.leading(
-                    caseType.wrapIn { "The active case of the `${oneOf.dec.name}` oneof, or [$it.${oneOf.notSetEntryName}]." }
-                ),
+                comment = Comment.leading("The active case of the `${oneOf.dec.name}` oneof, or `null` if unset."),
             )
 
-            if (config.generateOneOfWhenFunctions) {
+            if (config.generateOneOfWhenFunctions && config.generateExhaustiveOneofs) {
                 generateOneOfWhenFunction(declaration, oneOf)
             }
         }
@@ -2606,7 +2612,7 @@ class ModelToProtobufKotlinCommonGenerator(
                         }
                     )
                 }
-                code(caseType.wrapIn { "$it.${oneOf.notSetEntryName} -> ${oneOf.notSetParameterName}()" })
+                code("null -> ${oneOf.notSetParameterName}()".scoped())
             }
         }
     }
