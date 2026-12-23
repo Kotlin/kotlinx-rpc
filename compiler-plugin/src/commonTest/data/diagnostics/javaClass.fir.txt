@@ -1,0 +1,4 @@
+FILE: main.kt
+    public final fun create(): R|JavaClass| {
+        ^create R|/JavaClass.JavaClass|()
+    }

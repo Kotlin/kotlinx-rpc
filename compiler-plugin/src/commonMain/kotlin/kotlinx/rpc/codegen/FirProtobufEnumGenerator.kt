@@ -217,10 +217,10 @@ class FirProtobufEnumSealedInheritorsTransformer(
 }
 
 private fun FirClassSymbol<*>.isExhaustiveProtoEnum(session: FirSession): Boolean {
-    if (rawStatus.modality != Modality.SEALED) {
+    if (!session.predicateBasedProvider.matches(FirRpcPredicates.generatedProtoEnum, this)) {
         return true
     }
-    if (!session.predicateBasedProvider.matches(FirRpcPredicates.generatedProtoEnum, this)) {
+    if (rawStatus.modality != Modality.SEALED) {
         return true
     }
 
