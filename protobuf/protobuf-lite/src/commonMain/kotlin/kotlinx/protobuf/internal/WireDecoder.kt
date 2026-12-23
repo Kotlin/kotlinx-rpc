@@ -74,7 +74,16 @@ public class WireDecoder internal constructor(
 
     public fun readDouble(): Double = Double.fromBits(input.readFixed64())
 
-    public fun readEnum(): Int = readInt32()
+    public fun <T : Any> readEnum(fieldNumber: Int, unknownFields: Buffer?, fromNumber: (Int) -> T?): T? {
+        // All 64 bits, so that an unknown negative number goes to the unknown fields unchanged.
+        val number = input.readVarint64()
+        val value = fromNumber(number.toInt())
+        if (value == null && unknownFields != null) {
+            writeUnknownTag(WireTag(fieldNumber, WireType.VARINT), unknownFields)
+            Varint.encode(UInt64(number)) { unknownFields.writeByte(it) }
+        }
+        return value
+    }
 
     public fun readString(): String = input.readUtf8(readLength())
 
@@ -88,8 +97,112 @@ public class WireDecoder internal constructor(
         }
     }
 
-    public fun <T> readPackedEnum(destination: MutableList<T>, fromNumber: (Int) -> T) {
-        readPackedVarints { destination.add(fromNumber(readEnum())) }
+    public fun <T : Any> readPackedEnum(
+        destination: MutableList<T>,
+        fieldNumber: Int,
+        unknownFields: Buffer?,
+        fromNumber: (Int) -> T?,
+    ) {
+        readPackedVarints {
+            readEnum(fieldNumber, unknownFields, fromNumber)?.let { destination.add(it) }
+        }
+    }
+
+    public fun <K, V : Any> readMapEntry(
+        destination: MutableMap<K, V>,
+        keyWireType: Int,
+        valueWireType: Int,
+        defaultKey: K,
+        defaultValue: V,
+        readKey: (WireDecoder) -> K,
+        readValue: (WireDecoder) -> V,
+    ) {
+        decodeLengthDelimitedInLimit {
+            decodeMapEntry(destination, keyWireType, valueWireType, defaultKey, defaultValue, readKey) { d, _ ->
+                readValue(d)
+            }
+        }
+    }
+
+    /**
+     * [defaultValue] must be a new message instance because [decodeValue] mutates it directly.
+     * Repeated field 2 (value) tags in one entry call [decodeValue] on the same instance so their fields merge.
+     */
+    public fun <K, V : InternalMessage> readMessageMapEntry(
+        destination: MutableMap<K, in V>,
+        keyWireType: Int,
+        defaultKey: K,
+        defaultValue: V,
+        readKey: (WireDecoder) -> K,
+        decodeValue: (V, WireDecoder) -> Unit,
+    ) {
+        decodeLengthDelimitedInLimit {
+            decodeMapEntry(
+                destination,
+                keyWireType,
+                WireType.LENGTH_DELIMITED,
+                defaultKey,
+                defaultValue,
+                readKey,
+            ) { d, v ->
+                d.readMessage(v, decodeValue)
+                v
+            }
+        }
+    }
+
+    /**
+     * If [fromNumber] returns `null` for the final value, leaves [destination] unchanged and
+     * - In case [unknownFields] isn't `null`, writes the original entry bytes to it under [fieldNumber].
+     * - In case [unknownFields] is `null`, decodes directly with no byte copy and skips the entry.
+     */
+    public fun <K, V : Any> readClosedEnumMapEntry(
+        destination: MutableMap<K, V>,
+        fieldNumber: Int,
+        keyWireType: Int,
+        defaultKey: K,
+        defaultValue: V,
+        unknownFields: Buffer?,
+        readKey: (WireDecoder) -> K,
+        fromNumber: (Int) -> V?,
+    ) {
+        if (unknownFields == null) {
+            decodeLengthDelimitedInLimit {
+                decodeMapEntry(destination, keyWireType, WireType.VARINT, defaultKey, defaultValue, readKey) { d, _ ->
+                    fromNumber(d.readInt32())
+                }
+            }
+            return
+        }
+        enterNested()
+        try {
+            // WireInput can't rewind, so this copies the entry bytes first so unknownFields can get them on rejection.
+            val bytes = input.readBytes(readLength())
+            val accepted = decodeSegments(
+                ArrayInputSegments(bytes, 0, bytes.size),
+                bytes.size,
+                recursionLimit - depth,
+            ) { decoder ->
+                decoder.decodeMapEntry(
+                    destination,
+                    keyWireType,
+                    WireType.VARINT,
+                    defaultKey,
+                    defaultValue,
+                    readKey,
+                ) { d, _ ->
+                    fromNumber(d.readInt32())
+                }
+            }
+            if (!accepted) {
+                // Add fieldtag+length+bytes to the unknownField buffer.
+                writeUnknownTag(WireTag(fieldNumber, WireType.LENGTH_DELIMITED), unknownFields)
+                Varint.encode(UInt32(bytes.size)) { unknownFields.writeByte(it) }
+                unknownFields.write(bytes)
+            }
+        } finally {
+            depth--
+        }
     }
 
     /**
@@ -161,15 +274,9 @@ public class WireDecoder internal constructor(
     }
 
     public fun <T : InternalMessage> readMessage(msg: T, decoder: (T, WireDecoder) -> Unit) {
-        enterNested()
-        val length = readLength()
-        val oldLimit = input.pushLimit(length)
-        decoder(msg, this)
-        if (!input.isAtLimit) {
-            throw ProtobufDecodingException.truncatedMessage()
+        decodeLengthDelimitedInLimit {
+            decoder(msg, this)
         }
-        input.popLimit(oldLimit)
-        depth--
     }
 
     public fun <T : InternalMessage> readGroup(msg: T, decoder: (T, WireDecoder) -> Unit) {
@@ -184,8 +291,9 @@ public class WireDecoder internal constructor(
 
     /**
      * Appends the original bytes of [tag] and its value to [unknownFields].
+     * If [unknownFields] is `null`, skips the field.
      */
-    public fun readUnknownField(tag: WireTag, unknownFields: Buffer) {
+    public fun readUnknownField(tag: WireTag, unknownFields: Buffer?) {
         readOrSkipUnknownField(tag, unknownFields)
     }
 
@@ -208,6 +316,72 @@ public class WireDecoder internal constructor(
             throw ProtobufDecodingException.recursionLimitExceeded(recursionLimit)
         }
         depth++
+    }
+
+    /**
+     * Reads a length-delimited payload as one nesting level and checks that [block] consumes all of its bytes.
+     */
+    private inline fun decodeLengthDelimitedInLimit(block: () -> Unit) {
+        enterNested()
+        try {
+            val length = readLength()
+            val oldLimit = input.pushLimit(length)
+            block()
+            if (!input.isAtLimit) {
+                throw ProtobufDecodingException.truncatedMessage()
+            }
+            input.popLimit(oldLimit)
+        } finally {
+            depth--
+        }
+    }
+
+    /**
+     * Decodes a map entry from the current limit into [destination].
+     *
+     * @param readValue Gets the current entry value (initially [defaultValue]) so message values can merge
+     *   repeated field 2 (value) tags. Returns `null` for an unrecognized value.
+     * @return `true` if this call puts the entry into [destination], or `false` if the final value is `null`.
+     */
+    private fun <K, V : Any> decodeMapEntry(
+        destination: MutableMap<K, in V>,
+        keyWireType: Int,
+        valueWireType: Int,
+        defaultKey: K,
+        defaultValue: V,
+        readKey: (WireDecoder) -> K,
+        readValue: (decoder: WireDecoder, currentValue: V) -> V?,
+    ): Boolean {
+        val keyTag = WireTag(1, keyWireType).raw
+        val valueTag = WireTag(2, valueWireType).raw
+        var key = defaultKey
+        var value: V? = defaultValue
+        while (true) {
+            val tag = readTag()
+            when (tag.raw) {
+                0 -> {
+                    break
+                }
+
+                keyTag -> {
+                    key = readKey(this)
+                }
+
+                valueTag -> {
+                    value = readValue(this, value ?: defaultValue)
+                }
+
+                else -> {
+                    if (tag.wireType == WireType.END_GROUP) {
+                        throw ProtobufDecodingException("Unexpected END_GROUP tag.")
+                    }
+                    skipUnknownField(tag)
+                }
+            }
+        }
+        val finalValue = value ?: return false
+        destination[key] = finalValue
+        return true
     }
 
     private inline fun readPackedVarints(readElement: () -> Unit) {

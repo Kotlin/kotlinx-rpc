@@ -101,6 +101,7 @@ sealed interface FqName {
         val ProtoExtensionDescriptor = fqDec("kotlinx.protobuf", "ProtoExtensionDescriptor")
         val InternalExtensionDescriptor = fqDec("kotlinx.protobuf.internal", "InternalExtensionDescriptor")
         val ExtensionValue = fqDec("kotlinx.protobuf.internal", "ExtensionValue")
+        val ExtensionDecodeContext = fqDec("kotlinx.protobuf.internal", "ExtensionDecodeContext")
         val WireEncoder = fqDec("kotlinx.protobuf.internal", "WireEncoder")
         val WireDecoder = fqDec("kotlinx.protobuf.internal", "WireDecoder")
         val MsgFieldDelegate = fqDec("kotlinx.protobuf.internal", "MsgFieldDelegate")

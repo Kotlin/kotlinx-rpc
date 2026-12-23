@@ -203,6 +203,11 @@ val hostNativeBinaryPath = hostNativeTarget?.binaries
 
 tasks.named<Test>("jvmTest") {
     environment("MOCK_CLIENT_JAR", mockClientJarTask.get().archiveFile.get().asFile.absolutePath)
+    // EnumSchemaConformanceTest runs this protoc binary to check that protoc rejects a closed enum in a proto3 field.
+    val protoc = tasks.named<GenerateConformanceFileDescriptorSet>("generateConformanceFileDescriptorSet_conformance")
+        .flatMap { it.bin }
+    inputs.file(protoc).withPathSensitivity(PathSensitivity.NONE)
+    environment("CONFORMANCE_PROTOC", protoc.get().absolutePath)
 
     if (hostNativeBinaryPath != null) {
         environment("NATIVE_CLIENT_BINARY", hostNativeBinaryPath)

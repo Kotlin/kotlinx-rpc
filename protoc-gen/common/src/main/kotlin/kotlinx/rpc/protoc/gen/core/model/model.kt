@@ -138,7 +138,10 @@ data class EnumDeclaration(
     val dec: Descriptors.EnumDescriptor,
     val deprecated: Boolean,
 ) {
+    val isClosed: Boolean = dec.isClosed
     val companionName: FqName.Declaration by lazy { name.nested("Companion") }
+    val fromNumberName: FqName.TopLevelExtensionFunctionOrProperty by lazy { name.topLevelFP("fromNumber") }
+    val fromNumberOrNullName: FqName.TopLevelExtensionFunctionOrProperty by lazy { name.topLevelFP("fromNumberOrNull") }
 
     /**
      * The synthetic `UNRECOGNIZED` entry, renamed with trailing underscores

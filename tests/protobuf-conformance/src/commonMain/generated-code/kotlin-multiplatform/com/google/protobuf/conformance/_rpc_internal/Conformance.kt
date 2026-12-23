@@ -918,6 +918,7 @@ fun TestStatusInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -939,11 +940,7 @@ fun TestStatusInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -995,6 +992,7 @@ fun FailureSetInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -1013,11 +1011,7 @@ fun FailureSetInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -1091,6 +1085,7 @@ fun ConformanceRequestInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -1111,13 +1106,13 @@ fun ConformanceRequestInternal.Companion.decodeWith(
                 msg.textPayload = decoder.readString()
             }
             ConformanceRequestInternalTags.REQUESTED_OUTPUT_FORMAT -> {
-                msg.requestedOutputFormat = WireFormat.fromNumber(decoder.readEnum())
+                decoder.readEnum(3, unknownFields) { WireFormat.fromNumber(it) }?.let { msg.requestedOutputFormat = it }
             }
             ConformanceRequestInternalTags.MESSAGE_TYPE -> {
                 msg.messageType = decoder.readString()
             }
             ConformanceRequestInternalTags.TEST_CATEGORY -> {
-                msg.testCategory = TestCategory.fromNumber(decoder.readEnum())
+                decoder.readEnum(5, unknownFields) { TestCategory.fromNumber(it) }?.let { msg.testCategory = it }
             }
             ConformanceRequestInternalTags.JSPB_ENCODING_OPTIONS -> {
                 val target = msg.__jspbEncodingOptionsDelegate.getOrCreate(msg) { JspbEncodingConfigInternal() }
@@ -1131,11 +1126,7 @@ fun ConformanceRequestInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -1241,6 +1232,7 @@ fun ConformanceResponseInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -1280,11 +1272,7 @@ fun ConformanceResponseInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -1358,6 +1346,7 @@ fun JspbEncodingConfigInternal.Companion.decodeWith(
     decoder: WireDecoder,
     config: ProtoConfig?,
 ) {
+    val unknownFields = msg._unknownFields.takeUnless { config?.discardUnknownFields == true }
     while (true) {
         val tag = decoder.readTag()
         if (tag.isEnd) {
@@ -1373,11 +1362,7 @@ fun JspbEncodingConfigInternal.Companion.decodeWith(
                     throw ProtobufDecodingException("Unexpected END_GROUP tag.")
                 }
 
-                if (config?.discardUnknownFields ?: false) {
-                    decoder.skipUnknownField(tag)
-                } else {
-                    decoder.readUnknownField(tag, msg._unknownFields)
-                }
+                decoder.readUnknownField(tag, unknownFields)
             }
         }
     }
@@ -1399,7 +1384,7 @@ fun JspbEncodingConfig.asInternal(): JspbEncodingConfigInternal {
 }
 
 @InternalRpcApi
-fun WireFormat.Companion.fromNumber(number: Int): WireFormat {
+fun WireFormat.Companion.fromNumberOrNull(number: Int): WireFormat? {
     return when (number) {
         0 -> {
             WireFormat.UNSPECIFIED
@@ -1417,13 +1402,18 @@ fun WireFormat.Companion.fromNumber(number: Int): WireFormat {
             WireFormat.TEXT_FORMAT
         }
         else -> {
-            WireFormat.UNRECOGNIZED(number)
+            null
         }
     }
 }
 
 @InternalRpcApi
-fun TestCategory.Companion.fromNumber(number: Int): TestCategory {
+fun WireFormat.Companion.fromNumber(number: Int): WireFormat {
+    return WireFormat.fromNumberOrNull(number) ?: WireFormat.UNRECOGNIZED(number)
+}
+
+@InternalRpcApi
+fun TestCategory.Companion.fromNumberOrNull(number: Int): TestCategory? {
     return when (number) {
         0 -> {
             TestCategory.UNSPECIFIED_TEST
@@ -1444,7 +1434,12 @@ fun TestCategory.Companion.fromNumber(number: Int): TestCategory {
             TestCategory.TEXT_FORMAT_TEST
         }
         else -> {
-            TestCategory.UNRECOGNIZED(number)
+            null
         }
     }
+}
+
+@InternalRpcApi
+fun TestCategory.Companion.fromNumber(number: Int): TestCategory {
+    return TestCategory.fromNumberOrNull(number) ?: TestCategory.UNRECOGNIZED(number)
 }

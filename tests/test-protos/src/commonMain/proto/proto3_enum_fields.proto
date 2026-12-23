@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package test.enums;
+
+import "edition_enum_definitions.proto";
+import "open_enum_definitions.proto";
+
+message Proto3EnumFields {
+  optional LegacyOpenEnum legacy_open = 1;
+  optional EditionOpenEnum edition_open = 2;
+  repeated LegacyOpenEnum packed = 3;
+  repeated LegacyOpenEnum expanded = 4 [packed = false];
+  map<string, LegacyOpenEnum> items = 5;
+  oneof choice {
+    LegacyOpenEnum enum_case = 6;
+    string text_case = 7;
+  }
+}

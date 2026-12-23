@@ -11,6 +11,7 @@ import kotlinx.rpc.protoc.gen.fixture.proto.protobufProto
 import kotlinx.rpc.protoc.gen.fixture.proto.toGeneratorModel
 import kotlin.test.Test
 import kotlin.test.assertContains
+import kotlin.test.assertFalse
 
 class ModelToProtobufKotlinCommonGeneratorTest {
     @Test
@@ -112,6 +113,37 @@ class ModelToProtobufKotlinCommonGeneratorTest {
             """.trimIndent(),
         )
         assertContains(internal, "Status.UNRECOGNIZED__(number)")
+    }
+
+    @Test
+    fun `closed enum generates only declared values`() {
+        val config = Config(
+            explicitApiModeEnabled = false,
+            generateComments = false,
+            generateFileLevelComments = false,
+            generateOptionalFieldOrNullGetters = false,
+            generateOneOfWhenFunctions = true,
+            indentSize = 4,
+            platform = Platform.Jvm,
+            protoNamesOutput = null,
+            camelCaseNames = true,
+            ignoreFiles = emptyList(),
+        )
+        val model = protobufProto {
+            enumType("status", "UNRECOGNIZED", "ACTIVE")
+        }.toBuilder().setSyntax("proto2").build().toGeneratorModel(config)
+        val files = ModelToProtobufKotlinCommonGenerator(config, GeneratedMetadata(), model).generateKotlinFiles()
+
+        val publicCode = files[0].build()
+        val internalCode = files[2].build()
+        assertContains(publicCode, "data object UNRECOGNIZED: Status(number = 0)")
+        assertFalse(publicCode.contains("data class UNRECOGNIZED"))
+        assertContains(internalCode, "fun Status.Companion.fromNumberOrNull(number: Int): Status?")
+        assertContains(
+            internalCode,
+            "return Status.fromNumberOrNull(number) ?: " +
+                "throw ProtobufException.unknownClosedEnumNumber(\"Status\", number)",
+        )
     }
 
     @Test
