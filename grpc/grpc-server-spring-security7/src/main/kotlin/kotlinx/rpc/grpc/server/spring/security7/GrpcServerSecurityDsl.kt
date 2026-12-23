@@ -6,7 +6,10 @@ package kotlinx.rpc.grpc.server.spring.security7
 
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
+import kotlinx.rpc.descriptor.serviceDescriptorOf
 import kotlinx.rpc.grpc.annotations.Grpc
+import kotlinx.rpc.grpc.descriptor.GrpcServiceDescriptor
+import kotlinx.rpc.grpc.marshaller.GrpcEmptyMarshallerResolver
 import kotlinx.rpc.grpc.server.spring7.GrpcServerConfigurationException
 import org.springframework.security.authorization.AuthenticatedAuthorizationManager
 import org.springframework.security.authorization.AuthorityAuthorizationManager
@@ -184,17 +187,14 @@ internal class GrpcCallRule(
 )
 
 internal fun servicePattern(serviceType: Class<*>): String {
-    val annotation = requireConfiguration(serviceType.getAnnotation(Grpc::class.java)) {
+    requireConfiguration(serviceType.getAnnotation(Grpc::class.java)) {
         "${serviceType.name} has no @Grpc annotation, so it has no gRPC service name. " +
             "Pass a @Grpc service interface."
     }
-    val serviceName = annotation.protoServiceName.ifEmpty { serviceType.simpleName }
-    val packageName = annotation.protoPackage.ifEmpty { serviceType.packageName }
-    val fullName = if (packageName.isEmpty()) {
-        serviceName
-    } else {
-        "$packageName.$serviceName"
+    val descriptor = requireConfiguration(serviceDescriptorOf(serviceType.kotlin) as? GrpcServiceDescriptor<*>) {
+        "${serviceType.name} has no generated gRPC service descriptor."
     }
+    val fullName = descriptor.delegate(GrpcEmptyMarshallerResolver, null).serviceDescriptor.getName()
     return "$fullName/*"
 }
 

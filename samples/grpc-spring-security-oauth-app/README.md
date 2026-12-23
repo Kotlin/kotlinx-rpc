@@ -24,11 +24,11 @@ Get a token with the `greeter.read` scope and call `SayHello`:
 read_token=$(curl --fail --silent --show-error -u greeter-client:secret \
   -d grant_type=client_credentials -d scope=greeter.read \
   http://localhost:8080/oauth2/token | jq -r .access_token)
-docker run --rm -v "$(pwd)/src/main/proto:/protos" fullstorydev/grpcurl \
+docker run --rm --add-host=host.docker.internal:host-gateway -v "$(pwd)/src/main/proto:/protos" fullstorydev/grpcurl \
   -plaintext -import-path /protos -proto greeter.proto \
   -H "authorization: Bearer $read_token" -d '{"name":"Ada"}' \
   host.docker.internal:9090 greeter.GreeterService/SayHello
-docker run --rm -v "$(pwd)/src/main/proto:/protos" fullstorydev/grpcurl \
+docker run --rm --add-host=host.docker.internal:host-gateway -v "$(pwd)/src/main/proto:/protos" fullstorydev/grpcurl \
   -plaintext -import-path /protos -proto greeter.proto \
   -H "authorization: Bearer $read_token" -d '{"name":"Ada"}' \
   host.docker.internal:9090 greeter.GreeterService/SayGoodbye
@@ -36,11 +36,11 @@ docker run --rm -v "$(pwd)/src/main/proto:/protos" fullstorydev/grpcurl \
 write_token=$(curl --fail --silent --show-error -u greeter-client:secret \
   -d grant_type=client_credentials -d scope=greeter.write \
   http://localhost:8080/oauth2/token | jq -r .access_token)
-docker run --rm -v "$(pwd)/src/main/proto:/protos" fullstorydev/grpcurl \
+docker run --rm --add-host=host.docker.internal:host-gateway -v "$(pwd)/src/main/proto:/protos" fullstorydev/grpcurl \
   -plaintext -import-path /protos -proto greeter.proto \
   -H "authorization: Bearer $write_token" -d '{"name":"Ada"}' \
   host.docker.internal:9090 greeter.GreeterService/SayGoodbye
-docker run --rm -v "$(pwd)/src/main/proto:/protos" fullstorydev/grpcurl \
+docker run --rm --add-host=host.docker.internal:host-gateway -v "$(pwd)/src/main/proto:/protos" fullstorydev/grpcurl \
   -plaintext -import-path /protos -proto greeter.proto \
   -H "authorization: Bearer $write_token" -d '{"name":"Ada"}' \
   host.docker.internal:9090 greeter.GreeterService/SayHello

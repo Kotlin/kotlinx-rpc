@@ -7,6 +7,7 @@ package kotlinx.rpc.grpc.server.spring.security7
 import kotlinx.rpc.grpc.GrpcMetadata
 import kotlinx.rpc.grpc.server.spring7.GrpcServerConfigurationException
 import kotlinx.rpc.grpc.test.GreeterService
+import kotlinx.rpc.grpc.test.UnqualifiedService
 import kotlinx.rpc.grpc.test.withJavaPkg.TheService
 import org.junit.jupiter.api.Test
 import org.springframework.security.authentication.AnonymousAuthenticationToken
@@ -27,6 +28,7 @@ class GrpcCallAuthorizationDslTest {
     fun servicePatternUsesTheProtoPackage(): Unit {
         assertEquals("kotlinx.rpc.grpc.test.GreeterService/*", dsl.service<GreeterService>())
         assertEquals("protopackage.TheService/*", dsl.service<TheService>())
+        assertEquals("UnqualifiedService/*", dsl.service<UnqualifiedService>())
     }
 
     @Test

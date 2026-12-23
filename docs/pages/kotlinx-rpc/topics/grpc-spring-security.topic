@@ -129,6 +129,13 @@
             The starter adds a <code>GrpcServerSecurityInterceptor</code> bean to the server.
             The interceptor reads the credentials from the <code>authorization</code> header of a call:
         </p>
+        <warning>
+            <p>
+                The gRPC server uses plaintext by default, even if the web server uses HTTPS.
+                Outside local demos, <a href="grpc-spring-server.topic" anchor="grpc-spring-tls">configure TLS with an SSL bundle</a>
+                before you send passwords or tokens.
+            </p>
+        </warning>
         <list>
             <li><code>authorization: Basic</code>: a user name and a password.</li>
             <li>

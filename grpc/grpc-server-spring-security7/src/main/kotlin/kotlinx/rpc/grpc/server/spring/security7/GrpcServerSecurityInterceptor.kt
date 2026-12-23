@@ -4,12 +4,14 @@
 
 package kotlinx.rpc.grpc.server.spring.security7
 
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.withContext
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import kotlinx.rpc.grpc.GrpcStatus
@@ -44,7 +46,8 @@ import java.util.function.Supplier
  *    authenticated.
  * 3. It runs the later interceptors and the service function with the `SecurityContext` of the caller.
  *    `SecurityContextHolder` returns this context on every thread of the call coroutine. When
- *    `kotlinx-coroutines-reactor` and `reactor-core` are on the classpath, `ReactiveSecurityContextHolder` returns it too.
+ *    `kotlinx-coroutines-reactor` and `reactor-core` are on the classpath,
+ *    `ReactiveSecurityContextHolder` returns it too.
  *
  * A call without credentials uses an anonymous authentication named `anonymousUser` with the authority
  * `ROLE_ANONYMOUS`. This authentication isn't `null`. Check its type or authority to identify an anonymous caller.
@@ -125,7 +128,7 @@ public class GrpcServerSecurityInterceptor(
             GrpcStatus(GrpcStatusCode.PERMISSION_DENIED, "Access is denied.")
         }
 
-    private fun authenticate(call: GrpcSecuredCall): Authentication {
+    private suspend fun authenticate(call: GrpcSecuredCall): Authentication {
         val authorization = authorizationHeader(call)
         var extracted: Authentication? = null
         for (extractor in security.extractors) {
@@ -138,7 +141,9 @@ public class GrpcServerSecurityInterceptor(
             requireCredentials(authorization == null) { "The authorization scheme is not supported." }
             return anonymousAuthentication()
         }
-        return authenticationManager.authenticate(extracted).also {
+        return withContext(Dispatchers.IO) {
+            authenticationManager.authenticate(extracted)
+        }.also {
             requireCredentials(it.isAuthenticated) { "The credentials were not accepted." }
         }
     }
