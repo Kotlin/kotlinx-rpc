@@ -1,6 +1,12 @@
+org.jetbrains.kotlinx:kotlinx-rpc-grpc-server-spring-boot4-security-starter/.jar
+org.jetbrains.kotlinx:kotlinx-rpc-grpc-server-spring-boot4-security-starter/javadoc.jar
+org.jetbrains.kotlinx:kotlinx-rpc-grpc-server-spring-boot4-security-starter/sources.jar
 org.jetbrains.kotlinx:kotlinx-rpc-grpc-server-spring-boot4-starter/.jar
 org.jetbrains.kotlinx:kotlinx-rpc-grpc-server-spring-boot4-starter/javadoc.jar
 org.jetbrains.kotlinx:kotlinx-rpc-grpc-server-spring-boot4-starter/sources.jar
+org.jetbrains.kotlinx:kotlinx-rpc-grpc-server-spring-security7/.jar
+org.jetbrains.kotlinx:kotlinx-rpc-grpc-server-spring-security7/javadoc.jar
+org.jetbrains.kotlinx:kotlinx-rpc-grpc-server-spring-security7/sources.jar
 org.jetbrains.kotlinx:kotlinx-rpc-grpc-server-spring7/.jar
 org.jetbrains.kotlinx:kotlinx-rpc-grpc-server-spring7/javadoc.jar
 org.jetbrains.kotlinx:kotlinx-rpc-grpc-server-spring7/sources.jar

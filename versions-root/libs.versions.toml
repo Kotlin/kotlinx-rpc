@@ -49,6 +49,8 @@ grpc-kotlin = "1.5.0"
 protobuf = "4.36.2"
 spring-framework7 = "7.0.11"
 spring-boot4 = "4.0.10"
+spring-security7 = "7.0.9"
+reactor-core = "3.8.9"
 buf-tool = "1.75.0"
 agp = "8.4.0"
 test-retry = "1.6.6"
@@ -131,6 +133,11 @@ grpc-protoc-gen-kotlin = { module = "io.grpc:protoc-gen-grpc-kotlin", version.re
 # spring
 spring7-context = { module = "org.springframework:spring-context", version.ref = "spring-framework7" }
 spring7-test = { module = "org.springframework:spring-test", version.ref = "spring-framework7" }
+spring-security7-core = { module = "org.springframework.security:spring-security-core", version.ref = "spring-security7" }
+spring-security7-config = { module = "org.springframework.security:spring-security-config", version.ref = "spring-security7" }
+spring-security7-oauth2-resource-server = { module = "org.springframework.security:spring-security-oauth2-resource-server", version.ref = "spring-security7" }
+spring-security7-oauth2-jose = { module = "org.springframework.security:spring-security-oauth2-jose", version.ref = "spring-security7" }
+reactor-core = { module = "io.projectreactor:reactor-core", version.ref = "reactor-core" }
 spring-boot4-autoconfigure = { module = "org.springframework.boot:spring-boot-autoconfigure", version.ref = "spring-boot4" }
 spring-boot4-starter = { module = "org.springframework.boot:spring-boot-starter", version.ref = "spring-boot4" }
 spring-boot4-starter-test = { module = "org.springframework.boot:spring-boot-starter-test", version.ref = "spring-boot4" }
@@ -142,6 +149,7 @@ kotlin-logging-legacy = { module = "io.github.microutils:kotlin-logging", versio
 coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
 coroutines-debug = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-debug", version.ref = "coroutines" }
+coroutines-reactor = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-reactor", version.ref = "coroutines" }
 kotlin-js-wrappers = { module = "org.jetbrains.kotlin-wrappers:kotlin-js", version.ref = "kotlin-wrappers" }
 atomicfu = { module = "org.jetbrains.kotlinx:atomicfu", version.ref = "atomicfu" }
 develocity = { module = "com.gradle:develocity-gradle-plugin", version.ref = "develocity" }

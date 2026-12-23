@@ -1,0 +1,16 @@
+[versions]
+kotlin = "2.4.20"
+kotlinx-rpc = "0.11.0-SNAPSHOT"
+spring-boot4 = "4.0.10"
+
+[libraries]
+kotlinx-rpc-protobuf = { module = "org.jetbrains.kotlinx:kotlinx-rpc-protobuf", version.ref = "kotlinx-rpc" }
+kotlinx-rpc-grpc-server-spring-boot4-security-starter = { module = "org.jetbrains.kotlinx:kotlinx-rpc-grpc-server-spring-boot4-security-starter", version.ref = "kotlinx-rpc" }
+spring-boot4-starter-security-oauth2-authorization-server = { module = "org.springframework.boot:spring-boot-starter-security-oauth2-authorization-server", version.ref = "spring-boot4" }
+spring-boot4-starter-security-oauth2-resource-server = { module = "org.springframework.boot:spring-boot-starter-security-oauth2-resource-server", version.ref = "spring-boot4" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-spring = { id = "org.jetbrains.kotlin.plugin.spring", version.ref = "kotlin" }
+kotlinx-rpc = { id = "org.jetbrains.kotlinx.rpc.plugin", version.ref = "kotlinx-rpc" }
+spring-boot4 = { id = "org.springframework.boot", version.ref = "spring-boot4" }

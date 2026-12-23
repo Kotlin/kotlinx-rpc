@@ -1,0 +1,18 @@
+[versions]
+kotlin = "2.4.20"
+kotlinx-rpc = "0.11.0-SNAPSHOT"
+spring-boot4 = "4.0.10"
+coroutines = "1.11.0"
+
+[libraries]
+kotlinx-rpc-protobuf = { module = "org.jetbrains.kotlinx:kotlinx-rpc-protobuf", version.ref = "kotlinx-rpc" }
+kotlinx-rpc-grpc-server-spring-boot4-security-starter = { module = "org.jetbrains.kotlinx:kotlinx-rpc-grpc-server-spring-boot4-security-starter", version.ref = "kotlinx-rpc" }
+spring-boot4-starter-webflux = { module = "org.springframework.boot:spring-boot-starter-webflux", version.ref = "spring-boot4" }
+spring-boot4-starter-security = { module = "org.springframework.boot:spring-boot-starter-security", version.ref = "spring-boot4" }
+coroutines-reactor = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-reactor", version.ref = "coroutines" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-spring = { id = "org.jetbrains.kotlin.plugin.spring", version.ref = "kotlin" }
+kotlinx-rpc = { id = "org.jetbrains.kotlinx.rpc.plugin", version.ref = "kotlinx-rpc" }
+spring-boot4 = { id = "org.springframework.boot", version.ref = "spring-boot4" }
