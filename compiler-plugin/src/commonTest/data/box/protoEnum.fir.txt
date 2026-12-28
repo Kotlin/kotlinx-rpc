@@ -122,6 +122,11 @@ FILE: module_lib_protoEnum.kt
                     ^ Q|test/proto_enum/AliasCollidingOpenStatus.ZERO|
                 }
 
+            public final val unrecognized_: R|test/proto_enum/AliasCollidingOpenStatus|
+                public get(): R|test/proto_enum/AliasCollidingOpenStatus| {
+                    ^ Q|test/proto_enum/AliasCollidingOpenStatus.ZERO|
+                }
+
             public final val entries: R|kotlin/collections/List<test/proto_enum/AliasCollidingOpenStatus>|
                 public get(): R|kotlin/collections/List<test/proto_enum/AliasCollidingOpenStatus>| {
                     ^ R|kotlin/collections/listOf|<R|test/proto_enum/AliasCollidingOpenStatus.ZERO|>(Q|test/proto_enum/AliasCollidingOpenStatus.ZERO|)

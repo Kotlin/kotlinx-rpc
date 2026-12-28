@@ -121,6 +121,13 @@ FILE fqName:test.proto_enum fileName:/module_lib_protoEnum.kt
               CALL 'public final fun listOf <T> (element: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<test.proto_enum.AliasCollidingOpenStatus.ZERO> origin=null
                 TYPE_ARG T: test.proto_enum.AliasCollidingOpenStatus.ZERO
                 ARG element: GET_OBJECT 'CLASS OBJECT name:ZERO modality:FINAL visibility:public [data] superTypes:[test.proto_enum.AliasCollidingOpenStatus]' type=test.proto_enum.AliasCollidingOpenStatus.ZERO
+      PROPERTY name:unrecognized_ visibility:public modality:FINAL [val]
+        FUN name:<get-unrecognized_> visibility:public modality:FINAL returnType:test.proto_enum.AliasCollidingOpenStatus
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:test.proto_enum.AliasCollidingOpenStatus.Companion
+          correspondingProperty: PROPERTY name:unrecognized_ visibility:public modality:FINAL [val]
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public final fun <get-unrecognized_> (): test.proto_enum.AliasCollidingOpenStatus declared in test.proto_enum.AliasCollidingOpenStatus.Companion'
+              GET_OBJECT 'CLASS OBJECT name:ZERO modality:FINAL visibility:public [data] superTypes:[test.proto_enum.AliasCollidingOpenStatus]' type=test.proto_enum.AliasCollidingOpenStatus.ZERO
     CLASS OBJECT name:ZERO modality:FINAL visibility:public [data] superTypes:[test.proto_enum.AliasCollidingOpenStatus]
       thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:test.proto_enum.AliasCollidingOpenStatus.ZERO
       CONSTRUCTOR visibility:private returnType:test.proto_enum.AliasCollidingOpenStatus.ZERO [primary]

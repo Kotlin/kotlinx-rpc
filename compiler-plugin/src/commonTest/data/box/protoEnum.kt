@@ -42,6 +42,7 @@ sealed class AliasCollidingOpenStatus(open val number: Int) {
 
     companion object {
         val UNRECOGNIZED: AliasCollidingOpenStatus get() = ZERO
+        val unrecognized_: AliasCollidingOpenStatus get() = ZERO
         val entries: List<AliasCollidingOpenStatus> get() = listOf(ZERO)
 
         fun UNRECOGNIZED(number: Int): AliasCollidingOpenStatus = AliasCollidingOpenStatus.UNRECOGNIZED_(number)

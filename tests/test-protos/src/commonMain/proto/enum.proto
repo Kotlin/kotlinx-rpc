@@ -27,7 +27,7 @@ enum FieldKind {
   FIELD_KIND_INT64 = 3;
 }
 
-// Not all values share a matching prefix — should NOT be stripped.
+// Only MIXED_PREFIX_A has the prefix, so only this value loses it.
 enum MixedPrefix {
   MIXED_PREFIX_A = 0;
   OTHER_B = 1;

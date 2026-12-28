@@ -11,9 +11,10 @@ This page contains all changes throughout releases of the library.
 * The gRPC server supports the JVM only. This release removes Linux support from the gRPC client.
 * The gRPC client on Apple platforms has new OS and build requirements.
 * The Protobuf generator creates non-nullable message properties for `oneof` members.
+* The Protobuf generator removes the enum name prefix from each enum value that has it, even if other values don't have it. For example, `FieldPresence.FIELD_PRESENCE_UNKNOWN` is now `FieldPresence.UNKNOWN`.
 * Custom gRPC marshallers use a new encoding and decoding API.
 * Protobuf Gradle generation tasks and runtime packages have new names.
-* Well-known Protobuf enums now require an `else` branch when matching all declared entries. Open enums use a private subtype for unknown values. Read the original value from `number`. Entries have their full proto names, for example `Syntax.SYNTAX_PROTO3` instead of `Syntax.PROTO3`.
+* Well-known Protobuf enums now require an `else` branch when matching all declared entries. Open enums use a private subtype for unknown values. Read the original value from `number`.
 
 [Migration guide for 0.11.0](https://kotlin.github.io/kotlinx-rpc/0-11-0.html)
 

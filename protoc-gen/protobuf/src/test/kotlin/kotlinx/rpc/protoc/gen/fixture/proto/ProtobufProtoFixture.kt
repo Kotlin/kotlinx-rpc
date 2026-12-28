@@ -38,16 +38,23 @@ internal class ProtobufProtoFixture {
         builder.addMessageType(MessageProtoFixture(name).apply(setup).build())
     }
 
-    fun enumType(name: String, vararg values: String) {
+    fun enumType(name: String, vararg values: String, aliasesOfFirstValue: List<String> = emptyList()) {
         val enumBuilder = EnumDescriptorProto.newBuilder().setName(name)
         values.forEachIndexed { number, value ->
-            enumBuilder.addValue(
-                EnumValueDescriptorProto.newBuilder()
-                    .setName(value)
-                    .setNumber(number)
-            )
+            enumBuilder.addValue(enumValue(value, number))
+        }
+        if (aliasesOfFirstValue.isNotEmpty()) {
+            enumBuilder.optionsBuilder.allowAlias = true
+            aliasesOfFirstValue.forEach { alias -> enumBuilder.addValue(enumValue(alias, number = 0)) }
         }
         builder.addEnumType(enumBuilder)
+    }
+
+    private fun enumValue(name: String, number: Int): EnumValueDescriptorProto {
+        return EnumValueDescriptorProto.newBuilder()
+            .setName(name)
+            .setNumber(number)
+            .build()
     }
 
     fun build(): FileDescriptorProto = builder.build()

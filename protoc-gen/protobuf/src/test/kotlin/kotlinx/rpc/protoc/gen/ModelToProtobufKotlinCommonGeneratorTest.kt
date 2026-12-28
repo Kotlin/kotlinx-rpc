@@ -92,6 +92,15 @@ class ModelToProtobufKotlinCommonGeneratorTest {
     }
 
     @Test
+    fun `generated UNRECOGNIZED entry differs from aliases with exactly the same name`() {
+        val (publicCode) = protobufProto {
+            enumType("Mode", "UNKNOWN", aliasesOfFirstValue = listOf("UNRECOGNIZED", "unrecognized_"))
+        }.generate()
+
+        assertContains(publicCode, "data class UNRECOGNIZED_(override val number: Int): Mode(number)")
+    }
+
+    @Test
     fun `closed enum generates only declared values`() {
         val (publicCode, _, internalCode) = protobufProto {
             enumType("status", "UNRECOGNIZED", "ACTIVE")
@@ -141,21 +150,39 @@ class ModelToProtobufKotlinCommonGeneratorTest {
     }
 
     @Test
-    fun `exhaustive enum removes the shared prefix from entries`() {
-        val (publicCode) = protobufProto {
-            enumType("Mode", "MODE_UNKNOWN", "MODE_ACTIVE", "MODE_unrecognized")
-        }.generate()
+    fun `each entry loses the enum name prefix on its own in exhaustive and non-exhaustive enums`() {
+        val proto = protobufProto {
+            enumType("Mode", "MODE_UNKNOWN", "MODE_ACTIVE", "LEGACY", "MODE_4K", "MODE_UNRECOGNIZED")
+        }
+        val (exhaustiveCode) = proto.generate()
+        val (nonExhaustiveCode) = proto.generate(exhaustiveEnums = false)
 
-        assertContains(publicCode, "listOf(UNKNOWN, ACTIVE, unrecognized)")
+        val entries = "listOf(UNKNOWN, ACTIVE, LEGACY, MODE_4K, MODE_UNRECOGNIZED)"
+        assertContains(exhaustiveCode, entries)
+        assertContains(nonExhaustiveCode, entries)
     }
 
     @Test
-    fun `non-exhaustive enum keeps the shared prefix in entries`() {
+    fun `entry keeps the enum name prefix if the short name is taken in any letter case`() {
         val (publicCode) = protobufProto {
-            enumType("Mode", "MODE_UNKNOWN", "MODE_ACTIVE")
-        }.generate(exhaustiveEnums = false)
+            enumType(
+                "Role",
+                "ROLE_GUEST",
+                "ROLE_ADMIN",
+                "admin",
+                "ROLE_COMPANION",
+                "ROLE_unrecognized",
+                "ROLE_OWNER",
+                aliasesOfFirstValue = listOf("GUEST"),
+            )
+        }.generate()
 
-        assertContains(publicCode, "listOf(MODE_UNKNOWN, MODE_ACTIVE)")
+        assertContains(
+            publicCode,
+            "listOf(ROLE_GUEST, ROLE_ADMIN, admin, ROLE_COMPANION, ROLE_unrecognized, OWNER)",
+        )
+        assertContains(publicCode, "val GUEST: Role get() = ROLE_GUEST")
+        assertContains(publicCode, "data class UNRECOGNIZED(override val number: Int): Role(number)")
     }
 
     @Test

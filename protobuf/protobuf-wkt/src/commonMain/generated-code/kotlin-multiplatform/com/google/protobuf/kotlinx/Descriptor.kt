@@ -312,31 +312,31 @@ public interface FieldDescriptorProto {
          * 0 is reserved for errors.
          * Order is weird for historical reasons.
          */
-        public data object TYPE_DOUBLE: Type(number = 1)
+        public data object DOUBLE: Type(number = 1)
 
-        public data object TYPE_FLOAT: Type(number = 2)
+        public data object FLOAT: Type(number = 2)
 
         /**
          * Not ZigZag encoded.  Negative numbers take 10 bytes.  Use TYPE_SINT64 if
          * negative values are likely.
          */
-        public data object TYPE_INT64: Type(number = 3)
+        public data object INT64: Type(number = 3)
 
-        public data object TYPE_UINT64: Type(number = 4)
+        public data object UINT64: Type(number = 4)
 
         /**
          * Not ZigZag encoded.  Negative numbers take 10 bytes.  Use TYPE_SINT32 if
          * negative values are likely.
          */
-        public data object TYPE_INT32: Type(number = 5)
+        public data object INT32: Type(number = 5)
 
-        public data object TYPE_FIXED64: Type(number = 6)
+        public data object FIXED64: Type(number = 6)
 
-        public data object TYPE_FIXED32: Type(number = 7)
+        public data object FIXED32: Type(number = 7)
 
-        public data object TYPE_BOOL: Type(number = 8)
+        public data object BOOL: Type(number = 8)
 
-        public data object TYPE_STRING: Type(number = 9)
+        public data object STRING: Type(number = 9)
 
         /**
          * Tag-delimited aggregate.
@@ -345,38 +345,38 @@ public interface FieldDescriptorProto {
          * treat group fields as unknown fields.  In Editions, the group wire format
          * can be enabled via the `message_encoding` feature.
          */
-        public data object TYPE_GROUP: Type(number = 10)
+        public data object GROUP: Type(number = 10)
 
         /**
          * Length-delimited aggregate.
          */
-        public data object TYPE_MESSAGE: Type(number = 11)
+        public data object MESSAGE: Type(number = 11)
 
         /**
          * New in version 2.
          */
-        public data object TYPE_BYTES: Type(number = 12)
+        public data object BYTES: Type(number = 12)
 
-        public data object TYPE_UINT32: Type(number = 13)
+        public data object UINT32: Type(number = 13)
 
-        public data object TYPE_ENUM: Type(number = 14)
+        public data object ENUM: Type(number = 14)
 
-        public data object TYPE_SFIXED32: Type(number = 15)
+        public data object SFIXED32: Type(number = 15)
 
-        public data object TYPE_SFIXED64: Type(number = 16)
-
-        /**
-         * Uses ZigZag encoding.
-         */
-        public data object TYPE_SINT32: Type(number = 17)
+        public data object SFIXED64: Type(number = 16)
 
         /**
          * Uses ZigZag encoding.
          */
-        public data object TYPE_SINT64: Type(number = 18)
+        public data object SINT32: Type(number = 17)
+
+        /**
+         * Uses ZigZag encoding.
+         */
+        public data object SINT64: Type(number = 18)
 
         public companion object {
-            public val entries: List<Type> by lazy { listOf(TYPE_DOUBLE, TYPE_FLOAT, TYPE_INT64, TYPE_UINT64, TYPE_INT32, TYPE_FIXED64, TYPE_FIXED32, TYPE_BOOL, TYPE_STRING, TYPE_GROUP, TYPE_MESSAGE, TYPE_BYTES, TYPE_UINT32, TYPE_ENUM, TYPE_SFIXED32, TYPE_SFIXED64, TYPE_SINT32, TYPE_SINT64) }
+            public val entries: List<Type> by lazy { listOf(DOUBLE, FLOAT, INT64, UINT64, INT32, FIXED64, FIXED32, BOOL, STRING, GROUP, MESSAGE, BYTES, UINT32, ENUM, SFIXED32, SFIXED64, SINT32, SINT64) }
         }
     }
 
@@ -385,19 +385,19 @@ public interface FieldDescriptorProto {
         /**
          * 0 is reserved for errors
          */
-        public data object LABEL_OPTIONAL: Label(number = 1)
+        public data object OPTIONAL: Label(number = 1)
 
-        public data object LABEL_REPEATED: Label(number = 3)
+        public data object REPEATED: Label(number = 3)
 
         /**
          * The required label is only allowed in google.protobuf.  In proto3 and Editions
          * it's explicitly prohibited.  In Editions, the `field_presence` feature
          * can be used to get this behavior.
          */
-        public data object LABEL_REQUIRED: Label(number = 2)
+        public data object REQUIRED: Label(number = 2)
 
         public companion object {
-            public val entries: List<Label> by lazy { listOf(LABEL_OPTIONAL, LABEL_REQUIRED, LABEL_REPEATED) }
+            public val entries: List<Label> by lazy { listOf(OPTIONAL, REQUIRED, REPEATED) }
         }
     }
 }
@@ -1302,7 +1302,7 @@ public interface FeatureSet {
     public interface VisibilityFeature {
         @GeneratedProtoEnum(exhaustive = false)
         public sealed class DefaultSymbolVisibility(public open val number: Int) {
-            public data object DEFAULT_SYMBOL_VISIBILITY_UNKNOWN: DefaultSymbolVisibility(number = 0)
+            public data object UNKNOWN: DefaultSymbolVisibility(number = 0)
 
             /**
              * Default pre-EDITION_2024, all UNSET visibility are export.
@@ -1327,7 +1327,7 @@ public interface FeatureSet {
             public data object STRICT: DefaultSymbolVisibility(number = 4)
 
             public companion object {
-                public val entries: List<DefaultSymbolVisibility> by lazy { listOf(DEFAULT_SYMBOL_VISIBILITY_UNKNOWN, EXPORT_ALL, EXPORT_TOP_LEVEL, LOCAL_ALL, STRICT) }
+                public val entries: List<DefaultSymbolVisibility> by lazy { listOf(UNKNOWN, EXPORT_ALL, EXPORT_TOP_LEVEL, LOCAL_ALL, STRICT) }
             }
         }
     }
@@ -1360,7 +1360,7 @@ public interface FeatureSet {
 
     @GeneratedProtoEnum(exhaustive = false)
     public sealed class FieldPresence(public open val number: Int) {
-        public data object FIELD_PRESENCE_UNKNOWN: FieldPresence(number = 0)
+        public data object UNKNOWN: FieldPresence(number = 0)
 
         public data object EXPLICIT: FieldPresence(number = 1)
 
@@ -1369,78 +1369,78 @@ public interface FeatureSet {
         public data object LEGACY_REQUIRED: FieldPresence(number = 3)
 
         public companion object {
-            public val entries: List<FieldPresence> by lazy { listOf(FIELD_PRESENCE_UNKNOWN, EXPLICIT, IMPLICIT, LEGACY_REQUIRED) }
+            public val entries: List<FieldPresence> by lazy { listOf(UNKNOWN, EXPLICIT, IMPLICIT, LEGACY_REQUIRED) }
         }
     }
 
     @GeneratedProtoEnum(exhaustive = false)
     public sealed class EnumType(public open val number: Int) {
-        public data object ENUM_TYPE_UNKNOWN: EnumType(number = 0)
+        public data object UNKNOWN: EnumType(number = 0)
 
         public data object OPEN: EnumType(number = 1)
 
         public data object CLOSED: EnumType(number = 2)
 
         public companion object {
-            public val entries: List<EnumType> by lazy { listOf(ENUM_TYPE_UNKNOWN, OPEN, CLOSED) }
+            public val entries: List<EnumType> by lazy { listOf(UNKNOWN, OPEN, CLOSED) }
         }
     }
 
     @GeneratedProtoEnum(exhaustive = false)
     public sealed class RepeatedFieldEncoding(public open val number: Int) {
-        public data object REPEATED_FIELD_ENCODING_UNKNOWN: RepeatedFieldEncoding(number = 0)
+        public data object UNKNOWN: RepeatedFieldEncoding(number = 0)
 
         public data object PACKED: RepeatedFieldEncoding(number = 1)
 
         public data object EXPANDED: RepeatedFieldEncoding(number = 2)
 
         public companion object {
-            public val entries: List<RepeatedFieldEncoding> by lazy { listOf(REPEATED_FIELD_ENCODING_UNKNOWN, PACKED, EXPANDED) }
+            public val entries: List<RepeatedFieldEncoding> by lazy { listOf(UNKNOWN, PACKED, EXPANDED) }
         }
     }
 
     @GeneratedProtoEnum(exhaustive = false)
     public sealed class Utf8Validation(public open val number: Int) {
-        public data object UTF8_VALIDATION_UNKNOWN: Utf8Validation(number = 0)
+        public data object UNKNOWN: Utf8Validation(number = 0)
 
         public data object VERIFY: Utf8Validation(number = 2)
 
         public data object NONE: Utf8Validation(number = 3)
 
         public companion object {
-            public val entries: List<Utf8Validation> by lazy { listOf(UTF8_VALIDATION_UNKNOWN, VERIFY, NONE) }
+            public val entries: List<Utf8Validation> by lazy { listOf(UNKNOWN, VERIFY, NONE) }
         }
     }
 
     @GeneratedProtoEnum(exhaustive = false)
     public sealed class MessageEncoding(public open val number: Int) {
-        public data object MESSAGE_ENCODING_UNKNOWN: MessageEncoding(number = 0)
+        public data object UNKNOWN: MessageEncoding(number = 0)
 
         public data object LENGTH_PREFIXED: MessageEncoding(number = 1)
 
         public data object DELIMITED: MessageEncoding(number = 2)
 
         public companion object {
-            public val entries: List<MessageEncoding> by lazy { listOf(MESSAGE_ENCODING_UNKNOWN, LENGTH_PREFIXED, DELIMITED) }
+            public val entries: List<MessageEncoding> by lazy { listOf(UNKNOWN, LENGTH_PREFIXED, DELIMITED) }
         }
     }
 
     @GeneratedProtoEnum(exhaustive = false)
     public sealed class JsonFormat(public open val number: Int) {
-        public data object JSON_FORMAT_UNKNOWN: JsonFormat(number = 0)
+        public data object UNKNOWN: JsonFormat(number = 0)
 
         public data object ALLOW: JsonFormat(number = 1)
 
         public data object LEGACY_BEST_EFFORT: JsonFormat(number = 2)
 
         public companion object {
-            public val entries: List<JsonFormat> by lazy { listOf(JSON_FORMAT_UNKNOWN, ALLOW, LEGACY_BEST_EFFORT) }
+            public val entries: List<JsonFormat> by lazy { listOf(UNKNOWN, ALLOW, LEGACY_BEST_EFFORT) }
         }
     }
 
     @GeneratedProtoEnum(exhaustive = false)
     public sealed class EnforceNamingStyle(public open val number: Int) {
-        public data object ENFORCE_NAMING_STYLE_UNKNOWN: EnforceNamingStyle(number = 0)
+        public data object UNKNOWN: EnforceNamingStyle(number = 0)
 
         public data object STYLE2024: EnforceNamingStyle(number = 1)
 
@@ -1449,7 +1449,7 @@ public interface FeatureSet {
         public data object STYLE2026: EnforceNamingStyle(number = 3)
 
         public companion object {
-            public val entries: List<EnforceNamingStyle> by lazy { listOf(ENFORCE_NAMING_STYLE_UNKNOWN, STYLE2024, STYLE_LEGACY, STYLE2026) }
+            public val entries: List<EnforceNamingStyle> by lazy { listOf(UNKNOWN, STYLE2024, STYLE_LEGACY, STYLE2026) }
         }
     }
 }
@@ -1740,13 +1740,13 @@ public sealed class Edition(public open val number: Int) {
     /**
      * A placeholder for an unknown edition value.
      */
-    public data object EDITION_UNKNOWN: Edition(number = 0)
+    public data object UNKNOWN: Edition(number = 0)
 
     /**
      * A placeholder edition for specifying default behaviors *before* a feature
      * was first introduced.  This is effectively an "infinite past".
      */
-    public data object EDITION_LEGACY: Edition(number = 900)
+    public data object LEGACY: Edition(number = 900)
 
     /**
      * Legacy syntax "editions".  These pre-date editions, but behave much like
@@ -1754,9 +1754,9 @@ public sealed class Edition(public open val number: Int) {
      * files, but feature definitions must supply proto2/proto3 defaults for
      * backwards compatibility.
      */
-    public data object EDITION_PROTO2: Edition(number = 998)
+    public data object PROTO2: Edition(number = 998)
 
-    public data object EDITION_PROTO3: Edition(number = 999)
+    public data object PROTO3: Edition(number = 999)
 
     /**
      * Editions that have been released.  The specific values are arbitrary and
@@ -1772,7 +1772,7 @@ public sealed class Edition(public open val number: Int) {
     /**
      * A placeholder edition for developing and testing unscheduled features.
      */
-    public data object EDITION_UNSTABLE: Edition(number = 9999)
+    public data object UNSTABLE: Edition(number = 9999)
 
     /**
      * Placeholder editions for testing feature resolution.  These should not be
@@ -1793,10 +1793,10 @@ public sealed class Edition(public open val number: Int) {
      * ever be used by plugins that can expect to never require any changes to
      * support a new edition.
      */
-    public data object EDITION_MAX: Edition(number = 2147483647)
+    public data object MAX: Edition(number = 2147483647)
 
     public companion object {
-        public val entries: List<Edition> by lazy { listOf(EDITION_UNKNOWN, EDITION_1_TEST_ONLY, EDITION_2_TEST_ONLY, EDITION_LEGACY, EDITION_PROTO2, EDITION_PROTO3, EDITION_2023, EDITION_2024, EDITION_2026, EDITION_UNSTABLE, EDITION_99997_TEST_ONLY, EDITION_99998_TEST_ONLY, EDITION_99999_TEST_ONLY, EDITION_MAX) }
+        public val entries: List<Edition> by lazy { listOf(UNKNOWN, EDITION_1_TEST_ONLY, EDITION_2_TEST_ONLY, LEGACY, PROTO2, PROTO3, EDITION_2023, EDITION_2024, EDITION_2026, UNSTABLE, EDITION_99997_TEST_ONLY, EDITION_99998_TEST_ONLY, EDITION_99999_TEST_ONLY, MAX) }
     }
 }
 

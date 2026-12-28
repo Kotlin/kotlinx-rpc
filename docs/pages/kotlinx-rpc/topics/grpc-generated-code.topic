@@ -98,8 +98,13 @@
         <p>
             Proto enums become Kotlin sealed types. By default, open enums represent unknown values as
             <code>UNRECOGNIZED</code>. Closed enums store unknown values in the message's unknown fields.
-            The generator removes the enum name prefix if all values have it and a letter follows:
+        </p>
+        <p>
+            The generator removes the enum name prefix from each value that has it:
             <code>STATUS_ACTIVE</code> in <code>enum Status</code> becomes <code>Status.ACTIVE</code>.
+            A value keeps the prefix if no letter follows, for example <code>STATUS_4K</code>.
+            It also keeps the prefix if the short name is the name of another value, <code>UNRECOGNIZED</code>,
+            or <code>Companion</code>, in any letter case.
         </p>
         <p>
             For generated protobuf sources published as Kotlin artifacts, set
@@ -107,9 +112,8 @@
                 <code>rpc.protoc.buf.generate.compat.exhaustiveEnums</code>
             </a>
             to <code>false</code>.
-            A <code>when</code> expression that matches all declared entries then needs an <code>else</code> branch.
-            Entries keep the enum name prefix, because otherwise one new value without it renames all entries.
-            So new enum values don't break source or binary compatibility for consumers.
+            A <code>when</code> expression that matches all declared entries then needs an <code>else</code> branch,
+            so new enum values don't break source or binary compatibility for consumers.
             Open enums then hide the <code>UNRECOGNIZED</code> type and expose a public
             <code>UNRECOGNIZED(number)</code> factory on the companion object.
             Use <code>number</code> to read the original value of an unknown open enum entry.

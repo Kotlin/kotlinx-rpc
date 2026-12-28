@@ -239,26 +239,24 @@ private fun FirClassSymbol<*>.isExhaustiveProtoEnum(session: FirSession): Boolea
     return annotation.booleanArgument(ProtoNames.EXHAUSTIVE_ARGUMENT) != false
 }
 
+/**
+ * The generated `UNRECOGNIZED` factory calls the constructor of this subtype,
+ * so the name must be the same as `EnumDeclaration.unrecognisedName` in the Protobuf generator.
+ */
 private fun computeSyntheticEnumSubtypeName(
     enumName: Name,
     declaredClassifierNames: Collection<Name>,
     companionPropertyNames: Collection<Name>,
     isOpen: Boolean,
 ): Name {
-    val taken = buildSet {
-        for (declaredName in declaredClassifierNames) {
-            add(declaredName.asString().lowercase())
-        }
-        for (propertyName in companionPropertyNames) {
-            add(propertyName.asString().lowercase())
-        }
-    }
+    val lowercaseClassifierNames = declaredClassifierNames.map { it.asString().lowercase() }
+    val otherNames = companionPropertyNames.map { it.asString() } + enumName.asString()
     var candidate = if (isOpen) {
         ProtoNames.UNRECOGNIZED_NAME.asString()
     } else {
         ProtoNames.ELSE_NAME.asString()
     }
-    while (candidate == enumName.asString() || candidate.lowercase() in taken) {
+    while (candidate in otherNames || candidate.lowercase() in lowercaseClassifierNames) {
         candidate += "_"
     }
     return Name.identifier(candidate)
