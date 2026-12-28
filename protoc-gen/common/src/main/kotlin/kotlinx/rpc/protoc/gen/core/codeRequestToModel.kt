@@ -27,6 +27,7 @@ private val nameCache = mutableMapOf<Descriptors.GenericDescriptor, FqName>()
 private val modelCache = mutableMapOf<Descriptors.GenericDescriptor, Any>()
 private val enumPrefixCache = mutableMapOf<Descriptors.EnumDescriptor, String?>()
 private var camelCaseNames: Boolean = true
+private var exhaustiveEnums: Boolean = true
 
 /**
  * Converts a [CodeGeneratorRequest] into the protoc plugin [Model] of the protobuf.
@@ -36,6 +37,7 @@ private var camelCaseNames: Boolean = true
  */
 fun CodeGeneratorRequest.toModel(config: Config): Model {
     camelCaseNames = config.camelCaseNames
+    exhaustiveEnums = config.generateExhaustiveEnums
 
     nameCache.clear()
     modelCache.clear()
@@ -695,8 +697,13 @@ internal fun String.camelToUpperSnakeCase(): String {
  *
  * Returns the prefix (including trailing underscore) if ALL values share it
  * and stripping is safe, or `null` otherwise.
+ *
+ * With `generateExhaustiveEnums=false`, values keep the prefix,
+ * because one new value without it renames all existing entries.
  */
 private fun Descriptors.EnumDescriptor.enumValuePrefix(): String? {
+    if (!exhaustiveEnums) return null
+
     return enumPrefixCache.getOrPut(this) {
         val prefix = "${name.camelToUpperSnakeCase()}_"
 
@@ -705,7 +712,7 @@ private fun Descriptors.EnumDescriptor.enumValuePrefix(): String? {
             val stripped = value.name.removePrefix(prefix)
             stripped.isNotEmpty()
                 && stripped[0].isLetter()
-                && !stripped.equals("UNRECOGNIZED", ignoreCase = true)
+                && stripped != "UNRECOGNIZED"
         }
 
         if (allValid) prefix else null

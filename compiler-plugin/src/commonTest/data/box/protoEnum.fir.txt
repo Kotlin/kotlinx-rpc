@@ -139,6 +139,43 @@ FILE: module_lib_protoEnum.kt
         }
 
     }
+    @R|kotlinx/protobuf/internal/GeneratedProtoEnum|(exhaustive = Boolean(false) [evaluated = Boolean(false)]) public sealed class Unrecognized : R|kotlin/Any| {
+        protected constructor(number: R|kotlin/Int|): R|test/proto_enum/Unrecognized| {
+            super<R|kotlin/Any|>()
+        }
+
+        public open val number: R|kotlin/Int| = R|<local>/number|
+            public get(): R|kotlin/Int|
+
+        public final data object ZERO : R|test/proto_enum/Unrecognized| {
+            private constructor(): R|test/proto_enum/Unrecognized.ZERO| {
+                super<R|test/proto_enum/Unrecognized|>(Int(0))
+            }
+
+        }
+
+        public final companion object Companion : R|kotlin/Any| {
+            private constructor(): R|test/proto_enum/Unrecognized.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+            public final val entries: R|kotlin/collections/List<test/proto_enum/Unrecognized>|
+                public get(): R|kotlin/collections/List<test/proto_enum/Unrecognized>| {
+                    ^ R|kotlin/collections/listOf|<R|test/proto_enum/Unrecognized.ZERO|>(Q|test/proto_enum/Unrecognized.ZERO|)
+                }
+
+            public final fun UNRECOGNIZED(number: R|kotlin/Int|): R|test/proto_enum/Unrecognized| {
+                ^UNRECOGNIZED Q|test/proto_enum/Unrecognized|.R|test/proto_enum/Unrecognized.UNRECOGNIZED|(R|<local>/number|)
+            }
+
+        }
+
+        private final class UNRECOGNIZED : R|test/proto_enum/Unrecognized| {
+            public constructor(number: R|kotlin/Int|): R|test/proto_enum/Unrecognized.UNRECOGNIZED|
+
+        }
+
+    }
     public abstract interface Outer : R|kotlin/Any| {
         @R|kotlinx/protobuf/internal/GeneratedProtoEnum|(exhaustive = Boolean(false) [evaluated = Boolean(false)]) public sealed class NestedOpenStatus : R|kotlin/Any| {
             protected constructor(number: R|kotlin/Int|): R|test/proto_enum/Outer.NestedOpenStatus| {
@@ -259,6 +296,39 @@ FILE: module_lib_protoEnum.kt
         }
 
     }
+    @R|kotlinx/protobuf/internal/GeneratedProtoEnum|(exhaustive = Boolean(false) [evaluated = Boolean(false)]) public sealed class Else : R|kotlin/Any| {
+        protected constructor(number: R|kotlin/Int|): R|test/proto_enum/Else| {
+            super<R|kotlin/Any|>()
+        }
+
+        public open val number: R|kotlin/Int| = R|<local>/number|
+            public get(): R|kotlin/Int|
+
+        public final data object ZERO : R|test/proto_enum/Else| {
+            private constructor(): R|test/proto_enum/Else.ZERO| {
+                super<R|test/proto_enum/Else|>(Int(0))
+            }
+
+        }
+
+        public final companion object Companion : R|kotlin/Any| {
+            private constructor(): R|test/proto_enum/Else.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+            public final val entries: R|kotlin/collections/List<test/proto_enum/Else>|
+                public get(): R|kotlin/collections/List<test/proto_enum/Else>| {
+                    ^ R|kotlin/collections/listOf|<R|test/proto_enum/Else.ZERO|>(Q|test/proto_enum/Else.ZERO|)
+                }
+
+        }
+
+        private final class Else_ : R|test/proto_enum/Else| {
+            private constructor(): R|test/proto_enum/Else.Else_|
+
+        }
+
+    }
     public final fun makeOpenUnrecognized(number: R|kotlin/Int|): R|test/proto_enum/OpenStatus| {
         ^makeOpenUnrecognized Q|test/proto_enum/OpenStatus|.R|test/proto_enum/OpenStatus.Companion.UNRECOGNIZED|(R|<local>/number|)
     }
@@ -372,6 +442,19 @@ FILE: module_main_protoEnum.kt
             }
         }
 
+        lval e1: R|test/proto_enum/Unrecognized| = Q|test/proto_enum/Unrecognized|.R|test/proto_enum/Unrecognized.Companion.UNRECOGNIZED|(Int(66))
+        when () {
+            !=(R|<local>/e1|.R|test/proto_enum/Unrecognized.number|, Int(66)) ->  {
+                ^box <strcat>(String(Fail: enum name number=), R|<local>/e1|.R|test/proto_enum/Unrecognized.number|)
+            }
+        }
+
+        when () {
+            !=(R|<local>/e1|.R|kotlin/Any.toString|(), String(UNRECOGNIZED(number=66))) ->  {
+                ^box <strcat>(String(Fail: enum name toString=), R|<local>/e1|)
+            }
+        }
+
         lval n1: R|test/proto_enum/Outer.NestedOpenStatus| = Q|test/proto_enum/Outer.NestedOpenStatus|.R|test/proto_enum/Outer.NestedOpenStatus.Companion.UNRECOGNIZED|(Int(55))
         when () {
             !=(R|<local>/n1|.R|test/proto_enum/Outer.NestedOpenStatus.number|, Int(55)) ->  {
@@ -420,6 +503,22 @@ FILE: module_main_protoEnum.kt
         when () {
             !=(R|<local>/collidingClosedMatch|, Int(0)) ->  {
                 ^box <strcat>(String(Fail: collidingClosedMatch=), R|<local>/collidingClosedMatch|)
+            }
+        }
+
+        lval closedNamedElse: R|test/proto_enum/Else| = Q|test/proto_enum/Else.ZERO|
+        lval closedNamedElseMatch: R|kotlin/Int| = when (lval <when-subject>: R|test/proto_enum/Else| = R|<local>/closedNamedElse|) {
+            ==($subj$, Q|test/proto_enum/Else.ZERO|) ->  {
+                Int(0)
+            }
+            else ->  {
+                Int(-1)
+            }
+        }
+
+        when () {
+            !=(R|<local>/closedNamedElseMatch|, Int(0)) ->  {
+                ^box <strcat>(String(Fail: closedNamedElseMatch=), R|<local>/closedNamedElseMatch|)
             }
         }
 

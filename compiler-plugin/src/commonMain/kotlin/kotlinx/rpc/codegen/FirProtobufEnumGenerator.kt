@@ -14,6 +14,7 @@ import org.jetbrains.kotlin.descriptors.Visibilities
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.declarations.DirectDeclarationsAccess
 import org.jetbrains.kotlin.fir.declarations.FirDeclaration
+import org.jetbrains.kotlin.fir.declarations.FirDeclarationOrigin
 import org.jetbrains.kotlin.fir.declarations.FirDeclarationStatus
 import org.jetbrains.kotlin.fir.declarations.FirRegularClass
 import org.jetbrains.kotlin.fir.declarations.getSealedClassInheritors
@@ -217,6 +218,11 @@ class FirProtobufEnumSealedInheritorsTransformer(
 }
 
 private fun FirClassSymbol<*>.isExhaustiveProtoEnum(session: FirSession): Boolean {
+    // `matches` resolves the annotations of a Java class,
+    // and that can call this function again for the same class, without end.
+    if (origin is FirDeclarationOrigin.Java) {
+        return true
+    }
     if (!session.predicateBasedProvider.matches(FirRpcPredicates.generatedProtoEnum, this)) {
         return true
     }
@@ -240,7 +246,6 @@ private fun computeSyntheticEnumSubtypeName(
     isOpen: Boolean,
 ): Name {
     val taken = buildSet {
-        add(enumName.asString().lowercase())
         for (declaredName in declaredClassifierNames) {
             add(declaredName.asString().lowercase())
         }
@@ -253,7 +258,7 @@ private fun computeSyntheticEnumSubtypeName(
     } else {
         ProtoNames.ELSE_NAME.asString()
     }
-    while (candidate.lowercase() in taken) {
+    while (candidate == enumName.asString() || candidate.lowercase() in taken) {
         candidate += "_"
     }
     return Name.identifier(candidate)

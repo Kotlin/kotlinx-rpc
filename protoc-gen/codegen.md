@@ -67,9 +67,11 @@ request.presence.hasTimeout  // true
 The generator emits a sealed class for each enum, with one object for each distinct declared number.
 An open enum also has an `UNRECOGNIZED` class that holds an unknown number.
 For a closed enum, the decoder stores unknown numbers in the message's unknown fields.
+The generator removes the enum name prefix if all values have it and a letter follows: `STATUS_ACTIVE` in `enum Status` becomes `Status.ACTIVE`.
 With `generateExhaustiveEnums=false`, the enum gets `@GeneratedProtoEnum(exhaustive = false)`.
 The compiler plugin adds a private `Else` (closed) or `UNRECOGNIZED` (open) subtype.
 A `when` expression that matches all declared entries then needs an `else` branch.
+Entries keep the enum name prefix, because otherwise one new value without it renames all entries.
 Open enums also expose a public `UNRECOGNIZED(number: Int)` factory on the companion object. Read the original number from `number`.
 
 ```kotlin

@@ -81,6 +81,17 @@ class ModelToProtobufKotlinCommonGeneratorTest {
     }
 
     @Test
+    fun `generated UNRECOGNIZED entry differs from the enum name and from entries in any letter case`() {
+        val (enumWithSimilarName) = protobufProto { enumType("Unrecognized", "UNKNOWN") }.generate()
+        val (enumWithSameName) = protobufProto { enumType("UNRECOGNIZED", "UNKNOWN") }.generate()
+        val (entryWithSimilarName) = protobufProto { enumType("Status", "unrecognized") }.generate()
+
+        assertContains(enumWithSimilarName, "data class UNRECOGNIZED(override val number: Int): Unrecognized(number)")
+        assertContains(enumWithSameName, "data class UNRECOGNIZED_(override val number: Int): UNRECOGNIZED(number)")
+        assertContains(entryWithSimilarName, "data class UNRECOGNIZED_(override val number: Int): Status(number)")
+    }
+
+    @Test
     fun `closed enum generates only declared values`() {
         val (publicCode, _, internalCode) = protobufProto {
             enumType("status", "UNRECOGNIZED", "ACTIVE")
@@ -127,6 +138,24 @@ class ModelToProtobufKotlinCommonGeneratorTest {
         assertContains(publicCode, "listOf(`else`, ACTIVE)")
         assertFalse(publicCode.contains("fun UNRECOGNIZED("))
         assertEquals(defaultInternalCode, internalCode)
+    }
+
+    @Test
+    fun `exhaustive enum removes the shared prefix from entries`() {
+        val (publicCode) = protobufProto {
+            enumType("Mode", "MODE_UNKNOWN", "MODE_ACTIVE", "MODE_unrecognized")
+        }.generate()
+
+        assertContains(publicCode, "listOf(UNKNOWN, ACTIVE, unrecognized)")
+    }
+
+    @Test
+    fun `non-exhaustive enum keeps the shared prefix in entries`() {
+        val (publicCode) = protobufProto {
+            enumType("Mode", "MODE_UNKNOWN", "MODE_ACTIVE")
+        }.generate(exhaustiveEnums = false)
+
+        assertContains(publicCode, "listOf(MODE_UNKNOWN, MODE_ACTIVE)")
     }
 
     @Test

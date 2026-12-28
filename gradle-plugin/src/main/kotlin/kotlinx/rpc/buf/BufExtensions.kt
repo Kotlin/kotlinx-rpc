@@ -349,8 +349,11 @@ public open class BufCompatExtension @Inject internal constructor(internal val p
      * Whether `when` expressions over generated Protobuf enums can be exhaustive without an `else` branch.
      *
      * For generated Protobuf sources published as Kotlin artifacts, set this option to `false`.
-     * Consumers then need an `else` branch when they match all declared entries, so new enum values
-     * don't break source or binary compatibility.
+     * New enum values then don't break source or binary compatibility, because:
+     * - Consumers need an `else` branch when they match all declared entries.
+     * - Entries keep the enum name prefix. With `true`, the generator removes it if it can do this for all values:
+     *   `STATUS_ACTIVE` becomes `Status.ACTIVE`. One new value, such as `LEGACY` or `STATUS_4K`,
+     *   then renames all entries.
      *
      * Default is `true`.
      */

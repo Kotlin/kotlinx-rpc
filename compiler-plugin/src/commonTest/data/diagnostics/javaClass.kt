@@ -6,7 +6,9 @@
 
 // FILE: JavaClass.java
 
+@JavaClass.Marker
 public class JavaClass {
+    public @interface Marker {}
 }
 
 // FILE: main.kt

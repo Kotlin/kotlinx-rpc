@@ -48,6 +48,17 @@ sealed class AliasCollidingOpenStatus(open val number: Int) {
     }
 }
 
+@GeneratedProtoEnum(exhaustive = false)
+sealed class Unrecognized(open val number: Int) {
+    data object ZERO : Unrecognized(number = 0)
+
+    companion object {
+        val entries: List<Unrecognized> get() = listOf(ZERO)
+
+        fun UNRECOGNIZED(number: Int): Unrecognized = Unrecognized.UNRECOGNIZED(number)
+    }
+}
+
 interface Outer {
     @GeneratedProtoEnum(exhaustive = false)
     sealed class NestedOpenStatus(open val number: Int) {
@@ -81,6 +92,15 @@ sealed class CollidingClosedStatus(open val number: Int) {
     }
 }
 
+@GeneratedProtoEnum(exhaustive = false)
+sealed class Else(open val number: Int) {
+    data object ZERO : Else(number = 0)
+
+    companion object {
+        val entries: List<Else> get() = listOf(ZERO)
+    }
+}
+
 fun makeOpenUnrecognized(number: Int): OpenStatus = OpenStatus.UNRECOGNIZED(number)
 fun makeCollidingUnrecognized(number: Int): CollidingOpenStatus = CollidingOpenStatus.UNRECOGNIZED(number)
 
@@ -92,8 +112,10 @@ import test.proto_enum.AliasCollidingOpenStatus
 import test.proto_enum.ClosedStatus
 import test.proto_enum.CollidingClosedStatus
 import test.proto_enum.CollidingOpenStatus
+import test.proto_enum.Else
 import test.proto_enum.OpenStatus
 import test.proto_enum.Outer
+import test.proto_enum.Unrecognized
 import test.proto_enum.makeCollidingUnrecognized
 import test.proto_enum.makeOpenUnrecognized
 
@@ -128,6 +150,10 @@ fun box(): String {
     if (a1 == AliasCollidingOpenStatus.UNRECOGNIZED) return "Fail: alias equal to UNRECOGNIZED"
     if (a1.toString() != "UNRECOGNIZED_(number=77)") return "Fail: alias toString=$a1"
 
+    val e1 = Unrecognized.UNRECOGNIZED(66)
+    if (e1.number != 66) return "Fail: enum name number=${e1.number}"
+    if (e1.toString() != "UNRECOGNIZED(number=66)") return "Fail: enum name toString=$e1"
+
     val n1 = Outer.NestedOpenStatus.UNRECOGNIZED(55)
     if (n1.number != 55) return "Fail: nested number=${n1.number}"
     if (n1.toString() != "UNRECOGNIZED(number=55)") return "Fail: nested toString=$n1"
@@ -147,6 +173,13 @@ fun box(): String {
         else -> -1
     }
     if (collidingClosedMatch != 0) return "Fail: collidingClosedMatch=$collidingClosedMatch"
+
+    val closedNamedElse: Else = Else.ZERO
+    val closedNamedElseMatch = when (closedNamedElse) {
+        Else.ZERO -> 0
+        else -> -1
+    }
+    if (closedNamedElseMatch != 0) return "Fail: closedNamedElseMatch=$closedNamedElseMatch"
 
     return "OK"
 }
