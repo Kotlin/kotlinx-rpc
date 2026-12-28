@@ -21,6 +21,7 @@ import com.google.protobuf.kotlinx.UInt64Value
 import com.google.protobuf.kotlinx.Value
 import kotlinx.io.bytestring.ByteString
 import kotlinx.protobuf.internal.GeneratedProtoDeclaration
+import kotlinx.protobuf.internal.GeneratedProtoOneOfCase
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
 
@@ -359,7 +360,7 @@ interface TestAllTypesProto3Presence {
  * Cases of the `oneof_field` oneof of [TestAllTypesProto3].
  * Use [TestAllTypesProto3.oneofField] to get the active case.
  */
-@GeneratedProtoDeclaration
+@GeneratedProtoOneOfCase
 enum class TestAllTypesProto3OneofFieldCase {
     ONEOF_UINT32,
     ONEOF_NESTED_MESSAGE,

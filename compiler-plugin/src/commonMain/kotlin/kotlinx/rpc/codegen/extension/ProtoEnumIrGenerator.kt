@@ -64,7 +64,7 @@ import org.jetbrains.kotlin.name.SpecialNames
 import org.jetbrains.kotlin.util.OperatorNameConventions
 
 /**
- * Implements the declarations that [kotlinx.rpc.codegen.FirProtobufEnumGenerator] adds to an enum.
+ * Implements the declarations that [kotlinx.rpc.codegen.FirProtobufEnumGenerator] adds to an enum or oneof case type.
  *
  * In each enum:
  * ```kotlin
@@ -73,7 +73,7 @@ import org.jetbrains.kotlin.util.OperatorNameConventions
  * }
  * ```
  *
- * A non-exhaustive enum also gets a nested class.
+ * A non-exhaustive enum or oneof case type also gets a nested class.
  *
  * In an open enum:
  * ```kotlin
@@ -93,6 +93,11 @@ import org.jetbrains.kotlin.util.OperatorNameConventions
  * In a closed enum:
  * ```kotlin
  * private class Else private constructor() : MyEnum(number = 0)
+ * ```
+ *
+ * In a oneof case type:
+ * ```kotlin
+ * private class Else private constructor() : MyMessagePayloadCase()
  * ```
  */
 internal class ProtoEnumIrGenerator(
@@ -242,6 +247,11 @@ internal class ProtoEnumIrGenerator(
      * ```kotlin
      * private class Else private constructor() : MyEnum(number = 0)
      * ```
+     *
+     * In a oneof case type:
+     * ```kotlin
+     * private class Else private constructor() : MyMessagePayloadCase()
+     * ```
      */
     private fun implementSubtypeConstructor(subtypeClass: IrClass, isOpen: Boolean) {
         val enumConstructor = enumClass.primaryConstructor
@@ -251,10 +261,12 @@ internal class ProtoEnumIrGenerator(
 
         subtypeConstructor.body = irBuilder(ctx.pluginContext, subtypeConstructor.symbol).irBlockBody {
             +irDelegatingConstructorCall(enumConstructor).apply {
-                arguments[0] = if (isOpen) {
-                    irGet(subtypeConstructor.regularParameters().single())
-                } else {
-                    irInt(0)
+                if (enumConstructor.regularParameters().isNotEmpty()) {
+                    arguments[0] = if (isOpen) {
+                        irGet(subtypeConstructor.regularParameters().single())
+                    } else {
+                        irInt(0)
+                    }
                 }
             }
             +IrInstanceInitializerCallImpl(

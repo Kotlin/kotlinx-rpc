@@ -163,6 +163,51 @@ FILE: module_lib_protoEnum.kt
         }
 
     }
+    @R|kotlinx/protobuf/internal/GeneratedProtoOneOfCase|(exhaustive = Boolean(false)) public sealed class OneOfCaseNonExhaustive : R|kotlin/Any| {
+        protected constructor(): R|test/proto_enum/OneOfCaseNonExhaustive| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final data object TEXT : R|test/proto_enum/OneOfCaseNonExhaustive| {
+            private constructor(): R|test/proto_enum/OneOfCaseNonExhaustive.TEXT| {
+                super<R|test/proto_enum/OneOfCaseNonExhaustive|>()
+            }
+
+        }
+
+        public final data object CODE : R|test/proto_enum/OneOfCaseNonExhaustive| {
+            private constructor(): R|test/proto_enum/OneOfCaseNonExhaustive.CODE| {
+                super<R|test/proto_enum/OneOfCaseNonExhaustive|>()
+            }
+
+        }
+
+        private final class Else : R|test/proto_enum/OneOfCaseNonExhaustive| {
+            private constructor(): R|test/proto_enum/OneOfCaseNonExhaustive.Else|
+
+        }
+
+    }
+    @R|kotlinx/protobuf/internal/GeneratedProtoOneOfCase|() public sealed class OneOfCaseExhaustive : R|kotlin/Any| {
+        protected constructor(): R|test/proto_enum/OneOfCaseExhaustive| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final data object TEXT : R|test/proto_enum/OneOfCaseExhaustive| {
+            private constructor(): R|test/proto_enum/OneOfCaseExhaustive.TEXT| {
+                super<R|test/proto_enum/OneOfCaseExhaustive|>()
+            }
+
+        }
+
+        public final data object CODE : R|test/proto_enum/OneOfCaseExhaustive| {
+            private constructor(): R|test/proto_enum/OneOfCaseExhaustive.CODE| {
+                super<R|test/proto_enum/OneOfCaseExhaustive|>()
+            }
+
+        }
+
+    }
 Module: main
 FILE: module_main_protoEnum.kt
     @FILE:R|kotlin/OptIn|(markerClass = vararg(<getClass>(Q|kotlinx/rpc/internal/utils/InternalRpcApi|)))
@@ -248,6 +293,31 @@ FILE: module_main_protoEnum.kt
         }
 
     }
+    @R|kotlinx/protobuf/internal/GeneratedProtoOneOfCase|(exhaustive = Boolean(false)) public sealed class LocalOneOfCaseNonExhaustive : R|kotlin/Any| {
+        protected constructor(): R|test/consumer/LocalOneOfCaseNonExhaustive| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final data object TEXT : R|test/consumer/LocalOneOfCaseNonExhaustive| {
+            private constructor(): R|test/consumer/LocalOneOfCaseNonExhaustive.TEXT| {
+                super<R|test/consumer/LocalOneOfCaseNonExhaustive|>()
+            }
+
+        }
+
+        public final data object CODE : R|test/consumer/LocalOneOfCaseNonExhaustive| {
+            private constructor(): R|test/consumer/LocalOneOfCaseNonExhaustive.CODE| {
+                super<R|test/consumer/LocalOneOfCaseNonExhaustive|>()
+            }
+
+        }
+
+        private final class Else : R|test/consumer/LocalOneOfCaseNonExhaustive| {
+            private constructor(): R|test/consumer/LocalOneOfCaseNonExhaustive.Else|
+
+        }
+
+    }
     public final fun sameModuleClosedNonExhaustive(value: R|test/consumer/LocalClosedNonExhaustive|): R|kotlin/Int| {
         ^sameModuleClosedNonExhaustive when (lval <when-subject>: R|test/consumer/LocalClosedNonExhaustive| = R|<local>/value|) {
             ==($subj$, Q|test/consumer/LocalClosedNonExhaustive.ZERO|) ->  {
@@ -270,6 +340,20 @@ FILE: module_main_protoEnum.kt
         }
 
     }
+    public final fun sameModuleOneOfCaseNonExhaustive(value: R|test/consumer/LocalOneOfCaseNonExhaustive?|): R|kotlin/Int| {
+        ^sameModuleOneOfCaseNonExhaustive when (lval <when-subject>: R|test/consumer/LocalOneOfCaseNonExhaustive?| = R|<local>/value|) {
+            ==($subj$, Q|test/consumer/LocalOneOfCaseNonExhaustive.TEXT|) ->  {
+                Int(0)
+            }
+            ==($subj$, Q|test/consumer/LocalOneOfCaseNonExhaustive.CODE|) ->  {
+                Int(1)
+            }
+            ==($subj$, Null(null)) ->  {
+                Int(2)
+            }
+        }
+
+    }
     public final fun crossModuleClosedNonExhaustive(value: R|test/proto_enum/ClosedNonExhaustive|): R|kotlin/Int| {
         ^crossModuleClosedNonExhaustive when (lval <when-subject>: R|test/proto_enum/ClosedNonExhaustive| = R|<local>/value|) {
             ==($subj$, Q|test/proto_enum/ClosedNonExhaustive.ZERO|) ->  {
@@ -288,6 +372,20 @@ FILE: module_main_protoEnum.kt
             }
             ==($subj$, Q|test/proto_enum/OpenNonExhaustive.ONE|) ->  {
                 Int(1)
+            }
+        }
+
+    }
+    public final fun crossModuleOneOfCaseNonExhaustive(value: R|test/proto_enum/OneOfCaseNonExhaustive?|): R|kotlin/Int| {
+        ^crossModuleOneOfCaseNonExhaustive when (lval <when-subject>: R|test/proto_enum/OneOfCaseNonExhaustive?| = R|<local>/value|) {
+            ==($subj$, Q|test/proto_enum/OneOfCaseNonExhaustive.TEXT|) ->  {
+                Int(0)
+            }
+            ==($subj$, Q|test/proto_enum/OneOfCaseNonExhaustive.CODE|) ->  {
+                Int(1)
+            }
+            ==($subj$, Null(null)) ->  {
+                Int(2)
             }
         }
 
@@ -320,6 +418,23 @@ FILE: module_main_protoEnum.kt
         }
 
     }
+    public final fun crossModuleOneOfCaseNonExhaustiveWithElse(value: R|test/proto_enum/OneOfCaseNonExhaustive?|): R|kotlin/Int| {
+        ^crossModuleOneOfCaseNonExhaustiveWithElse when (lval <when-subject>: R|test/proto_enum/OneOfCaseNonExhaustive?| = R|<local>/value|) {
+            ==($subj$, Q|test/proto_enum/OneOfCaseNonExhaustive.TEXT|) ->  {
+                Int(0)
+            }
+            ==($subj$, Q|test/proto_enum/OneOfCaseNonExhaustive.CODE|) ->  {
+                Int(1)
+            }
+            ==($subj$, Null(null)) ->  {
+                Int(2)
+            }
+            else ->  {
+                Int(3)
+            }
+        }
+
+    }
     public final fun crossModuleClosedExhaustive(value: R|test/proto_enum/ClosedExhaustive|): R|kotlin/Int| {
         ^crossModuleClosedExhaustive when (lval <when-subject>: R|test/proto_enum/ClosedExhaustive| = R|<local>/value|) {
             ==($subj$, Q|test/proto_enum/ClosedExhaustive.ZERO|) ->  {
@@ -341,6 +456,20 @@ FILE: module_main_protoEnum.kt
             }
             ($subj$ is R|test/proto_enum/OpenExhaustive.UNRECOGNIZED|) ->  {
                 R|<local>/value|.R|test/proto_enum/OpenExhaustive.UNRECOGNIZED.number|
+            }
+        }
+
+    }
+    public final fun crossModuleOneOfCaseExhaustive(value: R|test/proto_enum/OneOfCaseExhaustive?|): R|kotlin/Int| {
+        ^crossModuleOneOfCaseExhaustive when (lval <when-subject>: R|test/proto_enum/OneOfCaseExhaustive?| = R|<local>/value|) {
+            ==($subj$, Q|test/proto_enum/OneOfCaseExhaustive.TEXT|) ->  {
+                Int(0)
+            }
+            ==($subj$, Q|test/proto_enum/OneOfCaseExhaustive.CODE|) ->  {
+                Int(1)
+            }
+            ==($subj$, Null(null)) ->  {
+                Int(2)
             }
         }
 

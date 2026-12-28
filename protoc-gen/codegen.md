@@ -129,7 +129,9 @@ event.copy { clearPayload() }.payload          // null
 - Each member has a `has<Member>` presence getter and a `clear<Member>()` builder function.
 - Each oneof has a `<Message><OneOf>Case` enum, a nullable `<oneOf>` property, and a `clear<OneOf>()` builder function.
   The case property returns `null` when no member is active. The `when<OneOf>` function uses `notSet` for this case.
-- With `generateExhaustiveOneofs=false`, the case type is a sealed class and a `when` expression requires `else`.
+- With `generateExhaustiveOneofs=false`, the case type is a sealed class with
+  `@GeneratedProtoOneOfCase(exhaustive = false)`. The compiler plugin adds a private `Else` subtype,
+  so a `when` expression requires `else`.
   The generator omits `when<OneOf>` in this mode because its parameters depend on the declared members.
 - The compiler plugin declares the `clear` functions on `Builder`, and the internal class implements them.
   The internal class has `@GeneratedProtoOneOfs(names = [...])` to give the oneof names to the compiler plugin.

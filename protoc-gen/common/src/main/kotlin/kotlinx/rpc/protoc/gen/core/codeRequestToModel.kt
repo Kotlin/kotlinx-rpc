@@ -113,6 +113,7 @@ private fun initNameTable(nameTable: FqNameTable) {
         FqName.Annotations.GrpcMethod,
         FqName.Annotations.GeneratedProtoMessage,
         FqName.Annotations.GeneratedProtoEnum,
+        FqName.Annotations.GeneratedProtoOneOfCase,
         FqName.Annotations.GeneratedProtoDeclaration,
         FqName.Annotations.GeneratedProtoOneOfs,
 

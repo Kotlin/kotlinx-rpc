@@ -50,6 +50,7 @@ object ProtoClassId {
     val protoMessageAnnotation = ClassId(packageName, Name.identifier("GeneratedProtoMessage"))
     val generatedProto = ClassId(FqName("kotlinx.protobuf"), Name.identifier("GeneratedProto"))
     val protoEnumAnnotation = ClassId(packageName, Name.identifier("GeneratedProtoEnum"))
+    val protoOneOfCaseAnnotation = ClassId(packageName, Name.identifier("GeneratedProtoOneOfCase"))
     val protoOneOfsAnnotation = ClassId(packageName, Name.identifier("GeneratedProtoOneOfs"))
     val protoDescriptor = ClassId(packageName, Name.identifier("ProtoDescriptor"))
     val ClassId.builderClassId: ClassId get() = createNestedClassId(ProtoNames.MESSAGE_BUILDER_NAME)

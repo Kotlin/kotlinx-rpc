@@ -2510,13 +2510,17 @@ class ModelToProtobufKotlinCommonGenerator(
             trailing = emptyList(),
         )
 
+        val caseAnnotation = if (config.generateExhaustiveOneofs) {
+            FqName.Annotations.GeneratedProtoOneOfCase.scopedAnnotation()
+        } else {
+            "@%T(exhaustive = false)".scoped(FqName.Annotations.GeneratedProtoOneOfCase)
+        }
+
         clazz(
             name = oneOf.caseTypeName.simpleName,
             comment = comment,
             modifiers = if (config.generateExhaustiveOneofs) "enum" else "sealed",
-            annotations = listOf(
-                FqName.Annotations.GeneratedProtoDeclaration.scopedAnnotation(),
-            ),
+            annotations = listOf(caseAnnotation),
             declarationType = CodeGenerator.DeclarationType.Class,
         ) {
             if (config.generateExhaustiveOneofs) {
@@ -2525,22 +2529,15 @@ class ModelToProtobufKotlinCommonGenerator(
                     code("${oneOf.caseEntryName(variant)},".scoped())
                 }
             } else {
-                val superTypes = listOf("%T()".scoped(oneOf.caseTypeName))
                 oneOf.variants.forEach { variant ->
                     clazz(
                         name = oneOf.caseEntryName(variant),
                         comment = variant.doc,
                         modifiers = "data",
-                        superTypes = superTypes,
+                        superTypes = listOf("%T()".scoped(oneOf.caseTypeName)),
                         declarationType = CodeGenerator.DeclarationType.Object,
                     )
                 }
-                clazz(
-                    name = oneOf.nonExhaustiveCaseName,
-                    modifiers = "private data",
-                    superTypes = superTypes,
-                    declarationType = CodeGenerator.DeclarationType.Object,
-                )
             }
         }
     }

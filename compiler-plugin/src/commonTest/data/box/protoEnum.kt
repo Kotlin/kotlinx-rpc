@@ -10,6 +10,7 @@
 package test.proto_enum
 
 import kotlinx.protobuf.internal.GeneratedProtoEnum
+import kotlinx.protobuf.internal.GeneratedProtoOneOfCase
 
 @GeneratedProtoEnum(exhaustive = false)
 sealed class OpenStatus(open val number: Int) {
@@ -106,6 +107,18 @@ sealed class EntryNamedEntries(open val number: Int) {
     data object entries : EntryNamedEntries(number = 1)
 }
 
+@GeneratedProtoOneOfCase(exhaustive = false)
+sealed class PayloadCase {
+    data object TEXT : PayloadCase()
+    data object CODE : PayloadCase()
+}
+
+@GeneratedProtoOneOfCase(exhaustive = false)
+sealed class CollidingPayloadCase {
+    data object ELSE : CollidingPayloadCase()
+    data object ELSE_ : CollidingPayloadCase()
+}
+
 fun makeOpenUnrecognized(number: Int): OpenStatus = OpenStatus.UNRECOGNIZED(number)
 fun makeCollidingUnrecognized(number: Int): CollidingOpenStatus = CollidingOpenStatus.UNRECOGNIZED(number)
 
@@ -117,12 +130,14 @@ import test.proto_enum.AliasCollidingOpenStatus
 import test.proto_enum.ClosedStatus
 import test.proto_enum.CollidingClosedStatus
 import test.proto_enum.CollidingOpenStatus
+import test.proto_enum.CollidingPayloadCase
 import test.proto_enum.Else
 import test.proto_enum.EntryBeforeEntries
 import test.proto_enum.EntryNamedEntries
 import test.proto_enum.ExhaustiveStatus
 import test.proto_enum.OpenStatus
 import test.proto_enum.Outer
+import test.proto_enum.PayloadCase
 import test.proto_enum.Unrecognized
 import test.proto_enum.makeCollidingUnrecognized
 import test.proto_enum.makeOpenUnrecognized
@@ -212,6 +227,22 @@ fun box(): String {
 
     val entriesOfEntryNamedEntries = EntryNamedEntries.Companion.entries.map { it.number }
     if (entriesOfEntryNamedEntries != listOf(0, 1)) return "Fail: entryNamedEntries=$entriesOfEntryNamedEntries"
+
+    val payload: PayloadCase = PayloadCase.CODE
+    val payloadMatch = when (payload) {
+        PayloadCase.TEXT -> 0
+        PayloadCase.CODE -> 1
+        else -> -1
+    }
+    if (payloadMatch != 1) return "Fail: payloadMatch=$payloadMatch"
+
+    val collidingPayload: CollidingPayloadCase = CollidingPayloadCase.ELSE
+    val collidingPayloadMatch = when (collidingPayload) {
+        CollidingPayloadCase.ELSE -> 0
+        CollidingPayloadCase.ELSE_ -> 1
+        else -> -1
+    }
+    if (collidingPayloadMatch != 0) return "Fail: collidingPayloadMatch=$collidingPayloadMatch"
 
     return "OK"
 }

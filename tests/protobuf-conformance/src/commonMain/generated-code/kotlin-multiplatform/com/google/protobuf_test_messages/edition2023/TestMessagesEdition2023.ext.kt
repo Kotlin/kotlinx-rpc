@@ -6,6 +6,7 @@ package com.google.protobuf_test_messages.edition2023
 import kotlinx.io.bytestring.ByteString
 import kotlinx.protobuf.ProtoExtensionDescriptor
 import kotlinx.protobuf.internal.GeneratedProtoDeclaration
+import kotlinx.protobuf.internal.GeneratedProtoOneOfCase
 import kotlinx.protobuf.internal.InternalPresenceObject
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
@@ -481,7 +482,7 @@ interface GroupLikeTypePresence {
  * Cases of the `oneof_field` oneof of [TestAllTypesEdition2023].
  * Use [TestAllTypesEdition2023.oneofField] to get the active case.
  */
-@GeneratedProtoDeclaration
+@GeneratedProtoOneOfCase
 enum class TestAllTypesEdition2023OneofFieldCase {
     ONEOF_UINT32,
     ONEOF_NESTED_MESSAGE,

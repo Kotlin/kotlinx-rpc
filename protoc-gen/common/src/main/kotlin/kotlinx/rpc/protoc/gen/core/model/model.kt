@@ -217,8 +217,6 @@ data class OneOfDeclaration(
     fun caseEntryName(variant: FieldDeclaration): String = variant.dec.name.uppercase()
 
     val notSetParameterName: String by lazy { "notSet".uniqueAgainst(variants.map { it.rawName }.toSet()) }
-
-    val nonExhaustiveCaseName: String by lazy { "ELSE".uniqueAgainst(variants.map(::caseEntryName).toSet()) }
 }
 
 /**

@@ -6,6 +6,7 @@ package com.google.protobuf_test_messages.editions.proto2
 import kotlinx.io.bytestring.ByteString
 import kotlinx.protobuf.ProtoExtensionDescriptor
 import kotlinx.protobuf.internal.GeneratedProtoDeclaration
+import kotlinx.protobuf.internal.GeneratedProtoOneOfCase
 import kotlinx.protobuf.internal.InternalPresenceObject
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
@@ -1460,7 +1461,7 @@ interface TestLargeOneofPresence {
  * Cases of the `oneof_field` oneof of [TestAllTypesProto2].
  * Use [TestAllTypesProto2.oneofField] to get the active case.
  */
-@GeneratedProtoDeclaration
+@GeneratedProtoOneOfCase
 enum class TestAllTypesProto2OneofFieldCase {
     ONEOF_UINT32,
     ONEOF_NESTED_MESSAGE,
@@ -1477,7 +1478,7 @@ enum class TestAllTypesProto2OneofFieldCase {
  * Cases of the `large_oneof` oneof of [TestLargeOneof].
  * Use [TestLargeOneof.largeOneof] to get the active case.
  */
-@GeneratedProtoDeclaration
+@GeneratedProtoOneOfCase
 enum class TestLargeOneofLargeOneofCase {
     A1,
     A2,
@@ -1490,7 +1491,7 @@ enum class TestLargeOneofLargeOneofCase {
  * Cases of the `oneof_field` oneof of [TestAllTypesProto2.ExtensionWithOneof].
  * Use [TestAllTypesProto2.ExtensionWithOneof.oneofField] to get the active case.
  */
-@GeneratedProtoDeclaration
+@GeneratedProtoOneOfCase
 enum class TestAllTypesProto2ExtensionWithOneofOneofFieldCase {
     A,
     B,

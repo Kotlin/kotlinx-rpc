@@ -17,6 +17,12 @@ public annotation class GeneratedProtoEnum(
 )
 
 @InternalRpcApi
+@Target(AnnotationTarget.CLASS)
+public annotation class GeneratedProtoOneOfCase(
+    public val exhaustive: Boolean = true,
+)
+
+@InternalRpcApi
 @Target(
     AnnotationTarget.CLASS,
     AnnotationTarget.FIELD,

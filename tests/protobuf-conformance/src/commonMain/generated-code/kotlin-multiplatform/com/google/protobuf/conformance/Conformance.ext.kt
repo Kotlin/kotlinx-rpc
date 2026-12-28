@@ -5,6 +5,7 @@ package com.google.protobuf.conformance
 
 import kotlinx.io.bytestring.ByteString
 import kotlinx.protobuf.internal.GeneratedProtoDeclaration
+import kotlinx.protobuf.internal.GeneratedProtoOneOfCase
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
 
@@ -259,7 +260,7 @@ interface ConformanceResponsePresence {
  * protobuf_test_messages.proto3.TestAllTypes proto (as defined in
  * src/google/protobuf/proto3_test_messages.proto).
  */
-@GeneratedProtoDeclaration
+@GeneratedProtoOneOfCase
 enum class ConformanceRequestPayloadCase {
     PROTOBUF_PAYLOAD,
     JSON_PAYLOAD,
@@ -274,7 +275,7 @@ enum class ConformanceRequestPayloadCase {
  * Cases of the `result` oneof of [ConformanceResponse].
  * Use [ConformanceResponse.result] to get the active case.
  */
-@GeneratedProtoDeclaration
+@GeneratedProtoOneOfCase
 enum class ConformanceResponseResultCase {
     /**
      * This string should be set to indicate parsing failed.  The string can

@@ -103,6 +103,7 @@ class OneOfGeneratorTest {
         assertContains(
             generated.ext,
             """
+            @GeneratedProtoOneOfCase
             enum class EventPayloadCase {
                 TEXT,
                 CODE,
@@ -426,7 +427,7 @@ class OneOfGeneratorTest {
     }
 
     @Test
-    fun `non-exhaustive oneof uses a private case and omits the when function`() {
+    fun `non-exhaustive oneof delegates private case generation to compiler plugin and omits the when function`() {
         val generated = protobufProto {
             message("event") {
                 oneOf("payload") {
@@ -436,10 +437,17 @@ class OneOfGeneratorTest {
             }
         }.generate(config(generateExhaustiveOneofs = false))
 
-        assertContains(generated.ext, "sealed class EventPayloadCase")
-        assertContains(generated.ext, "data object TEXT: EventPayloadCase()")
-        assertContains(generated.ext, "data object ELSE: EventPayloadCase()")
-        assertContains(generated.ext, "private data object ELSE_: EventPayloadCase()")
+        assertContains(
+            generated.ext,
+            """
+            @GeneratedProtoOneOfCase(exhaustive = false)
+            sealed class EventPayloadCase {
+                data object TEXT: EventPayloadCase()
+
+                data object ELSE: EventPayloadCase()
+            }
+            """.trimIndent(),
+        )
         assertContains(generated.ext, "val Event.payload: EventPayloadCase? get() = this.asInternal()._payloadCase")
         assertFalse(generated.ext.contains("whenPayload"))
         assertContains(generated.internal, "presenceMask[PresenceIndices.`else`] -> EventPayloadCase.ELSE")

@@ -3,7 +3,7 @@
 
 package com.google.protobuf.kotlinx
 
-import kotlinx.protobuf.internal.GeneratedProtoDeclaration
+import kotlinx.protobuf.internal.GeneratedProtoOneOfCase
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
 
@@ -107,7 +107,7 @@ public interface ValuePresence {
  * Use [Value.kind] to get the active case.
  * The kind of value.
  */
-@GeneratedProtoDeclaration
+@GeneratedProtoOneOfCase(exhaustive = false)
 public sealed class ValueKindCase {
     /**
      * Represents a JSON `null`.
@@ -141,6 +141,4 @@ public sealed class ValueKindCase {
      * Represents a JSON array.
      */
     public data object LIST_VALUE: ValueKindCase()
-
-    private data object ELSE: ValueKindCase()
 }
