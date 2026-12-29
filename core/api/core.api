@@ -38,6 +38,11 @@ public final class kotlinx/rpc/RpcServiceKt {
 	public static final fun getFactory (Lkotlin/reflect/KClass;)Lkotlinx/rpc/RpcServiceStubFactory;
 }
 
+public abstract class kotlinx/rpc/RpcServiceRegistry {
+	public fun <init> ()V
+	public abstract fun registerService (Lkotlin/reflect/KClass;Lkotlin/jvm/functions/Function0;)V
+}
+
 public abstract interface class kotlinx/rpc/RpcServiceStubFactory {
 }
 

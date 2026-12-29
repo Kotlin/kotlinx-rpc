@@ -8,7 +8,7 @@ import Other
 import ReferenceTestService
 import References
 import kotlinx.io.bytestring.ByteString
-import kotlinx.rpc.RpcServer
+import kotlinx.rpc.RpcServiceRegistry
 import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.test.AllPrimitives
 import kotlinx.rpc.grpc.test.Nested
@@ -72,7 +72,7 @@ class ReferenceTestServiceImpl : ReferenceTestService {
 }
 
 class TestReferenceService : GrpcTestBase() {
-    override fun RpcServer<GrpcProtocol>.registerServices() {
+    override fun RpcServiceRegistry<GrpcProtocol>.registerServices() {
         registerService<ReferenceTestService> { ReferenceTestServiceImpl() }
     }
 

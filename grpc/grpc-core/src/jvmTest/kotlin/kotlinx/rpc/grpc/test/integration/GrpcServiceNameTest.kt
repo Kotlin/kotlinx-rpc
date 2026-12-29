@@ -5,7 +5,7 @@
 package kotlinx.rpc.grpc.test.integration
 
 import kotlinx.rpc.grpc.GrpcProtocol
-import kotlinx.rpc.RpcServer
+import kotlinx.rpc.RpcServiceRegistry
 import kotlinx.rpc.grpc.annotations.Grpc
 import kotlinx.rpc.grpc.test.EchoRequest
 import kotlinx.rpc.grpc.test.EchoResponse
@@ -24,7 +24,7 @@ private interface ClientService {
 
 class GrpcServiceNameTest : GrpcTestBase() {
 
-    override fun RpcServer<GrpcProtocol>.registerServices() {
+    override fun RpcServiceRegistry<GrpcProtocol>.registerServices() {
         registerService<ServerService> { object : ServerService {
             override suspend fun echo(request: EchoRequest): EchoResponse =
                 EchoResponse { message = request.message }

@@ -6,7 +6,7 @@ package kotlinx.rpc.grpc.server
 
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
-import kotlinx.rpc.RpcServer
+import kotlinx.rpc.RpcServiceRegistry
 import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.GrpcUnsupportedSettingException
 import kotlinx.rpc.grpc.annotations.GrpcDsl
@@ -82,7 +82,7 @@ public class GrpcServerJvmBuilder(
     builderFactory: () -> io.grpc.ServerBuilder<*>
 ) {
     internal val configuration: GrpcServerBuilderConfiguration = GrpcServerBuilderConfiguration(builderFactory)
-    internal var serviceBuilder: RpcServer<GrpcProtocol>.() -> Unit = { }
+    internal var serviceBuilder: RpcServiceRegistry<GrpcProtocol>.() -> Unit = { }
 
     /**
      * Configures the [GrpcServerBuilderConfiguration] of the server.
@@ -104,7 +104,7 @@ public class GrpcServerJvmBuilder(
      * }
      * ```
      */
-    public fun services(block: RpcServer<GrpcProtocol>.() -> Unit) {
+    public fun services(block: (@GrpcDsl RpcServiceRegistry<GrpcProtocol>).() -> Unit) {
         serviceBuilder = block
     }
 }

@@ -4,7 +4,7 @@
 
 package kotlinx.rpc.grpc.test.integration
 
-import kotlinx.rpc.RpcServer
+import kotlinx.rpc.RpcServiceRegistry
 import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.GrpcStatusCode
 import kotlinx.rpc.grpc.GrpcStatusException
@@ -20,7 +20,7 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 
 class GrpcMetadataSizeTest : GrpcTestBase() {
-    override fun RpcServer<GrpcProtocol>.registerServices() {
+    override fun RpcServiceRegistry<GrpcProtocol>.registerServices() {
         registerService<EchoService> { EchoServiceImpl() }
     }
 

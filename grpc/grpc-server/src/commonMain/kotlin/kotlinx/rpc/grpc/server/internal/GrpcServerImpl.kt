@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.rpc.RpcServer
+import kotlinx.rpc.RpcServiceRegistry
 import kotlinx.rpc.descriptor.RpcMethodDescriptor
 import kotlinx.rpc.descriptor.flowInvoker
 import kotlinx.rpc.descriptor.unaryInvoker
@@ -29,7 +29,6 @@ import kotlinx.rpc.grpc.descriptor.methodType
 import kotlinx.rpc.grpc.marshaller.ThrowingGrpcMarshallerResolver
 import kotlinx.rpc.grpc.marshaller.plus
 import kotlinx.rpc.grpc.server.GrpcServerBaseConfiguration
-import kotlinx.rpc.grpc.server.GrpcServerBuilder
 import kotlinx.rpc.grpc.server.GrpcServerInterceptor
 import kotlinx.rpc.grpc.server.GrpcServerServiceDefinition
 import kotlinx.rpc.grpc.server.GrpcServerShutdownException
@@ -59,7 +58,7 @@ private typealias ResponseType = Any
  */
 internal suspend fun serveGrpcServer(
     config: GrpcServerBaseConfiguration,
-    serviceBuilder: RpcServer<GrpcProtocol>.() -> Unit,
+    serviceBuilder: RpcServiceRegistry<GrpcProtocol>.() -> Unit,
     shutdownSignal: GrpcServerShutdownSignal?,
     block: suspend (RunningGrpcServer) -> Unit
 ) {
@@ -124,13 +123,13 @@ internal class RunningGrpcServerImpl(
 
 private fun buildPlatformServer(
     config: GrpcServerBaseConfiguration,
-    serviceBuilder: RpcServer<GrpcProtocol>.() -> Unit,
+    serviceBuilder: RpcServiceRegistry<GrpcProtocol>.() -> Unit,
     callHandlerScope: CoroutineScope,
 ): PlatformServer {
     val serverBuilder = ServerBuilder(config)
 
-    val fakeServiceRegistrationServer = ServiceRegistrationServer(config, serverBuilder, callHandlerScope)
-    serviceBuilder(fakeServiceRegistrationServer)
+    val serviceRegistry = GrpcServiceRegistry(config, serverBuilder, callHandlerScope)
+    serviceBuilder(serviceRegistry)
 
     config.fallbackHandlerRegistry?.let {
         serverBuilder.fallbackHandlerRegistry(it)
@@ -139,18 +138,11 @@ private fun buildPlatformServer(
     return PlatformServer(serverBuilder)
 }
 
-/**
- * Registers services to the given [serverBuilder].
- *
- * This class is an implementation of [RpcServer] to satisfy the `services { }` DSL in the
- * [GrpcServerBuilder].
- */
-// TODO(KXRPC-735): Refactor the RpcServer API to a more meaningful interface.
-private class ServiceRegistrationServer(
+private class GrpcServiceRegistry(
     private val config: GrpcServerBaseConfiguration,
     private val serverBuilder: ServerBuilder<*>,
     private val callHandlerScope: CoroutineScope,
-) : RpcServer<GrpcProtocol>() {
+) : RpcServiceRegistry<GrpcProtocol>() {
 
     private val messageMarshallerResolver = config.messageMarshallerResolver + ThrowingGrpcMarshallerResolver
 
@@ -162,10 +154,6 @@ private class ServiceRegistrationServer(
 
         val definition: GrpcServerServiceDefinition = getDefinition(service, serviceKClass)
         serverBuilder.addService(definition)
-    }
-
-    override fun <Service : GrpcService<Service>> deregisterService(serviceKClass: KClass<Service>) {
-        // A no-op at the moment. Will be removed with KXRPC-735
     }
 
     private fun <Service : GrpcService<Service>> getDefinition(

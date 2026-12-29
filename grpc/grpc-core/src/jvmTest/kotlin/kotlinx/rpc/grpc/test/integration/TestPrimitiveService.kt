@@ -4,7 +4,7 @@
 
 package kotlinx.rpc.grpc.test.integration
 
-import kotlinx.rpc.RpcServer
+import kotlinx.rpc.RpcServiceRegistry
 import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.test.AllPrimitives
 import kotlinx.rpc.grpc.test.PrimitiveService
@@ -18,7 +18,7 @@ class PrimitiveServiceImpl : PrimitiveService {
 }
 
 class TestPrimitiveService : GrpcTestBase() {
-    override fun RpcServer<GrpcProtocol>.registerServices() {
+    override fun RpcServiceRegistry<GrpcProtocol>.registerServices() {
         registerService<PrimitiveService> { PrimitiveServiceImpl() }
     }
 

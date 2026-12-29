@@ -4,7 +4,7 @@
 
 package kotlinx.rpc.grpc.test.integration
 
-import kotlinx.rpc.RpcServer
+import kotlinx.rpc.RpcServiceRegistry
 import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.client.internal.ManagedChannel
 import kotlinx.rpc.grpc.test.EchoRequest
@@ -20,7 +20,7 @@ import kotlin.test.assertTrue
  * Like [GrpcKeepAliveTest], the check reflects the composed user-agent stored on the channel.
  */
 class GrpcUserAgentTest : GrpcTestBase() {
-    override fun RpcServer<GrpcProtocol>.registerServices() {
+    override fun RpcServiceRegistry<GrpcProtocol>.registerServices() {
         return registerService<EchoService> { EchoServiceImpl() }
     }
 

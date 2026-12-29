@@ -5,7 +5,7 @@
 package kotlinx.rpc.grpc.test.integration
 
 import kotlinx.coroutines.test.runTest
-import kotlinx.rpc.RpcServer
+import kotlinx.rpc.RpcServiceRegistry
 import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.GrpcCompression
 import kotlinx.rpc.grpc.GrpcMetadata
@@ -33,7 +33,7 @@ import kotlin.test.assertEquals
  * and verify that the client and server actually used the compression algorithm.
  */
 class GrpcCompressionTest : GrpcTestBase() {
-    override fun RpcServer<GrpcProtocol>.registerServices() {
+    override fun RpcServiceRegistry<GrpcProtocol>.registerServices() {
         return registerService<EchoService> { EchoServiceImpl() }
     }
 

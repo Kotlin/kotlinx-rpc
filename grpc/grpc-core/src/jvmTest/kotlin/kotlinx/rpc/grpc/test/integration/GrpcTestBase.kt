@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlinx.rpc.RpcServer
+import kotlinx.rpc.RpcServiceRegistry
 import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.client.GrpcClientCallScope
 import kotlinx.rpc.grpc.client.GrpcClientInterceptor
@@ -27,7 +27,7 @@ import kotlin.time.Duration
 abstract class GrpcTestBase {
     private val serverMutex = Mutex()
 
-    abstract fun RpcServer<GrpcProtocol>.registerServices()
+    abstract fun RpcServiceRegistry<GrpcProtocol>.registerServices()
 
     fun runGrpcTest(
         serverCreds: GrpcServerCredentials = GrpcDefaultServerCredentials,

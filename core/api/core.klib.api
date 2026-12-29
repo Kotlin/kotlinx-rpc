@@ -109,6 +109,13 @@ abstract class <#A: kotlinx.rpc/RpcProtocol> kotlinx.rpc/RpcServer { // kotlinx.
     final inline fun <#A1: reified kotlinx.rpc/RpcService<#A, #A1>> registerService(noinline kotlin/Function0<#A1>) // kotlinx.rpc/RpcServer.registerService|registerService(kotlin.Function0<0:0>){0§<kotlinx.rpc.RpcService<1:0,0:0>>}[0]
 }
 
+abstract class <#A: kotlinx.rpc/RpcProtocol> kotlinx.rpc/RpcServiceRegistry { // kotlinx.rpc/RpcServiceRegistry|null[0]
+    constructor <init>() // kotlinx.rpc/RpcServiceRegistry.<init>|<init>(){}[0]
+
+    abstract fun <#A1: kotlinx.rpc/RpcService<#A, #A1>> registerService(kotlin.reflect/KClass<#A1>, kotlin/Function0<#A1>) // kotlinx.rpc/RpcServiceRegistry.registerService|registerService(kotlin.reflect.KClass<0:0>;kotlin.Function0<0:0>){0§<kotlinx.rpc.RpcService<1:0,0:0>>}[0]
+    final inline fun <#A1: reified kotlinx.rpc/RpcService<#A, #A1>> registerService(noinline kotlin/Function0<#A1>) // kotlinx.rpc/RpcServiceRegistry.registerService|registerService(kotlin.Function0<0:0>){0§<kotlinx.rpc.RpcService<1:0,0:0>>}[0]
+}
+
 final class <#A: kotlinx.rpc/RpcProtocol, #B: kotlinx.rpc/RpcService<#A, #B>> kotlinx.rpc/RpcCall { // kotlinx.rpc/RpcCall|null[0]
     constructor <init>(kotlinx.rpc.descriptor/RpcServiceDescriptor<#A, #B>, kotlin/String, kotlin.collections/List<kotlin/Any?>, kotlin/Long) // kotlinx.rpc/RpcCall.<init>|<init>(kotlinx.rpc.descriptor.RpcServiceDescriptor<1:0,1:1>;kotlin.String;kotlin.collections.List<kotlin.Any?>;kotlin.Long){}[0]
 

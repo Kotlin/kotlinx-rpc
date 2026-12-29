@@ -6,7 +6,7 @@ package kotlinx.rpc.grpc.test.integration
 
 import kotlinx.rpc.grpc.marshaller.encodeToBuffer
 import kotlinx.rpc.grpc.marshaller.decodeFromSource
-import kotlinx.rpc.RpcServer
+import kotlinx.rpc.RpcServiceRegistry
 import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.annotations.Grpc
 import kotlinx.rpc.grpc.marshaller.grpcMarshallerOf
@@ -43,7 +43,7 @@ private object ServerServiceImpl : ServerTestService {
 
 class GrpcMarshallerConfigTest : GrpcTestBase() {
 
-    override fun RpcServer<GrpcProtocol>.registerServices() {
+    override fun RpcServiceRegistry<GrpcProtocol>.registerServices() {
         registerService<ServerTestService> { ServerServiceImpl }
     }
 
