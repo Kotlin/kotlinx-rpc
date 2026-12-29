@@ -186,16 +186,39 @@ class ModelToProtobufKotlinCommonGeneratorTest {
                 "ROLE_COMPANION",
                 "ROLE_unrecognized",
                 "ROLE_OWNER",
-                aliasesOfFirstValue = listOf("GUEST"),
             )
         }.generate()
 
         assertEquals(
-            listOf("ROLE_GUEST", "ROLE_ADMIN", "admin", "ROLE_COMPANION", "ROLE_unrecognized", "OWNER"),
+            listOf("GUEST", "ROLE_ADMIN", "admin", "ROLE_COMPANION", "ROLE_unrecognized", "OWNER"),
             entryNames(publicCode),
         )
-        assertContains(publicCode, "val GUEST: Role get() = ROLE_GUEST")
         assertContains(publicCode, "data class UNRECOGNIZED(override val number: Int): Role(number)")
+    }
+
+    @Test
+    fun `alias with the same short name doesn't change the generated enum`() {
+        val (withoutAlias) = protobufProto { enumType("State", "STATE_ACTIVE", "STATE_IDLE") }.generate()
+        val (withShortAlias) = protobufProto {
+            enumType("State", "STATE_ACTIVE", "STATE_IDLE", aliasesOfFirstValue = listOf("ACTIVE"))
+        }.generate()
+        val (withPrefixedAlias) = protobufProto {
+            enumType("State", "ACTIVE", "STATE_IDLE", aliasesOfFirstValue = listOf("STATE_ACTIVE"))
+        }.generate()
+
+        assertEquals(listOf("ACTIVE", "IDLE"), entryNames(withoutAlias))
+        assertEquals(withoutAlias, withShortAlias)
+        assertEquals(withoutAlias, withPrefixedAlias)
+    }
+
+    @Test
+    fun `aliases with the same short name become one property`() {
+        val (publicCode) = protobufProto {
+            enumType("State", "STATE_ACTIVE", aliasesOfFirstValue = listOf("STATE_RUNNING", "RUNNING"))
+        }.generate()
+
+        assertEquals(1, Regex("val RUNNING: State get\\(\\) = ACTIVE").findAll(publicCode).count())
+        assertFalse(publicCode.contains("STATE_RUNNING"))
     }
 
     @Test

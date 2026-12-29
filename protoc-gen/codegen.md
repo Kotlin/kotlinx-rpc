@@ -70,6 +70,7 @@ For a closed enum, the decoder stores unknown numbers in the message's unknown f
 The generator removes the enum name prefix from each value that has it: `STATUS_ACTIVE` in `enum Status` becomes `Status.ACTIVE`.
 A value keeps the prefix if no letter follows, for example `STATUS_4K`.
 It also keeps the prefix if the short name is the name of another value, `UNRECOGNIZED`, or `Companion`, in any letter case.
+A value and its alias become one entry if they have the same short name, for example `STATUS_ACTIVE` and `ACTIVE`.
 The compiler plugin adds the `entries` list to the companion object. The list is in the order of the numbers.
 It has no aliases and no unknown values.
 With `generateExhaustiveEnums=false`, the enum gets `@GeneratedProtoEnum(exhaustive = false)`.

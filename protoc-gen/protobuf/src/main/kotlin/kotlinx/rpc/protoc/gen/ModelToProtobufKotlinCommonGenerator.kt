@@ -2651,19 +2651,23 @@ class ModelToProtobufKotlinCommonGenerator(
             }
 
             val hasUnrecognizedFactory = !config.generateExhaustiveEnums && !declaration.isClosed
-            if (declaration.aliases.isNotEmpty() || hasUnrecognizedFactory) {
+            val aliasesWithOwnName = declaration.aliases
+                .filter { it.name != it.original.name }
+                .distinctBy { it.name }
+            if (aliasesWithOwnName.isNotEmpty() || hasUnrecognizedFactory) {
                 newLine()
-                generatePublicEnumCompanion(declaration, hasUnrecognizedFactory)
+                generatePublicEnumCompanion(declaration, aliasesWithOwnName, hasUnrecognizedFactory)
             }
         }
     }
 
     private fun CodeGenerator.generatePublicEnumCompanion(
         declaration: EnumDeclaration,
+        aliases: List<EnumDeclaration.Alias>,
         hasUnrecognizedFactory: Boolean,
     ) {
         clazz("", modifiers = "companion", declarationType = CodeGenerator.DeclarationType.Object) {
-            declaration.aliases.forEach { alias: EnumDeclaration.Alias ->
+            aliases.forEach { alias ->
                 property(
                     name = alias.name.simpleName,
                     comment = alias.doc,

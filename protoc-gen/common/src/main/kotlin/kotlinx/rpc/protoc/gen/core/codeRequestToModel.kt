@@ -690,10 +690,12 @@ internal fun String.camelToUpperSnakeCase(): String {
  * - The prefixes of the other values have no influence. Otherwise, one new value can rename all existing ones.
  * - The generator options have no influence, because the library of an imported enum can have other options.
  * - Names that differ only in letter case are in conflict, see [EnumDeclaration.unrecognisedName].
+ * - Aliases of the same number aren't in conflict. `CARDINALITY_UNKNOWN` and its alias `UNKNOWN` become one entry.
  */
 private fun Descriptors.EnumValueDescriptor.nameWithoutEnumPrefix(): String {
     val shortName = name.removePrefix("${type.name.camelToUpperSnakeCase()}_")
-    val takenNames = type.values.map { it.name } + EnumDeclaration.UNRECOGNIZED_ENTRY_NAME + "Companion"
+    val otherValueNames = type.values.filter { it.number != number }.map { it.name }
+    val takenNames = otherValueNames + EnumDeclaration.UNRECOGNIZED_ENTRY_NAME + "Companion"
     val canUseShortName = shortName.firstOrNull()?.isLetter() == true
         && takenNames.none { it.equals(shortName, ignoreCase = true) }
 
