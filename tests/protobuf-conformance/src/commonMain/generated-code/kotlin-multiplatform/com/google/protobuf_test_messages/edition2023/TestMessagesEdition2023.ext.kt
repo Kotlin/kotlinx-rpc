@@ -6,6 +6,7 @@ package com.google.protobuf_test_messages.edition2023
 import kotlinx.io.bytestring.ByteString
 import kotlinx.protobuf.ProtoExtensionDescriptor
 import kotlinx.protobuf.internal.GeneratedProtoDeclaration
+import kotlinx.protobuf.internal.GeneratedProtoOneOfCase
 import kotlinx.protobuf.internal.InternalPresenceObject
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
@@ -217,9 +218,9 @@ val TestAllTypesEdition2023.groupliketypeOrNull: TestAllTypesEdition2023.GroupLi
 val TestAllTypesEdition2023.delimitedFieldOrNull: TestAllTypesEdition2023.GroupLikeType? get() = if (this.presence.hasDelimitedField) this.delimitedField else null
 
 /**
- * The active case of the `oneof_field` oneof, or [TestAllTypesEdition2023OneofFieldCase.NOT_SET].
+ * The active case of the `oneof_field` oneof, or `null` if unset.
  */
-val TestAllTypesEdition2023.oneofField: TestAllTypesEdition2023OneofFieldCase get() = this.asInternal()._oneofFieldCase
+val TestAllTypesEdition2023.oneofField: TestAllTypesEdition2023OneofFieldCase? get() = this.asInternal()._oneofFieldCase
 
 /**
  * Exhaustive, typed dispatch on the active case of the `oneof_field` oneof.
@@ -247,7 +248,7 @@ inline fun <R> TestAllTypesEdition2023.whenOneofField(
         TestAllTypesEdition2023OneofFieldCase.ONEOF_FLOAT -> oneofFloat(this.oneofFloat)
         TestAllTypesEdition2023OneofFieldCase.ONEOF_DOUBLE -> oneofDouble(this.oneofDouble)
         TestAllTypesEdition2023OneofFieldCase.ONEOF_ENUM -> oneofEnum(this.oneofEnum)
-        TestAllTypesEdition2023OneofFieldCase.NOT_SET -> notSet()
+        null -> notSet()
     }
 }
 
@@ -479,9 +480,9 @@ interface GroupLikeTypePresence {
 
 /**
  * Cases of the `oneof_field` oneof of [TestAllTypesEdition2023].
- * Retrieve the active case via the [TestAllTypesEdition2023.oneofField] extension property.
+ * Use [TestAllTypesEdition2023.oneofField] to get the active case.
  */
-@GeneratedProtoDeclaration
+@GeneratedProtoOneOfCase
 enum class TestAllTypesEdition2023OneofFieldCase {
     ONEOF_UINT32,
     ONEOF_NESTED_MESSAGE,
@@ -492,7 +493,6 @@ enum class TestAllTypesEdition2023OneofFieldCase {
     ONEOF_FLOAT,
     ONEOF_DOUBLE,
     ONEOF_ENUM,
-    NOT_SET,
 }
 
 val TestAllTypesEdition2023.extensionInt32: Int get() = asInternal().getExtensionValue(TestMessagesEdition2023KtExtensions.extensionInt32) ?: TestMessagesEdition2023KtExtensions.extensionInt32.defaultValue.value

@@ -81,7 +81,9 @@ internal class RpcIrProtoProcessor(
             ProtoIrGenerator(it, data, logger).generate()
         }
 
-        if (declaration.hasAnnotation(ProtoClassId.protoEnumAnnotation)) {
+        if (declaration.hasAnnotation(ProtoClassId.protoEnumAnnotation)
+            || declaration.hasAnnotation(ProtoClassId.protoOneOfCaseAnnotation)
+        ) {
             ProtoEnumIrGenerator(declaration, data).generate()
         }
 

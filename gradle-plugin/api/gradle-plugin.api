@@ -46,6 +46,7 @@ public class kotlinx/rpc/buf/BufCommentsExtension {
 
 public class kotlinx/rpc/buf/BufCompatExtension {
 	public final fun getExhaustiveEnums ()Lorg/gradle/api/provider/Property;
+	public final fun getExhaustiveOneofs ()Lorg/gradle/api/provider/Property;
 }
 
 public class kotlinx/rpc/buf/BufDepsExtension {

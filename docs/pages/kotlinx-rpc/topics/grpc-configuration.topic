@@ -549,6 +549,7 @@
 
                             compat {
                                 exhaustiveEnums = false
+                                exhaustiveOneofs = false
                             }
 
                             comments {
@@ -612,7 +613,8 @@
             <def title="generate.oneOfWhenFunctions" id="grpc-buf-generate-one-of-when-functions">
                 Generates an exhaustive, typed <code>when&lt;Oneof&gt;</code> dispatch function for every
                 <code>oneof</code>, for example <code>event.whenPayload(text = { ... }, code = { ... }, notSet = { ... })</code>.
-                Default value: <code>true</code>. This is a <code>kotlinx.rpc</code>-specific option, not a Buf flag.
+                Applies when <code>generate.compat.exhaustiveOneofs</code> is <code>true</code>.
+                Default is <code>true</code>.
             </def>
             <def title="generate.compat { ... }" id="grpc-buf-generate-compat">
                 Kotlin source and binary compatibility options for generated protobuf code.
@@ -624,6 +626,13 @@
                         Lets <code>when</code> expressions over generated protobuf enums omit an <code>else</code> branch.
                         When set to <code>false</code>, consumers need an <code>else</code> branch when they match all
                         declared entries, so new enum values don't break source or binary compatibility.
+                        Default value: <code>true</code>.
+                    </def>
+                    <def title="exhaustiveOneofs" id="grpc-buf-generate-compat-exhaustive-oneofs">
+                        Lets <code>when</code> expressions over generated <code>oneof</code> cases omit an <code>else</code> branch.
+                        When set to <code>false</code>, consumers need an <code>else</code> branch when they match all
+                        declared cases, so new cases don't break source or binary compatibility.
+                        The generator then omits <code>when&lt;Oneof&gt;</code> functions.
                         Default value: <code>true</code>.
                     </def>
                 </deflist>

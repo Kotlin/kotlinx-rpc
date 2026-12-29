@@ -450,6 +450,56 @@ FILE: module_lib_protoEnum.kt
         }
 
     }
+    @R|kotlinx/protobuf/internal/GeneratedProtoOneOfCase|(exhaustive = Boolean(false)) public sealed class PayloadCase : R|kotlin/Any| {
+        protected constructor(): R|test/proto_enum/PayloadCase| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final data object TEXT : R|test/proto_enum/PayloadCase| {
+            private constructor(): R|test/proto_enum/PayloadCase.TEXT| {
+                super<R|test/proto_enum/PayloadCase|>()
+            }
+
+        }
+
+        public final data object CODE : R|test/proto_enum/PayloadCase| {
+            private constructor(): R|test/proto_enum/PayloadCase.CODE| {
+                super<R|test/proto_enum/PayloadCase|>()
+            }
+
+        }
+
+        private final class Else : R|test/proto_enum/PayloadCase| {
+            private constructor(): R|test/proto_enum/PayloadCase.Else|
+
+        }
+
+    }
+    @R|kotlinx/protobuf/internal/GeneratedProtoOneOfCase|(exhaustive = Boolean(false)) public sealed class CollidingPayloadCase : R|kotlin/Any| {
+        protected constructor(): R|test/proto_enum/CollidingPayloadCase| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final data object ELSE : R|test/proto_enum/CollidingPayloadCase| {
+            private constructor(): R|test/proto_enum/CollidingPayloadCase.ELSE| {
+                super<R|test/proto_enum/CollidingPayloadCase|>()
+            }
+
+        }
+
+        public final data object ELSE_ : R|test/proto_enum/CollidingPayloadCase| {
+            private constructor(): R|test/proto_enum/CollidingPayloadCase.ELSE_| {
+                super<R|test/proto_enum/CollidingPayloadCase|>()
+            }
+
+        }
+
+        private final class Else__ : R|test/proto_enum/CollidingPayloadCase| {
+            private constructor(): R|test/proto_enum/CollidingPayloadCase.Else__|
+
+        }
+
+    }
     public final fun makeOpenUnrecognized(number: R|kotlin/Int|): R|test/proto_enum/OpenStatus| {
         ^makeOpenUnrecognized Q|test/proto_enum/OpenStatus|.R|test/proto_enum/OpenStatus.Companion.UNRECOGNIZED|(R|<local>/number|)
     }
@@ -700,6 +750,44 @@ FILE: module_main_protoEnum.kt
         when () {
             !=(R|<local>/entriesOfEntryNamedEntries|, R|kotlin/collections/listOf|<R|kotlin/Int|>(vararg(Int(0), Int(1)))) ->  {
                 ^box <strcat>(String(Fail: entryNamedEntries=), R|<local>/entriesOfEntryNamedEntries|)
+            }
+        }
+
+        lval payload: R|test/proto_enum/PayloadCase| = Q|test/proto_enum/PayloadCase.CODE|
+        lval payloadMatch: R|kotlin/Int| = when (lval <when-subject>: R|test/proto_enum/PayloadCase| = R|<local>/payload|) {
+            ==($subj$, Q|test/proto_enum/PayloadCase.TEXT|) ->  {
+                Int(0)
+            }
+            ==($subj$, Q|test/proto_enum/PayloadCase.CODE|) ->  {
+                Int(1)
+            }
+            else ->  {
+                Int(-1)
+            }
+        }
+
+        when () {
+            !=(R|<local>/payloadMatch|, Int(1)) ->  {
+                ^box <strcat>(String(Fail: payloadMatch=), R|<local>/payloadMatch|)
+            }
+        }
+
+        lval collidingPayload: R|test/proto_enum/CollidingPayloadCase| = Q|test/proto_enum/CollidingPayloadCase.ELSE|
+        lval collidingPayloadMatch: R|kotlin/Int| = when (lval <when-subject>: R|test/proto_enum/CollidingPayloadCase| = R|<local>/collidingPayload|) {
+            ==($subj$, Q|test/proto_enum/CollidingPayloadCase.ELSE|) ->  {
+                Int(0)
+            }
+            ==($subj$, Q|test/proto_enum/CollidingPayloadCase.ELSE_|) ->  {
+                Int(1)
+            }
+            else ->  {
+                Int(-1)
+            }
+        }
+
+        when () {
+            !=(R|<local>/collidingPayloadMatch|, Int(0)) ->  {
+                ^box <strcat>(String(Fail: collidingPayloadMatch=), R|<local>/collidingPayloadMatch|)
             }
         }
 

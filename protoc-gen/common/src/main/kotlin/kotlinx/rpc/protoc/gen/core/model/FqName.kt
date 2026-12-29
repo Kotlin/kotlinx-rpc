@@ -90,6 +90,7 @@ sealed interface FqName {
         val GrpcMethod = fqDec("kotlinx.rpc.grpc.annotations", "Grpc.Method")
         val GeneratedProtoMessage = fqDec("kotlinx.protobuf.internal", "GeneratedProtoMessage")
         val GeneratedProtoEnum = fqDec("kotlinx.protobuf.internal", "GeneratedProtoEnum")
+        val GeneratedProtoOneOfCase = fqDec("kotlinx.protobuf.internal", "GeneratedProtoOneOfCase")
         val GeneratedProtoDeclaration = fqDec("kotlinx.protobuf.internal", "GeneratedProtoDeclaration")
         val GeneratedProtoOneOfs = fqDec("kotlinx.protobuf.internal", "GeneratedProtoOneOfs")
     }

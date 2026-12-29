@@ -42,14 +42,14 @@ The protobuf `protoc-gen` plugin generates these interfaces and their internal c
 interface MyMessage
 ```
 
-## Enums
+## Enums and oneof cases
 
 `FirProtobufEnumGenerator` adds the `entries` property to the companion object of each sealed class with
 `@GeneratedProtoEnum`. If the class has no companion object, the compiler plugin adds one.
 `ProtoEnumIrGenerator` generates the lazy list with one entry for each nested object, in the order of the numbers.
 
 `FirProtobufEnumGenerator` and `FirProtobufEnumSealedInheritorsTransformer` also process each sealed class with
-`@GeneratedProtoEnum(exhaustive = false)`:
+`@GeneratedProtoEnum(exhaustive = false)` or `@GeneratedProtoOneOfCase(exhaustive = false)`:
 
 - If the companion object declares `UNRECOGNIZED`, the compiler plugin adds a private `UNRECOGNIZED` nested class.
 - Otherwise, the compiler plugin adds a private `Else` nested class.

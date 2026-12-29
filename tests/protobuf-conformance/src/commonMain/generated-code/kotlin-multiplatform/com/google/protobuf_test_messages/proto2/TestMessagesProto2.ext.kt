@@ -6,6 +6,7 @@ package com.google.protobuf_test_messages.proto2
 import kotlinx.io.bytestring.ByteString
 import kotlinx.protobuf.ProtoExtensionDescriptor
 import kotlinx.protobuf.internal.GeneratedProtoDeclaration
+import kotlinx.protobuf.internal.GeneratedProtoOneOfCase
 import kotlinx.protobuf.internal.InternalPresenceObject
 import kotlinx.rpc.internal.utils.InternalForSubclassingRpcApi
 import kotlinx.rpc.internal.utils.InternalRpcApi
@@ -363,9 +364,9 @@ val TestAllTypesProto2.fieldName18__OrNull: Int? get() = if (this.presence.hasFi
 val TestAllTypesProto2.messageSetCorrectOrNull: TestAllTypesProto2.MessageSetCorrect? get() = if (this.presence.hasMessageSetCorrect) this.messageSetCorrect else null
 
 /**
- * The active case of the `oneof_field` oneof, or [TestAllTypesProto2OneofFieldCase.NOT_SET].
+ * The active case of the `oneof_field` oneof, or `null` if unset.
  */
-val TestAllTypesProto2.oneofField: TestAllTypesProto2OneofFieldCase get() = this.asInternal()._oneofFieldCase
+val TestAllTypesProto2.oneofField: TestAllTypesProto2OneofFieldCase? get() = this.asInternal()._oneofFieldCase
 
 /**
  * Exhaustive, typed dispatch on the active case of the `oneof_field` oneof.
@@ -393,7 +394,7 @@ inline fun <R> TestAllTypesProto2.whenOneofField(
         TestAllTypesProto2OneofFieldCase.ONEOF_FLOAT -> oneofFloat(this.oneofFloat)
         TestAllTypesProto2OneofFieldCase.ONEOF_DOUBLE -> oneofDouble(this.oneofDouble)
         TestAllTypesProto2OneofFieldCase.ONEOF_ENUM -> oneofEnum(this.oneofEnum)
-        TestAllTypesProto2OneofFieldCase.NOT_SET -> notSet()
+        null -> notSet()
     }
 }
 
@@ -630,9 +631,9 @@ val TestLargeOneof.a4OrNull: TestLargeOneof.A4? get() = if (this.presence.hasA4)
 val TestLargeOneof.a5OrNull: TestLargeOneof.A5? get() = if (this.presence.hasA5) this.a5 else null
 
 /**
- * The active case of the `large_oneof` oneof, or [TestLargeOneofLargeOneofCase.NOT_SET].
+ * The active case of the `large_oneof` oneof, or `null` if unset.
  */
-val TestLargeOneof.largeOneof: TestLargeOneofLargeOneofCase get() = this.asInternal()._largeOneofCase
+val TestLargeOneof.largeOneof: TestLargeOneofLargeOneofCase? get() = this.asInternal()._largeOneofCase
 
 /**
  * Exhaustive, typed dispatch on the active case of the `large_oneof` oneof.
@@ -652,7 +653,7 @@ inline fun <R> TestLargeOneof.whenLargeOneof(
         TestLargeOneofLargeOneofCase.A3 -> a3(this.a3)
         TestLargeOneofLargeOneofCase.A4 -> a4(this.a4)
         TestLargeOneofLargeOneofCase.A5 -> a5(this.a5)
-        TestLargeOneofLargeOneofCase.NOT_SET -> notSet()
+        null -> notSet()
     }
 }
 
@@ -843,9 +844,9 @@ val TestAllTypesProto2.ExtensionWithOneof.aOrNull: Int? get() = if (this.presenc
 val TestAllTypesProto2.ExtensionWithOneof.bOrNull: Int? get() = if (this.presence.hasB) this.b else null
 
 /**
- * The active case of the `oneof_field` oneof, or [TestAllTypesProto2ExtensionWithOneofOneofFieldCase.NOT_SET].
+ * The active case of the `oneof_field` oneof, or `null` if unset.
  */
-val TestAllTypesProto2.ExtensionWithOneof.oneofField: TestAllTypesProto2ExtensionWithOneofOneofFieldCase get() = this.asInternal()._oneofFieldCase
+val TestAllTypesProto2.ExtensionWithOneof.oneofField: TestAllTypesProto2ExtensionWithOneofOneofFieldCase? get() = this.asInternal()._oneofFieldCase
 
 /**
  * Exhaustive, typed dispatch on the active case of the `oneof_field` oneof.
@@ -859,7 +860,7 @@ inline fun <R> TestAllTypesProto2.ExtensionWithOneof.whenOneofField(
     return when (this.oneofField) {
         TestAllTypesProto2ExtensionWithOneofOneofFieldCase.A -> a(this.a)
         TestAllTypesProto2ExtensionWithOneofOneofFieldCase.B -> b(this.b)
-        TestAllTypesProto2ExtensionWithOneofOneofFieldCase.NOT_SET -> notSet()
+        null -> notSet()
     }
 }
 
@@ -1458,9 +1459,9 @@ interface TestLargeOneofPresence {
 
 /**
  * Cases of the `oneof_field` oneof of [TestAllTypesProto2].
- * Retrieve the active case via the [TestAllTypesProto2.oneofField] extension property.
+ * Use [TestAllTypesProto2.oneofField] to get the active case.
  */
-@GeneratedProtoDeclaration
+@GeneratedProtoOneOfCase
 enum class TestAllTypesProto2OneofFieldCase {
     ONEOF_UINT32,
     ONEOF_NESTED_MESSAGE,
@@ -1471,32 +1472,29 @@ enum class TestAllTypesProto2OneofFieldCase {
     ONEOF_FLOAT,
     ONEOF_DOUBLE,
     ONEOF_ENUM,
-    NOT_SET,
 }
 
 /**
  * Cases of the `large_oneof` oneof of [TestLargeOneof].
- * Retrieve the active case via the [TestLargeOneof.largeOneof] extension property.
+ * Use [TestLargeOneof.largeOneof] to get the active case.
  */
-@GeneratedProtoDeclaration
+@GeneratedProtoOneOfCase
 enum class TestLargeOneofLargeOneofCase {
     A1,
     A2,
     A3,
     A4,
     A5,
-    NOT_SET,
 }
 
 /**
  * Cases of the `oneof_field` oneof of [TestAllTypesProto2.ExtensionWithOneof].
- * Retrieve the active case via the [TestAllTypesProto2.ExtensionWithOneof.oneofField] extension property.
+ * Use [TestAllTypesProto2.ExtensionWithOneof.oneofField] to get the active case.
  */
-@GeneratedProtoDeclaration
+@GeneratedProtoOneOfCase
 enum class TestAllTypesProto2ExtensionWithOneofOneofFieldCase {
     A,
     B,
-    NOT_SET,
 }
 
 val TestAllTypesProto2.extensionInt32: Int get() = asInternal().getExtensionValue(TestMessagesProto2KtExtensions.extensionInt32) ?: TestMessagesProto2KtExtensions.extensionInt32.defaultValue.value

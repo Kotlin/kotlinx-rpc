@@ -42,6 +42,7 @@ import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class ProtosTest {
@@ -380,7 +381,7 @@ class ProtosTest {
         // an empty message has no active case
         val buffer = Buffer()
         val decoded = grpcMarshallerOf<OneOfMsg>().decodeFromSource(buffer)
-        assertEquals(OneOfMsgFieldCase.NOT_SET, decoded.field)
+        assertNull(decoded.field)
         assertFalse(decoded.presence.hasSint)
         assertFalse(decoded.presence.hasOther)
     }

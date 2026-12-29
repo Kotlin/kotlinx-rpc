@@ -12,6 +12,10 @@ import OneOfNumeric64
 import OneOfNumeric64NumCase
 import OneOfRefs
 import OneOfRefsRefCase
+import com.google.protobuf.kotlinx.NullValue
+import com.google.protobuf.kotlinx.Value
+import com.google.protobuf.kotlinx.ValueKindCase
+import com.google.protobuf.kotlinx.kind
 import copy
 import field
 import fixedOrNull
@@ -96,7 +100,7 @@ class OneOfTest {
             sint = 5
             clearSint()
         }
-        assertEquals(OneOfMsgFieldCase.NOT_SET, cleared.field)
+        assertNull(cleared.field)
         assertEquals(0, cleared.sint)
 
         val untouched = OneOfMsg {
@@ -113,12 +117,12 @@ class OneOfTest {
             other = Other { arg1 = "x" }
             clearField()
         }
-        assertEquals(OneOfMsgFieldCase.NOT_SET, msg.field)
+        assertNull(msg.field)
         assertFalse(msg.presence.hasOther)
         assertEquals("", msg.other.arg1)
 
         val viaCopy = OneOfMsg { bytes = ByteString(1, 2) }.copy { clearField() }
-        assertEquals(OneOfMsgFieldCase.NOT_SET, viaCopy.field)
+        assertNull(viaCopy.field)
     }
 
     @Test
@@ -167,13 +171,26 @@ class OneOfTest {
             OneOfMsgFieldCase.OTHER -> -1L
             OneOfMsgFieldCase.ENUM -> msg.enum.number.toLong()
             OneOfMsgFieldCase.BYTES -> msg.bytes.size.toLong()
-            OneOfMsgFieldCase.NOT_SET -> 0L
+            null -> 0L
         }
         assertEquals(9L, result)
         assertEquals(
-            listOf("SINT", "FIXED", "OTHER", "ENUM", "BYTES", "NOT_SET"),
+            listOf("SINT", "FIXED", "OTHER", "ENUM", "BYTES"),
             OneOfMsgFieldCase.entries.map { it.name },
         )
+    }
+
+    @Test
+    fun nonExhaustiveCaseDistinguishesNullValueFromUnset() {
+        fun Value.describe(): String = when (kind) {
+            ValueKindCase.NULL_VALUE -> "null value"
+            null -> "unset"
+            else -> "other"
+        }
+
+        assertEquals("null value", Value { nullValue = NullValue.NULL_VALUE }.describe())
+        assertEquals("unset", Value { }.describe())
+        assertEquals("other", Value { boolValue = true }.describe())
     }
 
     @Test
@@ -308,7 +325,7 @@ class OneOfTest {
         assertEquals(ByteString(), withMessage.bytes)
 
         val cleared = withMessage.copy { clearRef() }
-        assertEquals(OneOfRefsRefCase.NOT_SET, cleared.ref)
+        assertNull(cleared.ref)
         assertEquals("", cleared.other.arg3)
     }
 
@@ -330,7 +347,7 @@ class OneOfTest {
         assertEquals(42L, result)
 
         val cleared = msg.copy { clearNum() }
-        assertEquals(OneOfNumeric64NumCase.NOT_SET, cleared.num)
+        assertNull(cleared.num)
     }
 
     @Test

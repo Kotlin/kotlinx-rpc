@@ -40,6 +40,7 @@ rpc {
 
             compat {
                 exhaustiveEnums = false
+                exhaustiveOneofs = false
             }
 
             comments {
@@ -69,11 +70,8 @@ apiWatchdog {
     )
 
     ignore(
-        checks = listOf(
-            WatchdogChecks.EXHAUSTIVE_PUBLIC_API,
-            WatchdogChecks.INLINE_FUNCTION_WITH_LOGIC,
-        ),
-        whenAnnotatedWith = "kotlinx.protobuf.internal.GeneratedProtoDeclaration",
+        check = WatchdogChecks.EXHAUSTIVE_PUBLIC_API,
+        whenAnnotatedWith = "kotlinx.protobuf.internal.GeneratedProtoOneOfCase",
     )
 
     nullableBooleanPublicApi = WatchdogSeverity.NONE

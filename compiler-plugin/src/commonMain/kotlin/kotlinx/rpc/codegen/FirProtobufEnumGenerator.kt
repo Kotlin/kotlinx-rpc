@@ -24,6 +24,7 @@ import org.jetbrains.kotlin.fir.extensions.FirDeclarationPredicateRegistrar
 import org.jetbrains.kotlin.fir.extensions.FirStatusTransformerExtension
 import org.jetbrains.kotlin.fir.extensions.MemberGenerationContext
 import org.jetbrains.kotlin.fir.extensions.NestedClassGenerationContext
+import org.jetbrains.kotlin.fir.extensions.predicate.DeclarationPredicate
 import org.jetbrains.kotlin.fir.extensions.predicateBasedProvider
 import org.jetbrains.kotlin.fir.plugin.createCompanionObject
 import org.jetbrains.kotlin.fir.plugin.createConstructor
@@ -55,22 +56,18 @@ class FirProtobufEnumGenerator(
 ) : FirDeclarationGenerationExtension(session) {
 
     override fun FirDeclarationPredicateRegistrar.registerPredicates() {
-        register(FirRpcPredicates.generatedProtoEnum)
+        register(FirRpcPredicates.generatedProtoEnum, FirRpcPredicates.generatedProtoOneOfCase)
     }
 
     override fun getNestedClassifiersNames(
         classSymbol: FirClassSymbol<*>,
         context: NestedClassGenerationContext,
     ): Set<Name> {
-        if (!classSymbol.isProtoEnum(session)) {
-            return super.getNestedClassifiersNames(classSymbol, context)
-        }
-
         return buildSet {
-            if (declaredCompanion(context) == null) {
+            if (classSymbol.isProtoEnum(session) && declaredCompanion(context) == null) {
                 add(SpecialNames.DEFAULT_NAME_FOR_COMPANION_OBJECT)
             }
-            if (!isExhaustiveProtoEnum(classSymbol)) {
+            if (!classSymbol.isExhaustive(session)) {
                 add(syntheticSubtypeName(classSymbol, context, inspectCompanion(context)))
             }
         }
@@ -85,7 +82,7 @@ class FirProtobufEnumGenerator(
             return createCompanionObject(owner, FirGeneratedProtoEnumCompanionObjectKey).symbol
         }
 
-        if (isExhaustiveProtoEnum(owner)) {
+        if (owner.isExhaustive(session)) {
             return super.generateNestedClassLikeDeclaration(owner, name, context)
         }
 
@@ -178,10 +175,6 @@ class FirProtobufEnumGenerator(
         )
     }
 
-    private fun isExhaustiveProtoEnum(classSymbol: FirClassSymbol<*>): Boolean {
-        return classSymbol.isExhaustiveProtoEnum(session)
-    }
-
     private fun protoEnumOfCompanion(classSymbol: FirClassSymbol<*>): FirClassSymbol<*>? {
         if (!classSymbol.rawStatus.isCompanion) {
             return null
@@ -244,7 +237,7 @@ class FirProtobufEnumGenerator(
 }
 
 /**
- * Adds the generated subtype to the sealed inheritors of the enum.
+ * Adds the generated subtype to the sealed inheritors of the enum or oneof case type.
  * The compiler collects them before the `STATUS` phase, and only from source declarations.
  *
  * Don't call [allDeclarations] here. It requests the `STATUS` phase while that phase runs, so the IDE throws.
@@ -254,11 +247,11 @@ class FirProtobufEnumSealedInheritorsTransformer(
 ) : FirStatusTransformerExtension(session) {
 
     override fun FirDeclarationPredicateRegistrar.registerPredicates() {
-        register(FirRpcPredicates.generatedProtoEnum)
+        register(FirRpcPredicates.generatedProtoEnum, FirRpcPredicates.generatedProtoOneOfCase)
     }
 
     override fun needTransformStatus(declaration: FirDeclaration): Boolean {
-        return declaration is FirRegularClass && !declaration.symbol.isExhaustiveProtoEnum(session)
+        return declaration is FirRegularClass && !declaration.symbol.isExhaustive(session)
     }
 
     override fun transformStatus(
@@ -289,26 +282,34 @@ class FirProtobufEnumSealedInheritorsTransformer(
 }
 
 private fun FirClassSymbol<*>.isProtoEnum(session: FirSession): Boolean {
+    return isSealedClass(session, FirRpcPredicates.generatedProtoEnum)
+}
+
+private fun FirClassSymbol<*>.isSealedClass(session: FirSession, predicate: DeclarationPredicate): Boolean {
     // `matches` resolves the annotations of a Java class,
     // and that can call this function again for the same class, without end.
     if (origin is FirDeclarationOrigin.Java) {
         return false
     }
 
-    return session.predicateBasedProvider.matches(FirRpcPredicates.generatedProtoEnum, this)
-        && rawStatus.modality == Modality.SEALED
+    return session.predicateBasedProvider.matches(predicate, this) && rawStatus.modality == Modality.SEALED
 }
 
-private fun FirClassSymbol<*>.isExhaustiveProtoEnum(session: FirSession): Boolean {
-    if (!isProtoEnum(session)) {
+private fun FirClassSymbol<*>.isExhaustive(session: FirSession): Boolean {
+    return isExhaustive(session, FirRpcPredicates.generatedProtoEnum, ProtoClassId.protoEnumAnnotation)
+        && isExhaustive(session, FirRpcPredicates.generatedProtoOneOfCase, ProtoClassId.protoOneOfCaseAnnotation)
+}
+
+private fun FirClassSymbol<*>.isExhaustive(
+    session: FirSession,
+    predicate: DeclarationPredicate,
+    annotationClassId: ClassId,
+): Boolean {
+    if (!isSealedClass(session, predicate)) {
         return true
     }
 
-    val annotation = rpcAnnotation(
-        session = session,
-        predicate = FirRpcPredicates.generatedProtoEnum,
-        classId = ProtoClassId.protoEnumAnnotation,
-    ) ?: return true
+    val annotation = rpcAnnotation(session, predicate, annotationClassId) ?: return true
 
     return annotation.booleanArgument(ProtoNames.EXHAUSTIVE_ARGUMENT) != false
 }
