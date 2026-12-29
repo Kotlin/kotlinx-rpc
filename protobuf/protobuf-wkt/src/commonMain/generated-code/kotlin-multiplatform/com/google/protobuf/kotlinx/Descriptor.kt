@@ -221,10 +221,6 @@ public interface ExtensionRangeOptions {
         public data object DECLARATION: VerificationState(number = 0)
 
         public data object UNVERIFIED: VerificationState(number = 1)
-
-        public companion object {
-            public val entries: List<VerificationState> by lazy { listOf(DECLARATION, UNVERIFIED) }
-        }
     }
 }
 
@@ -374,10 +370,6 @@ public interface FieldDescriptorProto {
          * Uses ZigZag encoding.
          */
         public data object SINT64: Type(number = 18)
-
-        public companion object {
-            public val entries: List<Type> by lazy { listOf(DOUBLE, FLOAT, INT64, UINT64, INT32, FIXED64, FIXED32, BOOL, STRING, GROUP, MESSAGE, BYTES, UINT32, ENUM, SFIXED32, SFIXED64, SINT32, SINT64) }
-        }
     }
 
     @GeneratedProtoEnum(exhaustive = false)
@@ -395,10 +387,6 @@ public interface FieldDescriptorProto {
          * can be used to get this behavior.
          */
         public data object REQUIRED: Label(number = 2)
-
-        public companion object {
-            public val entries: List<Label> by lazy { listOf(OPTIONAL, REQUIRED, REPEATED) }
-        }
     }
 }
 
@@ -709,10 +697,6 @@ public interface FileOptions {
          * Generate code using MessageLite and the lite runtime.
          */
         public data object LITE_RUNTIME: OptimizeMode(number = 3)
-
-        public companion object {
-            public val entries: List<OptimizeMode> by lazy { listOf(SPEED, CODE_SIZE, LITE_RUNTIME) }
-        }
     }
 }
 
@@ -985,10 +969,6 @@ public interface FieldOptions {
         public data object CORD: CType(number = 1)
 
         public data object STRING_PIECE: CType(number = 2)
-
-        public companion object {
-            public val entries: List<CType> by lazy { listOf(STRING, CORD, STRING_PIECE) }
-        }
     }
 
     @GeneratedProtoEnum(exhaustive = false)
@@ -1007,10 +987,6 @@ public interface FieldOptions {
          * Use JavaScript numbers.
          */
         public data object JS_NUMBER: JSType(number = 2)
-
-        public companion object {
-            public val entries: List<JSType> by lazy { listOf(JS_NORMAL, JS_STRING, JS_NUMBER) }
-        }
     }
 
     /**
@@ -1023,10 +999,6 @@ public interface FieldOptions {
         public data object RETENTION_RUNTIME: OptionRetention(number = 1)
 
         public data object RETENTION_SOURCE: OptionRetention(number = 2)
-
-        public companion object {
-            public val entries: List<OptionRetention> by lazy { listOf(RETENTION_UNKNOWN, RETENTION_RUNTIME, RETENTION_SOURCE) }
-        }
     }
 
     /**
@@ -1055,10 +1027,6 @@ public interface FieldOptions {
         public data object TARGET_TYPE_SERVICE: OptionTargetType(number = 8)
 
         public data object TARGET_TYPE_METHOD: OptionTargetType(number = 9)
-
-        public companion object {
-            public val entries: List<OptionTargetType> by lazy { listOf(TARGET_TYPE_UNKNOWN, TARGET_TYPE_FILE, TARGET_TYPE_EXTENSION_RANGE, TARGET_TYPE_MESSAGE, TARGET_TYPE_FIELD, TARGET_TYPE_ONEOF, TARGET_TYPE_ENUM, TARGET_TYPE_ENUM_ENTRY, TARGET_TYPE_SERVICE, TARGET_TYPE_METHOD) }
-        }
     }
 }
 
@@ -1231,10 +1199,6 @@ public interface MethodOptions {
          * idempotent, but may have side effects
          */
         public data object IDEMPOTENT: IdempotencyLevel(number = 2)
-
-        public companion object {
-            public val entries: List<IdempotencyLevel> by lazy { listOf(IDEMPOTENCY_UNKNOWN, NO_SIDE_EFFECTS, IDEMPOTENT) }
-        }
     }
 }
 
@@ -1325,10 +1289,6 @@ public interface FeatureSet {
              * This is the recommended setting for new protos.
              */
             public data object STRICT: DefaultSymbolVisibility(number = 4)
-
-            public companion object {
-                public val entries: List<DefaultSymbolVisibility> by lazy { listOf(UNKNOWN, EXPORT_ALL, EXPORT_TOP_LEVEL, LOCAL_ALL, STRICT) }
-            }
         }
     }
 
@@ -1351,10 +1311,6 @@ public interface FeatureSet {
              * list of all the limits please consult the Edition 2026 documentation.
              */
             public data object PROTO_LIMITS2026: EnforceProtoLimits(number = 2)
-
-            public companion object {
-                public val entries: List<EnforceProtoLimits> by lazy { listOf(PROTO_LIMITS_UNKNOWN, LEGACY_NO_EXPLICIT_LIMITS, PROTO_LIMITS2026) }
-            }
         }
     }
 
@@ -1367,10 +1323,6 @@ public interface FeatureSet {
         public data object IMPLICIT: FieldPresence(number = 2)
 
         public data object LEGACY_REQUIRED: FieldPresence(number = 3)
-
-        public companion object {
-            public val entries: List<FieldPresence> by lazy { listOf(UNKNOWN, EXPLICIT, IMPLICIT, LEGACY_REQUIRED) }
-        }
     }
 
     @GeneratedProtoEnum(exhaustive = false)
@@ -1380,10 +1332,6 @@ public interface FeatureSet {
         public data object OPEN: EnumType(number = 1)
 
         public data object CLOSED: EnumType(number = 2)
-
-        public companion object {
-            public val entries: List<EnumType> by lazy { listOf(UNKNOWN, OPEN, CLOSED) }
-        }
     }
 
     @GeneratedProtoEnum(exhaustive = false)
@@ -1393,10 +1341,6 @@ public interface FeatureSet {
         public data object PACKED: RepeatedFieldEncoding(number = 1)
 
         public data object EXPANDED: RepeatedFieldEncoding(number = 2)
-
-        public companion object {
-            public val entries: List<RepeatedFieldEncoding> by lazy { listOf(UNKNOWN, PACKED, EXPANDED) }
-        }
     }
 
     @GeneratedProtoEnum(exhaustive = false)
@@ -1406,10 +1350,6 @@ public interface FeatureSet {
         public data object VERIFY: Utf8Validation(number = 2)
 
         public data object NONE: Utf8Validation(number = 3)
-
-        public companion object {
-            public val entries: List<Utf8Validation> by lazy { listOf(UNKNOWN, VERIFY, NONE) }
-        }
     }
 
     @GeneratedProtoEnum(exhaustive = false)
@@ -1419,10 +1359,6 @@ public interface FeatureSet {
         public data object LENGTH_PREFIXED: MessageEncoding(number = 1)
 
         public data object DELIMITED: MessageEncoding(number = 2)
-
-        public companion object {
-            public val entries: List<MessageEncoding> by lazy { listOf(UNKNOWN, LENGTH_PREFIXED, DELIMITED) }
-        }
     }
 
     @GeneratedProtoEnum(exhaustive = false)
@@ -1432,10 +1368,6 @@ public interface FeatureSet {
         public data object ALLOW: JsonFormat(number = 1)
 
         public data object LEGACY_BEST_EFFORT: JsonFormat(number = 2)
-
-        public companion object {
-            public val entries: List<JsonFormat> by lazy { listOf(UNKNOWN, ALLOW, LEGACY_BEST_EFFORT) }
-        }
     }
 
     @GeneratedProtoEnum(exhaustive = false)
@@ -1447,10 +1379,6 @@ public interface FeatureSet {
         public data object STYLE_LEGACY: EnforceNamingStyle(number = 2)
 
         public data object STYLE2026: EnforceNamingStyle(number = 3)
-
-        public companion object {
-            public val entries: List<EnforceNamingStyle> by lazy { listOf(UNKNOWN, STYLE2024, STYLE_LEGACY, STYLE2026) }
-        }
     }
 }
 
@@ -1724,10 +1652,6 @@ public interface GeneratedCodeInfo {
              * An alias to the element is returned.
              */
             public data object ALIAS: Semantic(number = 2)
-
-            public companion object {
-                public val entries: List<Semantic> by lazy { listOf(NONE, SET, ALIAS) }
-            }
         }
     }
 }
@@ -1794,10 +1718,6 @@ public sealed class Edition(public open val number: Int) {
      * support a new edition.
      */
     public data object MAX: Edition(number = 2147483647)
-
-    public companion object {
-        public val entries: List<Edition> by lazy { listOf(UNKNOWN, EDITION_1_TEST_ONLY, EDITION_2_TEST_ONLY, LEGACY, PROTO2, PROTO3, EDITION_2023, EDITION_2024, EDITION_2026, UNSTABLE, EDITION_99997_TEST_ONLY, EDITION_99998_TEST_ONLY, EDITION_99999_TEST_ONLY, MAX) }
-    }
 }
 
 /**
@@ -1814,8 +1734,4 @@ public sealed class SymbolVisibility(public open val number: Int) {
     public data object VISIBILITY_LOCAL: SymbolVisibility(number = 1)
 
     public data object VISIBILITY_EXPORT: SymbolVisibility(number = 2)
-
-    public companion object {
-        public val entries: List<SymbolVisibility> by lazy { listOf(VISIBILITY_UNSET, VISIBILITY_LOCAL, VISIBILITY_EXPORT) }
-    }
 }

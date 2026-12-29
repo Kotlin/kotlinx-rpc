@@ -239,10 +239,6 @@ interface TestAllTypesProto3 {
         data object NEG: NestedEnum(number = -1)
 
         data class UNRECOGNIZED(override val number: Int): NestedEnum(number)
-
-        companion object {
-            val entries: List<NestedEnum> by lazy { listOf(NEG, FOO, BAR, BAZ) }
-        }
     }
 
     @GeneratedProtoEnum
@@ -261,8 +257,6 @@ interface TestAllTypesProto3 {
             val moo: AliasedEnum get() = ALIAS_BAZ
 
             val bAz: AliasedEnum get() = ALIAS_BAZ
-
-            val entries: List<AliasedEnum> by lazy { listOf(ALIAS_FOO, ALIAS_BAR, ALIAS_BAZ) }
         }
     }
 }
@@ -284,10 +278,6 @@ interface EnumOnlyProto3 {
         data object kTrue: Bool(number = 1)
 
         data class UNRECOGNIZED(override val number: Int): Bool(number)
-
-        companion object {
-            val entries: List<Bool> by lazy { listOf(kFalse, kTrue) }
-        }
     }
 }
 
@@ -300,8 +290,4 @@ sealed class ForeignEnum(open val number: Int) {
     data object FOREIGN_BAZ: ForeignEnum(number = 2)
 
     data class UNRECOGNIZED(override val number: Int): ForeignEnum(number)
-
-    companion object {
-        val entries: List<ForeignEnum> by lazy { listOf(FOREIGN_FOO, FOREIGN_BAR, FOREIGN_BAZ) }
-    }
 }

@@ -2612,7 +2612,6 @@ class ModelToProtobufKotlinCommonGenerator(
     }
 
     private fun CodeGenerator.generatePublicEnum(declaration: EnumDeclaration) {
-        val entriesSorted = declaration.originalEntries.sortedBy { it.dec.number }
         val publicUnrecognizedName = declaration.unrecognisedName
             .takeIf { config.generateExhaustiveEnums && !declaration.isClosed }
             ?.also(model.nameTable::register)
@@ -2651,41 +2650,42 @@ class ModelToProtobufKotlinCommonGenerator(
                 )
             }
 
-            newLine()
+            val hasUnrecognizedFactory = !config.generateExhaustiveEnums && !declaration.isClosed
+            if (declaration.aliases.isNotEmpty() || hasUnrecognizedFactory) {
+                newLine()
+                generatePublicEnumCompanion(declaration, hasUnrecognizedFactory)
+            }
+        }
+    }
 
-            clazz("", modifiers = "companion", declarationType = CodeGenerator.DeclarationType.Object) {
-                declaration.aliases.forEach { alias: EnumDeclaration.Alias ->
-                    property(
-                        name = alias.name.simpleName,
-                        comment = alias.doc,
-                        type = declaration.name.scoped(),
-                        propertyInitializer = CodeGenerator.PropertyInitializer.GETTER,
-                        value = alias.original.name.scoped(),
-                        deprecation = if (alias.deprecated) DeprecationLevel.WARNING else null,
-                    )
-                }
-
-                val entryNamesSorted = entriesSorted.map { it.name.scoped() }.joinToScopedString(", ")
+    private fun CodeGenerator.generatePublicEnumCompanion(
+        declaration: EnumDeclaration,
+        hasUnrecognizedFactory: Boolean,
+    ) {
+        clazz("", modifiers = "companion", declarationType = CodeGenerator.DeclarationType.Object) {
+            declaration.aliases.forEach { alias: EnumDeclaration.Alias ->
                 property(
-                    name = "entries",
-                    type = "%T<%T>".scoped(FqName.Implicits.List, declaration.name),
-                    propertyInitializer = CodeGenerator.PropertyInitializer.DELEGATE,
-                    value = entryNamesSorted.wrapIn { entryNamesSorted -> "lazy { listOf($entryNamesSorted) }" },
+                    name = alias.name.simpleName,
+                    comment = alias.doc,
+                    type = declaration.name.scoped(),
+                    propertyInitializer = CodeGenerator.PropertyInitializer.GETTER,
+                    value = alias.original.name.scoped(),
+                    deprecation = if (alias.deprecated) DeprecationLevel.WARNING else null,
                 )
+            }
 
-                if (!config.generateExhaustiveEnums && !declaration.isClosed) {
-                    function(
-                        name = UNRECOGNIZED_ENTRY_NAME,
-                        comment = Comment.leading(
-                            "Creates an unrecognized [${declaration.name.simpleName}] value for [number]."
-                        ),
-                        args = listOf("number: %T".scoped(FqName.Implicits.Int)),
-                        returnType = declaration.name.scoped(),
-                    ) {
-                        code(
-                            "return %T.${declaration.unrecognisedName.simpleName}(number)".scoped(declaration.name)
-                        )
-                    }
+            if (hasUnrecognizedFactory) {
+                function(
+                    name = UNRECOGNIZED_ENTRY_NAME,
+                    comment = Comment.leading(
+                        "Creates an unrecognized [${declaration.name.simpleName}] value for [number]."
+                    ),
+                    args = listOf("number: %T".scoped(FqName.Implicits.Int)),
+                    returnType = declaration.name.scoped(),
+                ) {
+                    code(
+                        "return %T.${declaration.unrecognisedName.simpleName}(number)".scoped(declaration.name)
+                    )
                 }
             }
         }

@@ -202,10 +202,6 @@ sealed class WireFormat(open val number: Int) {
     data object TEXT_FORMAT: WireFormat(number = 4)
 
     data class UNRECOGNIZED(override val number: Int): WireFormat(number)
-
-    companion object {
-        val entries: List<WireFormat> by lazy { listOf(UNSPECIFIED, PROTOBUF, JSON, JSPB, TEXT_FORMAT) }
-    }
 }
 
 @GeneratedProtoEnum
@@ -244,8 +240,4 @@ sealed class TestCategory(open val number: Int) {
     data object TEXT_FORMAT_TEST: TestCategory(number = 5)
 
     data class UNRECOGNIZED(override val number: Int): TestCategory(number)
-
-    companion object {
-        val entries: List<TestCategory> by lazy { listOf(UNSPECIFIED_TEST, BINARY_TEST, JSON_TEST, JSON_IGNORE_UNKNOWN_PARSING_TEST, JSPB_TEST, TEXT_FORMAT_TEST) }
-    }
 }

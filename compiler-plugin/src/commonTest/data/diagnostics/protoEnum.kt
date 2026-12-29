@@ -16,10 +16,6 @@ import kotlinx.rpc.internal.utils.InternalRpcApi
 sealed class ClosedNonExhaustive(open val number: Int) {
     data object ZERO : ClosedNonExhaustive(number = 0)
     data object ONE : ClosedNonExhaustive(number = 1)
-
-    companion object {
-        val entries: List<ClosedNonExhaustive> by lazy { listOf(ZERO, ONE) }
-    }
 }
 
 @GeneratedProtoEnum(exhaustive = false)
@@ -28,8 +24,6 @@ sealed class OpenNonExhaustive(open val number: Int) {
     data object ONE : OpenNonExhaustive(number = 1)
 
     companion object {
-        val entries: List<OpenNonExhaustive> by lazy { listOf(ZERO, ONE) }
-
         fun UNRECOGNIZED(number: Int): OpenNonExhaustive = OpenNonExhaustive.UNRECOGNIZED(number)
     }
 }
@@ -38,10 +32,6 @@ sealed class OpenNonExhaustive(open val number: Int) {
 sealed class ClosedExhaustive(open val number: Int) {
     data object ZERO : ClosedExhaustive(number = 0)
     data object ONE : ClosedExhaustive(number = 1)
-
-    companion object {
-        val entries: List<ClosedExhaustive> by lazy { listOf(ZERO, ONE) }
-    }
 }
 
 @GeneratedProtoEnum(exhaustive = true)
@@ -49,10 +39,6 @@ sealed class OpenExhaustive(open val number: Int) {
     data object ZERO : OpenExhaustive(number = 0)
     data object ONE : OpenExhaustive(number = 1)
     data class UNRECOGNIZED(override val number: Int) : OpenExhaustive(number)
-
-    companion object {
-        val entries: List<OpenExhaustive> by lazy { listOf(ZERO, ONE) }
-    }
 }
 
 // MODULE: main(lib)
@@ -71,10 +57,6 @@ import test.proto_enum.OpenNonExhaustive
 sealed class LocalClosedNonExhaustive(open val number: Int) {
     data object ZERO : LocalClosedNonExhaustive(number = 0)
     data object ONE : LocalClosedNonExhaustive(number = 1)
-
-    companion object {
-        val entries: List<LocalClosedNonExhaustive> by lazy { listOf(ZERO, ONE) }
-    }
 }
 
 @GeneratedProtoEnum(exhaustive = false)
@@ -83,8 +65,6 @@ sealed class LocalOpenNonExhaustive(open val number: Int) {
     data object ONE : LocalOpenNonExhaustive(number = 1)
 
     companion object {
-        val entries: List<LocalOpenNonExhaustive> by lazy { listOf(ZERO, ONE) }
-
         fun UNRECOGNIZED(number: Int): LocalOpenNonExhaustive = LocalOpenNonExhaustive.UNRECOGNIZED(number)
     }
 }
@@ -134,6 +114,10 @@ fun crossModuleOpenExhaustive(value: OpenExhaustive): Int = when (value) {
 
 fun publicUnrecognizedFactoryIsCallable(): OpenNonExhaustive = OpenNonExhaustive.UNRECOGNIZED(42)
 
+fun sameModuleEntries(): List<LocalClosedNonExhaustive> = LocalClosedNonExhaustive.entries
+
+fun crossModuleEntries(): List<ClosedExhaustive> = ClosedExhaustive.entries
+
 /* GENERATED_FIR_TAGS: annotationUseSiteTargetFile, classDeclaration, classReference, companionObject, data,
-equalityExpression, functionDeclaration, integerLiteral, isExpression, lambdaLiteral, nestedClass, objectDeclaration,
-override, primaryConstructor, propertyDeclaration, propertyDelegate, sealed, smartcast, whenExpression, whenWithSubject */
+equalityExpression, functionDeclaration, integerLiteral, isExpression, nestedClass, objectDeclaration, override,
+primaryConstructor, propertyDeclaration, sealed, smartcast, whenExpression, whenWithSubject */

@@ -17,8 +17,6 @@ sealed class OpenStatus(open val number: Int) {
     data object ACTIVE : OpenStatus(number = 1)
 
     companion object {
-        val entries: List<OpenStatus> get() = listOf(UNSPECIFIED, ACTIVE)
-
         fun UNRECOGNIZED(number: Int): OpenStatus = OpenStatus.UNRECOGNIZED(number)
     }
 }
@@ -30,8 +28,6 @@ sealed class CollidingOpenStatus(open val number: Int) {
     data object ACTIVE : CollidingOpenStatus(number = 2)
 
     companion object {
-        val entries: List<CollidingOpenStatus> get() = listOf(UNRECOGNIZED, Unrecognized_, ACTIVE)
-
         fun UNRECOGNIZED(number: Int): CollidingOpenStatus = CollidingOpenStatus.UNRECOGNIZED__(number)
     }
 }
@@ -43,7 +39,6 @@ sealed class AliasCollidingOpenStatus(open val number: Int) {
     companion object {
         val UNRECOGNIZED: AliasCollidingOpenStatus get() = ZERO
         val unrecognized_: AliasCollidingOpenStatus get() = ZERO
-        val entries: List<AliasCollidingOpenStatus> get() = listOf(ZERO)
 
         fun UNRECOGNIZED(number: Int): AliasCollidingOpenStatus = AliasCollidingOpenStatus.UNRECOGNIZED_(number)
     }
@@ -54,8 +49,6 @@ sealed class Unrecognized(open val number: Int) {
     data object ZERO : Unrecognized(number = 0)
 
     companion object {
-        val entries: List<Unrecognized> get() = listOf(ZERO)
-
         fun UNRECOGNIZED(number: Int): Unrecognized = Unrecognized.UNRECOGNIZED(number)
     }
 }
@@ -66,8 +59,6 @@ interface Outer {
         data object ZERO : NestedOpenStatus(number = 0)
 
         companion object {
-            val entries: List<NestedOpenStatus> get() = listOf(ZERO)
-
             fun UNRECOGNIZED(number: Int): NestedOpenStatus = NestedOpenStatus.UNRECOGNIZED(number)
         }
     }
@@ -77,29 +68,42 @@ interface Outer {
 sealed class ClosedStatus(open val number: Int) {
     data object ZERO : ClosedStatus(number = 0)
     data object ONE : ClosedStatus(number = 1)
-
-    companion object {
-        val entries: List<ClosedStatus> get() = listOf(ZERO, ONE)
-    }
 }
 
 @GeneratedProtoEnum(exhaustive = false)
 sealed class CollidingClosedStatus(open val number: Int) {
     data object Else : CollidingClosedStatus(number = 0)
     data object `else_` : CollidingClosedStatus(number = 1)
-
-    companion object {
-        val entries: List<CollidingClosedStatus> get() = listOf(Else, `else_`)
-    }
 }
 
 @GeneratedProtoEnum(exhaustive = false)
 sealed class Else(open val number: Int) {
     data object ZERO : Else(number = 0)
+}
+
+@GeneratedProtoEnum
+sealed class ExhaustiveStatus(open val number: Int) {
+    data object TWO : ExhaustiveStatus(number = 2)
+    data object ZERO : ExhaustiveStatus(number = 0)
+    data object NEGATIVE : ExhaustiveStatus(number = -1)
+    data object MIN : ExhaustiveStatus(number = -2147483648)
+    data class UNRECOGNIZED(override val number: Int) : ExhaustiveStatus(number)
 
     companion object {
-        val entries: List<Else> get() = listOf(ZERO)
+        val ALIAS: ExhaustiveStatus get() = ZERO
     }
+}
+
+@GeneratedProtoEnum
+sealed class EntryBeforeEntries(open val number: Int) {
+    data object ZERO : EntryBeforeEntries(number = 0)
+    data object ONE : EntryBeforeEntries(number = 1)
+}
+
+@GeneratedProtoEnum
+sealed class EntryNamedEntries(open val number: Int) {
+    data object ZERO : EntryNamedEntries(number = 0)
+    data object entries : EntryNamedEntries(number = 1)
 }
 
 fun makeOpenUnrecognized(number: Int): OpenStatus = OpenStatus.UNRECOGNIZED(number)
@@ -114,6 +118,9 @@ import test.proto_enum.ClosedStatus
 import test.proto_enum.CollidingClosedStatus
 import test.proto_enum.CollidingOpenStatus
 import test.proto_enum.Else
+import test.proto_enum.EntryBeforeEntries
+import test.proto_enum.EntryNamedEntries
+import test.proto_enum.ExhaustiveStatus
 import test.proto_enum.OpenStatus
 import test.proto_enum.Outer
 import test.proto_enum.Unrecognized
@@ -181,6 +188,30 @@ fun box(): String {
         else -> -1
     }
     if (closedNamedElseMatch != 0) return "Fail: closedNamedElseMatch=$closedNamedElseMatch"
+
+    val openEntries: List<OpenStatus> = OpenStatus.entries
+    if (openEntries != listOf(OpenStatus.UNSPECIFIED, OpenStatus.ACTIVE)) return "Fail: openEntries=$openEntries"
+    if (openEntries !== OpenStatus.entries) return "Fail: openEntries created twice"
+
+    val collidingEntries = CollidingClosedStatus.entries
+    if (collidingEntries != listOf(CollidingClosedStatus.Else, CollidingClosedStatus.`else_`)) {
+        return "Fail: collidingEntries=$collidingEntries"
+    }
+
+    val nestedEntries = Outer.NestedOpenStatus.entries
+    if (nestedEntries != listOf(Outer.NestedOpenStatus.ZERO)) return "Fail: nestedEntries=$nestedEntries"
+
+    val sortedEntries = ExhaustiveStatus.entries
+    if (sortedEntries.map { it.number } != listOf(Int.MIN_VALUE, -1, 0, 2)) return "Fail: sortedEntries=$sortedEntries"
+    if (ExhaustiveStatus.ALIAS !in sortedEntries) return "Fail: alias not in $sortedEntries"
+
+    val one: EntryBeforeEntries = EntryBeforeEntries.ONE
+    if (EntryBeforeEntries.entries != listOf(EntryBeforeEntries.ZERO, one)) {
+        return "Fail: entryBeforeEntries=${EntryBeforeEntries.entries}"
+    }
+
+    val entriesOfEntryNamedEntries = EntryNamedEntries.Companion.entries.map { it.number }
+    if (entriesOfEntryNamedEntries != listOf(0, 1)) return "Fail: entryNamedEntries=$entriesOfEntryNamedEntries"
 
     return "OK"
 }

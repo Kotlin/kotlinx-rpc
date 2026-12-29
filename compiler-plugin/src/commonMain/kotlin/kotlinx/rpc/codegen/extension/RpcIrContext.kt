@@ -60,6 +60,10 @@ internal class RpcIrContext(
         referenceIrBuiltinClassSymbol("kotlin", "Pair")
     }
 
+    val lazyClass by lazy {
+        referenceIrBuiltinClassSymbol("kotlin", "Lazy")
+    }
+
     val rpcUnaryResponseCaller by lazy {
         referenceRpcIrClassSymbol("RpcUnaryResponseCaller")
     }
@@ -264,6 +268,12 @@ internal class RpcIrContext(
             }
         }
 
+        val lazy by lazy {
+            namedBuiltinFunction("kotlin", "lazy") {
+                it.owner.regularParameters().size == 1
+            }
+        }
+
         val listGet by lazy {
             irBuiltIns.listClass.namedFunction("get")
         }
@@ -336,6 +346,10 @@ internal class RpcIrContext(
 
         val krpcServiceDescriptorSerializers by lazy {
             krpcServiceDescriptor.namedProperty("serializers")
+        }
+
+        val lazyValue by lazy {
+            lazyClass.namedProperty("value")
         }
 
         val mapValues by lazy {

@@ -72,6 +72,7 @@ object ProtoNames {
     val UNRECOGNIZED_NAME = Name.identifier("UNRECOGNIZED")
     val ELSE_NAME = Name.identifier("Else")
     val NUMBER_NAME = Name.identifier("number")
+    val ENTRIES_NAME = Name.identifier("entries")
 
     fun clearFunctionName(fieldOrOneOfName: String): Name {
         return Name.identifier("clear${fieldOrOneOfName.replaceFirstChar { it.uppercase() }}")

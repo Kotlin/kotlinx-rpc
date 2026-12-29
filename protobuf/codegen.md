@@ -44,7 +44,11 @@ interface MyMessage
 
 ## Enums
 
-`FirProtobufEnumGenerator` and `FirProtobufEnumSealedInheritorsTransformer` process each sealed class with
+`FirProtobufEnumGenerator` adds the `entries` property to the companion object of each sealed class with
+`@GeneratedProtoEnum`. If the class has no companion object, the compiler plugin adds one.
+`ProtoEnumIrGenerator` generates the lazy list with one entry for each nested object, in the order of the numbers.
+
+`FirProtobufEnumGenerator` and `FirProtobufEnumSealedInheritorsTransformer` also process each sealed class with
 `@GeneratedProtoEnum(exhaustive = false)`:
 
 - If the companion object declares `UNRECOGNIZED`, the compiler plugin adds a private `UNRECOGNIZED` nested class.

@@ -216,8 +216,6 @@ public interface Field {
         public data object TYPE_SINT64: Kind(number = 18)
 
         public companion object {
-            public val entries: List<Kind> by lazy { listOf(TYPE_UNKNOWN, TYPE_DOUBLE, TYPE_FLOAT, TYPE_INT64, TYPE_UINT64, TYPE_INT32, TYPE_FIXED64, TYPE_FIXED32, TYPE_BOOL, TYPE_STRING, TYPE_GROUP, TYPE_MESSAGE, TYPE_BYTES, TYPE_UINT32, TYPE_ENUM, TYPE_SFIXED32, TYPE_SFIXED64, TYPE_SINT32, TYPE_SINT64) }
-
             /**
              * Creates an unrecognized [Kind] value for [number].
              */
@@ -253,8 +251,6 @@ public interface Field {
         public data object REPEATED: Cardinality(number = 3)
 
         public companion object {
-            public val entries: List<Cardinality> by lazy { listOf(UNKNOWN, OPTIONAL, REQUIRED, REPEATED) }
-
             /**
              * Creates an unrecognized [Cardinality] value for [number].
              */
@@ -380,8 +376,6 @@ public sealed class Syntax(public open val number: Int) {
     public data object EDITIONS: Syntax(number = 2)
 
     public companion object {
-        public val entries: List<Syntax> by lazy { listOf(PROTO2, PROTO3, EDITIONS) }
-
         /**
          * Creates an unrecognized [Syntax] value for [number].
          */

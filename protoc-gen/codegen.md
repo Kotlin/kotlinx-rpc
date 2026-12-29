@@ -70,8 +70,10 @@ For a closed enum, the decoder stores unknown numbers in the message's unknown f
 The generator removes the enum name prefix from each value that has it: `STATUS_ACTIVE` in `enum Status` becomes `Status.ACTIVE`.
 A value keeps the prefix if no letter follows, for example `STATUS_4K`.
 It also keeps the prefix if the short name is the name of another value, `UNRECOGNIZED`, or `Companion`, in any letter case.
+The compiler plugin adds the `entries` list to the companion object. The list is in the order of the numbers.
+It has no aliases and no unknown values.
 With `generateExhaustiveEnums=false`, the enum gets `@GeneratedProtoEnum(exhaustive = false)`.
-The compiler plugin adds a private `Else` (closed) or `UNRECOGNIZED` (open) subtype.
+The compiler plugin then also adds a private `Else` (closed) or `UNRECOGNIZED` (open) subtype.
 A `when` expression that matches all declared entries then needs an `else` branch.
 Open enums also expose a public `UNRECOGNIZED(number: Int)` factory on the companion object. Read the original number from `number`.
 
@@ -83,7 +85,7 @@ sealed class Priority(open val number: Int) {
     data class UNRECOGNIZED(override val number: Int) : Priority(number)
 
     companion object {
-        val entries: List<Priority>
+        val entries: List<Priority>            // from the compiler plugin
     }
 }
 ```

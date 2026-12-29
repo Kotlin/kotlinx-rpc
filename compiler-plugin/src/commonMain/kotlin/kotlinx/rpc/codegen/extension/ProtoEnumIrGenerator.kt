@@ -4,19 +4,28 @@
 
 package kotlinx.rpc.codegen.extension
 
+import kotlinx.rpc.codegen.FirGeneratedProtoEnumCompanionObjectKey
+import kotlinx.rpc.codegen.FirGeneratedProtoEnumEntriesKey
 import kotlinx.rpc.codegen.FirGeneratedProtoEnumSubtypeKey
 import kotlinx.rpc.codegen.common.ProtoNames
+import org.jetbrains.kotlin.GeneratedDeclarationKey
 import org.jetbrains.kotlin.descriptors.DescriptorVisibilities
 import org.jetbrains.kotlin.descriptors.Modality
+import org.jetbrains.kotlin.ir.UNDEFINED_OFFSET
+import org.jetbrains.kotlin.ir.builders.declarations.addBackingField
 import org.jetbrains.kotlin.ir.builders.declarations.addFunction
 import org.jetbrains.kotlin.ir.builders.declarations.addValueParameter
+import org.jetbrains.kotlin.ir.builders.declarations.buildFun
 import org.jetbrains.kotlin.ir.builders.irBlockBody
 import org.jetbrains.kotlin.ir.builders.irCall
 import org.jetbrains.kotlin.ir.builders.irConcat
 import org.jetbrains.kotlin.ir.builders.irDelegatingConstructorCall
 import org.jetbrains.kotlin.ir.builders.irEqeqeq
 import org.jetbrains.kotlin.ir.builders.irEquals
+import org.jetbrains.kotlin.ir.builders.irExprBody
 import org.jetbrains.kotlin.ir.builders.irGet
+import org.jetbrains.kotlin.ir.builders.irGetField
+import org.jetbrains.kotlin.ir.builders.irGetObject
 import org.jetbrains.kotlin.ir.builders.irIfThen
 import org.jetbrains.kotlin.ir.builders.irImplicitCast
 import org.jetbrains.kotlin.ir.builders.irInt
@@ -25,23 +34,46 @@ import org.jetbrains.kotlin.ir.builders.irReturn
 import org.jetbrains.kotlin.ir.builders.irReturnFalse
 import org.jetbrains.kotlin.ir.builders.irReturnTrue
 import org.jetbrains.kotlin.ir.builders.irString
+import org.jetbrains.kotlin.ir.builders.irVararg
 import org.jetbrains.kotlin.ir.declarations.IrClass
 import org.jetbrains.kotlin.ir.declarations.IrDeclarationOrigin
+import org.jetbrains.kotlin.ir.declarations.IrField
+import org.jetbrains.kotlin.ir.declarations.IrProperty
 import org.jetbrains.kotlin.ir.declarations.IrSimpleFunction
+import org.jetbrains.kotlin.ir.expressions.IrDelegatingConstructorCall
+import org.jetbrains.kotlin.ir.expressions.IrExpression
+import org.jetbrains.kotlin.ir.expressions.IrStatementOrigin
 import org.jetbrains.kotlin.ir.expressions.addArgument
+import org.jetbrains.kotlin.ir.expressions.impl.IrFunctionExpressionImpl
 import org.jetbrains.kotlin.ir.expressions.impl.IrInstanceInitializerCallImpl
 import org.jetbrains.kotlin.ir.types.IrType
+import org.jetbrains.kotlin.ir.types.classOrNull
+import org.jetbrains.kotlin.ir.types.typeWith
+import org.jetbrains.kotlin.ir.util.companionObject
 import org.jetbrains.kotlin.ir.util.copyTo
 import org.jetbrains.kotlin.ir.util.defaultType
+import org.jetbrains.kotlin.ir.util.isObject
 import org.jetbrains.kotlin.ir.util.kotlinFqName
+import org.jetbrains.kotlin.ir.util.nestedClasses
 import org.jetbrains.kotlin.ir.util.primaryConstructor
 import org.jetbrains.kotlin.ir.util.properties
 import org.jetbrains.kotlin.ir.util.simpleFunctions
+import org.jetbrains.kotlin.ir.util.statements
 import org.jetbrains.kotlin.name.Name
+import org.jetbrains.kotlin.name.SpecialNames
 import org.jetbrains.kotlin.util.OperatorNameConventions
 
 /**
- * Implements the nested class that [kotlinx.rpc.codegen.FirProtobufEnumGenerator] declares in a non-exhaustive enum.
+ * Implements the declarations that [kotlinx.rpc.codegen.FirProtobufEnumGenerator] adds to an enum.
+ *
+ * In each enum:
+ * ```kotlin
+ * companion object {
+ *     val entries: List<MyEnum> by lazy { listOf(UNKNOWN, ACTIVE) }
+ * }
+ * ```
+ *
+ * A non-exhaustive enum also gets a nested class.
  *
  * In an open enum:
  * ```kotlin
@@ -68,11 +100,121 @@ internal class ProtoEnumIrGenerator(
     private val ctx: RpcIrContext,
 ) {
     fun generate() {
+        implementCompanionObject()
+        implementSubtype()
+    }
+
+    private fun implementCompanionObject() {
+        val companionObject = enumClass.companionObject() ?: return
+
+        if (companionObject.origin.pluginKey == FirGeneratedProtoEnumCompanionObjectKey) {
+            val constructor = companionObject.primaryConstructor
+                ?: error("Expected primary constructor on ${companionObject.kotlinFqName}.")
+            companionObject.addDefaultConstructor(ctx.pluginContext, constructor)
+        }
+
+        companionObject.properties
+            .singleOrNull { it.origin.pluginKey == FirGeneratedProtoEnumEntriesKey }
+            ?.let { implementEntries(it) }
+    }
+
+    /**
+     * ```kotlin
+     * val entries: List<MyEnum> by lazy { listOf(UNKNOWN, ACTIVE) }
+     * ```
+     *
+     * The entries are in the order of their numbers.
+     * The list is lazy, because an entry initializes the enum class, and an eager list then contains `null`.
+     */
+    private fun implementEntries(entriesProperty: IrProperty) {
+        val listType = ctx.irBuiltIns.listClass.typeWith(enumClass.defaultType)
+        val lazyType = ctx.lazyClass.typeWith(listType)
+
+        val delegate = entriesProperty.addBackingField {
+            name = Name.identifier("${entriesProperty.name}\$delegate")
+            type = lazyType
+            visibility = DescriptorVisibilities.PRIVATE
+            origin = IrDeclarationOrigin.PROPERTY_DELEGATE
+            isFinal = true
+        }
+        delegate.initializer = irBuilder(ctx.pluginContext, delegate.symbol).run {
+            irExprBody(
+                irCall(ctx.functions.lazy, lazyType).apply {
+                    typeArguments[0] = listType
+                    arguments[0] = entriesInitializer(delegate, listType)
+                }
+            )
+        }
+
+        val getter = entriesProperty.getterOrFail
+        getter.origin = IrDeclarationOrigin.DELEGATED_PROPERTY_ACCESSOR
+        val thisReceiver = getter.dispatchReceiverParameter
+            ?: error("Expected dispatch receiver on ${getter.kotlinFqName}.")
+        getter.body = irBuilder(ctx.pluginContext, getter.symbol).irBlockBody {
+            +irReturn(
+                irCall(ctx.properties.lazyValue.owner.getterOrFail.symbol, listType).apply {
+                    arguments[0] = irGetField(irGet(thisReceiver), delegate)
+                }
+            )
+        }
+    }
+
+    /**
+     * ```kotlin
+     * { listOf(UNKNOWN, ACTIVE) }
+     * ```
+     */
+    private fun entriesInitializer(delegate: IrField, listType: IrType): IrExpression {
+        val lambda = ctx.pluginContext.irFactory.buildFun {
+            origin = IrDeclarationOrigin.LOCAL_FUNCTION_FOR_LAMBDA
+            name = SpecialNames.ANONYMOUS
+            visibility = DescriptorVisibilities.LOCAL
+            returnType = listType
+        }.apply {
+            parent = delegate
+        }
+
+        lambda.body = irBuilder(ctx.pluginContext, lambda.symbol).irBlockBody {
+            +irReturn(
+                irCall(ctx.functions.listOf, listType).apply {
+                    typeArguments[0] = enumClass.defaultType
+                    arguments[0] = irVararg(
+                        elementType = enumClass.defaultType,
+                        values = entriesSortedByNumber().map { irGetObject(it.symbol) },
+                    )
+                }
+            )
+        }
+
+        return IrFunctionExpressionImpl(
+            startOffset = UNDEFINED_OFFSET,
+            endOffset = UNDEFINED_OFFSET,
+            type = ctx.irBuiltIns.functionN(0).typeWith(listType),
+            origin = IrStatementOrigin.LAMBDA,
+            function = lambda,
+        )
+    }
+
+    private fun entriesSortedByNumber(): List<IrClass> {
+        return enumClass.nestedClasses
+            .filter { nested -> nested.isObject && nested.superTypes.any { it.classOrNull == enumClass.symbol } }
+            .sortedBy { it.entryNumber() }
+            .toList()
+    }
+
+    private fun IrClass.entryNumber(): Int {
+        val enumConstructorCall = primaryConstructor?.body?.statements
+            ?.firstNotNullOfOrNull { it as? IrDelegatingConstructorCall }
+
+        return enumConstructorCall?.arguments?.firstOrNull()?.asConstValue(Int::class)
+            ?: error("Expected a constant number in $kotlinFqName.")
+    }
+
+    private fun implementSubtype() {
         val (subtypeClass, key) = enumClass.declarations
             .filterIsInstance<IrClass>()
             .firstNotNullOfOrNull { nested ->
-                val pluginKey = (nested.origin as? IrDeclarationOrigin.GeneratedByPlugin)?.pluginKey
-                    as? FirGeneratedProtoEnumSubtypeKey
+                val pluginKey = nested.origin.pluginKey as? FirGeneratedProtoEnumSubtypeKey
                 pluginKey?.let { nested to it }
             } ?: return
 
@@ -250,3 +392,6 @@ internal class ProtoEnumIrGenerator(
         }
     }
 }
+
+private val IrDeclarationOrigin.pluginKey: GeneratedDeclarationKey?
+    get() = (this as? IrDeclarationOrigin.GeneratedByPlugin)?.pluginKey

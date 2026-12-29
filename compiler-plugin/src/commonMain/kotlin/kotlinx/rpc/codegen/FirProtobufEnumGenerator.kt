@@ -25,9 +25,13 @@ import org.jetbrains.kotlin.fir.extensions.FirStatusTransformerExtension
 import org.jetbrains.kotlin.fir.extensions.MemberGenerationContext
 import org.jetbrains.kotlin.fir.extensions.NestedClassGenerationContext
 import org.jetbrains.kotlin.fir.extensions.predicateBasedProvider
+import org.jetbrains.kotlin.fir.plugin.createCompanionObject
 import org.jetbrains.kotlin.fir.plugin.createConstructor
+import org.jetbrains.kotlin.fir.plugin.createDefaultPrivateConstructor
+import org.jetbrains.kotlin.fir.plugin.createMemberProperty
 import org.jetbrains.kotlin.fir.plugin.createNestedClass
 import org.jetbrains.kotlin.fir.resolve.defaultType
+import org.jetbrains.kotlin.fir.resolve.getContainingClassSymbol
 import org.jetbrains.kotlin.fir.scopes.getSingleClassifier
 import org.jetbrains.kotlin.fir.scopes.impl.nestedClassifierScope
 import org.jetbrains.kotlin.fir.scopes.processAllClassifiers
@@ -37,9 +41,12 @@ import org.jetbrains.kotlin.fir.symbols.impl.FirConstructorSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirNamedFunctionSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirPropertySymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
+import org.jetbrains.kotlin.fir.types.constructClassLikeType
+import org.jetbrains.kotlin.name.CallableId
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.name.SpecialNames
+import org.jetbrains.kotlin.name.StandardClassIds
 
 class FirProtobufEnumGenerator(
     session: FirSession,
@@ -55,12 +62,18 @@ class FirProtobufEnumGenerator(
         classSymbol: FirClassSymbol<*>,
         context: NestedClassGenerationContext,
     ): Set<Name> {
-        if (isExhaustiveProtoEnum(classSymbol)) {
+        if (!classSymbol.isProtoEnum(session)) {
             return super.getNestedClassifiersNames(classSymbol, context)
         }
 
-        val companionInfo = inspectCompanion(context)
-        return setOf(syntheticSubtypeName(classSymbol, context, companionInfo))
+        return buildSet {
+            if (declaredCompanion(context) == null) {
+                add(SpecialNames.DEFAULT_NAME_FOR_COMPANION_OBJECT)
+            }
+            if (!isExhaustiveProtoEnum(classSymbol)) {
+                add(syntheticSubtypeName(classSymbol, context, inspectCompanion(context)))
+            }
+        }
     }
 
     override fun generateNestedClassLikeDeclaration(
@@ -68,6 +81,10 @@ class FirProtobufEnumGenerator(
         name: Name,
         context: NestedClassGenerationContext,
     ): FirClassLikeSymbol<*>? {
+        if (name == SpecialNames.DEFAULT_NAME_FOR_COMPANION_OBJECT && owner.isProtoEnum(session)) {
+            return createCompanionObject(owner, FirGeneratedProtoEnumCompanionObjectKey).symbol
+        }
+
         if (isExhaustiveProtoEnum(owner)) {
             return super.generateNestedClassLikeDeclaration(owner, name, context)
         }
@@ -95,13 +112,54 @@ class FirProtobufEnumGenerator(
         classSymbol: FirClassSymbol<*>,
         context: MemberGenerationContext,
     ): Set<Name> {
-        classSymbol.generatedProtoEnumSubtypeKey
-            ?: return super.getCallableNamesForClass(classSymbol, context)
+        if (classSymbol.generatedProtoEnumSubtypeKey != null) {
+            return setOf(SpecialNames.INIT)
+        }
+        if (protoEnumOfCompanion(classSymbol) == null) {
+            return super.getCallableNamesForClass(classSymbol, context)
+        }
 
-        return setOf(SpecialNames.INIT)
+        return buildSet {
+            add(ProtoNames.ENTRIES_NAME)
+            if (classSymbol.isPluginGeneratedEnumCompanion) {
+                add(SpecialNames.INIT)
+            }
+        }
+    }
+
+    override fun generateProperties(
+        callableId: CallableId,
+        context: MemberGenerationContext?,
+    ): List<FirPropertySymbol> {
+        val companion = context?.owner
+        val enumClass = companion
+            ?.takeIf { callableId.callableName == ProtoNames.ENTRIES_NAME }
+            ?.let { protoEnumOfCompanion(it) }
+            ?: return super.generateProperties(callableId, context)
+
+        return listOf(
+            createMemberProperty(
+                owner = companion,
+                key = FirGeneratedProtoEnumEntriesKey,
+                name = callableId.callableName,
+                returnType = StandardClassIds.List.constructClassLikeType(arrayOf(enumClass.defaultType())),
+                isVal = true,
+                hasBackingField = false,
+            ) {
+                visibility = Visibilities.Public
+                modality = Modality.FINAL
+                source = enumClass.source?.pluginGenerated()
+            }.symbol
+        )
     }
 
     override fun generateConstructors(context: MemberGenerationContext): List<FirConstructorSymbol> {
+        if (context.owner.isPluginGeneratedEnumCompanion) {
+            return listOf(
+                createDefaultPrivateConstructor(context.owner, FirGeneratedProtoEnumCompanionObjectKey).symbol
+            )
+        }
+
         val key = context.owner.generatedProtoEnumSubtypeKey
             ?: return super.generateConstructors(context)
 
@@ -124,13 +182,26 @@ class FirProtobufEnumGenerator(
         return classSymbol.isExhaustiveProtoEnum(session)
     }
 
-    @OptIn(DirectDeclarationsAccess::class)
-    private fun inspectCompanion(context: NestedClassGenerationContext): CompanionInfo {
-        val declaredScope = context.declaredScope ?: return CompanionInfo(isOpen = false, propertyNames = emptyList())
-        val companion = declaredScope.getClassifierNames()
+    private fun protoEnumOfCompanion(classSymbol: FirClassSymbol<*>): FirClassSymbol<*>? {
+        if (!classSymbol.rawStatus.isCompanion) {
+            return null
+        }
+
+        val containingClass = classSymbol.getContainingClassSymbol() as? FirClassSymbol<*>
+        return containingClass?.takeIf { it.isProtoEnum(session) }
+    }
+
+    private fun declaredCompanion(context: NestedClassGenerationContext): FirRegularClassSymbol? {
+        val declaredScope = context.declaredScope ?: return null
+        return declaredScope.getClassifierNames()
             .asSequence()
             .mapNotNull { declaredScope.getSingleClassifier(it) as? FirRegularClassSymbol }
             .firstOrNull { it.rawStatus.isCompanion }
+    }
+
+    @OptIn(DirectDeclarationsAccess::class)
+    private fun inspectCompanion(context: NestedClassGenerationContext): CompanionInfo {
+        val companion = declaredCompanion(context)
             ?: return CompanionInfo(isOpen = false, propertyNames = emptyList())
 
         var hasUnrecognizedFunction = false
@@ -217,16 +288,19 @@ class FirProtobufEnumSealedInheritorsTransformer(
     }
 }
 
-private fun FirClassSymbol<*>.isExhaustiveProtoEnum(session: FirSession): Boolean {
+private fun FirClassSymbol<*>.isProtoEnum(session: FirSession): Boolean {
     // `matches` resolves the annotations of a Java class,
     // and that can call this function again for the same class, without end.
     if (origin is FirDeclarationOrigin.Java) {
-        return true
+        return false
     }
-    if (!session.predicateBasedProvider.matches(FirRpcPredicates.generatedProtoEnum, this)) {
-        return true
-    }
-    if (rawStatus.modality != Modality.SEALED) {
+
+    return session.predicateBasedProvider.matches(FirRpcPredicates.generatedProtoEnum, this)
+        && rawStatus.modality == Modality.SEALED
+}
+
+private fun FirClassSymbol<*>.isExhaustiveProtoEnum(session: FirSession): Boolean {
+    if (!isProtoEnum(session)) {
         return true
     }
 

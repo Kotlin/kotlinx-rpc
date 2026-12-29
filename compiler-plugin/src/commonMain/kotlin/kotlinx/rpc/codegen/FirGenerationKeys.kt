@@ -96,3 +96,18 @@ internal class FirGeneratedProtoEnumSubtypeKey(
 
 internal val FirBasedSymbol<*>.generatedProtoEnumSubtypeKey: FirGeneratedProtoEnumSubtypeKey?
     get() = (origin as? FirDeclarationOrigin.Plugin)?.key as? FirGeneratedProtoEnumSubtypeKey
+
+internal object FirGeneratedProtoEnumCompanionObjectKey : GeneratedDeclarationKey() {
+    override fun toString(): String {
+        return "FirGeneratedProtoEnumCompanionObjectKey"
+    }
+}
+
+internal val FirBasedSymbol<*>.isPluginGeneratedEnumCompanion: Boolean
+    get() = (origin as? FirDeclarationOrigin.Plugin)?.key == FirGeneratedProtoEnumCompanionObjectKey
+
+internal object FirGeneratedProtoEnumEntriesKey : GeneratedDeclarationKey() {
+    override fun toString(): String {
+        return "FirGeneratedProtoEnumEntriesKey"
+    }
+}

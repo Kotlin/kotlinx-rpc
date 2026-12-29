@@ -127,7 +127,6 @@ class ModelToProtobufKotlinCommonGeneratorTest {
         assertContains(publicCode, "data object UNRECOGNIZED: Status(number = 2)")
         assertFalse(publicCode.contains("data class UNRECOGNIZED"))
         assertFalse(publicCode.contains("private data class"))
-        assertContains(publicCode, "listOf(_unrecognized, _UNRECOGNIZED_, UNRECOGNIZED, ACTIVE)")
         assertContains(publicCode, "fun UNRECOGNIZED(number: Int): Status {")
         assertContains(publicCode, "return Status.UNRECOGNIZED_(number)")
         assertContains(internalCode, "return Status.fromNumberOrNull(number) ?: Status.UNRECOGNIZED(number)")
@@ -144,7 +143,6 @@ class ModelToProtobufKotlinCommonGeneratorTest {
         assertContains(publicCode, "@GeneratedProtoEnum(exhaustive = false)")
         assertContains(publicCode, "data object `else`: Status(number = 0)")
         assertFalse(publicCode.contains("private data object Else"))
-        assertContains(publicCode, "listOf(`else`, ACTIVE)")
         assertFalse(publicCode.contains("fun UNRECOGNIZED("))
         assertEquals(defaultInternalCode, internalCode)
     }
@@ -157,9 +155,24 @@ class ModelToProtobufKotlinCommonGeneratorTest {
         val (exhaustiveCode) = proto.generate()
         val (nonExhaustiveCode) = proto.generate(exhaustiveEnums = false)
 
-        val entries = "listOf(UNKNOWN, ACTIVE, LEGACY, MODE_4K, MODE_UNRECOGNIZED)"
-        assertContains(exhaustiveCode, entries)
-        assertContains(nonExhaustiveCode, entries)
+        val expectedNames = listOf("UNKNOWN", "ACTIVE", "LEGACY", "MODE_4K", "MODE_UNRECOGNIZED")
+        assertEquals(expectedNames, entryNames(exhaustiveCode))
+        assertEquals(expectedNames, entryNames(nonExhaustiveCode))
+    }
+
+    @Test
+    fun `enum declares a companion object only for aliases or the UNRECOGNIZED factory`() {
+        val withoutAlias = protobufProto { enumType("Mode", "UNKNOWN", "ACTIVE") }
+        val withAlias = protobufProto { enumType("Mode", "UNKNOWN", aliasesOfFirstValue = listOf("DEFAULT")) }
+
+        val (exhaustiveCode) = withoutAlias.generate()
+        val (nonExhaustiveCode) = withoutAlias.generate(exhaustiveEnums = false)
+        val (aliasCode) = withAlias.generate()
+
+        assertFalse(exhaustiveCode.contains("companion object"))
+        assertContains(nonExhaustiveCode, "companion object")
+        assertContains(aliasCode, "companion object")
+        listOf(exhaustiveCode, nonExhaustiveCode, aliasCode).forEach { assertFalse(it.contains("entries")) }
     }
 
     @Test
@@ -177,9 +190,9 @@ class ModelToProtobufKotlinCommonGeneratorTest {
             )
         }.generate()
 
-        assertContains(
-            publicCode,
-            "listOf(ROLE_GUEST, ROLE_ADMIN, admin, ROLE_COMPANION, ROLE_unrecognized, OWNER)",
+        assertEquals(
+            listOf("ROLE_GUEST", "ROLE_ADMIN", "admin", "ROLE_COMPANION", "ROLE_unrecognized", "OWNER"),
+            entryNames(publicCode),
         )
         assertContains(publicCode, "val GUEST: Role get() = ROLE_GUEST")
         assertContains(publicCode, "data class UNRECOGNIZED(override val number: Int): Role(number)")
@@ -289,6 +302,10 @@ class ModelToProtobufKotlinCommonGeneratorTest {
                 data object ACTIVE: StatusCode2(number = 1)
             """.trimIndent(),
         )
+    }
+
+    private fun entryNames(publicCode: String): List<String> {
+        return Regex("""data object (\w+): """).findAll(publicCode).map { it.groupValues[1] }.toList()
     }
 
     private fun FileDescriptorProto.generate(

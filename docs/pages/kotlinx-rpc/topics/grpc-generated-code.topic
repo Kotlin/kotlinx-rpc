@@ -107,6 +107,10 @@
             or <code>Companion</code>, in any letter case.
         </p>
         <p>
+            Each enum has an <code>entries</code> list, for example <code>Status.entries</code>.
+            It has all declared values in the order of their numbers, without aliases and unknown values.
+        </p>
+        <p>
             For generated protobuf sources published as Kotlin artifacts, set
             <a href="grpc-configuration.topic" anchor="grpc-buf-generate-compat-exhaustive-enums">
                 <code>rpc.protoc.buf.generate.compat.exhaustiveEnums</code>

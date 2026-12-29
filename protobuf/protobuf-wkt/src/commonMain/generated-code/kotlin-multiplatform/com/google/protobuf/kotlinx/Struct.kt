@@ -104,8 +104,6 @@ public sealed class NullValue(public open val number: Int) {
     public data object NULL_VALUE: NullValue(number = 0)
 
     public companion object {
-        public val entries: List<NullValue> by lazy { listOf(NULL_VALUE) }
-
         /**
          * Creates an unrecognized [NullValue] value for [number].
          */
