@@ -130,7 +130,7 @@ public val <
 /**
  * Calls one function of an RPC service on the service implementation of the server.
  *
- * The [RpcServer][kotlinx.rpc.RpcServer] of a protocol gets the invoker from [RpcMethodDescriptor.invoker]
+ * The server of a protocol gets the invoker from [RpcMethodDescriptor.invoker]
  * and calls it for each request.
  * The subtype depends on the service function:
  *

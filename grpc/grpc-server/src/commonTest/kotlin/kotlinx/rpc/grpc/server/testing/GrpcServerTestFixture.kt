@@ -18,7 +18,7 @@ import kotlinx.coroutines.test.TestResult
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
-import kotlinx.rpc.RpcServer
+import kotlinx.rpc.RpcServiceRegistry
 import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.client.GrpcClient
 import kotlinx.rpc.grpc.client.GrpcClientConfiguration
@@ -77,7 +77,7 @@ internal class GrpcServerTestFixture {
     suspend fun start(
         serverConfig: GrpcServerConfiguration.() -> Unit = {},
         clientConfig: GrpcClientConfiguration.() -> Unit = {},
-        services: RpcServer<GrpcProtocol>.() -> Unit = {},
+        services: RpcServiceRegistry<GrpcProtocol>.() -> Unit = {},
         service: ScriptedTestServiceBuilder.() -> Unit = {},
     ): Int {
         check(!startAttempted) { "The fixture can start only once" }

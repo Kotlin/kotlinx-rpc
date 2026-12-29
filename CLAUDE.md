@@ -87,7 +87,7 @@ The abstractions are in `core/src/commonMain/kotlin/kotlinx/rpc/`.
 2. The compiler plugin adds the `RpcService<Protocol, Self>` supertype. It generates a stub class and a companion that is the `RpcServiceDescriptor`, with one `RpcMethodDescriptor` for each function in `methods`, and the `RpcServiceStubFactory`.
 3. `RpcClient.service<T>()` makes the stub through the factory and gives it the protocol client as the caller. A stub function makes an `RpcCall` (descriptor, function name, arguments, service ID). It passes the call to `RpcUnaryResponseCaller.callWithUnaryResponse()` for a `suspend` function or to `RpcFlowResponseCaller.callWithFlowResponse()` for a function that returns a `Flow`.
 4. The `RpcClient` of the protocol serializes the call and sends it.
-5. The `RpcServer` of the protocol deserializes the call, finds the `RpcMethodDescriptor` in `methods`, and runs `RpcInvoker.call(serviceImpl, args)`.
+5. The server of the protocol deserializes the call, finds the `RpcMethodDescriptor` in `methods`, and runs `RpcInvoker.call(serviceImpl, args)`.
 
 gRPC services use `@Grpc`. `protoc-gen/` generates their code from `.proto` files.
 

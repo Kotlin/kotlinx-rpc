@@ -13,7 +13,7 @@ import kotlinx.rpc.krpc.rpcServerConfig
 
 /**
  * Adds an RPC route to the specified [Route].
- * Provides builder to configure [kotlinx.rpc.RpcServer] that will be used internally.
+ * Provides builder to configure [kotlinx.rpc.krpc.server.KrpcServer] that will be used internally.
  * Note that the [WebSockets] plugin is required for such a route to work.
  *
  * @param path The relative path on which RPC server should mount.
@@ -28,7 +28,7 @@ public fun Route.rpc(path: String, builder: suspend KrpcRoute.() -> Unit) {
 
 /**
  * Adds an RPC route to the specified [Route].
- * Provides builder to configure [kotlinx.rpc.RpcServer] that will be used internally.
+ * Provides builder to configure [kotlinx.rpc.krpc.server.KrpcServer] that will be used internally.
  * Note that the [WebSockets] plugin is required for such a route to work.
  *
  * @param builder Builder function to configure RPC server.

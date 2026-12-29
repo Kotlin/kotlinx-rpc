@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.toList
-import kotlinx.rpc.RpcServer
+import kotlinx.rpc.RpcServiceRegistry
 import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.client.GrpcClientCallScope
 import kotlinx.rpc.grpc.client.GrpcClientInterceptor
@@ -30,7 +30,7 @@ import kotlin.test.assertTrue
 
 class ClientInterceptorTest : GrpcTestBase() {
 
-    override fun RpcServer<GrpcProtocol>.registerServices() {
+    override fun RpcServiceRegistry<GrpcProtocol>.registerServices() {
         registerService<EchoService> { EchoServiceImpl() }
     }
 

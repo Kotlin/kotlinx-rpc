@@ -9,6 +9,8 @@
 * The Protobuf generator creates non-nullable message properties for `oneof` members.
 * Custom gRPC marshallers use a new encoding and decoding API.
 * Protobuf Gradle generation tasks and runtime packages have new names.
+* This release removes `RpcServer`. Use `KrpcServer`, or `RpcServiceRegistry` for code that only registers services.
+* This release removes the `registerService` extension function. Delete the import of `kotlinx.rpc.registerService`. The calls use the member function.
 
 [Migration guide for 0.11.0](https://kotlin.github.io/kotlinx-rpc/0-11-0.html)
 

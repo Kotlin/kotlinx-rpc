@@ -8,7 +8,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.io.Buffer
 import kotlinx.io.readString
 import kotlinx.io.writeString
-import kotlinx.rpc.RpcServer
+import kotlinx.rpc.RpcServiceRegistry
 import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.GrpcStatusException
 import kotlinx.rpc.grpc.annotations.Grpc
@@ -30,7 +30,7 @@ private interface RunBatchExceptionService {
 
 // Regression test for https://github.com/Kotlin/kotlinx-rpc/issues/749
 class RunBatchExceptionTest : GrpcTestBase() {
-    override fun RpcServer<GrpcProtocol>.registerServices() {
+    override fun RpcServiceRegistry<GrpcProtocol>.registerServices() {
         registerService<RunBatchExceptionService> {
             object : RunBatchExceptionService {
                 override suspend fun unary(value: String): String = value + value

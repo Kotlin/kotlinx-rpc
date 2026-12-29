@@ -9,18 +9,20 @@
        xsi:noNamespaceSchemaLocation="https://resources.jetbrains.com/writerside/1.0/topic.v2.xsd"
        title="RPC Servers" id="rpc-servers">
     <p>
-        <code>RpcServer</code> interface represents an RPC server,
-        that accepts RPC messages and may contain multiple services to route to.
-        <code>RpcServer</code> uses data from incoming RPC messages
-        and routes it to the designated service and sends service's response back to the corresponding client.
+        An RPC server accepts calls from clients, routes each call to a registered service,
+        and sends the response back to the client.
+        The client and the server must use the same RPC protocol.
     </p>
     <p>
-        You can provide your own <code>RpcServer</code> implementation
-        or use the one provided out of the box.
-        Note that client and server must use the same RPC protocol to communicate.
+        Each protocol has its own server:
     </p>
+    <list>
+        <li>kRPC: <a href="krpc-server.topic"><code>KrpcServer</code></a></li>
+        <li>gRPC: <a href="grpc-server.topic"><code>GrpcServer</code></a></li>
+    </list>
     <p>
-        Use <code>registerService</code> function to add your own factory for implemented RPC services:
+        Both protocols register services through <code>RpcServiceRegistry</code>.
+        Call <code>registerService</code> with a factory that returns the service implementation:
     </p>
 
     <code-block lang="kotlin">

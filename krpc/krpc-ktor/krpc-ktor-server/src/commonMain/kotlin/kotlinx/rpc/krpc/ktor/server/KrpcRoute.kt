@@ -7,7 +7,7 @@ package kotlinx.rpc.krpc.ktor.server
 import io.ktor.server.websocket.*
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
-import kotlinx.rpc.RpcServer
+import kotlinx.rpc.RpcServiceRegistry
 import kotlinx.rpc.krpc.KrpcConfigBuilder
 import kotlinx.rpc.krpc.KrpcProtocol
 import kotlinx.rpc.krpc.KrpcService
@@ -33,11 +33,11 @@ public class KrpcRoute(
         this.configBuilder = configBuilder
     }
 
-    internal val registrations = mutableListOf<(RpcServer<KrpcProtocol>) -> Unit>()
+    internal val registrations = mutableListOf<(RpcServiceRegistry<KrpcProtocol>) -> Unit>()
 
     /**
      * Registers new service to the server. Server will route all designated messages to it.
-     * Service of any type should be unique on the server, but RpcServer does not specify the actual retention policy.
+     * Service of any type should be unique on the server, but KrpcRoute does not specify the actual retention policy.
      *
      * @param Service the exact type of the server to be registered.
      * For example, for service with `MyService` interface and `MyServiceImpl` implementation,
@@ -56,7 +56,7 @@ public class KrpcRoute(
 
     /**
      * Registers new service to the server. Server will route all designated messages to it.
-     * Service of any type should be unique on the server, but RpcServer does not specify the actual retention policy.
+     * Service of any type should be unique on the server, but KrpcRoute does not specify the actual retention policy.
      *
      * @param Service the exact type of the server to be registered.
      * For example, for service with `MyService` interface and `MyServiceImpl` implementation,

@@ -6,7 +6,7 @@ package kotlinx.rpc.grpc.test.integration
 
 import StreamingTestService
 import kotlinx.coroutines.flow.*
-import kotlinx.rpc.RpcServer
+import kotlinx.rpc.RpcServiceRegistry
 import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.test.Other
 import kotlinx.rpc.grpc.test.References
@@ -28,7 +28,7 @@ class StreamingTestServiceImpl : StreamingTestService {
 }
 
 class StreamingTest : GrpcTestBase() {
-    override fun RpcServer<GrpcProtocol>.registerServices() {
+    override fun RpcServiceRegistry<GrpcProtocol>.registerServices() {
         registerService<StreamingTestService> { StreamingTestServiceImpl() }
     }
 

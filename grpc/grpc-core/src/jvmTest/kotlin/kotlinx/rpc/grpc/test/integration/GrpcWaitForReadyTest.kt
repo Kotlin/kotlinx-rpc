@@ -5,7 +5,7 @@
 package kotlinx.rpc.grpc.test.integration
 
 import kotlinx.coroutines.runBlocking
-import kotlinx.rpc.RpcServer
+import kotlinx.rpc.RpcServiceRegistry
 import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.GrpcStatusCode
 import kotlinx.rpc.grpc.GrpcStatusException
@@ -31,7 +31,7 @@ class GrpcWaitForReadyTest : GrpcTestBase() {
         val FAIL_FAST_TIMEOUT = 10.seconds
     }
 
-    override fun RpcServer<GrpcProtocol>.registerServices() {
+    override fun RpcServiceRegistry<GrpcProtocol>.registerServices() {
         registerService<EchoService> { EchoServiceImpl() }
     }
 

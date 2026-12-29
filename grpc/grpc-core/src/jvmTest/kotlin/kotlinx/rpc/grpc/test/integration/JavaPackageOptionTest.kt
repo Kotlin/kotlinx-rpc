@@ -6,7 +6,7 @@ package kotlinx.rpc.grpc.test.integration
 
 import com.google.protobuf.kotlinx.Empty
 import com.google.protobuf.kotlinx.EmptyInternal
-import kotlinx.rpc.RpcServer
+import kotlinx.rpc.RpcServiceRegistry
 import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.descriptor.GrpcMethodType
 import kotlinx.rpc.grpc.descriptor.methodDescriptor
@@ -59,7 +59,7 @@ class JavaPackageOptionTest : GrpcTestBase() {
         // just reach this without an error
     }
 
-    override fun RpcServer<GrpcProtocol>.registerServices() {
+    override fun RpcServiceRegistry<GrpcProtocol>.registerServices() {
         registerService<TheService> { TheServiceImpl() }
     }
 }

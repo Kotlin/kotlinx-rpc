@@ -7,7 +7,7 @@ package kotlinx.rpc.grpc.server.spring7
 import kotlinx.coroutines.*
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
-import kotlinx.rpc.RpcServer
+import kotlinx.rpc.RpcServiceRegistry
 import kotlinx.rpc.grpc.GrpcProtocol
 import kotlinx.rpc.grpc.GrpcService
 import kotlinx.rpc.grpc.annotations.Grpc
@@ -213,7 +213,7 @@ private interface DiscoveredGrpcService
 
 internal data class GrpcServiceBean(val serviceType: Class<*>, val beanName: String)
 
-private fun <Service : GrpcService<Service>> RpcServer<GrpcProtocol>.registerSpringService(
+private fun <Service : GrpcService<Service>> RpcServiceRegistry<GrpcProtocol>.registerSpringService(
     beanFactory: ConfigurableListableBeanFactory,
     serviceBean: GrpcServiceBean,
 ) {

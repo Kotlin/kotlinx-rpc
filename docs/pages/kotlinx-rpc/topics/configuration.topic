@@ -10,7 +10,7 @@
        title="Configuration" id="configuration">
     <p>
         <code>KrpcConfig</code> is a class used to configure <code>KrpcClient</code> and <code>KrpcServer</code>
-        (not to be confused with <code>RpcClient</code> and <code>RpcServer</code>).
+        (not to be confused with <code>RpcClient</code>).
     </p>
     <p>
         It has two children: <code>KrpcConfig.Client</code> and <code>KrpcConfig.Server</code>.

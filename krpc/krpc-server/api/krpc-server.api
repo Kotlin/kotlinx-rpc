@@ -1,4 +1,4 @@
-public abstract class kotlinx/rpc/krpc/server/KrpcServer : kotlinx/rpc/RpcServer, kotlinx/rpc/krpc/internal/KrpcEndpoint {
+public abstract class kotlinx/rpc/krpc/server/KrpcServer : kotlinx/rpc/RpcServiceRegistry, kotlinx/rpc/krpc/internal/KrpcEndpoint {
 	public fun <init> (Lkotlinx/rpc/krpc/KrpcConfig$Server;Lkotlinx/rpc/krpc/KrpcTransport;)V
 	public final fun awaitCompletion (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun close (Ljava/lang/String;)V
