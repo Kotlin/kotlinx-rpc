@@ -213,7 +213,7 @@ public interface ExtensionRangeOptions {
     /**
      * The verification state of the extension range.
      */
-    @GeneratedProtoEnum
+    @GeneratedProtoEnum(exhaustive = false)
     public sealed class VerificationState(public open val number: Int) {
         /**
          * All the extensions of the range must be declared.
@@ -221,10 +221,6 @@ public interface ExtensionRangeOptions {
         public data object DECLARATION: VerificationState(number = 0)
 
         public data object UNVERIFIED: VerificationState(number = 1)
-
-        public companion object {
-            public val entries: List<VerificationState> by lazy { listOf(DECLARATION, UNVERIFIED) }
-        }
     }
 }
 
@@ -306,7 +302,7 @@ public interface FieldDescriptorProto {
      */
     public val proto3Optional: Boolean
 
-    @GeneratedProtoEnum
+    @GeneratedProtoEnum(exhaustive = false)
     public sealed class Type(public open val number: Int) {
         /**
          * 0 is reserved for errors.
@@ -374,13 +370,9 @@ public interface FieldDescriptorProto {
          * Uses ZigZag encoding.
          */
         public data object SINT64: Type(number = 18)
-
-        public companion object {
-            public val entries: List<Type> by lazy { listOf(DOUBLE, FLOAT, INT64, UINT64, INT32, FIXED64, FIXED32, BOOL, STRING, GROUP, MESSAGE, BYTES, UINT32, ENUM, SFIXED32, SFIXED64, SINT32, SINT64) }
-        }
     }
 
-    @GeneratedProtoEnum
+    @GeneratedProtoEnum(exhaustive = false)
     public sealed class Label(public open val number: Int) {
         /**
          * 0 is reserved for errors
@@ -395,10 +387,6 @@ public interface FieldDescriptorProto {
          * can be used to get this behavior.
          */
         public data object REQUIRED: Label(number = 2)
-
-        public companion object {
-            public val entries: List<Label> by lazy { listOf(OPTIONAL, REQUIRED, REPEATED) }
-        }
     }
 }
 
@@ -691,7 +679,7 @@ public interface FileOptions {
     /**
      * Generated classes can be optimized for speed or code size.
      */
-    @GeneratedProtoEnum
+    @GeneratedProtoEnum(exhaustive = false)
     public sealed class OptimizeMode(public open val number: Int) {
         /**
          * Generate complete code for parsing, serialization,
@@ -709,10 +697,6 @@ public interface FileOptions {
          * Generate code using MessageLite and the lite runtime.
          */
         public data object LITE_RUNTIME: OptimizeMode(number = 3)
-
-        public companion object {
-            public val entries: List<OptimizeMode> by lazy { listOf(SPEED, CODE_SIZE, LITE_RUNTIME) }
-        }
     }
 }
 
@@ -967,7 +951,7 @@ public interface FieldOptions {
         public val removalError: String
     }
 
-    @GeneratedProtoEnum
+    @GeneratedProtoEnum(exhaustive = false)
     public sealed class CType(public open val number: Int) {
         /**
          * Default mode.
@@ -985,13 +969,9 @@ public interface FieldOptions {
         public data object CORD: CType(number = 1)
 
         public data object STRING_PIECE: CType(number = 2)
-
-        public companion object {
-            public val entries: List<CType> by lazy { listOf(STRING, CORD, STRING_PIECE) }
-        }
     }
 
-    @GeneratedProtoEnum
+    @GeneratedProtoEnum(exhaustive = false)
     public sealed class JSType(public open val number: Int) {
         /**
          * Use the default type.
@@ -1007,26 +987,18 @@ public interface FieldOptions {
          * Use JavaScript numbers.
          */
         public data object JS_NUMBER: JSType(number = 2)
-
-        public companion object {
-            public val entries: List<JSType> by lazy { listOf(JS_NORMAL, JS_STRING, JS_NUMBER) }
-        }
     }
 
     /**
      * If set to RETENTION_SOURCE, the option will be omitted from the binary.
      */
-    @GeneratedProtoEnum
+    @GeneratedProtoEnum(exhaustive = false)
     public sealed class OptionRetention(public open val number: Int) {
         public data object RETENTION_UNKNOWN: OptionRetention(number = 0)
 
         public data object RETENTION_RUNTIME: OptionRetention(number = 1)
 
         public data object RETENTION_SOURCE: OptionRetention(number = 2)
-
-        public companion object {
-            public val entries: List<OptionRetention> by lazy { listOf(RETENTION_UNKNOWN, RETENTION_RUNTIME, RETENTION_SOURCE) }
-        }
     }
 
     /**
@@ -1034,7 +1006,7 @@ public interface FieldOptions {
      * as an option. If it is unset, then the field may be freely used as an
      * option on any kind of entity.
      */
-    @GeneratedProtoEnum
+    @GeneratedProtoEnum(exhaustive = false)
     public sealed class OptionTargetType(public open val number: Int) {
         public data object TARGET_TYPE_UNKNOWN: OptionTargetType(number = 0)
 
@@ -1055,10 +1027,6 @@ public interface FieldOptions {
         public data object TARGET_TYPE_SERVICE: OptionTargetType(number = 8)
 
         public data object TARGET_TYPE_METHOD: OptionTargetType(number = 9)
-
-        public companion object {
-            public val entries: List<OptionTargetType> by lazy { listOf(TARGET_TYPE_UNKNOWN, TARGET_TYPE_FILE, TARGET_TYPE_EXTENSION_RANGE, TARGET_TYPE_MESSAGE, TARGET_TYPE_FIELD, TARGET_TYPE_ONEOF, TARGET_TYPE_ENUM, TARGET_TYPE_ENUM_ENTRY, TARGET_TYPE_SERVICE, TARGET_TYPE_METHOD) }
-        }
     }
 }
 
@@ -1218,7 +1186,7 @@ public interface MethodOptions {
      * or neither? HTTP based RPC implementation may choose GET verb for safe
      * methods, and PUT verb for idempotent methods instead of the default POST.
      */
-    @GeneratedProtoEnum
+    @GeneratedProtoEnum(exhaustive = false)
     public sealed class IdempotencyLevel(public open val number: Int) {
         public data object IDEMPOTENCY_UNKNOWN: IdempotencyLevel(number = 0)
 
@@ -1231,10 +1199,6 @@ public interface MethodOptions {
          * idempotent, but may have side effects
          */
         public data object IDEMPOTENT: IdempotencyLevel(number = 2)
-
-        public companion object {
-            public val entries: List<IdempotencyLevel> by lazy { listOf(IDEMPOTENCY_UNKNOWN, NO_SIDE_EFFECTS, IDEMPOTENT) }
-        }
     }
 }
 
@@ -1300,9 +1264,9 @@ public interface FeatureSet {
 
     @GeneratedProtoMessage
     public interface VisibilityFeature {
-        @GeneratedProtoEnum
+        @GeneratedProtoEnum(exhaustive = false)
         public sealed class DefaultSymbolVisibility(public open val number: Int) {
-            public data object DEFAULT_SYMBOL_VISIBILITY_UNKNOWN: DefaultSymbolVisibility(number = 0)
+            public data object UNKNOWN: DefaultSymbolVisibility(number = 0)
 
             /**
              * Default pre-EDITION_2024, all UNSET visibility are export.
@@ -1325,16 +1289,12 @@ public interface FeatureSet {
              * This is the recommended setting for new protos.
              */
             public data object STRICT: DefaultSymbolVisibility(number = 4)
-
-            public companion object {
-                public val entries: List<DefaultSymbolVisibility> by lazy { listOf(DEFAULT_SYMBOL_VISIBILITY_UNKNOWN, EXPORT_ALL, EXPORT_TOP_LEVEL, LOCAL_ALL, STRICT) }
-            }
         }
     }
 
     @GeneratedProtoMessage
     public interface ProtoLimitsFeature {
-        @GeneratedProtoEnum
+        @GeneratedProtoEnum(exhaustive = false)
         public sealed class EnforceProtoLimits(public open val number: Int) {
             public data object PROTO_LIMITS_UNKNOWN: EnforceProtoLimits(number = 0)
 
@@ -1351,106 +1311,74 @@ public interface FeatureSet {
              * list of all the limits please consult the Edition 2026 documentation.
              */
             public data object PROTO_LIMITS2026: EnforceProtoLimits(number = 2)
-
-            public companion object {
-                public val entries: List<EnforceProtoLimits> by lazy { listOf(PROTO_LIMITS_UNKNOWN, LEGACY_NO_EXPLICIT_LIMITS, PROTO_LIMITS2026) }
-            }
         }
     }
 
-    @GeneratedProtoEnum
+    @GeneratedProtoEnum(exhaustive = false)
     public sealed class FieldPresence(public open val number: Int) {
-        public data object FIELD_PRESENCE_UNKNOWN: FieldPresence(number = 0)
+        public data object UNKNOWN: FieldPresence(number = 0)
 
         public data object EXPLICIT: FieldPresence(number = 1)
 
         public data object IMPLICIT: FieldPresence(number = 2)
 
         public data object LEGACY_REQUIRED: FieldPresence(number = 3)
-
-        public companion object {
-            public val entries: List<FieldPresence> by lazy { listOf(FIELD_PRESENCE_UNKNOWN, EXPLICIT, IMPLICIT, LEGACY_REQUIRED) }
-        }
     }
 
-    @GeneratedProtoEnum
+    @GeneratedProtoEnum(exhaustive = false)
     public sealed class EnumType(public open val number: Int) {
-        public data object ENUM_TYPE_UNKNOWN: EnumType(number = 0)
+        public data object UNKNOWN: EnumType(number = 0)
 
         public data object OPEN: EnumType(number = 1)
 
         public data object CLOSED: EnumType(number = 2)
-
-        public companion object {
-            public val entries: List<EnumType> by lazy { listOf(ENUM_TYPE_UNKNOWN, OPEN, CLOSED) }
-        }
     }
 
-    @GeneratedProtoEnum
+    @GeneratedProtoEnum(exhaustive = false)
     public sealed class RepeatedFieldEncoding(public open val number: Int) {
-        public data object REPEATED_FIELD_ENCODING_UNKNOWN: RepeatedFieldEncoding(number = 0)
+        public data object UNKNOWN: RepeatedFieldEncoding(number = 0)
 
         public data object PACKED: RepeatedFieldEncoding(number = 1)
 
         public data object EXPANDED: RepeatedFieldEncoding(number = 2)
-
-        public companion object {
-            public val entries: List<RepeatedFieldEncoding> by lazy { listOf(REPEATED_FIELD_ENCODING_UNKNOWN, PACKED, EXPANDED) }
-        }
     }
 
-    @GeneratedProtoEnum
+    @GeneratedProtoEnum(exhaustive = false)
     public sealed class Utf8Validation(public open val number: Int) {
-        public data object UTF8_VALIDATION_UNKNOWN: Utf8Validation(number = 0)
+        public data object UNKNOWN: Utf8Validation(number = 0)
 
         public data object VERIFY: Utf8Validation(number = 2)
 
         public data object NONE: Utf8Validation(number = 3)
-
-        public companion object {
-            public val entries: List<Utf8Validation> by lazy { listOf(UTF8_VALIDATION_UNKNOWN, VERIFY, NONE) }
-        }
     }
 
-    @GeneratedProtoEnum
+    @GeneratedProtoEnum(exhaustive = false)
     public sealed class MessageEncoding(public open val number: Int) {
-        public data object MESSAGE_ENCODING_UNKNOWN: MessageEncoding(number = 0)
+        public data object UNKNOWN: MessageEncoding(number = 0)
 
         public data object LENGTH_PREFIXED: MessageEncoding(number = 1)
 
         public data object DELIMITED: MessageEncoding(number = 2)
-
-        public companion object {
-            public val entries: List<MessageEncoding> by lazy { listOf(MESSAGE_ENCODING_UNKNOWN, LENGTH_PREFIXED, DELIMITED) }
-        }
     }
 
-    @GeneratedProtoEnum
+    @GeneratedProtoEnum(exhaustive = false)
     public sealed class JsonFormat(public open val number: Int) {
-        public data object JSON_FORMAT_UNKNOWN: JsonFormat(number = 0)
+        public data object UNKNOWN: JsonFormat(number = 0)
 
         public data object ALLOW: JsonFormat(number = 1)
 
         public data object LEGACY_BEST_EFFORT: JsonFormat(number = 2)
-
-        public companion object {
-            public val entries: List<JsonFormat> by lazy { listOf(JSON_FORMAT_UNKNOWN, ALLOW, LEGACY_BEST_EFFORT) }
-        }
     }
 
-    @GeneratedProtoEnum
+    @GeneratedProtoEnum(exhaustive = false)
     public sealed class EnforceNamingStyle(public open val number: Int) {
-        public data object ENFORCE_NAMING_STYLE_UNKNOWN: EnforceNamingStyle(number = 0)
+        public data object UNKNOWN: EnforceNamingStyle(number = 0)
 
         public data object STYLE2024: EnforceNamingStyle(number = 1)
 
         public data object STYLE_LEGACY: EnforceNamingStyle(number = 2)
 
         public data object STYLE2026: EnforceNamingStyle(number = 3)
-
-        public companion object {
-            public val entries: List<EnforceNamingStyle> by lazy { listOf(ENFORCE_NAMING_STYLE_UNKNOWN, STYLE2024, STYLE_LEGACY, STYLE2026) }
-        }
     }
 }
 
@@ -1708,7 +1636,7 @@ public interface GeneratedCodeInfo {
          * Represents the identified object's effect on the element in the original
          * .proto file.
          */
-        @GeneratedProtoEnum
+        @GeneratedProtoEnum(exhaustive = false)
         public sealed class Semantic(public open val number: Int) {
             /**
              * There is no effect or the effect is indescribable.
@@ -1724,10 +1652,6 @@ public interface GeneratedCodeInfo {
              * An alias to the element is returned.
              */
             public data object ALIAS: Semantic(number = 2)
-
-            public companion object {
-                public val entries: List<Semantic> by lazy { listOf(NONE, SET, ALIAS) }
-            }
         }
     }
 }
@@ -1735,18 +1659,18 @@ public interface GeneratedCodeInfo {
 /**
  * The full set of known editions.
  */
-@GeneratedProtoEnum
+@GeneratedProtoEnum(exhaustive = false)
 public sealed class Edition(public open val number: Int) {
     /**
      * A placeholder for an unknown edition value.
      */
-    public data object EDITION_UNKNOWN: Edition(number = 0)
+    public data object UNKNOWN: Edition(number = 0)
 
     /**
      * A placeholder edition for specifying default behaviors *before* a feature
      * was first introduced.  This is effectively an "infinite past".
      */
-    public data object EDITION_LEGACY: Edition(number = 900)
+    public data object LEGACY: Edition(number = 900)
 
     /**
      * Legacy syntax "editions".  These pre-date editions, but behave much like
@@ -1754,9 +1678,9 @@ public sealed class Edition(public open val number: Int) {
      * files, but feature definitions must supply proto2/proto3 defaults for
      * backwards compatibility.
      */
-    public data object EDITION_PROTO2: Edition(number = 998)
+    public data object PROTO2: Edition(number = 998)
 
-    public data object EDITION_PROTO3: Edition(number = 999)
+    public data object PROTO3: Edition(number = 999)
 
     /**
      * Editions that have been released.  The specific values are arbitrary and
@@ -1772,7 +1696,7 @@ public sealed class Edition(public open val number: Int) {
     /**
      * A placeholder edition for developing and testing unscheduled features.
      */
-    public data object EDITION_UNSTABLE: Edition(number = 9999)
+    public data object UNSTABLE: Edition(number = 9999)
 
     /**
      * Placeholder editions for testing feature resolution.  These should not be
@@ -1793,11 +1717,7 @@ public sealed class Edition(public open val number: Int) {
      * ever be used by plugins that can expect to never require any changes to
      * support a new edition.
      */
-    public data object EDITION_MAX: Edition(number = 2147483647)
-
-    public companion object {
-        public val entries: List<Edition> by lazy { listOf(EDITION_UNKNOWN, EDITION_1_TEST_ONLY, EDITION_2_TEST_ONLY, EDITION_LEGACY, EDITION_PROTO2, EDITION_PROTO3, EDITION_2023, EDITION_2024, EDITION_2026, EDITION_UNSTABLE, EDITION_99997_TEST_ONLY, EDITION_99998_TEST_ONLY, EDITION_99999_TEST_ONLY, EDITION_MAX) }
-    }
+    public data object MAX: Edition(number = 2147483647)
 }
 
 /**
@@ -1807,15 +1727,11 @@ public sealed class Edition(public open val number: Int) {
  * on `message` and `enum` as they are the only types available to be referenced
  * from other files.
  */
-@GeneratedProtoEnum
+@GeneratedProtoEnum(exhaustive = false)
 public sealed class SymbolVisibility(public open val number: Int) {
     public data object VISIBILITY_UNSET: SymbolVisibility(number = 0)
 
     public data object VISIBILITY_LOCAL: SymbolVisibility(number = 1)
 
     public data object VISIBILITY_EXPORT: SymbolVisibility(number = 2)
-
-    public companion object {
-        public val entries: List<SymbolVisibility> by lazy { listOf(VISIBILITY_UNSET, VISIBILITY_LOCAL, VISIBILITY_EXPORT) }
-    }
 }

@@ -31,8 +31,7 @@ curl -s -H "Authorization: Bearer $YOUTRACK_TOKEN" \
    description: "<Markdown, see references/description-templates.md>"
    customFields: { "Type": "<type>", "Priority": "Normal", "Scope": ["<scope>"] }
    ```
-4. Add the `Vibe-report` tag with `mcp__youtrack__manage_issue_tags`. Each issue that an AI agent creates must have it.
-5. Report the issue ID, the URL, and the tags.
+4. Report the issue ID, the URL, and the tags.
 
 ## Rules
 

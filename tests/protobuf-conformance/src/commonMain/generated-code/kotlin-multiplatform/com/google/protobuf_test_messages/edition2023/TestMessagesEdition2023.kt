@@ -170,10 +170,6 @@ interface TestAllTypesEdition2023 {
         data object NEG: NestedEnum(number = -1)
 
         data class UNRECOGNIZED(override val number: Int): NestedEnum(number)
-
-        companion object {
-            val entries: List<NestedEnum> by lazy { listOf(NEG, FOO, BAR, BAZ) }
-        }
     }
 }
 
@@ -196,8 +192,4 @@ sealed class ForeignEnumEdition2023(open val number: Int) {
     data object FOREIGN_BAZ: ForeignEnumEdition2023(number = 2)
 
     data class UNRECOGNIZED(override val number: Int): ForeignEnumEdition2023(number)
-
-    companion object {
-        val entries: List<ForeignEnumEdition2023> by lazy { listOf(FOREIGN_FOO, FOREIGN_BAR, FOREIGN_BAZ) }
-    }
 }

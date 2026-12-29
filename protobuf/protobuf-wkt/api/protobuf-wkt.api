@@ -560,43 +560,43 @@ public final class com/google/protobuf/kotlinx/Edition$EDITION_99999_TEST_ONLY :
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class com/google/protobuf/kotlinx/Edition$EDITION_LEGACY : com/google/protobuf/kotlinx/Edition {
-	public static final field INSTANCE Lcom/google/protobuf/kotlinx/Edition$EDITION_LEGACY;
+public final class com/google/protobuf/kotlinx/Edition$LEGACY : com/google/protobuf/kotlinx/Edition {
+	public static final field INSTANCE Lcom/google/protobuf/kotlinx/Edition$LEGACY;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class com/google/protobuf/kotlinx/Edition$EDITION_MAX : com/google/protobuf/kotlinx/Edition {
-	public static final field INSTANCE Lcom/google/protobuf/kotlinx/Edition$EDITION_MAX;
+public final class com/google/protobuf/kotlinx/Edition$MAX : com/google/protobuf/kotlinx/Edition {
+	public static final field INSTANCE Lcom/google/protobuf/kotlinx/Edition$MAX;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class com/google/protobuf/kotlinx/Edition$EDITION_PROTO2 : com/google/protobuf/kotlinx/Edition {
-	public static final field INSTANCE Lcom/google/protobuf/kotlinx/Edition$EDITION_PROTO2;
+public final class com/google/protobuf/kotlinx/Edition$PROTO2 : com/google/protobuf/kotlinx/Edition {
+	public static final field INSTANCE Lcom/google/protobuf/kotlinx/Edition$PROTO2;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class com/google/protobuf/kotlinx/Edition$EDITION_PROTO3 : com/google/protobuf/kotlinx/Edition {
-	public static final field INSTANCE Lcom/google/protobuf/kotlinx/Edition$EDITION_PROTO3;
+public final class com/google/protobuf/kotlinx/Edition$PROTO3 : com/google/protobuf/kotlinx/Edition {
+	public static final field INSTANCE Lcom/google/protobuf/kotlinx/Edition$PROTO3;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class com/google/protobuf/kotlinx/Edition$EDITION_UNKNOWN : com/google/protobuf/kotlinx/Edition {
-	public static final field INSTANCE Lcom/google/protobuf/kotlinx/Edition$EDITION_UNKNOWN;
+public final class com/google/protobuf/kotlinx/Edition$UNKNOWN : com/google/protobuf/kotlinx/Edition {
+	public static final field INSTANCE Lcom/google/protobuf/kotlinx/Edition$UNKNOWN;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class com/google/protobuf/kotlinx/Edition$EDITION_UNSTABLE : com/google/protobuf/kotlinx/Edition {
-	public static final field INSTANCE Lcom/google/protobuf/kotlinx/Edition$EDITION_UNSTABLE;
+public final class com/google/protobuf/kotlinx/Edition$UNSTABLE : com/google/protobuf/kotlinx/Edition {
+	public static final field INSTANCE Lcom/google/protobuf/kotlinx/Edition$UNSTABLE;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
@@ -987,13 +987,6 @@ public final class com/google/protobuf/kotlinx/FeatureSet$EnforceNamingStyle$Com
 	public final fun getEntries ()Ljava/util/List;
 }
 
-public final class com/google/protobuf/kotlinx/FeatureSet$EnforceNamingStyle$ENFORCE_NAMING_STYLE_UNKNOWN : com/google/protobuf/kotlinx/FeatureSet$EnforceNamingStyle {
-	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$EnforceNamingStyle$ENFORCE_NAMING_STYLE_UNKNOWN;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
 public final class com/google/protobuf/kotlinx/FeatureSet$EnforceNamingStyle$STYLE2024 : com/google/protobuf/kotlinx/FeatureSet$EnforceNamingStyle {
 	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$EnforceNamingStyle$STYLE2024;
 	public fun equals (Ljava/lang/Object;)Z
@@ -1010,6 +1003,13 @@ public final class com/google/protobuf/kotlinx/FeatureSet$EnforceNamingStyle$STY
 
 public final class com/google/protobuf/kotlinx/FeatureSet$EnforceNamingStyle$STYLE_LEGACY : com/google/protobuf/kotlinx/FeatureSet$EnforceNamingStyle {
 	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$EnforceNamingStyle$STYLE_LEGACY;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/google/protobuf/kotlinx/FeatureSet$EnforceNamingStyle$UNKNOWN : com/google/protobuf/kotlinx/FeatureSet$EnforceNamingStyle {
+	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$EnforceNamingStyle$UNKNOWN;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
@@ -1032,15 +1032,15 @@ public final class com/google/protobuf/kotlinx/FeatureSet$EnumType$Companion {
 	public final fun getEntries ()Ljava/util/List;
 }
 
-public final class com/google/protobuf/kotlinx/FeatureSet$EnumType$ENUM_TYPE_UNKNOWN : com/google/protobuf/kotlinx/FeatureSet$EnumType {
-	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$EnumType$ENUM_TYPE_UNKNOWN;
+public final class com/google/protobuf/kotlinx/FeatureSet$EnumType$OPEN : com/google/protobuf/kotlinx/FeatureSet$EnumType {
+	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$EnumType$OPEN;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class com/google/protobuf/kotlinx/FeatureSet$EnumType$OPEN : com/google/protobuf/kotlinx/FeatureSet$EnumType {
-	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$EnumType$OPEN;
+public final class com/google/protobuf/kotlinx/FeatureSet$EnumType$UNKNOWN : com/google/protobuf/kotlinx/FeatureSet$EnumType {
+	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$EnumType$UNKNOWN;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
@@ -1063,13 +1063,6 @@ public final class com/google/protobuf/kotlinx/FeatureSet$FieldPresence$EXPLICIT
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class com/google/protobuf/kotlinx/FeatureSet$FieldPresence$FIELD_PRESENCE_UNKNOWN : com/google/protobuf/kotlinx/FeatureSet$FieldPresence {
-	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$FieldPresence$FIELD_PRESENCE_UNKNOWN;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
 public final class com/google/protobuf/kotlinx/FeatureSet$FieldPresence$IMPLICIT : com/google/protobuf/kotlinx/FeatureSet$FieldPresence {
 	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$FieldPresence$IMPLICIT;
 	public fun equals (Ljava/lang/Object;)Z
@@ -1079,6 +1072,13 @@ public final class com/google/protobuf/kotlinx/FeatureSet$FieldPresence$IMPLICIT
 
 public final class com/google/protobuf/kotlinx/FeatureSet$FieldPresence$LEGACY_REQUIRED : com/google/protobuf/kotlinx/FeatureSet$FieldPresence {
 	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$FieldPresence$LEGACY_REQUIRED;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/google/protobuf/kotlinx/FeatureSet$FieldPresence$UNKNOWN : com/google/protobuf/kotlinx/FeatureSet$FieldPresence {
+	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$FieldPresence$UNKNOWN;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
@@ -1101,15 +1101,15 @@ public final class com/google/protobuf/kotlinx/FeatureSet$JsonFormat$Companion {
 	public final fun getEntries ()Ljava/util/List;
 }
 
-public final class com/google/protobuf/kotlinx/FeatureSet$JsonFormat$JSON_FORMAT_UNKNOWN : com/google/protobuf/kotlinx/FeatureSet$JsonFormat {
-	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$JsonFormat$JSON_FORMAT_UNKNOWN;
+public final class com/google/protobuf/kotlinx/FeatureSet$JsonFormat$LEGACY_BEST_EFFORT : com/google/protobuf/kotlinx/FeatureSet$JsonFormat {
+	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$JsonFormat$LEGACY_BEST_EFFORT;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class com/google/protobuf/kotlinx/FeatureSet$JsonFormat$LEGACY_BEST_EFFORT : com/google/protobuf/kotlinx/FeatureSet$JsonFormat {
-	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$JsonFormat$LEGACY_BEST_EFFORT;
+public final class com/google/protobuf/kotlinx/FeatureSet$JsonFormat$UNKNOWN : com/google/protobuf/kotlinx/FeatureSet$JsonFormat {
+	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$JsonFormat$UNKNOWN;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
@@ -1139,8 +1139,8 @@ public final class com/google/protobuf/kotlinx/FeatureSet$MessageEncoding$LENGTH
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class com/google/protobuf/kotlinx/FeatureSet$MessageEncoding$MESSAGE_ENCODING_UNKNOWN : com/google/protobuf/kotlinx/FeatureSet$MessageEncoding {
-	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$MessageEncoding$MESSAGE_ENCODING_UNKNOWN;
+public final class com/google/protobuf/kotlinx/FeatureSet$MessageEncoding$UNKNOWN : com/google/protobuf/kotlinx/FeatureSet$MessageEncoding {
+	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$MessageEncoding$UNKNOWN;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
@@ -1212,8 +1212,8 @@ public final class com/google/protobuf/kotlinx/FeatureSet$RepeatedFieldEncoding$
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class com/google/protobuf/kotlinx/FeatureSet$RepeatedFieldEncoding$REPEATED_FIELD_ENCODING_UNKNOWN : com/google/protobuf/kotlinx/FeatureSet$RepeatedFieldEncoding {
-	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$RepeatedFieldEncoding$REPEATED_FIELD_ENCODING_UNKNOWN;
+public final class com/google/protobuf/kotlinx/FeatureSet$RepeatedFieldEncoding$UNKNOWN : com/google/protobuf/kotlinx/FeatureSet$RepeatedFieldEncoding {
+	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$RepeatedFieldEncoding$UNKNOWN;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
@@ -1236,8 +1236,8 @@ public final class com/google/protobuf/kotlinx/FeatureSet$Utf8Validation$NONE : 
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class com/google/protobuf/kotlinx/FeatureSet$Utf8Validation$UTF8_VALIDATION_UNKNOWN : com/google/protobuf/kotlinx/FeatureSet$Utf8Validation {
-	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$Utf8Validation$UTF8_VALIDATION_UNKNOWN;
+public final class com/google/protobuf/kotlinx/FeatureSet$Utf8Validation$UNKNOWN : com/google/protobuf/kotlinx/FeatureSet$Utf8Validation {
+	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$Utf8Validation$UNKNOWN;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
@@ -1271,13 +1271,6 @@ public final class com/google/protobuf/kotlinx/FeatureSet$VisibilityFeature$Defa
 	public final fun getEntries ()Ljava/util/List;
 }
 
-public final class com/google/protobuf/kotlinx/FeatureSet$VisibilityFeature$DefaultSymbolVisibility$DEFAULT_SYMBOL_VISIBILITY_UNKNOWN : com/google/protobuf/kotlinx/FeatureSet$VisibilityFeature$DefaultSymbolVisibility {
-	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$VisibilityFeature$DefaultSymbolVisibility$DEFAULT_SYMBOL_VISIBILITY_UNKNOWN;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
 public final class com/google/protobuf/kotlinx/FeatureSet$VisibilityFeature$DefaultSymbolVisibility$EXPORT_ALL : com/google/protobuf/kotlinx/FeatureSet$VisibilityFeature$DefaultSymbolVisibility {
 	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$VisibilityFeature$DefaultSymbolVisibility$EXPORT_ALL;
 	public fun equals (Ljava/lang/Object;)Z
@@ -1301,6 +1294,13 @@ public final class com/google/protobuf/kotlinx/FeatureSet$VisibilityFeature$Defa
 
 public final class com/google/protobuf/kotlinx/FeatureSet$VisibilityFeature$DefaultSymbolVisibility$STRICT : com/google/protobuf/kotlinx/FeatureSet$VisibilityFeature$DefaultSymbolVisibility {
 	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$VisibilityFeature$DefaultSymbolVisibility$STRICT;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/google/protobuf/kotlinx/FeatureSet$VisibilityFeature$DefaultSymbolVisibility$UNKNOWN : com/google/protobuf/kotlinx/FeatureSet$VisibilityFeature$DefaultSymbolVisibility {
+	public static final field INSTANCE Lcom/google/protobuf/kotlinx/FeatureSet$VisibilityFeature$DefaultSymbolVisibility$UNKNOWN;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
@@ -1418,6 +1418,7 @@ public abstract class com/google/protobuf/kotlinx/Field$Cardinality {
 }
 
 public final class com/google/protobuf/kotlinx/Field$Cardinality$Companion {
+	public final fun UNRECOGNIZED (I)Lcom/google/protobuf/kotlinx/Field$Cardinality;
 	public final fun getEntries ()Ljava/util/List;
 }
 
@@ -1449,17 +1450,6 @@ public final class com/google/protobuf/kotlinx/Field$Cardinality$UNKNOWN : com/g
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class com/google/protobuf/kotlinx/Field$Cardinality$UNRECOGNIZED : com/google/protobuf/kotlinx/Field$Cardinality {
-	public fun <init> (I)V
-	public final fun component1 ()I
-	public final fun copy (I)Lcom/google/protobuf/kotlinx/Field$Cardinality$UNRECOGNIZED;
-	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/Field$Cardinality$UNRECOGNIZED;IILjava/lang/Object;)Lcom/google/protobuf/kotlinx/Field$Cardinality$UNRECOGNIZED;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun getNumber ()I
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
 public final class com/google/protobuf/kotlinx/Field$Companion {
 	public final fun invoke (Lkotlin/jvm/functions/Function1;)Lcom/google/protobuf/kotlinx/Field;
 }
@@ -1471,6 +1461,7 @@ public abstract class com/google/protobuf/kotlinx/Field$Kind {
 }
 
 public final class com/google/protobuf/kotlinx/Field$Kind$Companion {
+	public final fun UNRECOGNIZED (I)Lcom/google/protobuf/kotlinx/Field$Kind;
 	public final fun getEntries ()Ljava/util/List;
 }
 
@@ -1603,17 +1594,6 @@ public final class com/google/protobuf/kotlinx/Field$Kind$TYPE_UINT64 : com/goog
 public final class com/google/protobuf/kotlinx/Field$Kind$TYPE_UNKNOWN : com/google/protobuf/kotlinx/Field$Kind {
 	public static final field INSTANCE Lcom/google/protobuf/kotlinx/Field$Kind$TYPE_UNKNOWN;
 	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class com/google/protobuf/kotlinx/Field$Kind$UNRECOGNIZED : com/google/protobuf/kotlinx/Field$Kind {
-	public fun <init> (I)V
-	public final fun component1 ()I
-	public final fun copy (I)Lcom/google/protobuf/kotlinx/Field$Kind$UNRECOGNIZED;
-	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/Field$Kind$UNRECOGNIZED;IILjava/lang/Object;)Lcom/google/protobuf/kotlinx/Field$Kind$UNRECOGNIZED;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun getNumber ()I
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -2774,23 +2754,13 @@ public abstract class com/google/protobuf/kotlinx/NullValue {
 }
 
 public final class com/google/protobuf/kotlinx/NullValue$Companion {
+	public final fun UNRECOGNIZED (I)Lcom/google/protobuf/kotlinx/NullValue;
 	public final fun getEntries ()Ljava/util/List;
 }
 
 public final class com/google/protobuf/kotlinx/NullValue$NULL_VALUE : com/google/protobuf/kotlinx/NullValue {
 	public static final field INSTANCE Lcom/google/protobuf/kotlinx/NullValue$NULL_VALUE;
 	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class com/google/protobuf/kotlinx/NullValue$UNRECOGNIZED : com/google/protobuf/kotlinx/NullValue {
-	public fun <init> (I)V
-	public final fun component1 ()I
-	public final fun copy (I)Lcom/google/protobuf/kotlinx/NullValue$UNRECOGNIZED;
-	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/NullValue$UNRECOGNIZED;IILjava/lang/Object;)Lcom/google/protobuf/kotlinx/NullValue$UNRECOGNIZED;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun getNumber ()I
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -3070,6 +3040,7 @@ public abstract class com/google/protobuf/kotlinx/Syntax {
 }
 
 public final class com/google/protobuf/kotlinx/Syntax$Companion {
+	public final fun UNRECOGNIZED (I)Lcom/google/protobuf/kotlinx/Syntax;
 	public final fun getEntries ()Ljava/util/List;
 }
 
@@ -3090,17 +3061,6 @@ public final class com/google/protobuf/kotlinx/Syntax$PROTO2 : com/google/protob
 public final class com/google/protobuf/kotlinx/Syntax$PROTO3 : com/google/protobuf/kotlinx/Syntax {
 	public static final field INSTANCE Lcom/google/protobuf/kotlinx/Syntax$PROTO3;
 	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class com/google/protobuf/kotlinx/Syntax$UNRECOGNIZED : com/google/protobuf/kotlinx/Syntax {
-	public fun <init> (I)V
-	public final fun component1 ()I
-	public final fun copy (I)Lcom/google/protobuf/kotlinx/Syntax$UNRECOGNIZED;
-	public static synthetic fun copy$default (Lcom/google/protobuf/kotlinx/Syntax$UNRECOGNIZED;IILjava/lang/Object;)Lcom/google/protobuf/kotlinx/Syntax$UNRECOGNIZED;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun getNumber ()I
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }

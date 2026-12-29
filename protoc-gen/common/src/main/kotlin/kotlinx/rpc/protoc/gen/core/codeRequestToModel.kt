@@ -25,7 +25,6 @@ import kotlin.contracts.contract
 
 private val nameCache = mutableMapOf<Descriptors.GenericDescriptor, FqName>()
 private val modelCache = mutableMapOf<Descriptors.GenericDescriptor, Any>()
-private val enumPrefixCache = mutableMapOf<Descriptors.EnumDescriptor, String?>()
 private var camelCaseNames: Boolean = true
 
 /**
@@ -269,8 +268,7 @@ fun Descriptors.GenericDescriptor.fqName(): FqName {
         }
         is Descriptors.EnumDescriptor -> FqName.Declaration(upperName, containingType?.fqName() ?: file.fqName())
         is Descriptors.EnumValueDescriptor -> {
-            val strippedName = type.enumValuePrefix()?.let { prefix -> name.removePrefix(prefix) } ?: name
-            FqName.Declaration(KotlinKeywords.escapeIfKeyword(strippedName), type.fqName())
+            FqName.Declaration(KotlinKeywords.escapeIfKeyword(nameWithoutEnumPrefix()), type.fqName())
         }
         is Descriptors.ServiceDescriptor -> FqName.Declaration(upperName, file.fqName())
         is Descriptors.MethodDescriptor -> FqName.Declaration(lowerName, service?.fqName() ?: file.fqName())
@@ -498,9 +496,6 @@ private fun Descriptors.EnumDescriptor.toModel(comments: Comments?, nameTable: F
         deprecated = options.deprecated,
     ).also { declaration ->
         nameTable.register { declaration.companionName }
-        if (!declaration.isClosed) {
-            nameTable.register { declaration.unrecognisedName }
-        }
     }
 }
 
@@ -690,27 +685,19 @@ internal fun String.camelToUpperSnakeCase(): String {
 }
 
 /**
- * Detects a common prefix that can be stripped from all enum value names.
+ * Removes the enum name prefix: `CARDINALITY_UNKNOWN` in `enum Cardinality` becomes `UNKNOWN`.
  *
- * Protobuf convention prefixes enum values with the UPPER_SNAKE_CASE version
- * of the enum type name (e.g., `CARDINALITY_UNKNOWN` for enum `Cardinality`).
- * This prefix is redundant in Kotlin where values are scoped by the enclosing type.
- *
- * Returns the prefix (including trailing underscore) if ALL values share it
- * and stripping is safe, or `null` otherwise.
+ * - The prefixes of the other values have no influence. Otherwise, one new value can rename all existing ones.
+ * - The generator options have no influence, because the library of an imported enum can have other options.
+ * - Names that differ only in letter case are in conflict, see [EnumDeclaration.unrecognisedName].
+ * - Aliases of the same number aren't in conflict. `CARDINALITY_UNKNOWN` and its alias `UNKNOWN` become one entry.
  */
-private fun Descriptors.EnumDescriptor.enumValuePrefix(): String? {
-    return enumPrefixCache.getOrPut(this) {
-        val prefix = "${name.camelToUpperSnakeCase()}_"
+private fun Descriptors.EnumValueDescriptor.nameWithoutEnumPrefix(): String {
+    val shortName = name.removePrefix("${type.name.camelToUpperSnakeCase()}_")
+    val otherValueNames = type.values.filter { it.number != number }.map { it.name }
+    val takenNames = otherValueNames + EnumDeclaration.UNRECOGNIZED_ENTRY_NAME + "Companion"
+    val canUseShortName = shortName.firstOrNull()?.isLetter() == true
+        && takenNames.none { it.equals(shortName, ignoreCase = true) }
 
-        val allValid = values.all { value ->
-            if (!value.name.startsWith(prefix)) return@all false
-            val stripped = value.name.removePrefix(prefix)
-            stripped.isNotEmpty()
-                && stripped[0].isLetter()
-                && stripped != "UNRECOGNIZED"
-        }
-
-        if (allValid) prefix else null
-    }
+    return if (canUseShortName) shortName else name
 }

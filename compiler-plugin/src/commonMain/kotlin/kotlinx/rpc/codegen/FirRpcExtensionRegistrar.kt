@@ -11,6 +11,7 @@ import org.jetbrains.kotlin.fir.extensions.FirExtensionRegistrar
 import org.jetbrains.kotlin.fir.analysis.extensions.FirAdditionalCheckersExtension.Factory as CFactory
 import org.jetbrains.kotlin.fir.extensions.FirDeclarationGenerationExtension.Factory as DGFactory
 import org.jetbrains.kotlin.fir.extensions.FirExtensionSessionComponent.Factory as SCFactory
+import org.jetbrains.kotlin.fir.extensions.FirStatusTransformerExtension.Factory as STFactory
 import org.jetbrains.kotlin.fir.extensions.FirSupertypeGenerationExtension.Factory as SGFactory
 
 class FirRpcExtensionRegistrar(private val configuration: CompilerConfiguration) : FirExtensionRegistrar() {
@@ -19,6 +20,8 @@ class FirRpcExtensionRegistrar(private val configuration: CompilerConfiguration)
 
         +DGFactory { FirRpcServiceGenerator(it, logger) }
         +DGFactory { FirProtobufMessageGenerator(it, logger) }
+        +DGFactory { FirProtobufEnumGenerator(it, logger) }
+        +STFactory { FirProtobufEnumSealedInheritorsTransformer(it) }
         +CFactory { FirRpcAdditionalCheckers(it) }
         +SCFactory { FirSerializablePropertiesProvider(it) }
         +SGFactory { FirRpcServiceSuperTypeExtension(it) }

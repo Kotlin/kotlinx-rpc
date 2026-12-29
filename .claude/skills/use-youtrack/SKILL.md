@@ -54,5 +54,4 @@ project: KXRPC #unresolved created: {this week}
 
 - `Scope` is a JSON array, also for one value: `["Housekeeping", "Infra"]`.
 - A text field takes real newlines. YouTrack shows a literal `\n` as the two characters.
-- When you add tags to an issue, add `Vibe-report` too.
 - kRPC and gRPC are protocols. Never call them transports in an issue or a comment.

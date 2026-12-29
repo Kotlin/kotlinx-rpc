@@ -60,7 +60,6 @@ Use `Normal` unless there is a clear reason for another priority.
 
 | Tag | Use |
 |---|---|
-| `Vibe-report` | Add to each issue that an AI agent creates. |
 | `kRPC 2.0` | Work on the kRPC 2.0 protocol redesign: new protocol, plugin API, auth plugin. Suggest it for such an issue. |
 | `Icebox` | Ideas with a low priority. Suggest it when the user doesn't know when to schedule the issue. |
 | `Kxrpc Backlog` | Backlog items without a schedule. Suggest it in the same case. |

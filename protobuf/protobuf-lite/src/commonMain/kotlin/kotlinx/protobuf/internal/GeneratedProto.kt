@@ -12,7 +12,9 @@ public annotation class GeneratedProtoMessage
 
 @InternalRpcApi
 @Target(AnnotationTarget.CLASS)
-public annotation class GeneratedProtoEnum
+public annotation class GeneratedProtoEnum(
+    public val exhaustive: Boolean = true,
+)
 
 @InternalRpcApi
 @Target(

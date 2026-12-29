@@ -1,5 +1,17 @@
+import "google/protobuf/type.proto";
 import "to_be_imported.proto";
 
 message UseImported {
   required to.be.imported.IWantToBeImported import = 1;
+}
+
+message UseImportedEnums {
+  optional google.protobuf.Syntax syntax = 1;
+  optional google.protobuf.Field.Cardinality cardinality = 2 [default = CARDINALITY_REPEATED];
+
+  extensions 100;
+}
+
+extend UseImportedEnums {
+  optional google.protobuf.Syntax extension_syntax = 100 [default = SYNTAX_PROTO3];
 }

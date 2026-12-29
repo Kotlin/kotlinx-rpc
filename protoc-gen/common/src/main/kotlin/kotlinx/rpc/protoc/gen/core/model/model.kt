@@ -144,12 +144,17 @@ data class EnumDeclaration(
     val fromNumberOrNullName: FqName.TopLevelExtensionFunctionOrProperty by lazy { name.topLevelFP("fromNumberOrNull") }
 
     /**
-     * The synthetic `UNRECOGNIZED` entry, renamed with trailing underscores
-     * if a proto value or alias already occupies the name (e.g. `UNRECOGNIZED`, `UNRECOGNIZED_`).
+     * The synthetic `UNRECOGNIZED` entry. It gets trailing underscores if the enum or an alias has this name,
+     * or if an entry has it in any letter case.
      */
     val unrecognisedName: FqName.Declaration by lazy {
-        val taken = (originalEntries.map { it.name.simpleName } + aliases.map { it.name.simpleName }).toSet()
-        name.nested(UNRECOGNIZED_ENTRY_NAME.uniqueAgainst(taken))
+        val lowercaseEntryNames = originalEntries.map { it.name.simpleName.lowercase() }
+        val otherNames = aliases.map { it.name.simpleName } + name.simpleName
+        var candidate = UNRECOGNIZED_ENTRY_NAME
+        while (candidate in otherNames || candidate.lowercase() in lowercaseEntryNames) {
+            candidate += "_"
+        }
+        name.nested(candidate)
     }
 
     fun defaultEntry(): Entry {
