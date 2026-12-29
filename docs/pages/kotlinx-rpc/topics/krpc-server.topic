@@ -11,8 +11,7 @@
 
     <chapter title="KrpcServer" id="krpc-server">
         <p>
-            <code>KrpcServer</code> abstract class implements <code>RpcServer</code>
-            and all the logic for processing RPC messages
+            <code>KrpcServer</code> abstract class implements all the logic for processing RPC messages
             and again leaves <code>KrpcTransport</code> methods for the specific implementations
             (see <a href="transport.topic">transports</a>).
         </p>

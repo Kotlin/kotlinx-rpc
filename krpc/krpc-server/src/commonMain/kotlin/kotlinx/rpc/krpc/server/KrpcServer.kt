@@ -8,7 +8,7 @@ import kotlinx.coroutines.*
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyOpen
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
-import kotlinx.rpc.RpcServer
+import kotlinx.rpc.RpcServiceRegistry
 import kotlinx.rpc.descriptor
 import kotlinx.rpc.internal.utils.InternalRpcApi
 import kotlinx.rpc.internal.utils.map.RpcInternalConcurrentHashMap
@@ -26,7 +26,7 @@ import kotlin.concurrent.Volatile
 import kotlin.reflect.KClass
 
 /**
- * kRPC implementation of the [RpcServer].
+ * The server of the kRPC protocol.
  * Takes care of tracking requests and responses,
  * serializing data, tracking streams, processing exceptions, and other protocol responsibilities.
  * Routes resulting messages to the proper registered services.
@@ -41,7 +41,7 @@ import kotlin.reflect.KClass
 public abstract class KrpcServer(
     private val config: KrpcConfig.Server,
     transport: KrpcTransport,
-) : RpcServer<KrpcProtocol>(), KrpcEndpoint {
+) : RpcServiceRegistry<KrpcProtocol>(), KrpcEndpoint {
 
     /**
      * Close this server, removing all the services and stopping accepting messages.
@@ -141,7 +141,13 @@ public abstract class KrpcServer(
         }
     }
 
-    final override fun <Service : KrpcService<Service>> deregisterService(serviceKClass: KClass<Service>) {
+    /**
+     * Removes the service of type [Service] from the server and cancels its active calls.
+     *
+     * @param Service The service interface type that [registerService] got.
+     * @param serviceKClass The [KClass] of [Service].
+     */
+    public fun <Service : KrpcService<Service>> deregisterService(serviceKClass: KClass<Service>) {
         val descriptor = serviceKClass.descriptor
 
         connector.unsubscribeFromServiceMessages(descriptor.fqName)

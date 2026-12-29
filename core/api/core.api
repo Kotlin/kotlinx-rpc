@@ -22,12 +22,6 @@ public abstract interface class kotlinx/rpc/RpcFlowResponseCaller {
 public abstract interface class kotlinx/rpc/RpcProtocol {
 }
 
-public abstract class kotlinx/rpc/RpcServer {
-	public fun <init> ()V
-	public abstract fun deregisterService (Lkotlin/reflect/KClass;)V
-	public abstract fun registerService (Lkotlin/reflect/KClass;Lkotlin/jvm/functions/Function0;)V
-}
-
 public abstract interface class kotlinx/rpc/RpcService {
 	public abstract fun getDescriptor ()Lkotlinx/rpc/descriptor/RpcServiceDescriptor;
 	public abstract fun getFactory ()Lkotlinx/rpc/RpcServiceStubFactory;

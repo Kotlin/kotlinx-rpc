@@ -4,9 +4,8 @@
 
 package kotlinx.rpc.krpc.compatibility
 
-import kotlinx.rpc.RpcServer
-import kotlinx.rpc.krpc.KrpcProtocol
+import kotlinx.rpc.krpc.server.KrpcServer
 
 interface TestApiServer {
-    fun serveAllInterfaces(rpcServer: RpcServer<KrpcProtocol>)
+    fun serveAllInterfaces(rpcServer: KrpcServer)
 }
